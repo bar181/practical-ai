@@ -22,7 +22,7 @@ Nothing else sits beside them.
 
 The short README, for a project with guides/. It is a product page for people; detail goes in a guide or AGENTS.md.
   A picture of the tool or its result comes before the first heading (icons and buttons do not count).
-  At most 450 words outside the prompt and the folded answers (<details>).
+  At most 450 words above the Questions section, outside the prompt and any folded answers (<details>).
   The prompt under '## Try it now' is repeated word for word in guides/1-quick-start.md.
 
 The earlier layout, still used by drafts/project-method and its scaffold: README.md, AGENTS.md, gates.json,
@@ -79,10 +79,11 @@ else:                                                                # the showc
         top = re.split(r"^## ", text, maxsplit=1, flags=re.M)[0]
         pictures = [m for m in re.findall(r"<img[^>]*?src=\"([^\"]+)\"|!\[[^\]]*\]\(([^)\s]+)", top) if not re.search(r"icon|btn-|avatar", m[0] or m[1])]
         if not pictures: problems.append("README.md shows no picture of the tool or its result before the first heading")
-        seen = re.sub(r"<details>.*?</details>|```.*?```|<!--.*?-->|<[^>]+>|!\[[^\]]*\]\([^)]*\)", " ", text, flags=re.S)
+        top = re.split(r"^## Questions\b", text, maxsplit=1, flags=re.M)[0]      # the questions sit late, for search
+        seen = re.sub(r"<details>.*?</details>|```.*?```|<!--.*?-->|<[^>]+>|!\[[^\]]*\]\([^)]*\)", " ", top, flags=re.S)
         seen = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", seen)                 # a link reads as its words
         words = len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'’./%$-]*", re.sub(r"https?://\S+|[#*_`>|~-]+", " ", seen)))
-        if words > 450: problems.append(f"README.md has {words} words outside the prompt and the folded answers. 450 at most: move detail to a guide")
+        if words > 450: problems.append(f"README.md has {words} words above the Questions section, outside the prompt. 450 at most: move detail to a guide")
         prompt = re.search(r"^## Try it now.*?```[a-z]*\n(.*?)\n```", text, re.M | re.S)
         if not prompt: problems.append("README.md has no prompt in a code block under '## Try it now'")
         elif "1-quick-start.md" in found and prompt.group(1) not in open(os.path.join(root, "guides", "1-quick-start.md"), encoding="utf-8").read():

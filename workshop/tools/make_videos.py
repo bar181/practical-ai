@@ -1,8 +1,9 @@
-"""make_videos.py CAPTURE.webp ... : make a light video and a still for each animated capture in img/.
+"""make_videos.py CAPTURE.webp ... : make a light video and a still for each animated capture.
 
 For NAME.webp it writes NAME.mp4 (H.264), NAME.webm (VP9) and NAME-poster.webp (the first frame) beside it.
 The website plays the video, with a pause control; GitHub, which cannot, keeps showing the WebP.
-Run it again after a capture changes:  python3 make_videos.py img/before-plain.webp img/scroll-lesson.webp img/scroll-story.webp img/example-tryit.webp
+Run it again after a capture changes, from the repository root, for example:
+    python3 workshop/tools/make_videos.py projects/artifact-studio/_build/img/before-plain.webp
 Needs Pillow and ffmpeg.
 """
 import os, subprocess, sys, tempfile

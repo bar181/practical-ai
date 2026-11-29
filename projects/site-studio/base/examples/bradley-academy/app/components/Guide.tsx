@@ -4,7 +4,7 @@ import { Clip } from "./Clip";
 import { CopyButton } from "./CopyButton";
 import { SmartLink } from "./SmartLink";
 
-function Line({ c }: { c: Inline[] }) {
+export function Line({ c }: { c: Inline[] }) {
   return (
     <>
       {c.map((n, i) => {

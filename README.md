@@ -97,45 +97,51 @@ as a marketplace with `/plugin marketplace add bar181/practical-ai`, then instal
 
 ## Questions
 
-<details>
-<summary><b>Which chatbots does it work in?</b></summary>
+### What is Practical AI?
+
+Practical AI is a set of sixteen free, open-source tools for jobs people repeat at work: meeting notes,
+documents to act on, reports, websites, decisions and research. Each tool is a prompt you paste into
+Claude, ChatGPT or Gemini, with a worked example and its test results. Bradley Ross built them from
+the courses he teaches.
+
+### Who made Practical AI?
+
+Bradley Ross, a senior agentic engineer and research lead with twenty-five years architecting
+software, a Harvard ALM graduate and ten terms a Harvard CS50 Teaching Fellow. He leads research in
+deterministic AI. His site, [Bradley Academy](https://bar181.github.io/practical-ai/), shows every
+tool with live examples.
+
+### Which tool should I start with?
+
+Start with the job you repeat most. For meetings, try
+[Meeting notes to actions](projects/meeting-notes-to-actions/). For a contract or a notice, try
+[Document to action brief](projects/document-to-action-brief/). Not sure? Paste the prompt under
+[Start here](#start-here) and your chatbot suggests the tools that fit your work.
+
+### Which chatbots does it work in?
 
 Each tool is written for the chatbot you already use: Claude, ChatGPT or Gemini. So far the tools are
 tested in Claude.
 
-</details>
-
-<details>
-<summary><b>What does it cost?</b></summary>
+### What does it cost?
 
 Nothing. It is free to use, change and share under the Apache 2.0 licence. You use it inside the
 chatbot you already have.
 
-</details>
-
-<details>
-<summary><b>Where does my information go?</b></summary>
+### Where does my information go?
 
 Nothing is hosted by this project. A tool is a set of instructions and examples you give your own
 chatbot, so your notes go only where they go today.
 
-</details>
-
-<details>
-<summary><b>Does it replace my AI's plugins or skills?</b></summary>
+### Does it replace my AI's plugins or skills?
 
 No. Each tool adds what your AI's own features, plugins and skills are missing for one practical
 job.
 
-</details>
-
-<details>
-<summary><b>What does it not do?</b></summary>
+### What does it not do?
 
 It does not send, post or publish anything for you, and it does not replace your check. Before you
 share, check every number against your notes.
-
-</details>
 
 ## Status
 
@@ -154,8 +160,7 @@ Agentics Foundation. These tools come out of that teaching.
 
 **Are you an AI agent?** Read [AGENTS.md](AGENTS.md), or the index in [`llms.txt`](llms.txt).
 
-<details>
-<summary>How the repository is organised</summary>
+## How the repository is organised
 
 | Folder | What it holds |
 | --- | --- |
@@ -166,7 +171,5 @@ Agentics Foundation. These tools come out of that teaching.
 
 `python3 workshop/tools/check_links.py .` and `python3 workshop/tools/check_project.py projects/<name>`
 check the links and each project's layout.
-
-</details>
 
 Free to use, change and share under [Apache 2.0](LICENSE).

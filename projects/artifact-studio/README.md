@@ -11,6 +11,8 @@ Paste your notes into Claude, ChatGPT or Gemini. Get back a page, a deck or a re
   <a href="#try-it-now"><img src="_build/img/btn-try.svg" height="48" alt="Try it with one prompt"></a>
 </p>
 
+Artifact Studio is a free design guide for your chatbot. Paste your notes into Claude, ChatGPT or Gemini with one prompt and get back a page, a deck or a report that looks designed, with photo effects, motion and a clear story. It invents no facts and marks every gap.
+
 ## See the difference
 
 <p align="center">
@@ -94,53 +96,51 @@ See everything it can make, live:
 
 ## Questions
 
-<details>
-<summary><b>My AI already makes reports. What does this add?</b></summary>
+### What is Artifact Studio?
+
+Artifact Studio is a free design guide for your chatbot. Paste your notes into Claude, ChatGPT or Gemini with one prompt and get back a page, a deck or a report that looks designed, with photo effects, motion and a clear story. It invents no facts and marks every gap.
+
+### Who is Artifact Studio for?
+
+It is for anyone with rough notes and something to share: an owner, a manager or a teacher.
+
+### How do I try it?
+
+Copy the prompt under [Try it now](#try-it-now) into Claude, ChatGPT or Gemini and send it. Before you share, check every number against your notes.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+In Claude Code, run `/plugin marketplace add bar181/practical-ai`, then `/plugin install artifact-studio@practical-ai`. For any other agent, point it at [AGENTS.md](AGENTS.md): it says which file to load and states the output contract. The [engineer guide](guides/3-engineers.md) has every route.
+
+### My AI already makes reports. What does this add?
 
 What a designer would bring: the templates, the effects, the examples and the design rules. Most
 people never ask for these, because they do not know they exist. It works inside your chatbot. It
 does not replace it.
 
-</details>
-
-<details>
-<summary><b>Which chatbots does it work in?</b></summary>
+### Which chatbots does it work in?
 
 It is written for Claude, ChatGPT and Gemini. So far it is tested in Claude.
 
-</details>
-
-<details>
-<summary><b>What does it cost?</b></summary>
+### What does it cost?
 
 Nothing. It is free to use, change and share under the [Apache 2.0 licence](LICENSE).
 
-</details>
-
-<details>
-<summary><b>Where do my notes go?</b></summary>
+### Where do my notes go?
 
 Nothing is hosted. You paste your notes into the chatbot you already use, and you get back one page
 file you keep. Some example pages load their fonts from Google Fonts.
 
-</details>
-
-<details>
-<summary><b>What does it not do?</b></summary>
+### What does it not do?
 
 It does not post, send or publish anything: a person decides. It does not invent facts. A simple
 Markdown or Word document is planned, not built. The pages are checked in Chrome and Safari's
 engine, not yet on a real phone, in Firefox or with a screen reader.
 
-</details>
-
-<details>
-<summary><b>It showed me code, not a page. What now?</b></summary>
+### It showed me code, not a page. What now?
 
 Reply "show this as an artifact" in Claude, or "show it as a preview" in ChatGPT. Or save the code
 as a file ending in `.html` and double-click it.
-
-</details>
 
 ## Status
 

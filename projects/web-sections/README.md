@@ -15,6 +15,8 @@ For anyone starting a website or a page, and for the AI building it.</p>
 
 <p align="center"><img src="_build/img/how-it-works.svg" width="760" alt="How Web Sections works: say what the page is for, get the sections in order (header, hero, about, gallery, contact, footer), and get one responsive page for phone and laptop. Structure first, then the words and the look."></p>
 
+Web Sections is a free prompt that lays out the sections of a website or page in the order a visitor reads them, before anyone picks a colour. Say what the page must do and your chatbot returns the sections with placeholders, or copy any of twenty ready sections and four sample sites.
+
 Ask an AI for a website and it starts from a blank file every time: a different header, a hero
 that breaks on phones, a contact form with no labels, and five-star reviews nobody wrote. Web
 Sections gives it a tested kit instead.
@@ -121,6 +123,56 @@ published.
 - **Not a host.** It makes a file. To put a site online, see [Site Studio](../site-studio/).
 - **Not a designer.** No effects or finished look. That is [Artifact Studio](../artifact-studio/).
 - **Not a copywriter.** It places your words. [Tone Studio](../tone-studio/) shapes them.
+
+## Works best with
+
+Each tool works alone. For more advanced use, pair it with:
+
+| Tool | Why |
+| --- | --- |
+| [Tone Studio](../tone-studio/) | Writes the words for each section. |
+| [Artifact Studio](../artifact-studio/) | Adds the look, colour, effects and motion. |
+| [Site Studio](../site-studio/) | Puts the finished page online. |
+
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`base/SKILL.md`](base/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
+## Questions
+
+### What is Web Sections?
+
+Web Sections is a free prompt that lays out the sections of a website or page in the order a visitor reads them, before anyone picks a colour. Say what the page must do and your chatbot returns the sections with placeholders, or copy any of twenty ready sections and four sample sites.
+
+### Who is Web Sections for?
+
+It is for anyone starting a website: a small business owner, a freelancer, and the AI doing the building.
+
+### How do I try it?
+
+Copy the prompt under [Try it now](#try-it-now) into Claude, ChatGPT or Gemini and send it. You get the sections in order, with placeholders to fill.
+
+### Which AI tools does it work in?
+
+Tested in Claude; not yet in ChatGPT or Gemini. Chatbot cannot open links? Paste the skill file, [`base/SKILL.md`](base/SKILL.md), into a new chat in place of the link.
+
+### What does it cost?
+
+Nothing. It is free and open source under the Apache 2.0 licence, and it runs inside the chatbot you already use. There is no account to create and nothing to install.
+
+### Where does my information go?
+
+Nothing is hosted by this project. The tool is a set of instructions you give your own chatbot, so your material goes only where it goes today. Paste confidential material only into a chatbot your workplace allows for it.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`base/SKILL.md`](base/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
 
 ## Status
 

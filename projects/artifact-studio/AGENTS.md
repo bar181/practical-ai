@@ -100,9 +100,9 @@ folder as a plugin, so `/plugin install artifact-studio@practical-ai` installs i
 
 ## To change the README or a guide
 
-The README is the product page for people: the result first, one prompt, the three guides, a short
-FAQ and one status paragraph. Keep it under 450 words outside the prompt and the folded answers;
-`check_project.py` enforces that for a project with a `guides/` folder. Detail belongs in a guide or
+The README is the product page for people: the result first, one prompt, the three guides, then the
+questions as plain headings, late, and one status paragraph. Keep it under 450 words above the
+Questions section, outside the prompt; `check_project.py` enforces that for a project with a `guides/` folder. Detail belongs in a guide or
 in this file. The prompt under `## Try it now` in the README is the tested one: the quick start must
 carry the same words, and the website copies it from the README at build time, along with the three
 guides. Change a prompt only with a fresh run to back it, and say so in the status.

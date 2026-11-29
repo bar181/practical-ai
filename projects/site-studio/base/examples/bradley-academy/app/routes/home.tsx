@@ -1,18 +1,41 @@
-import { Link } from "react-router";
 import type { Route } from "./+types/home";
 import { brand, contact } from "../content/brand";
-import { AispCode, SigmaGrid, SourceNote } from "../components/Aisp";
-import { ResultList } from "../components/Evidence";
-import { aispIntro, foundation } from "../content/aisp";
+import { Lattice } from "../components/Art";
 import { SceneImage } from "../components/Scene";
 import { SmartLink } from "../components/SmartLink";
 import { SplitText } from "../components/SplitText";
-import { pageMeta, personJsonLd } from "../lib/meta";
+import { Works } from "../components/Works";
+import { faqJsonLd, pageMeta, personJsonLd } from "../lib/meta";
+import { Questions, asQuestions } from "../components/Questions";
 import { media } from "../lib/paths";
 import { site } from "../content/site";
 
-export const meta: Route.MetaFunction = () => [...pageMeta(brand.metaTitle, brand.metaDescription, "/"), personJsonLd];
+const faq = asQuestions(brand.faq);
 
+export const meta: Route.MetaFunction = () => [...pageMeta(brand.metaTitle, brand.metaDescription, "/"), personJsonLd, ...faqJsonLd(faq)];
+
+/** The picture on each door: a drawing for research, Bradley with his robot for the architect, three tool outputs for the tools. */
+function DoorArt({ id }: { id: string }) {
+  if (id === "research") return <div className="door-art door-art-research"><Lattice /></div>;
+  if (id === "tools") {
+    return (
+      <div className="door-art door-art-tools">
+        {brand.doors.toolCards.map((slug) => <img key={slug} src={media(`${slug}/card.webp`)} alt="" width={640} height={480} loading="lazy" decoding="async" />)}
+      </div>
+    );
+  }
+  return (
+    <div className="door-art door-art-architect">
+      <img src={media(site.labels.authorAvatar)} alt="" width={180} height={180} loading="lazy" decoding="async" />
+    </div>
+  );
+}
+
+/**
+ * Bradley's home page: a short profile for a business reader. Who he is, what he does as three doors
+ * (AI research, agentic architecture, and the tools as proof), the research in two or three lines for
+ * each body of work, his roles, and one way to get in touch.
+ */
 export default function Home() {
   return (
     <>
@@ -46,45 +69,30 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* Three differentiators */}
-      <section className="career" aria-labelledby="career-h">
+      {/* Three doors, each with a picture of what is behind it */}
+      <section className="doors-section" aria-labelledby="doors-h">
         <div className="wrap">
-          <div className="section-head" data-cine="reveal">
-            <h2 id="career-h" data-cine-item>{brand.career.heading}</h2>
-            <p className="reel-lead" data-cine-item>{brand.career.lead}</p>
-          </div>
-          <ul className="career-grid" data-cine="reveal">
-            {brand.career.points.map((c) => (
-              <li key={c.title} data-cine-item>
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-                <p className="career-link"><SmartLink href={c.link.href}>{c.link.label}</SmartLink></p>
+          <h2 id="doors-h" className="results-h" data-cine="reveal">{brand.doors.heading}</h2>
+          <ul className="doors" data-cine="reveal">
+            {brand.doors.items.map((d) => (
+              <li key={d.id} data-cine-item>
+                <SmartLink href={d.link.href} className="door">
+                  <DoorArt id={d.id} />
+                  <strong>{d.title}</strong>
+                  <span>{d.text}</span>
+                  <span className="door-go">{d.link.label}</span>
+                </SmartLink>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* Systems he has built, each with its evidence */}
-      <section id="systems" className="systems" aria-labelledby="systems-h">
+      {/* The research, in two or three lines for each body of work */}
+      <section className="works-section" aria-labelledby="works-h">
         <div className="wrap">
-          <div className="section-head" data-cine="reveal">
-            <h2 id="systems-h" data-cine-item>{brand.systems.heading}</h2>
-            <p className="reel-lead" data-cine-item>{brand.systems.lead}</p>
-          </div>
-          {brand.systems.items.map((sys) => (
-            <article key={sys.name} className="system" aria-labelledby={`sys-${sys.name.replace(/\W+/g, "-")}`}>
-              <div className="system-head">
-                <p className="system-kind">{sys.kind}</p>
-                <h3 id={`sys-${sys.name.replace(/\W+/g, "-")}`} className="system-name">{sys.name}</h3>
-                <p className="system-line">{sys.line}</p>
-                <p className="system-links">
-                  {sys.links.map((l) => <SmartLink key={l.href} href={l.href}>{l.label}</SmartLink>)}
-                </p>
-              </div>
-              <ResultList items={sys.evidence} className="result-grid result-grid-2" />
-            </article>
-          ))}
+          <h2 id="works-h" className="results-h" data-cine="reveal">{brand.research.heading}</h2>
+          <Works />
         </div>
       </section>
 
@@ -96,52 +104,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* AISP in its own notation, after the evidence */}
-      <section className="aisp" aria-labelledby="aisp-home-h">
-        <div className="wrap">
-          <div className="section-head" data-cine="reveal">
-            <h2 id="aisp-home-h" data-cine-item>{aispIntro.heading}</h2>
-            <p className="reel-lead" data-cine-item>{aispIntro.lead}</p>
-          </div>
-          <div className="aisp-pair">
-            <SigmaGrid />
-            <AispCode excerpt={foundation} />
-          </div>
-          <SourceNote more />
-        </div>
-      </section>
-
-      {/* Teaching at every level, and Practical AI */}
-      <section className="range" aria-labelledby="teach-h">
-        <div className="wrap">
-          <div className="section-head" data-cine="reveal">
-            <h2 id="teach-h" data-cine-item>{brand.teaching.heading}</h2>
-            <p className="reel-lead" data-cine-item>{brand.teaching.lead}</p>
-          </div>
-          <ul className="range-grid" data-cine="reveal">
-            {brand.teaching.levels.map((r) => (
-              <li key={r.who} data-cine-item>
-                <SmartLink href={r.link.href} className="range-tile">
-                  <strong>{r.who}</strong>
-                  <span>{r.text}</span>
-                  <span className="range-go">{r.link.label}</span>
-                </SmartLink>
-              </li>
-            ))}
-          </ul>
-          <div className="practical-block" data-cine="reveal">
-            <h3 data-cine-item>{brand.teaching.practical.heading}</h3>
-            <p data-cine-item>{brand.teaching.practical.text}</p>
-            <ul className="practical-actions" data-cine-item>
-              {brand.teaching.practical.actions.map((a) => (
-                <li key={a.href}><SmartLink href={a.href}>{a.label}</SmartLink><span>{a.note}</span></li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Roles and collaborations */}
+      {/* Roles */}
       <section className="network" aria-labelledby="network-h">
         <div className="wrap">
           <h2 id="network-h" className="network-h" data-cine="reveal">{brand.network.heading}</h2>
@@ -157,14 +120,19 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Questions, each answered first */}
+      <section className="page-faq" aria-label="Questions">
+        <div className="wrap"><Questions items={faq} id="home-faq" /></div>
+      </section>
+
       {/* For research partners */}
       <section className="take take-scene early" aria-labelledby="early-h">
         <SceneImage id="work-hero" cine="parallax" className="take-img" />
         <div className="wrap narrow" data-cine="reveal">
           <h2 id="early-h" data-cine-item>{brand.earlyAccess.heading}</h2>
           <p className="reel-lead" data-cine-item>{brand.earlyAccess.text}</p>
-          <p className="actions" data-cine-item><a className="btn btn-light" href={contact.earlyAccess.href} rel="noopener">{contact.earlyAccess.label}</a></p>
-          <p className="early-note" data-cine-item>{contact.earlyNote}</p>
+          <p className="actions" data-cine-item><a className="btn btn-light" href={contact.linkedin.href} rel="noopener">{contact.linkedin.label}</a></p>
+          <p className="early-note" data-cine-item>{contact.note}</p>
         </div>
       </section>
     </>

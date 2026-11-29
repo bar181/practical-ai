@@ -8,7 +8,9 @@ format proposed, a pilot on one project and its website page, and the order for 
 points (below). Artifact Studio, its website page and the repository README are now in the final
 format, with the final folder layout. Two independent reviewers then scored the old format 51 out of
 100 and the new one 84: see [the review](#the-review-old-format-against-new). It found seven things
-to fix first. The other fifteen projects are on [the to-do list](#to-do).
+to fix first. The other fifteen projects are on [the to-do list](#to-do). The same day the owner asked for the
+whole website to follow, with fewer words and more pictures: see
+[the website, second round](#the-website-second-round).
 
 **Think of it as** a shop window. Today each project meets the visitor at the door with the whole
 stockroom catalogue. A shop window shows one thing working, has one door to walk through, and has
@@ -408,6 +410,45 @@ see in the folder list do exist, and so does version 2 of the MCP package.
 - **A neutral rubric.** The builder wrote it, before scoring, after designing the new format. The
   reviewers were not told which version was newer, but dates inside the files could give it away.
 
+## The website, second round
+
+Asked for by the owner on 29 November 2026: more pictures and fewer words; each tool page explains the
+value, shows the output, names the tools it works best with, then offers two actions; Research
+showcases the work for a business reader; questions are written for AI search; and each README reads
+like its page.
+
+**Think of it as** a shop with one window per product: the product working in the window, a card
+saying why it matters, and two doors, one for you and one for your agent.
+
+| What changed | How |
+| --- | --- |
+| Every tool page, all sixteen | One short layout: the output on the first screen, what it is in 40 to 60 words, why it matters with the gain of each part, how it works, works best with, then **Use this prompt to get started** and **The details, for you and your agents**. Questions last. The longer layout is gone |
+| The output, on the first screen | Each tool shows its own captures: before and after, phone captures side by side, or a reply in a window. Seven more captures became light videos with a pause button |
+| The tools page | A picture of what each tool makes on every card, and six of them beside the promise. [`make_cards.py`](../../tools/make_cards.py) makes them |
+| Home | Three doors: AI research, agentic architecture, and the tools as proof. The research in two or three lines for each body of work |
+| Research | The work in brief, what it shows, the background, and a way to ask about the closed research. The walk-through of the notation is gone, with its fonts |
+| Questions for AI search | Each README's `## Questions` section, as plain headings with the answer first; the website reads it and adds FAQPage structured data. Home, Research and the tools page have their own |
+| The READMEs, all sixteen and the root | A direct answer near the top, "Works best with" and "For your agents" sections, and the questions late, with no fold-outs |
+
+**Measured,** words a visitor meets on a phone, main content, before and after this round, by the same script:
+
+| Page | Before | After | Budget set by the owner |
+| --- | --- | --- | --- |
+| Home | 1,090 | 422 | 300 to 600 |
+| Research | 1,474 | 351 | 300 to 600 |
+| The tools page | 1,645 | 521 | 300 to 600 |
+| A tool page, range of sixteen | 355 to 891 | 448 to 551 | 400 to 800 |
+| All twenty pages together | 16,247 | 9,749 | |
+
+The questions fold on the website, so a tool page's HTML holds more than a visitor first sees: about
+1,600 words on Meeting notes to actions, for search engines and AI assistants.
+
+**Checked:** in headless Chrome at 390 and 1,280 pixels, an automated accessibility scan of every page
+and every tab with no violations; no sideways scrolling down to 320 pixels; every button, tab and
+listed link at least 44 pixels tall; captures paused for a reader who asks for less motion, and one
+button pausing them otherwise. **Not checked:** a real phone, Safari or Firefox; any person's reading
+of the new pages; how search engines or AI assistants use the questions.
+
 ## Every project: what it would open with, and its guides
 
 Proposals from each project's own pictures and files, to confirm when each is moved. "Engineers"
@@ -497,9 +538,9 @@ none of the others has a generated library.
 
 - [ ] A title-card maker: a small script that draws a project's animated title card from its name,
       promise and colour, so fifteen cards do not have to be drawn by hand.
-- [ ] The tools page on the website: a picture of the result on each card.
-- [ ] Remove the longer page layout from the website and its unused fields, when the last tool has
-      moved.
+- [x] The tools page on the website: a picture of the result on each card. Done in the second round.
+- [x] Remove the longer page layout from the website and its unused fields. Done in the second round:
+      every tool page uses the short layout. The project folders still move one at a time.
 - [ ] Make the checker require the short README and the new folders everywhere, and drop the two
       level folders from what it allows.
 - [ ] Update the Agentic Process template and builder skill, so a new tool starts in this format.

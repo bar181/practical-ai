@@ -9,6 +9,8 @@ For whoever leaves the meeting and has to send the notes.</p>
 
 <p align="center"><b>Free</b> &nbsp;·&nbsp; <b>No setup</b> &nbsp;·&nbsp; <b>Your own chatbot</b><br><b>Tested in Claude</b> &nbsp;·&nbsp; <b>In use by other people</b></p>
 
+Meeting notes to actions is a free prompt that turns a meeting transcript or notes into decisions, actions with owners and dates, and a follow-up ready to send. It puts first every action nobody actually agreed to, with the words that show it, so nothing is left unowned.
+
 **Are you an AI agent?** Read [AGENTS.md](AGENTS.md).
 
 Meetings end with "someone should" and "let's look at that soon". A week later, nobody did, because
@@ -98,6 +100,56 @@ the [Learnings database](../learnings-database/). Nothing is sent without you.
   the input here.
 - **Not a sender.** It never sends the follow-up or creates tasks. You do.
 - **Not a minute-taker for the record.** It lists what was said; it does not judge it.
+
+## Works best with
+
+Each tool works alone. For more advanced use, pair it with:
+
+| Tool | Why |
+| --- | --- |
+| [Weekly status update](../weekly-status-update/) | The actions and decisions become this week's update. |
+| [Write and edit in my voice](../write-in-my-voice/) | Send the follow-up in your own voice. |
+| [Learnings database](../learnings-database/) | Log what went wrong, and get the rule back before the next meeting. |
+
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`base/SKILL.md`](base/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
+## Questions
+
+### What is Meeting notes to actions?
+
+Meeting notes to actions is a free prompt that turns a meeting transcript or notes into decisions, actions with owners and dates, and a follow-up ready to send. It puts first every action nobody actually agreed to, with the words that show it, so nothing is left unowned.
+
+### Who is Meeting notes to actions for?
+
+It is for whoever leaves the meeting and has to send the notes: a café owner after Monday's meeting, a team lead with a weekly meeting, a consultant on several client calls a week.
+
+### How do I try it?
+
+Copy the prompt under [Try it now](#try-it-now) into Claude, ChatGPT or Gemini and send it. Read the flags first, then send the follow-up yourself.
+
+### Which AI tools does it work in?
+
+Tested in Claude; not yet in ChatGPT or Gemini. Chatbot cannot open links? Paste the skill file, [`base/SKILL.md`](base/SKILL.md), into a new chat in place of the link.
+
+### What does it cost?
+
+Nothing. It is free and open source under the Apache 2.0 licence, and it runs inside the chatbot you already use. There is no account to create and nothing to install.
+
+### Where does my information go?
+
+Nothing is hosted by this project. The tool is a set of instructions you give your own chatbot, so your material goes only where it goes today. Paste confidential material only into a chatbot your workplace allows for it.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`base/SKILL.md`](base/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
 
 ## Status
 

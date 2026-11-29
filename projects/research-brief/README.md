@@ -9,6 +9,8 @@ For anyone who has to choose between suppliers, tools or venues and show someone
 
 <p align="center"><b>Free</b> &nbsp;·&nbsp; <b>No setup</b> &nbsp;·&nbsp; <b>Your own chatbot</b><br><b>Tested in Claude</b> &nbsp;·&nbsp; <b>New: no one else has used it yet</b></p>
 
+Research brief with checked sources is a free prompt that compares two to four options on one page, with the exact words behind every claim. It reads each claim against its source, puts claims that do not match or have no source first, and leaves the choice to you.
+
 **Are you an AI agent?** Read [AGENTS.md](AGENTS.md).
 
 Your chatbot's research mode writes a long report with links. The links look reassuring, but
@@ -100,41 +102,73 @@ work. A weekly check of the same sources is a different tool, the Recurring rese
 | **2. Saved** | A manager who compares suppliers every few months | As an office manager, I want my usual criteria and trusted sources saved, so that I paste only the question |
 | **3. Connected** | Not assigned | A one-off comparison has no recurring work to remove |
 
+## Works best with
+
+Each tool works alone. For more advanced use, pair it with:
+
+| Tool | Why |
+| --- | --- |
+| [Decision support](../decision-support/) | Takes the comparison through to a recommendation. |
+| [Rubric reviewer](../rubric-reviewer/) | Scores the brief before you share it. |
+| [Artifact Studio](../artifact-studio/) | Turns the comparison into a designed one-page report. |
+
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`base/SKILL.md`](base/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
 ## Questions
 
-<details>
-<summary><b>My chatbot already has deep research. Why use this?</b></summary>
+### What is Research brief with checked sources?
+
+Research brief with checked sources is a free prompt that compares two to four options on one page, with the exact words behind every claim. It reads each claim against its source, puts claims that do not match or have no source first, and leaves the choice to you.
+
+### Who is Research brief with checked sources for?
+
+It is for an owner or manager choosing between two to four options and explaining why: a salon owner picking a booking system, an office manager comparing suppliers.
+
+### How do I try it?
+
+Copy the prompt under [Try it now](#try-it-now) into Claude, ChatGPT or Gemini and send it. Read the flags first, then find two quoted lines on their pages before you share.
+
+### What does it cost?
+
+Nothing. It is free and open source under the Apache 2.0 licence, and it runs inside the chatbot you already use. There is no account to create and nothing to install.
+
+### Where does my information go?
+
+Nothing is hosted by this project. The tool is a set of instructions you give your own chatbot, so your material goes only where it goes today. Paste confidential material only into a chatbot your workplace allows for it.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`base/SKILL.md`](base/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
+
+### My chatbot already has deep research. Why use this?
 
 Use both. The research mode finds sources and writes a report. This checks each claim in that
 report against the page it cites, and puts what holds up on one page. The help pages for the
 research modes do not describe that check, and the studies in [the plan](../../workshop/plans/research-brief/README.md)
 found it is where they fail.
 
-</details>
-
-<details>
-<summary><b>What if my chatbot cannot open web pages?</b></summary>
+### What if my chatbot cannot open web pages?
 
 It says so at the top, uses only the text you pasted, and marks every other link "could not open".
 It never fills a page from memory.
 
-</details>
-
-<details>
-<summary><b>Will it tell me which option to choose?</b></summary>
+### Will it tell me which option to choose?
 
 No. It shows where the options differ and what is still unknown. You decide.
 
-</details>
-
-<details>
-<summary><b>What does it not do?</b></summary>
+### What does it not do?
 
 It does not judge whether a source is trustworthy beyond "the maker's own page" and "opinion". It
 cannot read paywalled pages. It does not give legal, tax or investment advice. It never contacts a
 supplier, signs up or buys anything.
-
-</details>
 
 ## Status
 

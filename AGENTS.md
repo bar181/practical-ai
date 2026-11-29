@@ -56,5 +56,9 @@ work. Reuse first: use an existing capability, wrap it, or build only the missin
   changed a README's title or promise, or added a project, run
   `python3 projects/practical-ai-guide/_build/build_index.py` to refresh `llms.txt`.
 - Write in plain English: short sentences, no em dashes, sentence case headings.
+- A README reads like its website page: a picture first (an animated SVG is a picture; GitHub runs no
+  script), what it is in 40 to 60 words, why it matters, the result, the prompt, works best with and the
+  files for agents. Its `## Questions` section sits late, as plain `### question` headings, each answered
+  first. No `<details>` fold-outs. The website reads those questions, so change them in the README.
 - Delete retired work rather than archiving it; the git history keeps it.
 - A person approves anything that is sent, posted, paid, published or merged.

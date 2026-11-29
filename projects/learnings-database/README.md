@@ -17,6 +17,8 @@ A lessons-learned log your AI keeps for you, in the chatbot you already use.</p>
   <img src="_build/img/how-it-works.svg" width="620" alt="How it works in three steps: say log that with what happened and what you expected; get one filed row with the lesson as an instruction, saved after your yes, or a repeat counted; before similar work, the rules you accepted come back. The AI files and finds. You accept the rules.">
 </p>
 
+Learnings database is a free lessons-learned log your AI keeps for you, in the chatbot you already use. Say what happened and what you expected, and you get one filed lesson. Before similar work, say before I start and the rules that apply come back. Repeats are counted, not copied.
+
 You fix the same things again and again: the email with last year's dates, the quote with no
 expiry, the price list that drops a line. Your chatbot forgets, and so does the team. This keeps
 each lesson once, as a rule you can follow, and puts it back in front of you before you start
@@ -89,42 +91,71 @@ Pick the level that fits. The columns are the same in all three, so you can move
 </p>
 <p align="center"><sub>The starter spreadsheet: 7 of its 18 columns, with invented examples.</sub></p>
 
+## Works best with
+
+Each tool works alone. For more advanced use, pair it with:
+
+| Tool | Why |
+| --- | --- |
+| [Meeting notes to actions](../meeting-notes-to-actions/) | Log what a meeting got wrong, and get the rule back next time. |
+| [Agentic Process](../agentic-process/) | The learning log it grew from, and the method to build your own tools. |
+
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`base/SKILL.md`](base/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
 ## Questions
 
-<details>
-<summary><b>How is it different from my chatbot's memory?</b></summary>
+### What is Learnings database?
+
+Learnings database is a free lessons-learned log your AI keeps for you, in the chatbot you already use. Say what happened and what you expected, and you get one filed lesson. Before similar work, say before I start and the rules that apply come back. Repeats are counted, not copied.
+
+### Who is Learnings database for?
+
+It is for a business owner, manager or builder who works with a chatbot every day and keeps fixing the same things: the email with last year's dates, the quote with no expiry, the price list that drops a line.
+
+### How do I try it?
+
+Copy the prompt under [Get started: try it now](#get-started-try-it-now) into Claude, ChatGPT or Gemini and send it. You get the lesson back as one row. Say yes, give me the updated file to keep it.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`base/SKILL.md`](base/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
+
+### What does it not do?
+
+- It stores nothing itself: your log lives in your own spreadsheet, folder or database.
+- It is not a wiki or a knowledge base.
+- It never makes a lesson a rule without your yes.
+
+### How is it different from my chatbot's memory?
 
 Memory keeps facts about you, automatically. This keeps rules for the work, counted so you can see
 what repeats, and used only after you accept them. It is the learning side only: not a wiki, a
 knowledge base or a note-taking app.
 
-</details>
-
-<details>
-<summary><b>Where is my data?</b></summary>
+### Where is my data?
 
 In your own spreadsheet, folder or Supabase project. Nothing is stored by this project. When you
 attach the log to a chat, the chatbot's company handles it like anything else you send there. Names
 and contact details are replaced with [removed], and rows about clients or money are marked
 sensitive and kept out of anything you paste elsewhere. Check each row before you keep it.
 
-</details>
-
-<details>
-<summary><b>What does it cost?</b></summary>
+### What does it cost?
 
 Nothing beyond the chatbot you already use. For level 3, Supabase's free plan should hold a team's
 log of a few thousand rows (an estimate, not yet tried).
 
-</details>
-
-<details>
-<summary><b>Which chatbots does it work in?</b></summary>
+### Which chatbots does it work in?
 
 It is written for any chatbot that can open a link or take a pasted file. It has been tested in
 Claude only. ChatGPT, Gemini and others have not been tried yet.
-
-</details>
 
 ## Status
 

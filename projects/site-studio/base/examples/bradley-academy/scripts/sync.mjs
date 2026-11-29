@@ -1,6 +1,6 @@
 // Runs before every build. Copies the pictures, the try-it prompts and the guides out of the
 // repository, so the site always shows what the project folders say. Its output is not committed.
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
@@ -33,6 +33,35 @@ for (const p of projects) {
   const tile = readFileSync(join(repo, "assets", "images", "tiles", `${p}.svg`), "utf8");
   const icon = tile.replace(/viewBox="[^"]*"/, 'viewBox="110 34 120 120"').replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"');
   writeFileSync(join(media, "icons", `${p}.svg`), icon);
+}
+
+// The width and height of a WebP or SVG picture, read from its first bytes. Other kinds get no size.
+function pictureSize(file) {
+  const b = readFileSync(file);
+  if (file.endsWith(".svg")) {
+    const box = b.toString("utf8", 0, 600).match(/viewBox="[\d.]+ [\d.]+ ([\d.]+) ([\d.]+)"/);
+    return box ? { width: Math.round(+box[1]), height: Math.round(+box[2]) } : {};
+  }
+  if (b.toString("latin1", 0, 4) !== "RIFF" || b.toString("latin1", 8, 12) !== "WEBP") return {};
+  const kind = b.toString("latin1", 12, 16);
+  if (kind === "VP8X") return { width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1 };
+  if (kind === "VP8 ") return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+  if (kind === "VP8L") { const n = b.readUInt32LE(21); return { width: (n & 0x3fff) + 1, height: ((n >> 14) & 0x3fff) + 1 }; }
+  return {};
+}
+
+// The size of every project picture, and whether a light video sits beside it (made by
+// workshop/tools/make_videos.py). The pages read this, so no picture shifts the page as it loads and an
+// animated capture plays as a video that can be paused.
+const pictures = {};
+for (const p of projects) {
+  const dir = join(media, p);
+  if (!existsSync(dir)) continue;
+  for (const f of readdirSync(dir).sort()) {
+    if (!/\.(webp|svg)$/.test(f) || f.endsWith("-poster.webp")) continue;
+    const video = f.endsWith(".webp") && existsSync(join(dir, f.replace(/\.webp$/, ".mp4")));
+    pictures[`${p}/${f}`] = { ...pictureSize(join(dir, f)), ...(video ? { video: true } : {}) };
+  }
 }
 
 // 2. Prompts: the first code block under the try-it heading of each README
@@ -68,6 +97,7 @@ for (const [key, heading] of Object.entries(headings)) {
 const out = join(site, "app", "content", "generated");
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "prompts.json"), JSON.stringify(prompts, null, 2));
+writeFileSync(join(out, "pictures.json"), JSON.stringify(pictures, null, 2));
 
 // 3. Guides: a project's guides/*.md, read into plain blocks that app/components/Guide.tsx draws.
 // A guide is plain Markdown: headings, paragraphs, lists, tables, pictures, links and code blocks.
@@ -82,20 +112,23 @@ const unescape = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&
 // The anchor GitHub gives a heading: lower case, punctuation dropped, spaces to hyphens.
 const anchor = (s) => s.toLowerCase().replace(/[^a-z0-9 _-]/g, "").trim().replace(/ /g, "-");
 
-// The width and height of a WebP or SVG picture, read from its first bytes. Other kinds get no size.
-function pictureSize(file) {
-  const b = readFileSync(file);
-  if (file.endsWith(".svg")) {
-    const box = b.toString("utf8", 0, 600).match(/viewBox="[\d.]+ [\d.]+ ([\d.]+) ([\d.]+)"/);
-    return box ? { width: Math.round(+box[1]), height: Math.round(+box[2]) } : {};
-  }
-  if (b.toString("latin1", 0, 4) !== "RIFF" || b.toString("latin1", 8, 12) !== "WEBP") return {};
-  const kind = b.toString("latin1", 12, 16);
-  if (kind === "VP8X") return { width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1 };
-  if (kind === "VP8 ") return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
-  if (kind === "VP8L") { const n = b.readUInt32LE(21); return { width: (n & 0x3fff) + 1, height: ((n >> 14) & 0x3fff) + 1 }; }
-  return {};
+// Reads the words of one Markdown line into plain nodes: text, bold, italic, code and links.
+function inliner(link, fail) {
+  const inline = (tokens = []) => tokens.flatMap((t) => {
+    switch (t.type) {
+      case "text": return t.tokens ? inline(t.tokens) : [{ t: "text", v: unescape(t.text) }];
+      case "escape": return [{ t: "text", v: unescape(t.text) }];
+      case "strong": return [{ t: "strong", c: inline(t.tokens) }];
+      case "em": return [{ t: "em", c: inline(t.tokens) }];
+      case "codespan": return [{ t: "code", v: unescape(t.text) }];
+      case "link": return [{ t: "link", href: link(t.href), c: inline(t.tokens) }];
+      case "br": return [{ t: "text", v: " " }];
+      default: return fail(`"${t.type}" is not supported inside a line: ${t.raw.slice(0, 60)}`);
+    }
+  });
+  return inline;
 }
+const plainOf = (nodes) => nodes.map((n) => n.v ?? plainOf(n.c)).join("");
 
 function readGuide(slug, file) {
   const { id, label } = GUIDES[file];
@@ -127,18 +160,7 @@ function readGuide(slug, file) {
     const video = existsSync(join(repo, target.replace(/\.webp$/, ".mp4"))) && target.endsWith(".webp");
     return { src: `${slug}/${target.slice(home.length)}`, alt: unescape(t.text), ...pictureSize(join(repo, target)), ...(video ? { video: true } : {}) };
   };
-  const inline = (tokens = []) => tokens.flatMap((t) => {
-    switch (t.type) {
-      case "text": return t.tokens ? inline(t.tokens) : [{ t: "text", v: unescape(t.text) }];
-      case "escape": return [{ t: "text", v: unescape(t.text) }];
-      case "strong": return [{ t: "strong", c: inline(t.tokens) }];
-      case "em": return [{ t: "em", c: inline(t.tokens) }];
-      case "codespan": return [{ t: "code", v: unescape(t.text) }];
-      case "link": return [{ t: "link", href: link(t.href), c: inline(t.tokens) }];
-      case "br": return [{ t: "text", v: " " }];
-      default: return fail(`"${t.type}" is not supported inside a line: ${t.raw.slice(0, 60)}`);
-    }
-  });
+  const inline = inliner(link, fail);
   const plain = (nodes) => nodes.map((n) => n.v ?? plain(n.c)).join("");
 
   const doc = { id, label, title: "", lead: null, blocks: [] };
@@ -166,5 +188,48 @@ for (const p of projects) {
   guides[p] = existsSync(folder) ? Object.keys(GUIDES).filter((f) => existsSync(join(folder, f))).map((f) => readGuide(p, f)) : [];
 }
 writeFileSync(join(out, "guides.json"), JSON.stringify(guides, null, 2));
+
+// 4. Questions: the "## Questions" section of each README, one "### question" at a time. The tool
+// page shows them and gives them to search engines and AI assistants as structured data, so the
+// answers on the site are always the README's own.
+function readQuestions(slug) {
+  const where = slug ? `projects/${slug}/README.md` : "README.md";
+  const fail = (what) => { throw new Error(`${where}: ${what}`); };
+  const home = slug ? `projects/${slug}` : ".";
+  const link = (href) => {
+    if (/^[a-z]+:/.test(href)) return href;
+    if (href.startsWith("#")) return /try-it-now|play-in-chatgpt|start-here/.test(href) ? (slug ? "#try-it" : "#start") : `${GITHUB}/tree/main/${home}${href}`;
+    const [path, hash = ""] = href.split("#");
+    const target = posix.normalize(posix.join(home, path)).replace(/\/$/, "");
+    if (target === "llms.txt") return "/llms.txt";
+    const guide = slug && posix.dirname(target) === `projects/${slug}/guides` ? GUIDES[posix.basename(target)] : null;
+    if (guide) return `#${guide.id}`;
+    const other = target.match(/^projects\/([a-z0-9-]+)(\/README\.md)?$/);
+    if (other && projects.includes(other[1])) return other[1] === slug ? "#overview" : `/tools/${other[1]}`;
+    if (!existsSync(join(repo, target))) fail(`the link ${href} points at nothing`);
+    return `${GITHUB}/${statSync(join(repo, target)).isDirectory() ? "tree" : "blob"}/main/${target}${hash ? `#${hash}` : ""}`;
+  };
+  const inline = inliner(link, fail);
+  const text = readFileSync(join(repo, where), "utf8");
+  const at = text.search(/^## Questions\s*$/m);
+  if (at < 0) return [];
+  const items = [];
+  for (const t of marked.lexer(text.slice(at).replace(/^## Questions\s*\n/, "").split(/^## /m)[0])) {
+    if (t.type === "space") continue;
+    if (t.type === "heading" && t.depth === 3) { items.push({ q: plainOf(inline(t.tokens)), a: [] }); continue; }
+    const item = items.at(-1);
+    if (!item) fail("the Questions section starts with a ### question");
+    if (t.type === "paragraph") item.a.push({ t: "p", c: inline(t.tokens) });
+    else if (t.type === "list") item.a.push({ t: t.ordered ? "ol" : "ul", items: t.items.map((x) => inline(x.tokens)) });
+    else if (t.type === "code") item.a.push({ t: "code", lang: t.lang || "", v: t.text });
+    else fail(`"${t.type}" is not supported in an answer: ${t.raw.slice(0, 60)}`);
+  }
+  // The plain words of each answer, for structured data
+  for (const item of items) item.text = item.a.map((b) => (b.t === "p" ? plainOf(b.c) : b.t === "code" ? b.v : b.items.map(plainOf).join("; "))).join(" ");
+  return items;
+}
+const questions = { "practical-ai": readQuestions(null) };
+for (const p of projects) questions[p] = readQuestions(p);
+writeFileSync(join(out, "questions.json"), JSON.stringify(questions, null, 2));
 const withGuides = Object.values(guides).filter((g) => g.length).length;
-console.log(`sync: pictures for ${projects.length} projects, ${Object.keys(prompts).length} prompts, guides for ${withGuides}`);
+console.log(`sync: pictures for ${projects.length} projects, ${Object.keys(prompts).length} prompts, guides for ${withGuides}, questions for ${Object.values(questions).filter((q) => q.length).length}`);

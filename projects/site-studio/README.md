@@ -9,6 +9,8 @@ For anyone who has made a page with AI and wants it online.</p>
 
 <p align="center"><b>Free to start</b> &nbsp;·&nbsp; <b>Three levels</b> &nbsp;·&nbsp; <b>Worked example: Bradley Academy</b><br><b>In use by other people</b></p>
 
+Site Studio is a free guide that puts a page you made with AI online. It picks the smallest step that does the job: a shared link from your chatbot, GitHub Pages or Vercel at your own domain, or Cloudflare, Google Cloud and Supabase when the site must grow.
+
 **Are you an AI agent?** Read [AGENTS.md](AGENTS.md).
 
 **The core idea:** pick the smallest way online that does the job, then move up only when the site
@@ -78,6 +80,62 @@ npm run dev
 
 Built with Claude's `frontend-design` plugin, `modern-web-guidance`, Anthropic's example skills and
 Vercel's open-source React skills. The list is in [AGENTS.md](AGENTS.md).
+
+## Works best with
+
+Each tool works alone. For more advanced use, pair it with:
+
+| Tool | Why |
+| --- | --- |
+| [Web Sections](../web-sections/) | Lay out the sections before you publish. |
+| [Artifact Studio](../artifact-studio/) | Make the page look designed first. |
+| [Website audit](../website-audit/) | Score the site once it is online. |
+
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`base/SKILL.md`](base/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
+## Questions
+
+### What is Site Studio?
+
+Site Studio is a free guide that puts a page you made with AI online. It picks the smallest step that does the job: a shared link from your chatbot, GitHub Pages or Vercel at your own domain, or Cloudflare, Google Cloud and Supabase when the site must grow.
+
+### Who is Site Studio for?
+
+It is for anyone who has made a page with AI: an owner with a one-page offer, a consultant with a portfolio, a builder with a React site like this one.
+
+### How do I try it?
+
+Copy the prompt under [Get started: try it now](#get-started-try-it-now) into Claude, ChatGPT or Gemini and send it. It answers with the level it chose and the first step.
+
+### Which AI tools does it work in?
+
+This website is the worked example. The three publishing guides are not yet followed by anyone. Chatbot cannot open links? Paste the skill file, [`base/SKILL.md`](base/SKILL.md), into a new chat in place of the link.
+
+### What does it cost?
+
+Nothing. It is free and open source under the Apache 2.0 licence, and it runs inside the chatbot you already use. There is no account to create and nothing to install.
+
+### Where does my information go?
+
+Nothing is hosted by this project. The tool is a set of instructions you give your own chatbot, so your material goes only where it goes today. Paste confidential material only into a chatbot your workplace allows for it.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`base/SKILL.md`](base/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
+
+### What does it not do?
+
+- Not a web designer. Make the page first with Artifact Studio, Web Sections and Tone Studio.
+- Not a host. Your site lives with GitHub, Vercel, Cloudflare or Google; Site Studio shows you how.
+- Not your hands. It never publishes, buys a domain, changes DNS or handles a password.
 
 ## Status
 

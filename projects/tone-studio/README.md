@@ -16,6 +16,8 @@ For anyone writing a pitch, a deck, a one-pager or an announcement.</p>
 <p align="center"><img src="_build/img/how-it-works.svg" width="760" alt="How Tone Studio works: four facts from an invented bakery notice become a visionary slide, a board one-pager and a goodbye email. No fact is changed. Same facts, different order, nothing invented."></p>
 <p align="center"><sub>An illustration. The goodbye email is from a real test run; the slide and the one-pager are drawn to show the idea.</sub></p>
 
+Tone Studio is a free prompt that rewrites your facts in the tone and story order your reader needs: a pitch, a one-pager, a deck or an announcement. It offers seven tones, from visionary to executive brief, changes no fact, and lists any gaps for you to fill.
+
 Most writing fails on order, not on words. An investor wants the problem and the proof; a board
 wants the decision first; a regular customer wants to feel something before the details. Tone
 Studio picks the tone and the story order for your reader, rewrites your content into it, and shows
@@ -140,6 +142,56 @@ is shared.
 - **Not a designer.** It writes the words. [Artifact Studio](../artifact-studio/) designs them.
 - **Not a fact source.** It adds no numbers, customers, quotes or memories. You supply them.
 - **Not a sender.** You check the facts and decide.
+
+## Works best with
+
+Each tool works alone. For more advanced use, pair it with:
+
+| Tool | Why |
+| --- | --- |
+| [Web Sections](../web-sections/) | Sets the structure before the words. |
+| [Artifact Studio](../artifact-studio/) | Makes the words look designed. |
+| [Write and edit in my voice](../write-in-my-voice/) | Makes a voice guide, so every piece comes out in your voice. |
+
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`base/SKILL.md`](base/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
+## Questions
+
+### What is Tone Studio?
+
+Tone Studio is a free prompt that rewrites your facts in the tone and story order your reader needs: a pitch, a one-pager, a deck or an announcement. It offers seven tones, from visionary to executive brief, changes no fact, and lists any gaps for you to fill.
+
+### Who is Tone Studio for?
+
+It is for anyone writing a pitch, a deck, a one-pager or an announcement.
+
+### How do I try it?
+
+Copy the prompt under [Try it now](#try-it-now) into Claude, ChatGPT or Gemini and send it. You get the tone and why, the words, a facts check and the gaps.
+
+### Which AI tools does it work in?
+
+Tested in Claude; not yet in ChatGPT or Gemini. Chatbot cannot open links? Paste the skill file, [`base/SKILL.md`](base/SKILL.md), into a new chat in place of the link.
+
+### What does it cost?
+
+Nothing. It is free and open source under the Apache 2.0 licence, and it runs inside the chatbot you already use. There is no account to create and nothing to install.
+
+### Where does my information go?
+
+Nothing is hosted by this project. The tool is a set of instructions you give your own chatbot, so your material goes only where it goes today. Paste confidential material only into a chatbot your workplace allows for it.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`base/SKILL.md`](base/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
 
 ## Status
 

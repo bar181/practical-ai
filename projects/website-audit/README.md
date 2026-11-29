@@ -9,6 +9,8 @@ For anyone with a website, from a page made in Claude or ChatGPT to a company si
 
 <p align="center"><b>Free</b> &nbsp;·&nbsp; <b>No setup</b> &nbsp;·&nbsp; <b>Your own chatbot</b><br><b>Tested in Claude</b> &nbsp;·&nbsp; <b>New: no one else has used it yet</b></p>
 
+Website audit is a free prompt that scores your website out of 100 and lists the five fixes that matter most. It checks the message, search and AI search, speed, phones, trust, security, links and measurement, and asks whether a stranger can tell what you do. You make every change.
+
 **Are you an AI agent?** Read [AGENTS.md](AGENTS.md).
 
 **The core idea:** check your site the way a visitor, a search engine and an AI assistant see it,
@@ -63,7 +65,6 @@ For real speed and security scores, also run two free checks and paste the resul
 | Links and content | 10 |
 | Measured | 5 |
 
-
 The report borrows its shape from the audits people already know: one health score with errors,
 warnings and notices weighted apart, as Semrush and Ahrefs do, and score bands in words and colour
 (good, needs work, poor) as Lighthouse does. It adds the part they skip: whether a stranger
@@ -103,6 +104,55 @@ The [report page](base/examples/bradley-academy-report.html) shows it with chart
 - Log in anywhere. It never asks for passwords, keys or analytics access.
 - Replace a security test. It checks the basics that are visible from outside; a site that takes
   payments or holds personal data needs a professional review.
+
+## Works best with
+
+Each tool works alone. For more advanced use, pair it with:
+
+| Tool | Why |
+| --- | --- |
+| [Site Studio](../site-studio/) | Publish the fixed page, or move it to your own domain. |
+| [Web Sections](../web-sections/) | Rebuild a page whose sections are in the wrong order. |
+
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`base/SKILL.md`](base/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
+## Questions
+
+### What is Website audit?
+
+Website audit is a free prompt that scores your website out of 100 and lists the five fixes that matter most. It checks the message, search and AI search, speed, phones, trust, security, links and measurement, and asks whether a stranger can tell what you do. You make every change.
+
+### Who is Website audit for?
+
+It is for a small business owner, a student publishing a first page, or a team before a launch.
+
+### How do I try it?
+
+Copy the prompt under [Get started: try it now](#get-started-try-it-now) into Claude, ChatGPT or Gemini and send it. You get a score, five fixes and your core context card.
+
+### Which AI tools does it work in?
+
+Run on one real site, this one. Not yet tried by anyone else, or in ChatGPT or Gemini. Chatbot cannot open links? Paste the skill file, [`base/SKILL.md`](base/SKILL.md), into a new chat in place of the link.
+
+### What does it cost?
+
+Nothing. It is free and open source under the Apache 2.0 licence, and it runs inside the chatbot you already use. There is no account to create and nothing to install.
+
+### Where does my information go?
+
+Nothing is hosted by this project. The tool is a set of instructions you give your own chatbot, so your material goes only where it goes today. Paste confidential material only into a chatbot your workplace allows for it.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`base/SKILL.md`](base/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
 
 ## Status
 

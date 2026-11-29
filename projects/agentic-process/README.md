@@ -6,6 +6,8 @@
 
 <p align="center"><b>Free</b> &nbsp;·&nbsp; <b>No setup</b> &nbsp;·&nbsp; <b>Your own chatbot</b><br><b>Tested in Claude</b> &nbsp;·&nbsp; <b>Now in user testing</b></p>
 
+Agentic Process is a free method that turns a job you keep re-explaining to your AI into saved instructions, a worked example and a short test. Your chatbot builds the tool with you, you save it once, and every week starts from it. A coding agent can run the same method and the test for you.
+
 Most everyday AI work is a prompt and a hope. Agentic Process turns a job you repeat into a small
 tool: one instruction file you paste into a new chat, a worked example, and a short test, so the AI
 does the job the same way every time.
@@ -44,8 +46,7 @@ and a short test I can run to check it works.
 You get instructions you can paste into any new chat to do the job the same way every time, an
 example, and a short test. Tested so far in Claude; not yet in ChatGPT or Gemini.
 
-<details>
-<summary><b>Have a coding agent? Let it do the whole build</b> (Claude Code, Codex)</summary>
+### Have a coding agent? Let it do the whole build (Claude Code, Codex)
 
 The builder does the whole job, including running the tests in fresh sessions. Open it in an empty
 folder and paste:
@@ -69,8 +70,6 @@ Put the tool in document-to-action-brief/.
 Hand back what you built, the checks
 you ran, and what you assumed.
 ```
-
-</details>
 
 <p align="center"><b>The aim: like having an engineer beside you, so every new job is set up the proper way.</b></p>
 
@@ -135,57 +134,6 @@ person could act on its first screen as it is.
 **What it adds.** It uses what you already have: your chatbot, Claude's skill creator, existing
 plugins and skills. It adds only the structure and the steps they are missing.
 
-## Questions
-
-<details>
-<summary><b>Which chatbots has it been tested in?</b></summary>
-
-Claude only, so far, including the blind reviews and the try-it prompt. It is written for any
-chatbot, but it has not yet been tried in ChatGPT or Gemini.
-
-</details>
-
-<details>
-<summary><b>What does "a tool" mean here?</b></summary>
-
-A small package for one job you repeat: one instruction file you paste into a new chat, a worked
-example, and a short explainer with a test. [What a tool is](base/PROCESS.md#what-a-tool-is).
-
-</details>
-
-<details>
-<summary><b>Do I need to write code?</b></summary>
-
-No. Level 1 is a prompt you paste into your chatbot. The tool it builds is plain written
-instructions. A coding agent is optional, for level 3.
-
-</details>
-
-<details>
-<summary><b>What does it cost?</b></summary>
-
-The method is free to use under the [Apache 2.0 licence](LICENSE). It runs in the chatbot you
-already use.
-
-</details>
-
-<details>
-<summary><b>Where does my information go?</b></summary>
-
-Nothing is hosted by this project. It is files you read or paste, so your work stays in the
-chatbot you already use. Nothing is sent, posted or published without you.
-
-</details>
-
-<details>
-<summary><b>What does it not do, and who has used it?</b></summary>
-
-It does not replace your chatbot's own features, plugins or skills; it adds the missing piece. In
-a plain chat it cannot start a fresh session to test itself, so it gives you the test to run. As
-of 18 November 2026, other people are testing it; their results are not in yet.
-
-</details>
-
 ## A one-line version (not yet tested)
 
 ```
@@ -193,6 +141,75 @@ Hey chatbot, act as my agentic engineer using https://raw.githubusercontent.com/
 ```
 
 This one-line version is not yet tested. The tested prompt is in [Try it now](#try-it-now).
+
+## Works best with
+
+Each tool works alone. For more advanced use, pair it with:
+
+| Tool | Why |
+| --- | --- |
+| [Document to action brief](../document-to-action-brief/) | A tool it built: 93 out of 100 in the blind pilot. |
+| [Learnings database](../learnings-database/) | A tool its learning log led to. |
+| [Rubric reviewer](../rubric-reviewer/) | Score what your new tool produces. |
+
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`level-2-files/agentic-process/SKILL.md`](level-2-files/agentic-process/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
+## Questions
+
+### What is Agentic Process?
+
+Agentic Process is a free method that turns a job you keep re-explaining to your AI into saved instructions, a worked example and a short test. Your chatbot builds the tool with you, you save it once, and every week starts from it. A coding agent can run the same method and the test for you.
+
+### Who is Agentic Process for?
+
+It is for someone who keeps re-explaining the same job to their AI every week, and a builder who wants every new tool set up properly.
+
+### How do I try it?
+
+Copy the prompt under [Try it now](#try-it-now) into Claude, ChatGPT or Gemini and send it. You get instructions you can paste into any new chat, an example, and a short test.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`level-2-files/agentic-process/SKILL.md`](level-2-files/agentic-process/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
+
+### Which chatbots has it been tested in?
+
+Claude only, so far, including the blind reviews and the try-it prompt. It is written for any
+chatbot, but it has not yet been tried in ChatGPT or Gemini.
+
+### What does "a tool" mean here?
+
+A small package for one job you repeat: one instruction file you paste into a new chat, a worked
+example, and a short explainer with a test. [What a tool is](base/PROCESS.md#what-a-tool-is).
+
+### Do I need to write code?
+
+No. Level 1 is a prompt you paste into your chatbot. The tool it builds is plain written
+instructions. A coding agent is optional, for level 3.
+
+### What does it cost?
+
+The method is free to use under the [Apache 2.0 licence](LICENSE). It runs in the chatbot you
+already use.
+
+### Where does my information go?
+
+Nothing is hosted by this project. It is files you read or paste, so your work stays in the
+chatbot you already use. Nothing is sent, posted or published without you.
+
+### What does it not do, and who has used it?
+
+It does not replace your chatbot's own features, plugins or skills; it adds the missing piece. In
+a plain chat it cannot start a fresh session to test itself, so it gives you the test to run. As
+of 18 November 2026, other people are testing it; their results are not in yet.
 
 ## Status
 

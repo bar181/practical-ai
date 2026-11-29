@@ -54,7 +54,7 @@ export function toolJsonLd(t: Tool, description: string) {
         name: t.name,
         description,
         url,
-        ...(t.simple?.card ? { image: `${site.url}/media/${t.simple.card}` } : {}),
+        ...(t.card ? { image: `${site.url}/media/${t.card}` } : {}),
         applicationCategory: "BusinessApplication",
         operatingSystem: "Any",
         isAccessibleForFree: true,
@@ -76,4 +76,19 @@ export function toolJsonLd(t: Tool, description: string) {
       },
     },
   ];
+}
+
+/**
+ * Structured data for a page's questions (schema.org FAQPage), so a search engine or an AI assistant
+ * reads each question with its answer. The answers are the ones on the page.
+ */
+export function faqJsonLd(items: { q: string; text: string }[]) {
+  if (!items.length) return [];
+  return [{
+    "script:ld+json": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: items.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.text } })),
+    },
+  }];
 }

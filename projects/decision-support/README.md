@@ -9,6 +9,8 @@ For owners, managers, consultants and tech leads who have to decide and explain 
 
 <p align="center"><b>Free</b> &nbsp;·&nbsp; <b>No setup</b> &nbsp;·&nbsp; <b>Your own chatbot</b><br><b>Tested in Claude</b> &nbsp;·&nbsp; <b>New: no one else has used it yet</b></p>
 
+Decision support is a free prompt that works a loose question through to a one-page decision brief an executive can act on. The recommendation comes first, every source is linked and checked, the case against has its own section, and a premortem asks how the decision could fail.
+
 **Are you an AI agent?** Read [AGENTS.md](AGENTS.md).
 
 Ask a chatbot "should we switch?" and you get a confident essay. The recommendation sits at the end,
@@ -135,50 +137,79 @@ Each one was checked on 24 November 2026. Where a page would not open for a prog
 The seven steps (define, structure, prioritise, plan the work, analyse, synthesise, recommend) and
 the issue tree come from the sources in [the plan](../../workshop/plans/decision-support/README.md).
 
+## Works best with
+
+Each tool works alone. For more advanced use, pair it with:
+
+| Tool | Why |
+| --- | --- |
+| [Research brief with checked sources](../research-brief/) | Reads every claim against its source first. |
+| [Rubric reviewer](../rubric-reviewer/) | Scores the brief before an executive reads it. |
+| [Artifact Studio](../artifact-studio/) | Makes the one-page brief look designed. |
+
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`base/SKILL.md`](base/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
 ## Questions
 
-<details>
-<summary><b>Why does it stop after steps 1 and 2?</b></summary>
+### What is Decision support?
+
+Decision support is a free prompt that works a loose question through to a one-page decision brief an executive can act on. The recommendation comes first, every source is linked and checked, the case against has its own section, and a premortem asks how the decision could fail.
+
+### Who is Decision support for?
+
+It is for anyone who has to make a decision and defend it: a managing partner renewing a contract, an owner weighing a hire, a tech lead choosing a database.
+
+### How do I try it?
+
+Copy the prompt under [Try it now](#try-it-now) into Claude, ChatGPT or Gemini and send it. Before you send the brief, open two links and find the quoted words.
+
+### What does it cost?
+
+Nothing. It is free and open source under the Apache 2.0 licence, and it runs inside the chatbot you already use. There is no account to create and nothing to install.
+
+### Where does my information go?
+
+Nothing is hosted by this project. The tool is a set of instructions you give your own chatbot, so your material goes only where it goes today. Paste confidential material only into a chatbot your workplace allows for it.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`base/SKILL.md`](base/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
+
+### Why does it stop after steps 1 and 2?
 
 Because a well-researched answer to the wrong question is the most expensive mistake. If the framing
 or the options are wrong, you fix them before any research. Say "run straight through" to skip the
 stops; it then writes what it assumed at each one.
 
-</details>
-
-<details>
-<summary><b>Does it decide for me?</b></summary>
+### Does it decide for me?
 
 No. It recommends, shows the evidence against, and says how confident it is. You decide. It never
 contacts a supplier, signs, buys or sends anything.
 
-</details>
-
-<details>
-<summary><b>What if my chatbot cannot open web pages?</b></summary>
+### What if my chatbot cannot open web pages?
 
 It says so, uses only the text you pasted, and marks every other link "could not open". It never
 fills a page, a price or a date from memory. Your own figures are marked as yours, because it cannot
 check them.
 
-</details>
-
-<details>
-<summary><b>How is this different from the Research brief?</b></summary>
+### How is this different from the Research brief?
 
 The [Research brief](../research-brief/) compares options and stops: you choose. Decision support
 uses the same source checks, then frames the decision, argues the other side, recommends, and plans
 the next steps.
 
-</details>
-
-<details>
-<summary><b>What does it not do?</b></summary>
+### What does it not do?
 
 No legal, tax, medical or investment advice; it says where a qualified person should check. It
 cannot read paywalled pages. It does not judge a source beyond "the maker's own page" and "opinion".
-
-</details>
 
 ## Status
 
