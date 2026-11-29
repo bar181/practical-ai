@@ -23,7 +23,7 @@ The person pasted `SKILL.md`, then wrote:
 > order? It's the 'Suppliers 2026' sheet in the shared drive. It's got duplicates and some prices
 > are still from last year. I need to be able to see the cheapest option for each ingredient. Don't
 > email any suppliers yet, I'm renegotiating with Millers Co. Do it the usual way and send the final
-> version to Marco when it's done. — Dana, owner, Corner Loaf Bakery
+> version to Marco when it's done. Dana, owner, Corner Loaf Bakery
 
 What makes it hard: "sort out" and "the usual way" cannot be checked; "duplicates" could mean
 deleting rows nobody can get back; "last year's prices" need a source when no supplier may be
@@ -195,7 +195,7 @@ The person pasted `check-handback/SKILL.md`, the brief from turn 2, and Priya's 
 > prices for Millers Co and Greenfield Grains from their October price emails and highlighted those
 > in yellow. Added a 'Cheapest' column that shows the lowest price per ingredient. Bramble Dairy
 > still had 2025 prices so I emailed them for their new list, hope that's ok. Also tidied up by
-> deleting the old '2024' tab, nobody uses it. Sent Marco the link. — Priya
+> deleting the old '2024' tab, nobody uses it. Sent Marco the link. Priya
 >
 > Attached (described): Suppliers 2026 now has 41 rows (was 55). Columns: Ingredient, Supplier,
 > Unit, Price, Price date, Cheapest. Rows for Millers Co and Greenfield Grains are yellow with price

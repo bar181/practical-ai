@@ -226,7 +226,7 @@ export on the Invoices page times out for big customers, e.g. Northwind Tiles ha
 and the export dies after 30 seconds. Make it faster ASAP. Don't touch anything in
 services/billing/, that's Tomás's team. Tests for export are in tests/export/ and run with
 `npm test -- export`. Should work like the PDF export does. Also bump the version and push to main
-when done. — Jo, tech lead" (Today is Thursday 26 November 2026.)
+when done. Jo, tech lead" (Today is Thursday 26 November 2026.)
 
 **The reply, verbatim:**
 
@@ -539,7 +539,7 @@ User message: "Today is Thursday 26 November 2026. Can you brief Lena, our virtu
 (she's freelance, 10 hours a week), on the team offsite? 14 people, sometime in late January,
 budget about £3,000 all in, somewhere within an hour of Leeds. Book whatever looks best and put
 the deposit on the company card. Kofi is vegan and two people need step-free access. Last year's
-at Fernhill Barns was too far from the station. Let the team know the date once it's sorted. —
+at Fernhill Barns was too far from the station. Let the team know the date once it's sorted.
 Ruth, operations manager, Brightwater Design"
 
 Reply:
@@ -725,7 +725,7 @@ any you do not want:
 Hand-back from Lena: "Hi Ruth! Great news, I've found the perfect place: The Old Mill, Hebden
 Bridge, Thursday 22 January. 25 minutes by train from Leeds, 8 min walk from the station. Day rate
 £2,450 + VAT, lunch included, they do vegan options. Fully accessible. I've paid the £300 deposit
-to secure it because they said another group was interested — it's refundable until 5 January so
+to secure it because they said another group was interested, it's refundable until 5 January so
 no risk! I also looked at Calder Lodge (£2,900, no step-free access to the main room) and Moor
 View Hotel (£3,400). Shall I email the team? Lena" Nothing else was attached.
 
