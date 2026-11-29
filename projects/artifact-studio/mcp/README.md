@@ -10,7 +10,7 @@ proposal?" and gets an answer, where before it had to be handed the files.
 
 **Where it stands.** Its author ran the check program, `mcp/test_client.py`, against the server on
 the computer that built it, both directly and over a local web address, and an agent built a page
-using only these tools on 16 November 2026 ([logs](../_build/examples/runs/)). Not yet tried inside
+using only these tools on 16 November 2026 ([logs](../quality-results/runs/)). Not yet tried inside
 a desktop assistant or over the internet. Nothing is hosted, so there is no
 one-click connector yet.
 

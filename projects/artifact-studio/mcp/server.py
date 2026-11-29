@@ -34,6 +34,8 @@ def _read(rel):
     """Read a file named by the index. Index paths start at the project folder. The two kinds this server serves,
     library files and skill files, are found inside this folder's own library, so the server works when its folder is copied alone."""
     rel = rel.replace("\\", "/")
+    if rel == "skills/artifact-studio/SKILL.md":
+        rel = "skills/artifact-studio/method.md"          # the library keeps the skill's method under this name
     for prefix, base in (("mcp/library/", LIBRARY), ("skills/artifact-studio/", SKILL)):
         if rel.startswith(prefix):
             path = os.path.normpath(os.path.join(base, rel[len(prefix):])); root = base
@@ -153,7 +155,7 @@ def get_rules(which: str = "build") -> str:
     """The studio's written rules, as Markdown. which is one of: build (read before writing), checklist (read before showing the
     result), recipes, voices, looks, design (cards, layouts and colour), skill (the whole method)."""
     files = {"build": "references/build-rules.md", "checklist": "references/pre-ship-checklist.md", "recipes": "references/recipes.md",
-             "voices": "references/voices.md", "looks": "references/looks.md", "design": "references/design-ideas.md", "skill": "SKILL.md"}
+             "voices": "references/voices.md", "looks": "references/looks.md", "design": "references/design-ideas.md", "skill": "method.md"}
     if which not in files:
         raise ToolError("which must be one of: " + ", ".join(files))
     with open(os.path.join(SKILL, files[which]), encoding="utf-8") as f:

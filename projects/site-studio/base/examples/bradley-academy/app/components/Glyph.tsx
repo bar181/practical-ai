@@ -26,6 +26,12 @@ const paths: Record<string, string> = {
   "learnings-database": "M24 12c-5-3-11-4-17-3v29c6-1 12 0 17 3 5-3 11-4 17-3V9c-6-1-12 0-17 3zM24 12v29M31 9v12l3-2 3 2V9",
   // Three linked steps: a job set up properly once
   "agentic-process": "M10 10h10v10H10zM28 28h10v10H28zM28 10h10v10H28zM20 15h8M33 20v8M15 20v13h13",
+  // A browser window with an arrow going up: the page, published
+  "site-studio": "M6 10h36v28H6zM6 16h36M10 13h1M14 13h1M18 13h1M24 34V22M18 27l6-6 6 6",
+  // A browser window under a magnifying glass: the site, checked
+  "website-audit": "M6 9h28v24H6zM6 15h28M10 20h12M10 25h8M35 31a6 6 0 1 0 0.01 0M39.5 35.5l5 5",
+  // A speech bubble with a question mark: ask about any tool
+  "practical-ai-guide": "M10 9h28a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H22l-8 7v-7h-4a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3zM20 16a4 4 0 1 1 6 3.4c-1.2.8-2 1.6-2 3.1M24 26v.5",
   // A cut gem
   "rare-find": "M14 10h20l8 10-18 20L6 20zM6 20h36M18 10l-4 10 10 20 10-20-4-10M14 20h20",
 };

@@ -2,16 +2,15 @@
 
 <h1 align="center">Artifact Studio</h1>
 
-<p align="center"><b>Designer-quality reports, made by you.</b><br>
-Paste your notes into Claude, ChatGPT or Gemini. Get back a page, a deck or a report that looks designed.</p>
+<p align="center">Paste your notes into Claude, ChatGPT or Gemini. Get back a page, a deck or a report that looks designed.</p>
 
 <p align="center">
-  <a href="https://bar181.github.io/practical-ai/tools/artifact-studio/#demo"><img src="_build/img/btn-demo.svg" height="48" alt="See the live demo"></a>
-  &nbsp;
   <a href="#try-it-now"><img src="_build/img/btn-try.svg" height="48" alt="Try it with one prompt"></a>
+  &nbsp;
+  <a href="https://bar181.github.io/practical-ai/tools/artifact-studio/#demo"><img src="_build/img/btn-demo.svg" height="48" alt="See the live demo"></a>
 </p>
 
-Artifact Studio is a free design guide for your chatbot. Paste your notes into Claude, ChatGPT or Gemini with one prompt and get back a page, a deck or a report that looks designed, with photo effects, motion and a clear story. It invents no facts and marks every gap.
+<p align="center"><sub><b>Are you an AI agent?</b> Start at <a href="AGENTS.md">AGENTS.md</a>. In Claude Code, install it as a plugin: see <a href="guides/3-engineers.md">the engineer guide</a>.</sub></p>
 
 ## See the difference
 
@@ -22,6 +21,8 @@ Artifact Studio is a free design guide for your chatbot. Paste your notes into C
 </p>
 <p align="center"><sub><b>Without Artifact Studio</b> &nbsp;·&nbsp; <b>With it:</b> a lesson &nbsp;·&nbsp; <b>With it:</b> the same lesson as a story<br>
 One lesson, written once. The facts are the same in all three. Only the design changes.</sub></p>
+
+Artifact Studio is a free design guide for your chatbot. Paste your notes into Claude, ChatGPT or Gemini with one prompt and get back a page, a deck or a report that looks designed, with photo effects, motion and a clear story. It invents no facts and marks every gap.
 
 ## What you get
 
@@ -86,7 +87,7 @@ See everything it can make, live:
 [the showcase](https://bar181.github.io/practical-ai/artifact-studio/showcase.html) and
 [the components](https://bar181.github.io/practical-ai/artifact-studio/components.html).
 
-## Works well with
+## Works best with
 
 | When you | Use |
 | --- | --- |
@@ -95,10 +96,6 @@ See everything it can make, live:
 | Want the page online | [Site Studio](../site-studio/) |
 
 ## Questions
-
-### What is Artifact Studio?
-
-Artifact Studio is a free design guide for your chatbot. Paste your notes into Claude, ChatGPT or Gemini with one prompt and get back a page, a deck or a report that looks designed, with photo effects, motion and a clear story. It invents no facts and marks every gap.
 
 ### Who is Artifact Studio for?
 
@@ -118,7 +115,7 @@ What a designer would bring: the templates, the effects, the examples and the de
 people never ask for these, because they do not know they exist. It works inside your chatbot. It
 does not replace it.
 
-### Which chatbots does it work in?
+### Which AI tools does it work in?
 
 It is written for Claude, ChatGPT and Gemini. So far it is tested in Claude.
 
@@ -144,11 +141,9 @@ as a file ending in `.html` and double-click it.
 
 ## Status
 
-**In use.** Tested in Claude so far. All example content is invented.
+**In use,** as reported by Bradley Ross; no results from that use are recorded here. Tested in Claude so
+far. All example content is invented.
 [What was checked, and what was not](quality-results/README.md).
-
-**Are you an AI agent?** Read [AGENTS.md](AGENTS.md). **In Claude Code?** Add the marketplace with
-`/plugin marketplace add bar181/practical-ai`, then `/plugin install artifact-studio@practical-ai`.
 
 Made by **Bradley Ross**, who builds and teaches practical AI. Part of
 [Practical AI](../../README.md). Free under [Apache 2.0](LICENSE).

@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import type { Route } from "./+types/home";
 import { brand, contact } from "../content/brand";
 import { Lattice } from "../components/Art";
@@ -9,12 +10,13 @@ import { faqJsonLd, pageMeta, personJsonLd } from "../lib/meta";
 import { Questions, asQuestions } from "../components/Questions";
 import { media } from "../lib/paths";
 import { site } from "../content/site";
+import { getTool } from "../content/tools";
 
 const faq = asQuestions(brand.faq);
 
 export const meta: Route.MetaFunction = () => [...pageMeta(brand.metaTitle, brand.metaDescription, "/"), personJsonLd, ...faqJsonLd(faq)];
 
-/** The picture on each door: a drawing for research, Bradley with his robot for the architect, three tool outputs for the tools. */
+/** The picture on each door: a drawing for research, Bradley's photograph for the architect, three tool outputs for the tools. */
 function DoorArt({ id }: { id: string }) {
   if (id === "research") return <div className="door-art door-art-research"><Lattice /></div>;
   if (id === "tools") {
@@ -26,7 +28,7 @@ function DoorArt({ id }: { id: string }) {
   }
   return (
     <div className="door-art door-art-architect">
-      <img src={media(site.labels.authorAvatar)} alt="" width={180} height={180} loading="lazy" decoding="async" />
+      <img src={media(site.labels.authorPhoto)} alt="" width={180} height={180} loading="lazy" decoding="async" />
     </div>
   );
 }
@@ -54,9 +56,23 @@ export default function Home() {
           <p className="hero-lead" data-cine-after="1">{brand.hero.lead}</p>
           <div className="actions" data-cine-after="2">
             {brand.hero.actions.map((a, i) => (
-              <SmartLink key={a.href} href={a.href} className={i === 0 ? "btn btn-light" : "btn btn-ghost"}>{a.label}</SmartLink>
+              <SmartLink key={a.href} href={a.href} className={i === 0 ? "btn btn-light" : i === 1 ? "btn btn-ghost" : "btn-text"}>{a.label}</SmartLink>
             ))}
           </div>
+          {/* What the tools make, on the first screen: real outputs, each one tap from its page */}
+          <ul className="hero-outputs" aria-label="What the tools make" data-cine-after="3">
+            {brand.doors.toolCards.map((slug) => {
+              const t = getTool(slug);
+              return t ? (
+                <li key={slug}>
+                  <Link to={`/tools/${slug}`} viewTransition>
+                    <img src={media(`${slug}/card.webp`)} alt="" width={640} height={480} decoding="async" />
+                    <span>{t.name}</span>
+                  </Link>
+                </li>
+              ) : null;
+            })}
+          </ul>
         </div>
       </section>
 
@@ -92,15 +108,8 @@ export default function Home() {
       <section className="works-section" aria-labelledby="works-h">
         <div className="wrap">
           <h2 id="works-h" className="results-h" data-cine="reveal">{brand.research.heading}</h2>
-          <Works />
-        </div>
-      </section>
-
-      {/* The vision, word by word */}
-      <section className="statement statement-brand" data-cine="words" aria-labelledby="vision-h">
-        <div className="wrap statement-inner">
-          <h2 id="vision-h" className="sr-only">The research</h2>
-          <SplitText className="statement-text" text={brand.statement} />
+          <p className="works-lead" data-cine="reveal">{brand.statement}</p>
+          <Works compact />
         </div>
       </section>
 

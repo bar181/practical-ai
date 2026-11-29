@@ -146,10 +146,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is Web Sections?
-
-Web Sections is a free prompt that lays out the sections of a website or page in the order a visitor reads them, before anyone picks a colour. Say what the page must do and your chatbot returns the sections with placeholders, or copy any of twenty ready sections and four sample sites.
-
 ### Who is Web Sections for?
 
 It is for anyone starting a website: a small business owner, a freelancer, and the AI doing the building.

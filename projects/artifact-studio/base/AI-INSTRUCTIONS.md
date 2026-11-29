@@ -1,4 +1,4 @@
-<!-- Generated from skills/artifact-studio/SKILL-single-file.md by _build/build.py. Edit that file, not this one. -->
+<!-- Generated from _build/ai-instructions.md by _build/build.py. Edit that file, not this one. -->
 
 # Artifact studio (single-file edition)
 

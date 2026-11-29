@@ -187,10 +187,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is Document to action brief?
-
-Document to action brief is a free prompt that turns a contract, notice, tender, policy or bill into what you must do, by when, and what it costs. Every action, date and penalty carries the exact words it came from, so you can check each line before you act.
-
 ### Who is Document to action brief for?
 
 It is for a business person who has to act on a document they did not write: a café owner with a supplier notice, a manager before signing, a team lead with a tender.

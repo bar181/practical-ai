@@ -106,10 +106,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is the Practical AI guide?
-
-The Practical AI guide is agentic office hours: give your own AI one link, then ask which tool fits your job. It answers from the tools themselves, names the file each answer came from, and says so when the material does not cover your question. It works in a chatbot or a coding agent.
-
 ### Who is the Practical AI guide for?
 
 It is for anyone who has found Practical AI: a business owner choosing a first tool, a student on a course, a developer whose agent needs the map.

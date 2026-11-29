@@ -166,10 +166,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is Rare Find?
-
-Rare Find is a free daily trivia game where the rarest right answer scores the most. Seven prompts a day, thirty seconds each: the most popular answer scores 25, and a rare right answer, a Gem, scores 100. Play in any browser or in your chatbot, with nothing to install and no account.
-
 ### Who is Rare Find for?
 
 It is for anyone who wants a two-minute break with their AI, and a team that wants a little friendly competition.

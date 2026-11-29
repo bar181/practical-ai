@@ -28,7 +28,7 @@ when needed, starter files and evals. It lives in [`skills/artifact-studio/`](..
 
 **In Claude Code, as a plugin.** Two commands, inside a session:
 
-```text
+```claude-code
 /plugin marketplace add bar181/practical-ai
 /plugin install artifact-studio@practical-ai
 ```
@@ -59,8 +59,7 @@ Invent no facts, mark every gap, and run the pre-ship check before you show me.
 ## Connect the MCP server
 
 The server lets an agent browse the library, get a scored recommendation and pull starter code by
-itself. It runs on your own computer and nothing is hosted. Start in the folder that holds your
-clone:
+itself. It runs on your own computer and nothing is hosted. From the folder that holds your clone:
 
 ```sh
 cd practical-ai/projects/artifact-studio
@@ -68,57 +67,17 @@ python3 -m pip install "mcp>=2"
 python3 mcp/server.py
 ```
 
-The second command sits and waits. That means it is working. For a client that runs local servers,
-add this to its MCP settings, with the real path:
-
-```json
-{
-  "mcpServers": {
-    "artifact-studio": {
-      "command": "python3",
-      "args": ["/full/path/to/artifact-studio/mcp/server.py"]
-    }
-  }
-}
-```
-
-Check every tool through a real client:
-
-```sh
-python3 mcp/test_client.py
-```
-
-| Tool | Returns |
-| --- | --- |
-| `studio_overview` | Counts, the kinds of template, and the words to use for goal, audience and format |
-| `recommend` | The best combinations for a goal, an audience and a format, each with its reason and a strong, fair or weak fit |
-| `get_template`, `get_component` | Options, a small starter file to copy and fill, or reference code |
-| `get_rules` | The build rules, the checklist, and the recipe, voice and look cards |
-| `make_palette` | Seven colours from one brand colour, with the contrast of every text and background pair |
-
-Ten tools in all. One of them, `add_inspiration`, writes a small text file; start the server with
-`--read-only` to leave it out. The full list, the web address option and its warning are in
-[the server's reference](../mcp/README.md). **The server has no sign-in.** Use
-`--read-only` whenever it is reachable from outside your computer.
+The last command sits and waits. That means it is working. The settings for your client, every
+tool, the web option and the check program are in [the server's README](../mcp/README.md), the one
+place they are kept. **The server has no sign-in.** Start it with `--read-only` whenever it is
+reachable from outside your computer.
 
 ## The output contract
 
-Every run returns two things.
-
-1. **One HTML file.** Self-contained, phone first, readable with motion off and with scripts off.
-2. **A delivery note** with these four headings, in this order.
-
-```text
-Chose: <template>, <voice>, <look>. <one line on why, if you chose>
-Assumed: <each assumption, one per line, or "nothing">
-Missing: <every gap, one per line, or "nothing". Say which are marked [needs: ...] on the page>
-Check before sharing: <the numbers, names and claims a person must verify>
-```
-
-Five rules never bend: no invented facts; a voice is a style, never a person's words; example
-content never carries into the person's page; a design the person likes is recorded as an idea, not
-copied; and the agent stops before anything is posted, sent or published. They are in
-[`AGENTS.md`](../AGENTS.md#rules-that-never-bend).
+Every run returns one self-contained HTML file, phone first and readable with motion and scripts
+off, and a delivery note with four headings in this order: **Chose**, **Assumed**, **Missing** and
+**Check before sharing**. The exact format, and the rules that never bend, are in
+[`AGENTS.md`](../AGENTS.md#output-contract): one copy, so it cannot drift.
 
 ## Change the library
 
@@ -139,7 +98,7 @@ committed pages differ from their source.
 
 | You want | Read |
 | --- | --- |
-| Every recorded run, with its prompt, reply, page and friction notes | [`_build/examples/runs/`](../_build/examples/runs/README.md) |
+| Every recorded run, with its prompt, reply, page and friction notes | [`quality-results/runs/`](../quality-results/runs/README.md) |
 | What was checked, by whom, and what was not | [`quality-results/README.md`](../quality-results/README.md) |
 | The skill's evals | [`evals.json`](../skills/artifact-studio/evals/evals.json) |
 
@@ -149,3 +108,8 @@ Read `friction.md` in a run folder before you trust a rule that looks odd.
 
 - Design is one step of three. For the words, hand off to [Tone Studio](../../tone-studio/AGENTS.md). For the sections of a site, [Web Sections](../../web-sections/AGENTS.md). To publish, [Site Studio](../../site-studio/AGENTS.md).
 - For people on your team who do not code: the [business guide](2-business.md).
+
+---
+
+**Artifact Studio guides:** [Quick start](1-quick-start.md) · [Business guide](2-business.md) · Engineer guide ·
+[Back to the README](../README.md) · [On the website](https://bar181.github.io/practical-ai/tools/artifact-studio/)

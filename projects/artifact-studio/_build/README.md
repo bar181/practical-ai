@@ -15,7 +15,7 @@ runs it and fails if the committed pages differ from their source.
 | --- | --- |
 | `catalog.py` | Every template, its fit scores and the rules that pick between them. The one source |
 | `views/` | One file per tab of the master pages: style, markup, script. `build.py` lists the tabs and which views also become worked examples. The post preview views moved to Web Sections on 21 November 2026 |
-| `examples/runs/` | Every recorded run: the prompt, the reply and the page, plus friction notes. The worked examples are built from `runs/*/prompt.txt` and `out.html`. [Index](examples/runs/README.md) |
+| `../quality-results/runs/` | Not here: every recorded run (the prompt, the reply and the page, plus friction notes) is evidence, so it lives in `quality-results/runs/`. The worked examples are built from `runs/*/prompt.txt` and `out.html`. [Index](examples/runs/README.md) |
 | `capture_tryit.py` | Captures the try-it prompt's page as the animated picture on the README |
 | `shell.html`, `base.css` | The page frame and shared styles |
 | `svg/` | The twelve animated SVG parts |

@@ -88,8 +88,8 @@ Check before sharing: <the numbers, names and claims a person must verify>
 
 | Folder | Holds |
 | --- | --- |
-| [`guides/`](guides/) | For people: the quick start, the business guide, the engineer guide and a lesson plan |
-| [`base/`](base/) | The one file a chatbot reads from a link, `AI-INSTRUCTIONS.md`, and the worked examples. Prompts in use link here: never move it |
+| [`guides/`](guides/) | For people: the quick start, the business guide and the engineer guide |
+| [`base/`](base/) | The one file a chatbot reads from a link, `AI-INSTRUCTIONS.md`, the worked examples and the lesson plan, `TEACH-IN-30-MINUTES.md`. Prompts in use link here: never move it |
 | [`skills/artifact-studio/`](skills/artifact-studio/) | The skill, in the Agent Skills layout: `SKILL.md`, `references/`, `assets/`, `evals/` |
 | [`templates/`](templates/) | Files a person copies and fills in: `preferences.md` |
 | [`mcp/`](mcp/) | The MCP server and the library it serves |
@@ -116,7 +116,7 @@ the two master pages, `showcase.html` and `components.html`, and the files in `b
 
 - A second agent ran the skill end to end on 16 November 2026 and an agent built a page from the
   MCP tools alone. Both worked and both reported friction; the logs are in
-  [`_build/examples/runs/`](_build/examples/runs/). Read `friction.md` there before you trust a rule
+  [`quality-results/runs/`](quality-results/runs/). Read `friction.md` there before you trust a rule
   that looks odd.
 - The MCP server has not been tried inside a desktop assistant, and it is not hosted. The two master
   pages and the worked examples are published to GitHub Pages by `.github/workflows/pages.yml`.

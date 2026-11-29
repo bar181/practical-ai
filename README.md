@@ -2,16 +2,22 @@
 
 <h1 align="center">Practical AI</h1>
 
-<p align="center"><b>Expert work from the AI you already use.</b><br>
-Free tools for the jobs you repeat. Each one is a prompt you paste into Claude, ChatGPT or Gemini.</p>
+<p align="center">Free tools for the jobs you repeat. Each one is a prompt you paste into Claude, ChatGPT or Gemini.</p>
 
 <p align="center">
   <a href="#start-here"><img src="assets/images/btn-start.svg" height="48" alt="Get the starter prompt"></a>
   &nbsp;
-  <a href="#the-tools"><img src="assets/images/btn-projects.svg" height="48" alt="See the projects"></a>
+  <a href="#the-tools"><img src="assets/images/btn-projects.svg" height="48" alt="See the tools"></a>
 </p>
 
-<p align="center"><b>Prefer a website?</b> <a href="https://bar181.github.io/practical-ai/">Bradley Academy</a> shows every tool with live examples.</p>
+<p align="center">
+  <a href="projects/meeting-notes-to-actions/"><img src="projects/meeting-notes-to-actions/_build/img/card.webp" width="31%" alt="What Meeting notes to actions made from an invented cafe meeting: 2 decisions, 6 actions and 3 flags, with the words said for each action nobody agreed to"></a>
+  <a href="projects/artifact-studio/"><img src="projects/artifact-studio/_build/img/card.webp" width="31%" alt="What Artifact Studio made from one lesson: a plain document beside the same lesson as a designed page"></a>
+  <a href="projects/website-audit/"><img src="projects/website-audit/_build/img/card.webp" width="31%" alt="What Website audit made for this repository's website: a score of 81 out of 100 and a scorecard of eight areas"></a>
+</p>
+<p align="center"><sub>Real outputs: meeting notes to actions, a designed page, a website scorecard. The example data is invented.</sub></p>
+
+<p align="center"><b>Are you an AI agent?</b> Start at <a href="AGENTS.md">AGENTS.md</a>, or the index of every tool, <a href="llms.txt"><code>llms.txt</code></a>. <b>Prefer a website?</b> <a href="https://bar181.github.io/practical-ai/">Bradley Academy</a> shows every tool with live examples.</p>
 
 ## Start here
 
@@ -118,7 +124,7 @@ Start with the job you repeat most. For meetings, try
 [Document to action brief](projects/document-to-action-brief/). Not sure? Paste the prompt under
 [Start here](#start-here) and your chatbot suggests the tools that fit your work.
 
-### Which chatbots does it work in?
+### Which AI tools does it work in?
 
 Each tool is written for the chatbot you already use: Claude, ChatGPT or Gemini. So far the tools are
 tested in Claude.
@@ -145,7 +151,8 @@ share, check every number against your notes.
 
 ## Status
 
-**In use,** from business owners to agentic developers. Tested in Claude so far. Every example uses
+**In use,** from business owners to agentic developers, as reported by Bradley Ross; no results from
+that use are recorded here. Tested in Claude so far. The starter prompt above has no recorded test run yet. Every example uses
 invented data. Each project says what was checked in its own evidence page, and
 [the priority list](docs/README.md) says what comes next.
 
@@ -158,8 +165,6 @@ a Harvard CS50 Teaching Fellow for ten terms, and Founding Director and Educatio
 Agentics Foundation. These tools come out of that teaching.
 [linkedin.com/in/bradaross](https://www.linkedin.com/in/bradaross/)
 
-**Are you an AI agent?** Read [AGENTS.md](AGENTS.md), or the index in [`llms.txt`](llms.txt).
-
 ## How the repository is organised
 
 | Folder | What it holds |
@@ -169,7 +174,6 @@ Agentics Foundation. These tools come out of that teaching.
 | [`assets/images/`](assets/images/) | Images shared across the repository |
 | [`workshop/`](workshop/) | How tools get built: plans, earlier drafts, skills and checking scripts. You do not need it to use a tool |
 
-`python3 workshop/tools/check_links.py .` and `python3 workshop/tools/check_project.py projects/<name>`
-check the links and each project's layout.
+How to change anything here, and the checks to run: [AGENTS.md](AGENTS.md).
 
 Free to use, change and share under [Apache 2.0](LICENSE).

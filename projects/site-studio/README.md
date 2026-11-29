@@ -103,10 +103,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is Site Studio?
-
-Site Studio is a free guide that puts a page you made with AI online. It picks the smallest step that does the job: a shared link from your chatbot, GitHub Pages or Vercel at your own domain, or Cloudflare, Google Cloud and Supabase when the site must grow.
-
 ### Who is Site Studio for?
 
 It is for anyone who has made a page with AI: an owner with a one-page offer, a consultant with a portfolio, a builder with a React site like this one.

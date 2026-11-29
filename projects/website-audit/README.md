@@ -126,10 +126,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is Website audit?
-
-Website audit is a free prompt that scores your website out of 100 and lists the five fixes that matter most. It checks the message, search and AI search, speed, phones, trust, security, links and measurement, and asks whether a stranger can tell what you do. You make every change.
-
 ### Who is Website audit for?
 
 It is for a small business owner, a student publishing a first page, or a team before a launch.

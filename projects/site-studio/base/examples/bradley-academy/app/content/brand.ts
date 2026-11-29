@@ -61,7 +61,7 @@ export const brand = {
     lead: "I lead research in deterministic AI and build agentic systems on it. Twenty-five years architecting software, from the first MVP to global production.",
     actions: [
       { href: "/research", label: "Explore research" },
-      { href: "/tools", label: "Try free AI tools" },
+      { href: "/tools", label: "See the tools" },
       { href: "https://www.linkedin.com/in/bradaross/", label: "Connect on LinkedIn" },
     ],
   },

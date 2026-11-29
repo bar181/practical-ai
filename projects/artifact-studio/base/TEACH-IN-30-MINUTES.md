@@ -14,7 +14,7 @@ their own.
 | Do this | Time |
 | --- | --- |
 | Open [the showcase page](https://bar181.github.io/practical-ai/artifact-studio/showcase.html) in a browser on the screen you will present from. Offline? Download [`showcase.html`](../showcase.html) | 1 minute |
-| Download [`voice-explainer.html`](../base/examples/voice-explainer.html) too. It is a lesson on this tool, made by an AI from a prompt | 1 minute |
+| Download [`voice-explainer.html`](examples/voice-explainer.html) too. It is a lesson on this tool, made by an AI from a prompt | 1 minute |
 | Have the "Try it" prompt from the [README](../README.md#try-it-now) ready to share | 1 minute |
 | Ask each learner to bring notes they do not mind showing: nothing private | The day before |
 
@@ -36,8 +36,8 @@ their own.
 | "Make it look better" typed into the chat | The old habit | "Better for whom? Name the reader." |
 | A number on the page that is not in the notes | The AI filled a gap | "Have it removed. The instructions tell it to mark the gap, not guess." |
 | Code on the screen where a page should be | A bare HTML file | "Ask for an artifact or a preview." |
-| A learner with no notes | It happens | Point them to a [worked example](../base/examples/): each has sample notes to copy |
-| The chatbot cannot open the link | Common | "Open [`AI-INSTRUCTIONS.md`](../base/AI-INSTRUCTIONS.md), copy all of it, paste it in first." |
+| A learner with no notes | It happens | Point them to a [worked example](examples/): each has sample notes to copy |
+| The chatbot cannot open the link | Common | "Open [`AI-INSTRUCTIONS.md`](AI-INSTRUCTIONS.md), copy all of it, paste it in first." |
 
 ## After the lesson
 

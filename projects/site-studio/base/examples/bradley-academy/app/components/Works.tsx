@@ -37,8 +37,9 @@ function WorkArt({ id }: { id: WorkId }) {
 /**
  * The research in brief: each body of work in two or three lines, with whether it is open to view.
  * `contactHref` is where "Contact me" goes: a place on this page, or the Research page from elsewhere.
+ * `compact` leaves out what is public in each, for the home page; Research shows it in full.
  */
-export function Works({ contactHref = "/research#contact" }: { contactHref?: string }) {
+export function Works({ contactHref = "/research#contact", compact = false }: { contactHref?: string; compact?: boolean }) {
   return (
     <ul className="works" data-cine="reveal">
       {works.map((w) => (
@@ -47,7 +48,7 @@ export function Works({ contactHref = "/research#contact" }: { contactHref?: str
           <p className="work-status"><span className={w.open ? "status-word" : "status-word status-closed"}>{w.status}</span></p>
           <h3>{w.name}</h3>
           <p className="work-line">{w.line}</p>
-          <p className="work-proof">{w.proof}</p>
+          {compact ? null : <p className="work-proof">{w.proof}</p>}
           <p className="work-link">
             {w.open ? <SmartLink href={w.link.href}>{w.link.label}</SmartLink> : <a href={contactHref}>{w.link.label}</a>}
           </p>

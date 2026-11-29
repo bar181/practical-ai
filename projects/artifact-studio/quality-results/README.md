@@ -13,15 +13,15 @@ other people (reported by Bradley Ross); no results from their use are recorded 
 
 | Check | Who ran it, and when | What it showed | Raw evidence |
 | --- | --- | --- | --- |
-| The paste-in instructions | 22 fresh Claude sessions, 16 November 2026: thirteen, then three rounds of three on the fixed text | Every run finished its page. About 230 points of friction in the first thirteen; the ones that would change the page fell from 13 to 9 to 6 | [`_build/examples/runs/`](../_build/examples/runs/), [`retests/`](../_build/examples/runs/retests/) |
+| The paste-in instructions | 22 fresh Claude sessions, 16 November 2026: thirteen, then three rounds of three on the fixed text | Every run finished its page. About 230 points of friction in the first thirteen; the ones that would change the page fell from 13 to 9 to 6 | [`runs/`](runs/), [`retests/`](runs/retests/) |
 | Ten worked examples | A fresh Claude session for each, 16 November 2026 | Each page made from its prompt alone, unedited. All ten pass the automated checks in Chrome | [`base/examples/`](../base/examples/) |
-| The one-link prompt | A fresh Claude session | It fetched the instructions from the link and finished its page from them alone | [`link-run/`](../_build/examples/runs/link-run/) |
-| The skill | A second agent, 16 November 2026 | It made a six-slide deck and reported ten places where the skill and its reference cards disagreed. The deck ones are fixed | [`skill-run/`](../_build/examples/runs/skill-run/) |
-| The MCP server | An agent with only the server's tools | It made a page, and found the server broke when its folder was copied alone. Fixed and tested | [`mcp-run/`](../_build/examples/runs/mcp-run/) |
-| The first try-it prompt (since replaced) | A fresh Claude session as a chatbot, 17 November 2026 | It made a plain designed report from the earlier README prompt in one try. Two weak points: the headline added a cause the notes do not state ("driven by"), which the check before sharing is there to catch, and the decision the notes ask for landed at the bottom of the page | [`2026-11-17-try-it-now-prompt/`](../_build/examples/runs/2026-11-17-try-it-now-prompt/) |
-| The try-it prompt, keynote version | Two fresh Claude sessions as a chatbot, 17 November 2026: one with a picture attached, one without | Both finished a scrolling keynote page in one try, unedited, with every figure from the notes. With the picture: a slow pan and zoom, numbers that count up and a chart that grows. Without: a black page with a van drawn in lines. Both reported that naming the keynote voice sends a monthly update to the scrolling explainer recipe, which fits it poorly; not yet fixed. Neither could render its page | [`keynote-photo/`](../_build/examples/runs/2026-11-17-try-it-keynote-photo/), [`keynote-no-photo/`](../_build/examples/runs/2026-11-17-try-it-keynote-no-photo/) |
+| The one-link prompt | A fresh Claude session | It fetched the instructions from the link and finished its page from them alone | [`link-run/`](runs/link-run/) |
+| The skill | A second agent, 16 November 2026 | It made a six-slide deck and reported ten places where the skill and its reference cards disagreed. The deck ones are fixed | [`skill-run/`](runs/skill-run/) |
+| The MCP server | An agent with only the server's tools | It made a page, and found the server broke when its folder was copied alone. Fixed and tested | [`mcp-run/`](runs/mcp-run/) |
+| The first try-it prompt (since replaced) | A fresh Claude session as a chatbot, 17 November 2026 | It made a plain designed report from the earlier README prompt in one try. Two weak points: the headline added a cause the notes do not state ("driven by"), which the check before sharing is there to catch, and the decision the notes ask for landed at the bottom of the page | [`2026-11-17-try-it-now-prompt/`](runs/2026-11-17-try-it-now-prompt/) |
+| The try-it prompt, keynote version | Two fresh Claude sessions as a chatbot, 17 November 2026: one with a picture attached, one without | Both finished a scrolling keynote page in one try, unedited, with every figure from the notes. With the picture: a slow pan and zoom, numbers that count up and a chart that grows. Without: a black page with a van drawn in lines. Both reported that naming the keynote voice sends a monthly update to the scrolling explainer recipe, which fits it poorly; not yet fixed. Neither could render its page | [`keynote-photo/`](runs/2026-11-17-try-it-keynote-photo/), [`keynote-no-photo/`](runs/2026-11-17-try-it-keynote-no-photo/) |
 | Used for real: before and after | Its author, for a client's course, in new sessions. Added 17 November 2026 | One source made three ways: a plain Markdown version, a scrolling lesson in the teacher voice and the same lesson as a story. The same facts in all three. Notes: the story's opening scene is framing the AI wrote; an unsourced quote is marked `[needs: ...]` in the plain version but shown without attribution as a picture caption in the two pages; both pages load fonts from Google Fonts. The client is not named and the organisation's name is removed; nothing else is changed | [`base/examples/before-after/`](../base/examples/before-after/) |
-| The starter guide, cold | A fresh session as a first-time visitor, 16 November 2026 | 0 blocking and 12 minor points. The top screen capture was out of date and showed a claim the notes do not support; it was re-captured, and the prompt, fallback and check were fixed | [`2026-11-16-starter-run/`](../_build/examples/runs/2026-11-16-starter-run/) |
+| The starter guide, cold | A fresh session as a first-time visitor, 16 November 2026 | 0 blocking and 12 minor points. The top screen capture was out of date and showed a claim the notes do not support; it was re-captured, and the prompt, fallback and check were fixed | [`2026-11-16-starter-run/`](runs/2026-11-16-starter-run/) |
 
 ## The library report and its deck, 15 November 2026
 
@@ -55,8 +55,8 @@ An AI coding session, at the owner's request, as the first project of
 **What changed**
 
 - The README is a short product page: an animated title card, the result, one prompt, three guides.
-- Three guides in [`guides/`](../guides/): a quick start, a business guide and an engineer guide,
-  plus the lesson plan.
+- Three guides in [`guides/`](../guides/): a quick start, a business guide and an engineer guide.
+  The lesson plan stays at its address, [`base/TEACH-IN-30-MINUTES.md`](../base/TEACH-IN-30-MINUTES.md).
 - The folders are sorted by what they hold. The skill moved to
   [`skills/artifact-studio/`](../skills/artifact-studio/), the preferences file to
   [`templates/`](../templates/) and the server to [`mcp/`](../mcp/). `base/` did not move, so every

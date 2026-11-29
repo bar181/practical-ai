@@ -8,7 +8,7 @@ const Brand = () => <>{brandFirst} <em>{brandRest.join(" ")}</em></>;
 
 const navLinks = [
   { to: "/research", label: "Research" },
-  { to: "/tools", label: "Practical AI" },
+  { to: "/tools", label: "Tools" },
   { to: "/about", label: "About" },
 ];
 
@@ -79,7 +79,7 @@ export function Footer() {
           {onTools ? <p>{site.labels.licence}</p> : <p>Based in Toronto, working on US Eastern time.</p>}
           <ul className="footer-links">
             <li><Link to="/research" viewTransition>Research</Link></li>
-            <li><Link to="/tools" viewTransition>Practical AI</Link></li>
+            <li><Link to="/tools" viewTransition>Tools</Link></li>
             <li><Link to="/about" viewTransition>About</Link></li>
             <li><Link to="/privacy" viewTransition>Privacy</Link></li>
             <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>

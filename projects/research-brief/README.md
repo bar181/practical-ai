@@ -124,10 +124,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is Research brief with checked sources?
-
-Research brief with checked sources is a free prompt that compares two to four options on one page, with the exact words behind every claim. It reads each claim against its source, puts claims that do not match or have no source first, and leaves the choice to you.
-
 ### Who is Research brief with checked sources for?
 
 It is for an owner or manager choosing between two to four options and explaining why: a salon owner picking a booking system, an office manager comparing suppliers.

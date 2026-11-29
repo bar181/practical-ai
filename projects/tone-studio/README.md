@@ -165,10 +165,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is Tone Studio?
-
-Tone Studio is a free prompt that rewrites your facts in the tone and story order your reader needs: a pitch, a one-pager, a deck or an announcement. It offers seven tones, from visionary to executive brief, changes no fact, and lists any gaps for you to fill.
-
 ### Who is Tone Studio for?
 
 It is for anyone writing a pitch, a deck, a one-pager or an announcement.

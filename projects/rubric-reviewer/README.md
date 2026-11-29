@@ -156,10 +156,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is Rubric reviewer?
-
-Rubric reviewer is a free prompt that scores any piece of work out of 100 against a rubric agreed before the work is read. Every score quotes the work's own words as evidence, and the review ends with the changes worth the most points. It suits managers, teachers and anyone checking AI output.
-
 ### Who is Rubric reviewer for?
 
 It is for anyone who judges work against a standard: a manager reading proposals, a teacher marking against a scheme, a team checking what an AI produced.

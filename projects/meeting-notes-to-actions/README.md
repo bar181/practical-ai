@@ -123,10 +123,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is Meeting notes to actions?
-
-Meeting notes to actions is a free prompt that turns a meeting transcript or notes into decisions, actions with owners and dates, and a follow-up ready to send. It puts first every action nobody actually agreed to, with the words that show it, so nothing is left unowned.
-
 ### Who is Meeting notes to actions for?
 
 It is for whoever leaves the meeting and has to send the notes: a café owner after Monday's meeting, a team lead with a weekly meeting, a consultant on several client calls a week.

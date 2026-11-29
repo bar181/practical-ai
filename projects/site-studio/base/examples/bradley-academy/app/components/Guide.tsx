@@ -27,6 +27,7 @@ const words = (c: Inline[]): string => c.map((n) => ("v" in n ? n.v : words(n.c)
 const kinds: Record<string, { bar: string; copy: string }> = {
   "": { bar: "Prompt: paste it into your chatbot or agent", copy: "Copy the prompt" },
   sh: { bar: "Terminal", copy: "Copy the commands" },
+  "claude-code": { bar: "In Claude Code", copy: "Copy the commands" },
   json: { bar: "Settings file", copy: "Copy the settings" },
   text: { bar: "Format", copy: "Copy" },
 };

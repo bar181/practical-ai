@@ -116,10 +116,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is Write and edit in my voice?
-
-Write and edit in my voice is a free prompt that revises an email or post so it sounds like you, without changing a fact. Give it three things you wrote and your draft. It returns a short voice guide, the revised draft, and a table that checks every date, price, name and promise.
-
 ### Who is Write and edit in my voice for?
 
 It is for anyone whose emails and posts come out stiff or generic: a café owner writing a newsletter, a plumber replying to customers, a consultant writing for several clients.

@@ -166,6 +166,8 @@ function readGuide(slug, file) {
   const doc = { id, label, title: "", lead: null, blocks: [] };
   for (const t of marked.lexer(readFileSync(join(repo, where), "utf8"))) {
     if (t.type === "space") continue;
+    // A rule ends the guide: below it are links between the guides on GitHub, which the site's tabs replace.
+    if (t.type === "hr") break;
     if (t.type === "heading" && t.depth === 1) doc.title = plain(inline(t.tokens));
     else if (t.type === "heading" && t.depth <= 3) doc.blocks.push({ t: "h", level: t.depth, id: `${id}-${anchor(plain(inline(t.tokens)))}`, c: inline(t.tokens) });
     else if (t.type === "blockquote" && !doc.lead && !doc.blocks.length) doc.lead = inline(t.tokens[0].tokens);
@@ -223,6 +225,18 @@ function readQuestions(slug) {
     else if (t.type === "list") item.a.push({ t: t.ordered ? "ol" : "ul", items: t.items.map((x) => inline(x.tokens)) });
     else if (t.type === "code") item.a.push({ t: "code", lang: t.lang || "", v: t.text });
     else fail(`"${t.type}" is not supported in an answer: ${t.raw.slice(0, 60)}`);
+  }
+  // A tool's direct answer, "What is it?", is the README's paragraph near the top that starts with the
+  // tool's name and "is". The README states it once; the page and structured data lead with it.
+  if (slug) {
+    const name = text.match(/^<h1[^>]*>([^<]+)<\/h1>|^# (.+)$/m);
+    const title = (name?.[1] ?? name?.[2] ?? "").trim();
+    const top = text.slice(0, at);
+    const para = top.split(/\n\s*\n/).map((x) => x.trim()).find((x) => new RegExp(`^(The )?${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} is `, "i").test(x));
+    if (!para) fail(`no paragraph near the top starts "${title} is": the direct answer, 40 to 60 words`);
+    const words = para.split(/\s+/).length;
+    if (words < 35 || words > 65) fail(`the direct answer is ${words} words; keep it to 40 to 60`);
+    items.unshift({ q: `What is ${/^The /.test(para) ? "the " : ""}${title}?`, a: [{ t: "p", c: inline(marked.lexer(para)[0].tokens) }] });
   }
   // The plain words of each answer, for structured data
   for (const item of items) item.text = item.a.map((b) => (b.t === "p" ? plainOf(b.c) : b.t === "code" ? b.v : b.items.map(plainOf).join("; "))).join(" ");

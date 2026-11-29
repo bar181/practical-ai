@@ -49,10 +49,11 @@ export async function startCinema(root: HTMLElement): Promise<Cleanup> {
     for (const el of all("title")) {
       const words = wordsIn(el);
       gsap.set(el, { opacity: 1 });
-      gsap.from(words, { yPercent: 110, duration: 1.15, ease: "power4.out", stagger: 0.06, delay: 0.15 });
+      gsap.from(words, { yPercent: 110, duration: 0.9, ease: "power4.out", stagger: 0.05, delay: 0.05 });
     }
     for (const el of root.querySelectorAll<HTMLElement>("[data-cine-after]")) {
-      gsap.from(el, { opacity: 0, y: 24, duration: 1, ease: "power3.out", delay: 0.55 + Number(el.dataset.cineAfter || 0) * 0.12 });
+      // The words stay visible from the first paint; they only settle into place.
+      gsap.from(el, { y: 14, duration: 0.7, ease: "power3.out", delay: 0.1 + Number(el.dataset.cineAfter || 0) * 0.08 });
     }
     for (const el of root.querySelectorAll<HTMLElement>("[data-letterbox]")) {
       gsap.fromTo(el, { scaleY: 1 }, { scaleY: 0, duration: 1.4, ease: "power4.inOut", delay: 0.05 });

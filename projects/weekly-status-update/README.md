@@ -134,10 +134,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is Weekly status update?
-
-Weekly status update is a free prompt that turns a week of rough notes and last week's update into a short update your reader can act on in two minutes. It states on track, at risk or off track, names the decision needed, and carries over anything last week's update raised.
-
 ### Who is Weekly status update for?
 
 It is for anyone who reports on work every week: a project lead writing to a director, a freelancer updating a client, a developer summarising a sprint for someone who does not read the tickets.

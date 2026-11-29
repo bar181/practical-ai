@@ -84,3 +84,8 @@ Swap the sample notes for your own. Then change the page in one sentence:
 
 - [Business guide](2-business.md): six everyday jobs, step by step.
 - [Engineer guide](3-engineers.md): the skill and the MCP server, for coding agents.
+
+---
+
+**Artifact Studio guides:** Quick start · [Business guide](2-business.md) · [Engineer guide](3-engineers.md) ·
+[Back to the README](../README.md) · [On the website](https://bar181.github.io/practical-ai/tools/artifact-studio/)

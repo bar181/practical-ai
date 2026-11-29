@@ -112,10 +112,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is Learnings database?
-
-Learnings database is a free lessons-learned log your AI keeps for you, in the chatbot you already use. Say what happened and what you expected, and you get one filed lesson. Before similar work, say before I start and the rules that apply come back. Repeats are counted, not copied.
-
 ### Who is Learnings database for?
 
 It is for a business owner, manager or builder who works with a chatbot every day and keeps fixing the same things: the email with last year's dates, the quote with no expiry, the price list that drops a line.

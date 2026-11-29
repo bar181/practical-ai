@@ -164,10 +164,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is Agentic Process?
-
-Agentic Process is a free method that turns a job you keep re-explaining to your AI into saved instructions, a worked example and a short test. Your chatbot builds the tool with you, you save it once, and every week starts from it. A coding agent can run the same method and the test for you.
-
 ### Who is Agentic Process for?
 
 It is for someone who keeps re-explaining the same job to their AI every week, and a builder who wants every new tool set up properly.

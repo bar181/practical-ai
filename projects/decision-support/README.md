@@ -159,10 +159,6 @@ Everything an AI agent needs is in this folder, written for it, not for you.
 
 ## Questions
 
-### What is Decision support?
-
-Decision support is a free prompt that works a loose question through to a one-page decision brief an executive can act on. The recommendation comes first, every source is linked and checked, the case against has its own section, and a premortem asks how the decision could fail.
-
 ### Who is Decision support for?
 
 It is for anyone who has to make a decision and defend it: a managing partner renewing a contract, an owner weighing a hire, a tech lead choosing a database.
