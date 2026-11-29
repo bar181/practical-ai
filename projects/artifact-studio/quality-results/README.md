@@ -96,6 +96,16 @@ An AI coding session, at the owner's request, as the first project of
 - The open `skills` installer was not run.
 - Installing the plugin from GitHub: it works only once this change is on the main branch.
 
+**Reviewed the same day**
+
+- Two AI reviewers, one reading as a business user and one as an agentic engineer, scored the old
+  and the new presentation against one rubric: 51 and 84 out of 100. No person has scored it.
+  [The review](../../../workshop/plans/project-format/README.md#the-review-old-format-against-new)
+  says what fell, which is trust, and what to fix first.
+- It found three errors in the engineer guide, fixed the same day: commands that did not say which
+  folder they run from, a clone asked for where the plugin route needs none, and a plugin check
+  with no date.
+
 ## Not yet checked
 
 - Any assistant other than Claude: ChatGPT, Gemini, Copilot and the others.

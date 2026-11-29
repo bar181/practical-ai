@@ -3,8 +3,8 @@
 > Run Artifact Studio from a coding agent or your own harness: the skill, the MCP server, and the contract every output meets.
 
 - **For:** agentic engineers who use Claude Code, Codex or another agent that loads Agent Skills or calls MCP tools.
-- **You need:** a clone of this repository. For the MCP server, Python 3.10 or later.
-- **Tested:** an agent ran the skill end to end, and an agent built a page from the MCP tools alone. The plugin installs and loads in Claude Code 2.1.332. The server is not yet tried inside a desktop assistant.
+- **You need:** Claude Code for the plugin route, which needs no clone. A clone of this repository for the other routes. For the MCP server, Python 3.10 or later.
+- **Tested:** an agent ran the skill end to end, and an agent built a page from the MCP tools alone. An agent installed the plugin from a local copy of the repository on 29 November 2026 and it loaded in Claude Code 2.1.332; [what was checked](../quality-results/README.md) has the detail. No person has installed it yet. The server is not yet tried inside a desktop assistant.
 
 The dense files are written for your agent, not for you: [`AGENTS.md`](../AGENTS.md) is the entry
 point, and [`SKILL.md`](../skills/artifact-studio/SKILL.md) is the whole procedure.
@@ -59,7 +59,8 @@ Invent no facts, mark every gap, and run the pre-ship check before you show me.
 ## Connect the MCP server
 
 The server lets an agent browse the library, get a scored recommendation and pull starter code by
-itself. It runs on your own computer and nothing is hosted.
+itself. It runs on your own computer and nothing is hosted. Start in the folder that holds your
+clone:
 
 ```sh
 cd practical-ai/projects/artifact-studio
@@ -124,8 +125,10 @@ copied; and the agent stops before anything is posted, sent or published. They a
 Edit the source in [`_build/`](../_build/README.md), then rebuild. Never edit a generated file. Each
 one says so at the top.
 
+From the project folder, `practical-ai/projects/artifact-studio`:
+
 ```sh
-python3 projects/artifact-studio/_build/build.py
+python3 _build/build.py
 ```
 
 The build writes the two master pages, the worked examples, `base/AI-INSTRUCTIONS.md`, the skill's

@@ -6,7 +6,9 @@ format proposed, a pilot on one project and its website page, and the order for 
 
 **Where it stands:** the owner reviewed the first pilot on 29 November 2026 and decided the open
 points (below). Artifact Studio, its website page and the repository README are now in the final
-format, with the final folder layout. The other fifteen projects are on [the to-do list](#to-do).
+format, with the final folder layout. Two independent reviewers then scored the old format 51 out of
+100 and the new one 84: see [the review](#the-review-old-format-against-new). It found seven things
+to fix first. The other fifteen projects are on [the to-do list](#to-do).
 
 **Think of it as** a shop window. Today each project meets the visitor at the door with the whole
 stockroom catalogue. A shop window shows one thing working, has one door to walk through, and has
@@ -87,7 +89,9 @@ staff inside who know where everything else is kept.
 because the result and the first step arrive late, and one page serves four readers.
 
 The scores are the author's judgement, set against the measurements below. The pilot column is
-scored by the session that built it, so read it as a claim to test, not a result.
+scored by the session that built it, so read it as a claim to test, not a result. It was tested the
+same day: [the review](#the-review-old-format-against-new) has the scores of two independent
+reviewers.
 
 | Item | Weight | Today | Pilot | Why |
 | --- | --- | --- | --- | --- |
@@ -335,6 +339,75 @@ tabs. The plugin installed and loaded in Claude Code. The findings are in
 
 **Not checked:** see the last section.
 
+## The review: old format against new
+
+**Score: 84 out of 100 for the new format. The old format scored 51.** Two independent reviewers,
+29 November 2026. The report with the pictures and charts is [`review.html`](review.html), one
+self-contained page. GitHub shows a page as code, so download it and open it in a browser.
+
+**Think of it as** a second marker on an exam. The session that built the format marked it first.
+Two fresh readers then marked both versions without seeing that mark.
+
+**How it was done**
+
+- The old format is commit `6ff99fa`. The new format is commit `555b07e`. The old website was
+  rebuilt from the old commit, and both were captured by one script at the same sizes.
+- The rubric is the ten lines of [the evaluation above](#evaluation-of-the-format-today), with
+  anchors for full, half and low marks. It was written before either version was scored.
+- The two reviewers were fresh AI agents. One read as a busy operations manager who has never used
+  GitHub. One read as a senior agentic engineer. Each got both versions labelled A and B, the rubric
+  and the measurements. Neither was told which version was newer or what the builder thought.
+- Each followed the evidence rules of [Rubric reviewer](../../../projects/rubric-reviewer/README.md):
+  every score needs evidence quoted from the work.
+- The headline score is the mean of the two reviewers. The builder's scores are shown beside them
+  and left out of the mean, because the builder made the new format.
+
+| Line | Weight | Business, old | Engineer, old | Builder, old | Business, new | Engineer, new | Builder, new |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. The result is seen before the words | 20 | 38 | 40 | 35 | 88 | 88 | 88 |
+| 2. Time to a first try | 15 | 62 | 58 | 55 | 85 | 78 | 82 |
+| 3. Length and focus | 15 | 42 | 35 | 45 | 85 | 85 | 85 |
+| 4. A path for each reader | 15 | 50 | 48 | 50 | 92 | 88 | 88 |
+| 5. Pages for people and files for agents kept apart | 5 | 55 | 60 | 70 | 92 | 90 | 90 |
+| 6. Pictures that carry information | 10 | 62 | 66 | 70 | 84 | 86 | 88 |
+| 7. Trust: status, evidence, limits | 5 | 80 | 80 | 85 | 55 | 60 | 72 |
+| 8. Search and AI search | 5 | 48 | 48 | 70 | 74 | 72 | 88 |
+| 9. Stands alone, in a familiar layout | 5 | 50 | 50 | 70 | 84 | 80 | 90 |
+| 10. The next step, and related tools | 5 | 58 | 55 | 55 | 86 | 85 | 85 |
+| **Weighted total** | **100** | **51** | **50** | **54** | **85** | **83** | **86** |
+
+Before rounding, the reviewers' totals are 51.45 and 50.4 for the old format, and 84.85 and 83.2
+for the new. Their means are 50.9 and 84.0.
+
+**Key summary**
+
+- **The result now shows before the words.** Both reviewers scored that line 88, up from 38 and 40.
+  It is the heaviest line. On the README, 203 words came before the first picture of a result. Now
+  none do.
+- **Nine of the ten lines rose.** The four heaviest lines, worth 65 points, rose by 49, 21.5, 46.5
+  and 41 points.
+- **Trust fell, from 80 to 57.5.** It is the one line where the old format is better. "In use.
+  Tested in Claude so far." replaced dated facts, the Claude-only limit moved away from the prompt,
+  and on a phone the status left the first screen. Both reviewers read it as a stronger claim with
+  less behind it.
+- **The builder's bias shows in one place.** The builder gave the new trust line 72, where the
+  reviewers gave 55 and 60.
+
+**Areas for improvement** are the first block of [the to-do list](#to-do).
+
+**What the reviewers got wrong, checked against the files:** the two generated pages they could not
+see in the folder list do exist, and so does version 2 of the MCP package.
+
+**What the review does not show**
+
+- **Whether people stay.** No person has scored the new format. The feedback that started this plan
+  came from people.
+- **Motion and speed.** The reviewers saw still pictures, not the videos or the animated cards.
+- **Search.** There is no data on search results, AI answers or how many visitors leave.
+- **The other fifteen projects.** Some have no visual result to put on a first screen.
+- **A neutral rubric.** The builder wrote it, before scoring, after designing the new format. The
+  reviewers were not told which version was newer, but dates inside the files could give it away.
+
 ## Every project: what it would open with, and its guides
 
 Proposals from each project's own pictures and files, to confirm when each is moved. "Engineers"
@@ -360,6 +433,36 @@ is listed only where the project has code, a skill for a coding agent or a conne
 | Agentic Process | The two briefs from the pilot, side by side: 93 and 73 out of 100 | Yes | Yes: set up a job you repeat | Yes: the builder skill and the template |
 
 ## To do
+
+**First, from [the review](#the-review-old-format-against-new), on the pilot**
+
+Fix these on Artifact Studio before the next project is moved, so no project copies them.
+
+- [ ] **Say what was tested, beside the prompt.** Keep "In use" and publish no user numbers. Add one
+      line next to the prompt: tested in Claude, not yet in ChatGPT or Gemini, with a link to what
+      was checked. Put the source back on the repository README's status. The owner approves the
+      wording.
+- [ ] **Put one plain sentence back on the phone's first screen** of the website page, with the word
+      Free. The page hides both on a small screen today.
+- [ ] **Give engineers an install block near the top of the README.** The two plugin commands sit
+      inside a sentence in the last section.
+- [ ] **Show the range under "What you get".** Use pictures that read at README size, and picture
+      the deck the promise names.
+- [ ] **Make the MCP setup standard:** the one-line command for Claude Code, the settings for Codex,
+      and a requirements file with a pinned version. Test each before it is written down. Say
+      plainly that the plugin installs the skill and not the server.
+- [ ] **Cut the repeated promise at the top of the README.** The title card already says it. Keep
+      the heading for search. The owner decides.
+- [ ] **Restore two small helps and soften two claims.** Put "Chatbot cannot open links?" back under
+      the README prompt, and link a demo made with no photo. Change "Nothing is invented" to say the
+      tool is told to invent nothing. Make the one-minute and five-minute lines say what each
+      measures.
+- [ ] **Decide about the lesson plan's old address.** It moved from `base/TEACH-IN-30-MINUTES.md` to
+      `guides/teach-it.md`. Nothing in the repository links to the old address. A link saved outside
+      it would break. Say if a pointer should stay at the old address. For the owner.
+- [x] **Three errors in the engineer guide,** fixed on 29 November 2026: each command says which
+      folder it runs from, the plugin route no longer asks for a clone, and the plugin check carries
+      its date and says no person has installed it yet.
 
 One project to a pull request, as the first build taught. Each is smaller than the pilot, because
 none of the others has a generated library.
@@ -424,7 +527,8 @@ none of the others has a generated library.
 
 ## What was not checked
 
-- **No person has read the new pages.** That they keep a visitor longer is a claim. The site's
+- **No person has read the new pages.** Two AI reviewers have. That the pages keep a visitor longer
+  is still a claim. The site's
   analytics are off unless the owner turns them on, so there is no bounce rate to compare. A fair
   test: show five people the first screen for ten seconds and ask what the tool does and what they
   would click.
