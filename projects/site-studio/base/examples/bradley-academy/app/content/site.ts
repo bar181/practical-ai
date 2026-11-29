@@ -33,6 +33,10 @@ export const site = {
     levelsHeading: "Three levels: start simple, grow when you are ready",
     projectLink: "The project on GitHub",
     readPrompt: "Read the prompt before you copy it",
+    copyPrompt: "Copy the prompt",
+    readPromptFirst: "Read it first",
+    // The first two steps of "Try it now" on the simpler tool page. The third is the tool's own check.
+    trySteps: ["Copy the prompt.", "Paste it into the chatbot you already use, and send it."],
     tryCardHeading: "Try it in a minute",
     tryCardText: "Copy the prompt, paste it into the chatbot you already use, and see the result.",
   },

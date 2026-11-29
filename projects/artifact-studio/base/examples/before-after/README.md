@@ -36,4 +36,5 @@ Make this a scrolling lesson in the teacher voice, with the pictures I attach.
 Then make a second version that tells it as a story.
 ```
 
-The full prompt, ready to copy, is on the [Artifact Studio page](../../../README.md#try-it-yourself).
+The source content is in [`source-content.md`](source-content.md): copy all of it and paste it under the
+request. The [quick start](../../../guides/1-quick-start.md) shows the same two pages side by side.

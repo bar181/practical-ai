@@ -33,7 +33,7 @@ work. Reuse first: use an existing capability, wrap it, or build only the missin
 
 | Folder | Holds |
 | --- | --- |
-| `projects/<name>/` | A finished project: `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE`, `base/`, `quality-results/README.md` (its evidence), optional `level-2-files/`, `level-3-files/` and `_build/`. Its own images live in `_build/img/` so the folder works when copied alone |
+| `projects/<name>/` | A finished project: `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE`, `base/`, `quality-results/README.md` (its evidence), optional `guides/`, `level-2-files/`, `level-3-files/` and `_build/`. Its own images live in `_build/img/` so the folder works when copied alone. A project with `guides/` uses the short README: the result first, one prompt, then a quick start, a business guide and an engineer guide. Artifact Studio is the pilot, waiting for the owner's review: change no other project to this format until he approves it. [The plan](workshop/plans/project-format/README.md) has the format and the proposed order |
 | `assets/images/` | Images shared across the repository |
 | `docs/` | `README.md` (the projects and the priority list) and `reports/` (one explainer page per project) |
 | `workshop/` | Plans, earlier drafts, skills and checking scripts |

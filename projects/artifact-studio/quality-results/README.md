@@ -46,6 +46,25 @@ The author added eight effects from the Bradley Academy website as a new showcas
   Transitions API where the browser has it and simply switches where it does not; only Chrome was
   tried.
 
+## The short README and three guides, 29 November 2026
+
+An AI coding session rewrote the README as a short product page and added three guides in
+[`guides/`](../guides/): a quick start, a business guide and an engineer guide. It is the pilot of
+[the project format plan](../../../workshop/plans/project-format/README.md), at the owner's request.
+
+- **Measured:** the words a visitor sees on the README fell from 1,110 to 439. The first picture of a
+  result moved from after 203 words to after 42, and the prompt from after 274 words to after 148.
+  On the website page, at phone width, the first result picture moved from 1.7 screens down to the
+  first screen.
+- **Unchanged:** the try-it prompt, so its two recorded runs still stand. The requests in the
+  business guide are the request lines of the recorded worked examples, with the sample notes
+  replaced by `[your notes]`.
+- **Checked:** links and layout with the repository's checkers. The MCP check
+  (`level-3-files/mcp/test_client.py`, with `mcp` 2.3.0) and the skill copy command in the engineer
+  guide, in a Linux container. The website page in headless Chrome at phone and laptop width.
+- **Not checked:** no person has followed any of the three guides. The skill was not loaded into
+  Claude Code. Nothing was run in a chatbot for this change. The README was not seen on github.com.
+
 ## Not yet checked
 
 - Any assistant other than Claude: ChatGPT, Gemini, Copilot and the others.

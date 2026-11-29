@@ -84,8 +84,10 @@ a-project/
   CLAUDE.md          points Claude Code at AGENTS.md
   LICENSE
   base/              the few files you need to try it, and examples/
-  level-2-files/     Advanced: what you add to make it yours
-  level-3-files/     Expert: connections for agents
+  guides/            how to use it, by who you are: quick start, business, engineers.
+                     New on 29 November 2026; Artifact Studio is the first to have it
+  level-2-files/     the files a guide sets up: what you add to make it yours
+  level-3-files/     connections for agents
   quality-results/   the evidence: what was checked, by whom, with the raw results
   _build/            what the project is built from. Not needed to use it
 ```

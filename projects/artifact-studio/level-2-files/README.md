@@ -1,7 +1,10 @@
-# Level 2: it knows your brand
+# The files that make it your standard
 
-[Level 1](../README.md#try-it-now), plus one file that holds how you like your work, and the skill installed if your
-assistant can load one. After that a short ask comes back in your style.
+This folder holds one file for how you like your work, and the skill for an assistant that can load
+one. After that a short ask comes back in your style. Two guides walk through it:
+[the business guide](../guides/2-business.md#your-brand-as-the-standard) for a chatbot, and
+[the engineer guide](../guides/3-engineers.md#install-the-skill) for a coding agent. To try the tool first, use the
+[try-it prompt](../README.md#try-it-now).
 
 **Think of it as** being a regular. The kitchen knows your usual, so you only say what is
 different today.
@@ -11,7 +14,7 @@ different today.
 | File | What it is | What it changes |
 | --- | --- | --- |
 | [`preferences.md`](preferences.md) | A fill-in template | Your default template, voice and look, your brand colours, your layout habits, and the things you never want |
-| [`artifact-studio/`](artifact-studio/) | The skill, with its reference cards and starter files | The assistant loads the full instructions by itself, in place of the condensed copy you pasted at level 1 |
+| [`artifact-studio/`](artifact-studio/) | The skill, with its reference cards and starter files | The assistant loads the full instructions by itself, in place of the condensed copy you pasted to try it |
 
 Either works without the other. The preferences file needs an assistant that keeps files between
 chats, such as a Project. The skill needs an assistant or agent that loads skills.
@@ -25,7 +28,7 @@ chats, such as a Project. The skill needs an assistant or agent that loads skill
    spec** tab (or download [`components.html`](../components.html) and open it), copy the form, fill it
    in and paste it under "Brand" in your preferences file.
 4. Put `preferences.md` where your assistant keeps files for you: the files of the same Project
-   that holds the level 1 instructions.
+   that holds the pasted instructions.
 5. If your assistant loads skills, install the skill.
 
    | Assistant | How |

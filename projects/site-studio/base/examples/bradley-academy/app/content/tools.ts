@@ -53,7 +53,7 @@ const artifactStudio: Tool = {
   status: {
     date: "18 November 2026",
     label: "In user testing",
-    text: "Built by its author and tested by fresh Claude sessions: 22 runs of the design guide and two of the try-it prompt, all finished. Used for real for a client's course. In use by people from business owners to agentic developers; their results are not in yet. Not yet tried in ChatGPT or Gemini. The cinematic effects, added 21 November 2026, were checked by the author only.",
+    text: "Built by its author and tested by fresh Claude sessions: 22 runs of the design guide and two of the try-it prompt, all finished. Used for real for a client's course. In use by people from business owners to agentic developers; their results are not in yet. Not yet tried in ChatGPT or Gemini. The cinematic effects, added 21 November 2026, were checked by the author only. This page and its three guides were rewritten on 29 November 2026, and no one has followed the new guides yet.",
   },
   readme: `${GH}/artifact-studio`,
   explainer: "/reports/artifact-studio.html",
@@ -61,87 +61,116 @@ const artifactStudio: Tool = {
     { href: "/tools/web-sections", label: "Web Sections, for the structure" },
     { href: "/tools/tone-studio", label: "Tone Studio, for the words" },
   ]),
+  // One examples tab. The guides (quick start, business, engineers) are read from the project's
+  // guides/ folder by scripts/sync.mjs and shown as tabs before this one.
   tabs: [
     {
-      id: "showcase",
-      label: "Showcase",
-      intro: "Master page 1 of 2: what your AI can make. Photo effects, scroll effects, cinematic effects, layouts, social picture sizes and a tab for each of the seven voices.",
-      blocks: [{ kind: "frame", src: "/artifact-studio/showcase.html", title: "Artifact Studio showcase", caption: "The live showcase. Tap a tab inside it.", height: 760 }],
-    },
-    {
-      id: "components",
-      label: "Components",
-      intro: "Master page 2 of 2: what a page is built from. Four whole pages, four decks, the parts, the design ideas, the picker and the reference sheets.",
-      blocks: [{ kind: "frame", src: "/artifact-studio/components.html", title: "Artifact Studio components", caption: "The live components page. Tap a tab inside it.", height: 760 }],
-    },
-    {
-      id: "before-after",
-      label: "Before and after",
-      intro: "One lesson Bradley made for a client's course, three ways, from one source. The plain version is what a chatbot gives you by default.",
+      id: "examples",
+      label: "Examples",
+      intro: "Each page was made by an AI from a prompt and sample notes. All the businesses and numbers in them are invented. Tap a picture to open the live page.",
       blocks: [
-        {
-          kind: "gallery",
-          size: "phone",
-          pictures: [
-            { src: "artifact-studio/before-plain.webp", caption: "Before: the plain version", alt: "Animated phone capture of the plain version: a white Markdown document titled AI as a Smart Intern, with headings, bullet lists and two small tables, scrolling top to bottom" },
-            { src: "artifact-studio/scroll-lesson.webp", caption: "After: the teacher voice", alt: "Animated phone capture of the teaching page, Treat AI like a smart intern: a robot clip, a vague brief against a full brief in tabs, frosted cards over painted scenes, the word Launch filled with a picture, and check-yourself questions" },
-            { src: "artifact-studio/scroll-story.webp", caption: "After: the same lesson as a story", alt: "Animated phone capture of the same lesson as a story: a dark candlelit page that opens on Monday, 8:40 a.m. Your desk, then story beats that arrive as you scroll, the robot clip, a glowing scroll, the word Launch and the guide card" },
-          ],
-        },
-        {
-          kind: "links",
-          heading: "Open the two finished pages",
-          items: [
-            { href: "/artifact-studio/base/examples/before-after/2-teacher.html", label: "The teacher version" },
-            { href: "/artifact-studio/base/examples/before-after/3-story.html", label: "The story version" },
-          ],
-        },
-      ],
-    },
-    {
-      id: "effects",
-      label: "Effects and voices",
-      intro: "A few of the effects and voices, captured from the worked examples and the showcase.",
-      blocks: [
-        { kind: "picture", size: "wide", picture: { src: "artifact-studio/fx-cinematic.webp", caption: "New: the cinematic effects tab in the showcase. Eight effects from this website, rebuilt for a single file.", alt: "Three stills from the cinematic effects tab: a city skyline at dusk under a masked title that rises word by word, a dark screen where the sentence Most AI pages look the same lights up word by word, and a full-screen scene titled Care sliding over the one before it" } },
         {
           kind: "gallery",
           size: "wide",
           pictures: [
-            { src: "artifact-studio/fx-line-art.webp", caption: "Line art that draws itself", alt: "Screen capture of a self-drawing line art effect: a pencil sketch of a lake and a tree, traced from the photograph, draws itself as you scroll" },
-            { src: "artifact-studio/fx-photo-type.webp", caption: "Photo-filled type", alt: "Screen capture of photo-filled type: the word spark in huge letters on a dark band, the letters filled with a picture of a lightbulb bursting with coloured paint" },
-            { src: "artifact-studio/fx-before-after.webp", caption: "A before and after slider", alt: "Screen capture of a before and after effect: one photograph with a divider you drag between the original and a warmer colour grade" },
-            { src: "artifact-studio/style-visionary.webp", caption: "The keynote voice, as a deck", alt: "Animated screen capture of the visionary deck: black slides with one idea each in huge white type, then full-screen pictures of a city at sunset, a house in fog and a lightbulb splashed with colour, each with a few words over it" },
-            { src: "artifact-studio/voice-storyteller.webp", caption: "The storyteller voice", alt: "Screen capture of the storyteller voice: a sunset photograph over water with a story opening set in serif type" },
+            { src: "artifact-studio/fx-cinematic.webp", caption: "Cinematic effects", href: "/artifact-studio/showcase.html", alt: "Three stills from the cinematic effects tab: a city skyline at dusk under a masked title that rises word by word, a dark screen where the sentence Most AI pages look the same lights up word by word, and a full-screen scene titled Care sliding over the one before it" },
+            { src: "artifact-studio/fx-photo-type.webp", caption: "Photo effects", href: "/artifact-studio/base/examples/photo-effects.html", alt: "Screen capture of photo-filled type: the word spark in huge letters on a dark band, the letters filled with a picture of a lightbulb bursting with coloured paint" },
+            { src: "artifact-studio/style-visionary.webp", caption: "A keynote page", href: "/artifact-studio/base/examples/voice-visionary.html", alt: "Animated screen capture of the visionary deck: black slides with one idea each in huge white type, then full-screen pictures of a city at sunset, a house in fog and a lightbulb splashed with colour, each with a few words over it" },
+            { src: "artifact-studio/voice-storyteller.webp", caption: "A customer story", href: "/artifact-studio/base/examples/voice-storyteller.html", alt: "Screen capture of the storyteller voice: a sunset photograph over water with a story opening set in serif type" },
+            { src: "artifact-studio/example-report.webp", caption: "A one-page report", href: "/artifact-studio/base/examples/report.html", alt: "A one-page report made from eight lines of notes: the headline October beat September, then three numbers, 84,200 dollars of revenue, 23 jobs and 46 percent of quotes won" },
+            { src: "artifact-studio/example-brief.webp", caption: "A decision brief", href: "/artifact-studio/base/examples/voice-brief.html", alt: "A one-page decision brief: the question to decide as the title, then To, From, Date and Decision needed by, with two gaps marked needs, then the decision and the background" },
           ],
         },
-      ],
-    },
-    {
-      id: "examples",
-      label: "Worked examples",
-      intro: "Each one was made by an AI from a prompt and sample notes. All the businesses and numbers in them are invented.",
-      blocks: [
-        { kind: "picture", size: "phone", picture: { src: "artifact-studio/example-tryit.webp", caption: "The page the try-it prompt made, in one try, unedited", alt: "Animated phone capture of the page made from the try-it prompt: a garden picture in a slow pan and zoom under the words Two crews, then October revenue counting up to 84,200 dollars, a bar chart against September, 23 jobs, 46 percent of quotes won, and the van decision due 5 December" } },
         {
           kind: "links",
-          heading: "Open a worked example",
+          heading: "More worked examples",
           items: [
             { href: "/artifact-studio/try-it-keynote.html", label: "The try-it prompt's page", note: "a scrolling keynote" },
-            { href: "/artifact-studio/base/examples/report.html", label: "A one-page report" },
-            { href: "/artifact-studio/base/examples/photo-effects.html", label: "Photo effects" },
+            { href: "/artifact-studio/base/examples/before-after/2-teacher.html", label: "The lesson from the demo" },
+            { href: "/artifact-studio/base/examples/before-after/3-story.html", label: "The same lesson as a story" },
             { href: "/artifact-studio/base/examples/voice-practical.html", label: "The practical instructor voice" },
             { href: "/artifact-studio/base/examples/voice-analyst.html", label: "The analyst voice" },
-            { href: "/artifact-studio/base/examples/voice-brief.html", label: "The executive brief voice" },
-            { href: "/artifact-studio/base/examples/voice-storyteller.html", label: "The storyteller voice" },
-            { href: "/artifact-studio/base/examples/voice-visionary.html", label: "The keynote voice" },
             { href: "/artifact-studio/base/examples/voice-explainer.html", label: "The teacher voice" },
             { href: "/artifact-studio/base/examples/voice-emotional.html", label: "The personal story voice" },
+          ],
+        },
+        {
+          kind: "links",
+          heading: "Everything it can make, on two pages",
+          items: [
+            { href: "/artifact-studio/showcase.html", label: "The showcase", note: "photo, scroll and cinematic effects, layouts, social picture sizes and seven voices" },
+            { href: "/artifact-studio/components.html", label: "The components", note: "four pages, four decks, every part, the design ideas and the picker" },
           ],
         },
       ],
     },
   ],
+  simple: {
+    title: "Artifact Studio: turn your notes into a designed page, deck or report",
+    demo: {
+      caption: "One lesson, written once for a client's course. The facts are the same on both sides. Only the design changes.",
+      before: {
+        name: "Plain",
+        label: "Without Artifact Studio",
+        src: "artifact-studio/before-plain.webp",
+        alt: "Animated phone capture of the plain version: a white Markdown document titled AI as a Smart Intern, with headings, bullet lists and two small tables, scrolling top to bottom",
+      },
+      after: [
+        {
+          name: "As a lesson",
+          label: "With Artifact Studio",
+          src: "artifact-studio/scroll-lesson.webp",
+          alt: "Animated phone capture of the teaching page, Treat AI like a smart intern: a robot clip, a vague brief against a full brief in tabs, frosted cards over painted scenes, the word Launch filled with a picture, and check-yourself questions",
+          href: "/artifact-studio/base/examples/before-after/2-teacher.html",
+        },
+        {
+          name: "As a story",
+          label: "With Artifact Studio",
+          src: "artifact-studio/scroll-story.webp",
+          alt: "Animated phone capture of the same lesson as a story: a dark candlelit page that opens on Monday, 8:40 a.m. Your desk, then story beats that arrive as you scroll, the robot clip, a glowing scroll, the word Launch and the guide card",
+          href: "/artifact-studio/base/examples/before-after/3-story.html",
+        },
+      ],
+    },
+    gets: [
+      { title: "A page that looks designed", text: "Photos, motion and a story that unfolds as you scroll." },
+      { title: "Your facts only", text: "Nothing is invented. A gap is marked [needs: ...], not guessed." },
+      { title: "Minutes, not hours", text: "About five minutes for a page that takes an hour or more by hand. An estimate, not a measurement." },
+    ],
+    how: {
+      src: "artifact-studio/how-it-works.svg",
+      width: 800,
+      height: 360,
+      alt: "How Artifact Studio works, played once. One: your notes, four plain lines from an invented landscaping company. Two: it designs the page, choosing a look and a voice, photo effects and motion. Three: a designed page on a phone, with a picture, October revenue of 84,200 dollars, a bar chart that grows and the van decision due 5 December. Same facts, now it looks designed. You check it, then you share it.",
+    },
+    made: {
+      src: "artifact-studio/example-tryit.webp",
+      width: 390,
+      height: 760,
+      alt: "Animated phone capture of the page made from the try-it prompt: a garden picture in a slow pan and zoom under the words Two crews, then October revenue counting up to 84,200 dollars, a bar chart against September, 23 jobs, 46 percent of quotes won, and the van decision due 5 December",
+      href: "/artifact-studio/try-it-keynote.html",
+      caption: "What this prompt made",
+      text: "A fresh Claude session made it from this prompt and one photo, in one try, unedited. The landscaping company is invented.",
+    },
+    ways: [
+      { guide: "quick-start", who: "New to this", text: "See the demo, then make your first page. One minute, no setup." },
+      { guide: "business", who: "A business user, in a chatbot", text: "Six everyday jobs, step by step: a report, a brief, a keynote, a story, photo effects, your brand." },
+      { guide: "engineers", who: "An agentic engineer, in a coding agent", text: "Install the skill, connect the MCP server and read the output contract." },
+    ],
+    pairs: [
+      { href: "/tools/tone-studio", label: "Tone Studio", text: "Writes the words in the right tone first." },
+      { href: "/tools/web-sections", label: "Web Sections", text: "Lays out the sections of a site." },
+      { href: "/tools/site-studio", label: "Site Studio", text: "Puts the page online." },
+    ],
+    faq: [
+      { q: "My AI already makes reports. What does this add?", a: "What a designer would bring: the templates, the effects, the examples and the design rules. Most people never ask for these, because they do not know they exist. It works inside your chatbot. It does not replace it." },
+      { q: "Which chatbots does it work in?", a: "It is written for Claude, ChatGPT and Gemini. So far it is tested in Claude only." },
+      { q: "What does it cost?", a: "Nothing. It is free to use, change and share under the Apache 2.0 licence." },
+      { q: "Where do my notes go?", a: "Nothing is hosted. You paste your notes into the chatbot you already use, and you get back one page file you keep. Some example pages load their fonts from Google Fonts." },
+      { q: "What does it not do?", a: "It does not post, send or publish anything: a person decides. It does not invent facts. A simple Markdown or Word document is planned, not built." },
+      { q: "It showed me code, not a page. What now?", a: "Reply \"show this as an artifact\" in Claude, or \"show it as a preview\" in ChatGPT. Or save the code as a file ending in .html and double-click it." },
+    ],
+  },
 };
 
 const documentBrief: Tool = {

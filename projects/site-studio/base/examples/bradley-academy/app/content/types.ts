@@ -29,6 +29,50 @@ export type Block =
 /** A tab after "About" on a tool page: real examples of the tool. */
 export type Tab = { id: string; label: string; intro: string; blocks: Block[] };
 
+/** One line of a guide: words, with bold, code and links. */
+export type Inline =
+  | { t: "text"; v: string }
+  | { t: "code"; v: string }
+  | { t: "strong" | "em"; c: Inline[] }
+  | { t: "link"; href: string; c: Inline[] };
+
+/** One block of a guide. A code block with no language is a prompt to paste into a chatbot. */
+export type GuideBlock =
+  | { t: "h"; level: 2 | 3; id: string; c: Inline[] }
+  | { t: "p"; c: Inline[] }
+  | { t: "ul" | "ol"; items: Inline[][] }
+  | { t: "code"; lang: string; v: string }
+  | { t: "pics"; pics: { src: string; alt: string; width?: number; height?: number }[] }
+  | { t: "table"; head: Inline[][]; rows: Inline[][][] };
+
+/** A guide from a project's guides/ folder, read by scripts/sync.mjs. Each one is a tab on the tool page. */
+export type GuideDoc = { id: string; label: string; title: string; lead: Inline[] | null; blocks: GuideBlock[] };
+
+/** One screen of the demo: an animated capture of a real page, and the live page it shows. */
+export type DemoScreen = { name: string; label: string; src: string; alt: string; href?: string };
+
+/**
+ * The simpler tool page: the result on the first screen, one prompt, then the guides as tabs.
+ * A tool with `simple` uses it; the others keep the longer About page until they are moved over.
+ */
+export type Simple = {
+  /** The page title for search and link previews. */
+  title: string;
+  /** Without the tool, and with it: one `before` and one or more `after` to switch between. */
+  demo: { caption: string; before: DemoScreen; after: DemoScreen[] };
+  /** What you get: three outcomes at most. */
+  gets: { title: string; text: string }[];
+  /** The animated how-it-works picture from the README. */
+  how: Picture;
+  /** What the try-it prompt made. */
+  made: Picture & { href: string; caption: string; text: string };
+  /** Who each guide is for. `guide` is the guide's id: quick-start, business or engineers. */
+  ways: { guide: string; who: string; text: string }[];
+  /** Tools that work well with this one. */
+  pairs: { href: string; label: string; text: string }[];
+  faq: { q: string; a: string }[];
+};
+
 export type Tool = {
   slug: ToolSlug;
   name: string;
@@ -62,4 +106,6 @@ export type Tool = {
    */
   list?: { heading: string; intro?: string; items: { title: string; text: string; href: string; picture?: string }[] };
   tabs: Tab[];
+  /** The simpler page. When set, the tool page shows this in place of the longer About. */
+  simple?: Simple;
 };

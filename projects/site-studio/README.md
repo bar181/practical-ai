@@ -72,7 +72,7 @@ npm run dev
 | [`base/examples/bradley-academy/`](base/examples/bradley-academy/) | The site: React Router with every page pre-rendered, plain CSS, fonts installed with the site |
 | [`base/examples/wisegeo/`](base/examples/wisegeo/README.md) | A second example: WiseGeo, Bradley's company, as one static page with no build step, deployed as its own Vercel project |
 | `app/content/` in that folder | Every word on the site. Facts come from the project READMEs |
-| `scripts/sync.mjs` in that folder | Copies the pictures and try-it prompts out of the READMEs before each build |
+| `scripts/sync.mjs` in that folder | Copies the pictures, the try-it prompts and each project's guides out of the project folders before each build |
 | [`.github/workflows/pages.yml`](../../.github/workflows/pages.yml) | Builds the site and publishes it with every other page in the repository |
 | [The plan](../../workshop/plans/site-studio/README.md) | Users, levels, the stack decision, research and a definition of done for each step |
 

@@ -1,6 +1,7 @@
-# Level 3: your agents get the studio as tools
+# The MCP server: your agents get the studio as tools
 
-[Level 2](../level-2-files/), plus a connection. An MCP server lets an assistant or an agent
+The reference for the server. [The engineer guide](../guides/3-engineers.md#connect-the-mcp-server) is the short way
+in. An MCP server lets an assistant or an agent
 browse the library, get a scored recommendation and pull starter code by itself, so nobody has to
 pick a template or attach a file.
 
@@ -96,7 +97,7 @@ This starts the server, calls every tool through a real client and prints what c
 The server also reads the skill in [`../level-2-files/artifact-studio/`](../level-2-files/artifact-studio/)
 for the rules and the starter files, so keep the two folders together.
 
-## What stays manual at every level
+## What stays manual
 
 Checking numbers, names and quotes. Answering the gaps the assistant lists. Deciding what is
 published.

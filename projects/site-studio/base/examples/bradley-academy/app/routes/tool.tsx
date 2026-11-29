@@ -1,9 +1,11 @@
 import { Link } from "react-router";
 import type { Route } from "./+types/tool";
 import prompts from "../content/generated/prompts.json";
+import guidesByTool from "../content/generated/guides.json";
 import { site } from "../content/site";
 import { getTool } from "../content/tools";
-import type { Tool } from "../content/types";
+import type { GuideDoc, Tool } from "../content/types";
+import { SimpleToolPage } from "../components/SimpleTool";
 import { Blocks } from "../components/Blocks";
 import { CopyButton } from "../components/CopyButton";
 import { PromptCard } from "../components/PromptCard";
@@ -18,8 +20,11 @@ import { pageMeta } from "../lib/meta";
 export const meta: Route.MetaFunction = ({ params }) => {
   const t = getTool(params.slug);
   if (!t) return [{ title: `Not found | ${site.brand}` }];
-  return pageMeta(`${t.name} | ${site.brand}`, `${t.promise} ${t.sub}`.slice(0, 300), `/tools/${t.slug}/`);
+  return pageMeta(`${t.simple?.title ?? t.name} | ${site.brand}`, `${t.promise} ${t.sub}`.slice(0, 300), `/tools/${t.slug}/`);
 };
+
+// The guides scripts/sync.mjs read from each project's guides/ folder. Most tools have none yet.
+const guidesFor = (slug: string) => (guidesByTool as unknown as Record<string, GuideDoc[]>)[slug] ?? [];
 
 function About({ t }: { t: Tool }) {
   const prompt = prompts[t.tryIt.promptKey];
@@ -193,6 +198,7 @@ export default function ToolPage({ params }: Route.ComponentProps) {
   const t = getTool(params.slug);
   if (!t) throw new Response("Not found", { status: 404 });
   const prompt = prompts[t.tryIt.promptKey];
+  if (t.simple) return <SimpleToolPage t={t} s={t.simple} prompt={prompt} guides={guidesFor(t.slug)} />;
   const items = [
     { id: "about", label: "About", content: <About t={t} /> },
     ...t.tabs.map((tab) => ({

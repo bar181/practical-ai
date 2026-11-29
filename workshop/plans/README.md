@@ -79,6 +79,12 @@ Not everything with AI is work. Light projects that show the fun side of having 
 | --- | --- | --- |
 | Rare Find | A daily trivia game, 7 prompts a day, in Claude, any chatbot or any browser: the rarer the right answer, the more it scores | **In user testing:** [project](../../projects/rare-find/) · [play in Claude](https://claude.ai/artifact/HyfbDjPjofvRttRYKgMCis) · [plan](../../projects/rare-find/_build/PLAN.md) |
 
+## Across every project
+
+| Plan | What it does | Where it stands |
+| --- | --- | --- |
+| [The project format](project-format/) | One simple page for each project, with a quick start, a business guide and an engineer guide, and the same on the website. Based on a review of 36 repositories and 12 sites | **Pilot built, waiting for the owner's review:** [Artifact Studio](../../projects/artifact-studio/) is the only project changed. [What other projects do](project-format/LANDSCAPE.md) |
+
 ## Writing a plan
 
 [`plans-template/`](plans-template/) holds the plan template and how to add a plan. The method

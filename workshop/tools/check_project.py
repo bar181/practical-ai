@@ -6,12 +6,19 @@ The showcase layout, used by everything in projects/. base/ is enough to try the
   CLAUDE.md        points Claude Code at AGENTS.md
   LICENSE
   base/            the few files a beginner needs: six things at most, counting an optional template/ folder to copy and an optional examples/ folder of worked examples (a file, or a folder for a complete tool)
-  level-2-files/   optional. What an advanced user adds, with a README.md
+  guides/          optional. How to use it, by who you are: 1-quick-start.md, and where they apply 2-business.md
+                   and 3-engineers.md. A project with guides/ uses the short README (see below)
+  level-2-files/   optional. The files a guide sets up, with a README.md
   level-3-files/   optional. Connections for agents, with a README.md
   _build/          optional. What the project is built from
   quality-results/ the evidence: README.md says what was checked, by whom, with links to the raw results
   *.html           optional. Generated master pages to open first, at most two, each saying so at the top
 Nothing else sits beside them.
+
+The short README, for a project with guides/. It is a product page for people; detail goes in a guide or AGENTS.md.
+  A picture of the tool or its result comes before the first heading (icons and buttons do not count).
+  At most 450 words outside the prompt and the folded answers (<details>).
+  The prompt under '## Try it now' is repeated word for word in guides/1-quick-start.md.
 
 The earlier layout, still used by drafts/project-method and its scaffold: README.md, AGENTS.md, gates.json,
 base/ with a README.md, and level-1/ to level-3/ folders each with a README.md.
@@ -56,7 +63,24 @@ else:                                                                # the showc
     for lv in ("level-2-files", "level-3-files"):
         if exists(lv) and not exists(lv, "README.md"): problems.append(f"{lv}/ has no README.md")
     if exists("level-3-files") and not exists("level-2-files"): problems.append("level-3-files/ without level-2-files/")
-    allowed = {"README.md", "AGENTS.md", "CLAUDE.md", "LICENSE", "base", "level-2-files", "level-3-files", "_build", "quality-results"}
+    if exists("guides"):                                             # the short README and its guides
+        GUIDES = ("1-quick-start.md", "2-business.md", "3-engineers.md")
+        found = sorted(os.listdir(os.path.join(root, "guides")))
+        if "1-quick-start.md" not in found: problems.append("guides/ has no 1-quick-start.md")
+        odd = [f for f in found if f not in GUIDES]
+        if odd: problems.append("guides/ holds only " + ", ".join(GUIDES) + ". Found: " + ", ".join(odd))
+        top = re.split(r"^## ", text, maxsplit=1, flags=re.M)[0]
+        pictures = [m for m in re.findall(r"<img[^>]*?src=\"([^\"]+)\"|!\[[^\]]*\]\(([^)\s]+)", top) if not re.search(r"icon|btn-|avatar", m[0] or m[1])]
+        if not pictures: problems.append("README.md shows no picture of the tool or its result before the first heading")
+        seen = re.sub(r"<details>.*?</details>|```.*?```|<!--.*?-->|<[^>]+>|!\[[^\]]*\]\([^)]*\)", " ", text, flags=re.S)
+        seen = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", seen)                 # a link reads as its words
+        words = len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'’./%$-]*", re.sub(r"https?://\S+|[#*_`>|~-]+", " ", seen)))
+        if words > 450: problems.append(f"README.md has {words} words outside the prompt and the folded answers. 450 at most: move detail to a guide")
+        prompt = re.search(r"^## Try it now.*?```[a-z]*\n(.*?)\n```", text, re.M | re.S)
+        if not prompt: problems.append("README.md has no prompt in a code block under '## Try it now'")
+        elif "1-quick-start.md" in found and prompt.group(1) not in open(os.path.join(root, "guides", "1-quick-start.md"), encoding="utf-8").read():
+            problems.append("guides/1-quick-start.md does not repeat the README's try-it prompt word for word")
+    allowed = {"README.md", "AGENTS.md", "CLAUDE.md", "LICENSE", "base", "guides", "level-2-files", "level-3-files", "_build", "quality-results"}
     pages = sorted(d for d in os.listdir(root) if d.endswith(".html") and os.path.isfile(os.path.join(root, d)))
     if len(pages) > 2: problems.append(f"{len(pages)} pages at the root. Two at most: the master pages to open first")
     extra = sorted(d for d in os.listdir(root) if d not in allowed and d not in pages and not d.startswith("."))

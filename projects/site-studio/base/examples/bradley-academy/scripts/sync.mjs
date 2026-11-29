@@ -1,8 +1,9 @@
-// Runs before every build. Copies the pictures and the try-it prompts out of the repository,
-// so the site always shows what the project READMEs say. Its output is not committed.
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+// Runs before every build. Copies the pictures, the try-it prompts and the guides out of the
+// repository, so the site always shows what the project folders say. Its output is not committed.
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
+import { marked } from "marked";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = join(here, "..");
@@ -67,4 +68,100 @@ for (const [key, heading] of Object.entries(headings)) {
 const out = join(site, "app", "content", "generated");
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "prompts.json"), JSON.stringify(prompts, null, 2));
-console.log(`sync: pictures for ${projects.length} projects, ${Object.keys(prompts).length} prompts`);
+
+// 3. Guides: a project's guides/*.md, read into plain blocks that app/components/Guide.tsx draws.
+// A guide is plain Markdown: headings, paragraphs, lists, tables, pictures, links and code blocks.
+// A code block with no language is a prompt; sh is a terminal command, json a settings file, text a format.
+const GUIDES = {
+  "1-quick-start.md": { id: "quick-start", label: "Quick start" },
+  "2-business.md": { id: "business", label: "Business guide" },
+  "3-engineers.md": { id: "engineers", label: "Engineer guide" },
+};
+const GITHUB = "https://github.com/bar181/practical-ai";
+const unescape = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+// The anchor GitHub gives a heading: lower case, punctuation dropped, spaces to hyphens.
+const anchor = (s) => s.toLowerCase().replace(/[^a-z0-9 _-]/g, "").trim().replace(/ /g, "-");
+
+// The width and height of a WebP or SVG picture, read from its first bytes. Other kinds get no size.
+function pictureSize(file) {
+  const b = readFileSync(file);
+  if (file.endsWith(".svg")) {
+    const box = b.toString("utf8", 0, 600).match(/viewBox="[\d.]+ [\d.]+ ([\d.]+) ([\d.]+)"/);
+    return box ? { width: Math.round(+box[1]), height: Math.round(+box[2]) } : {};
+  }
+  if (b.toString("latin1", 0, 4) !== "RIFF" || b.toString("latin1", 8, 12) !== "WEBP") return {};
+  const kind = b.toString("latin1", 12, 16);
+  if (kind === "VP8X") return { width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1 };
+  if (kind === "VP8 ") return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+  if (kind === "VP8L") { const n = b.readUInt32LE(21); return { width: (n & 0x3fff) + 1, height: ((n >> 14) & 0x3fff) + 1 }; }
+  return {};
+}
+
+function readGuide(slug, file) {
+  const { id, label } = GUIDES[file];
+  const where = `projects/${slug}/guides/${file}`;
+  const fail = (what) => { throw new Error(`${where}: ${what}`); };
+
+  // Where a link in the guide goes on the site: another guide is a tab, the README is the overview,
+  // another tool is its page, and any other file opens on GitHub.
+  const link = (href) => {
+    if (/^[a-z]+:/.test(href)) return href;
+    if (href.startsWith("#")) return `#${id}-${href.slice(1)}`;
+    const [path, hash = ""] = href.split("#");
+    const target = posix.normalize(posix.join("projects", slug, "guides", path));
+    const guide = posix.dirname(target) === `projects/${slug}/guides` ? GUIDES[posix.basename(target)] : null;
+    if (guide) return hash ? `#${guide.id}-${hash}` : `#${guide.id}`;
+    if (target === `projects/${slug}/README.md`) return hash === "try-it-now" ? "#try-it" : "#overview";
+    const other = target.match(/^projects\/([a-z0-9-]+)\/README\.md$/);
+    if (other && projects.includes(other[1])) return `/tools/${other[1]}`;
+    if (!existsSync(join(repo, target))) fail(`the link ${href} points at nothing`);
+    return `${GITHUB}/${statSync(join(repo, target)).isDirectory() ? "tree" : "blob"}/main/${target}${hash ? `#${hash}` : ""}`;
+  };
+  // A picture must be one of the project's own, from _build/img: sync copies those to media/<slug>/.
+  const picture = (t) => {
+    const target = posix.normalize(posix.join("projects", slug, "guides", t.href));
+    const home = `projects/${slug}/_build/img/`;
+    if (!target.startsWith(home) || !existsSync(join(repo, target))) fail(`the picture ${t.href} is not in ${home}`);
+    return { src: `${slug}/${target.slice(home.length)}`, alt: unescape(t.text), ...pictureSize(join(repo, target)) };
+  };
+  const inline = (tokens = []) => tokens.flatMap((t) => {
+    switch (t.type) {
+      case "text": return t.tokens ? inline(t.tokens) : [{ t: "text", v: unescape(t.text) }];
+      case "escape": return [{ t: "text", v: unescape(t.text) }];
+      case "strong": return [{ t: "strong", c: inline(t.tokens) }];
+      case "em": return [{ t: "em", c: inline(t.tokens) }];
+      case "codespan": return [{ t: "code", v: unescape(t.text) }];
+      case "link": return [{ t: "link", href: link(t.href), c: inline(t.tokens) }];
+      case "br": return [{ t: "text", v: " " }];
+      default: return fail(`"${t.type}" is not supported inside a line: ${t.raw.slice(0, 60)}`);
+    }
+  });
+  const plain = (nodes) => nodes.map((n) => n.v ?? plain(n.c)).join("");
+
+  const doc = { id, label, title: "", lead: null, blocks: [] };
+  for (const t of marked.lexer(readFileSync(join(repo, where), "utf8"))) {
+    if (t.type === "space") continue;
+    if (t.type === "heading" && t.depth === 1) doc.title = plain(inline(t.tokens));
+    else if (t.type === "heading" && t.depth <= 3) doc.blocks.push({ t: "h", level: t.depth, id: `${id}-${anchor(plain(inline(t.tokens)))}`, c: inline(t.tokens) });
+    else if (t.type === "blockquote" && !doc.lead && !doc.blocks.length) doc.lead = inline(t.tokens[0].tokens);
+    else if (t.type === "paragraph") {
+      const words = t.tokens.filter((x) => !(x.type === "text" && !x.text.trim()));
+      if (words.length && words.every((x) => x.type === "image")) doc.blocks.push({ t: "pics", pics: words.map(picture) });
+      else doc.blocks.push({ t: "p", c: inline(t.tokens) });
+    }
+    else if (t.type === "list") doc.blocks.push({ t: t.ordered ? "ol" : "ul", items: t.items.map((item) => inline(item.tokens)) });
+    else if (t.type === "code") doc.blocks.push({ t: "code", lang: t.lang || "", v: t.text });
+    else if (t.type === "table") doc.blocks.push({ t: "table", head: t.header.map((c) => inline(c.tokens)), rows: t.rows.map((r) => r.map((c) => inline(c.tokens))) });
+    else fail(`"${t.type}" is not supported in a guide: ${t.raw.slice(0, 60)}`);
+  }
+  if (!doc.title) fail("a guide starts with a # title");
+  return doc;
+}
+const guides = {};
+for (const p of projects) {
+  const folder = join(repo, "projects", p, "guides");
+  guides[p] = existsSync(folder) ? Object.keys(GUIDES).filter((f) => existsSync(join(folder, f))).map((f) => readGuide(p, f)) : [];
+}
+writeFileSync(join(out, "guides.json"), JSON.stringify(guides, null, 2));
+const withGuides = Object.values(guides).filter((g) => g.length).length;
+console.log(`sync: pictures for ${projects.length} projects, ${Object.keys(prompts).length} prompts, guides for ${withGuides}`);

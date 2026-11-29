@@ -34,7 +34,8 @@ Vercel settings and its own rules. Bradley Academy links to it through `SITE_WIS
 | You need | Go to |
 | --- | --- |
 | The words on every page | `app/content/`: `brand.ts` (Bradley's home page and Research), `site.ts` (the brand, the Practical AI page, About Bradley) and `tools.ts` (one entry per tool) |
-| The try-it prompts and the pictures | Not stored here. `scripts/sync.mjs` copies them from each project's README and `_build/img/` before every build, so the site never drifts from the READMEs |
+| The try-it prompts, the pictures and the guides | Not stored here. `scripts/sync.mjs` copies the prompts from each project's README, the pictures from `_build/img/` and the guides from `guides/` before every build, so the site never drifts from the project folders |
+| A tool's guides (quick start, business, engineers) | `projects/<tool>/guides/*.md`, plain Markdown. `scripts/sync.mjs` reads each into blocks, `app/components/Guide.tsx` draws them, and each becomes a tab. A link to another guide becomes a tab link, a link to the README the overview, a link to another tool that tool's page, and any other file opens on GitHub. A code block with no language is a prompt; `sh`, `json` and `text` are labelled as a terminal command, a settings file and a format. HTML inside a guide stops the build |
 | The look | `app/styles/site.css`: colour and type tokens at the top. A night at the cinema: velvet, ivory, Harvard crimson and brass, Bodoni Moda titles |
 | The motion | `app/lib/cinema.ts`: GSAP ScrollTrigger and Lenis, driven by `data-cine="..."` attributes on the pages. Off when the reader asks for reduced motion; every page reads fully without it |
 | The large pictures | `app/content/images.ts`: one slot per picture, each one of the owner's own photographs with its alt text. `scripts/make_webp.py` makes light WebP copies (1600 and 800 pixels wide) in `../../_build/photos-webp/`; the page serves those with `srcset` |
@@ -50,9 +51,18 @@ Vercel settings and its own rules. Bradley Academy links to it through `SITE_WIS
    number, a quote, a customer or a result. A status says who has and has not tried the tool.
 2. **The voice is Bradley's practical instructor voice:** the core idea in one sentence, an
    everyday analogy, then the detail. Short sentences. No em dashes. Sentence case headings.
-3. **A tool page** has an About tab first (the core idea, what it is, why it helps, how it is
-   designed to help, who it is for, three levels with a user story each, try it, what it does not
-   do, status), then tabs of real examples.
+3. **A tool page** comes in two layouts while the tools are moved over, one at a time.
+   **The simpler page** (a tool with `simple` in `tools.ts`; Artifact Studio is the pilot, 29
+   November 2026): the first screen shows the result, not a mood picture, as the same content
+   without the tool and with it (`app/components/Demo.tsx`). Then an Overview tab of five short
+   sections (what you get, try it now, pick your guide, works well with, questions), one tab for
+   each guide in the project's `guides/` folder, and one Examples tab. Keep the Overview under 400
+   words; detail belongs in a guide. `app/components/SimpleTool.tsx` draws it.
+   **The longer page** (every other tool): an About tab first (the core idea, what it is, why it
+   helps, how it is designed to help, who it is for, three levels with a user story each, try it,
+   what it does not do, status), then tabs of real examples. The pilot is waiting for the owner's
+   review: move no other tool to the simpler page until he approves it.
+   [The plan](../../workshop/plans/project-format/README.md) has the format and the proposed order.
 4. **Pictures go in slots.** Never put a large picture straight into a page: add a slot to
    `images.ts` with alt text that says what is shown, then run `python3 scripts/make_webp.py` for
    its light copies.
