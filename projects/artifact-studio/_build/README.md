@@ -23,7 +23,8 @@ runs it and fails if the committed pages differ from their source.
 | `assets.json` | Fonts and photographs, already encoded, so the build needs nothing else |
 | `photos/`, `prepare_assets.py` | The sixteen pictures, and a small portrait of the creator for the note at the foot of each page. `prepare_assets.py` encodes the lake and the sunset into `assets.json`; `build.py` reads the other fourteen straight from this folder, and each becomes a CSS variable named `--ph-NAME` |
 | `licences/` | The licence for each embedded font |
-| `img/` | The pictures on the landing page |
+| `img/` | The pictures on the README and the website: the animated hero and how-it-works drawings, the icon and buttons, the captures, and the share card (`social-card.png`, the hero's last frame at 1200 by 630) |
+| `make_videos.py` | Makes a light video (`.mp4`, `.webm`) and a still (`-poster.webp`) for each animated capture in `img/`. The website plays the video; GitHub shows the WebP |
 | `build.py` | The build |
 
 Each worked example's finished page was made by a fresh AI session from its prompt, unedited. The build wraps it with the prompt and the sample input.

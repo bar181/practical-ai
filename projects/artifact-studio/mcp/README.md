@@ -34,7 +34,7 @@ Start the server with `--read-only` to leave the last tool out.
 ## Set it up on your own computer
 
 You need Python 3.10 or later. Open a terminal (Terminal on a Mac, PowerShell on Windows) in the
-`level-3-files` folder, then type:
+`artifact-studio` project folder, then type:
 
 ```
 python3 -m pip install "mcp>=2"
@@ -51,7 +51,7 @@ settings, with the real path:
   "mcpServers": {
     "artifact-studio": {
       "command": "python3",
-      "args": ["/full/path/to/artifact-studio/level-3-files/mcp/server.py"]
+      "args": ["/full/path/to/artifact-studio/mcp/server.py"]
     }
   }
 }
@@ -94,7 +94,7 @@ This starts the server, calls every tool through a real client and prints what c
 | `inspiration/` | Where a design you liked is filed as a card |
 | `test_client.py` | The check above |
 
-The server also reads the skill in [`../level-2-files/artifact-studio/`](../level-2-files/artifact-studio/)
+The server also reads the skill in [`../skills/artifact-studio/`](../skills/artifact-studio/)
 for the rules and the starter files, so keep the two folders together.
 
 ## What stays manual

@@ -3,9 +3,9 @@
 You are making one tone's worked example for Tone Studio. Read, in this order:
 1. `projects/tone-studio/base/SKILL.md`: the tones, the formats and the rules. Follow it.
 2. `projects/tone-studio/base/examples/source-content.md`: the ONLY source of facts.
-3. For design ideas only: `projects/artifact-studio/level-2-files/artifact-studio/references/voices.md`
+3. For design ideas only: `projects/artifact-studio/skills/artifact-studio/references/voices.md`
    (how your voice looks and behaves on a page) and
-   `projects/artifact-studio/level-2-files/artifact-studio/references/effects-index.md`.
+   `projects/artifact-studio/skills/artifact-studio/references/effects-index.md`.
 
 ## Make three files in `projects/tone-studio/base/examples/<tone>/`
 

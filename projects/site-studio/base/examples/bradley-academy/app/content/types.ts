@@ -42,30 +42,38 @@ export type GuideBlock =
   | { t: "p"; c: Inline[] }
   | { t: "ul" | "ol"; items: Inline[][] }
   | { t: "code"; lang: string; v: string }
-  | { t: "pics"; pics: { src: string; alt: string; width?: number; height?: number }[] }
+  | { t: "pics"; pics: { src: string; alt: string; width?: number; height?: number; video?: boolean }[] }
   | { t: "table"; head: Inline[][]; rows: Inline[][][] };
 
 /** A guide from a project's guides/ folder, read by scripts/sync.mjs. Each one is a tab on the tool page. */
 export type GuideDoc = { id: string; label: string; title: string; lead: Inline[] | null; blocks: GuideBlock[] };
 
-/** One screen of the demo: an animated capture of a real page, and the live page it shows. */
-export type DemoScreen = { name: string; label: string; src: string; alt: string; href?: string };
+/**
+ * One screen of the demo: a capture of a real page, and the live page it shows. `src` is the animated
+ * WebP. With `video`, the page plays the light video made from it (the same name ending .webm and
+ * .mp4, with a still ending -poster.webp), which can be paused.
+ */
+export type DemoScreen = { name: string; label: string; src: string; alt: string; href?: string; video?: boolean };
 
 /**
  * The simpler tool page: the result on the first screen, one prompt, then the guides as tabs.
  * A tool with `simple` uses it; the others keep the longer About page until they are moved over.
  */
 export type Simple = {
-  /** The page title for search and link previews. */
+  /** The whole page title for search and link previews: 60 characters at most, the main words first. */
   title: string;
+  /** The description under the title in a search result: about 150 characters, ending on what to do. */
+  description: string;
+  /** A 1200 by 630 picture under media/ for link previews. */
+  card?: string;
   /** Without the tool, and with it: one `before` and one or more `after` to switch between. */
   demo: { caption: string; before: DemoScreen; after: DemoScreen[] };
-  /** What you get: three outcomes at most. */
-  gets: { title: string; text: string }[];
+  /** What you get: three outcomes at most, each with a picture that shows it. */
+  gets: { title: string; text: string; picture: Picture }[];
   /** The animated how-it-works picture from the README. */
   how: Picture;
   /** What the try-it prompt made. */
-  made: Picture & { href: string; caption: string; text: string };
+  made: Picture & { href: string; caption: string; text: string; video?: boolean };
   /** Who each guide is for. `guide` is the guide's id: quick-start, business or engineers. */
   ways: { guide: string; who: string; text: string }[];
   /** Tools that work well with this one. */

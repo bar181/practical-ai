@@ -42,8 +42,9 @@ export function Header() {
   return (
     <header className="site-header" data-solid={solid || undefined}>
       <div className="wrap header-row">
-        <Link to="/" className="wordmark" viewTransition aria-label={`${site.brand}, home`}>
-          <span className="wordmark-name"><Brand /></span>
+        {/* Named by its own words, so what is seen is what a voice command or a screen reader uses. */}
+        <Link to="/" className="wordmark" viewTransition>
+          <span className="wordmark-name"><Brand /><span className="sr-only">, home</span></span>
           {pathname === "/" ? null : <span className="wordmark-sub">{site.product}</span>}
         </Link>
         <nav aria-label="Main" className="main-nav">

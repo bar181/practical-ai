@@ -1,4 +1,4 @@
-<!-- Generated from level-2-files/artifact-studio/SKILL-single-file.md by _build/build.py. Edit that file, not this one. -->
+<!-- Generated from skills/artifact-studio/SKILL-single-file.md by _build/build.py. Edit that file, not this one. -->
 
 # Artifact studio (single-file edition)
 
@@ -123,7 +123,7 @@ Cinematic: an opening with letterbox bars, a masked title rise and brief film gr
 on every photo; a statement whose words light up as you scroll; a photo that opens from the centre;
 a stack of full-screen scenes; a timeline that draws itself; a card that grows into the next view;
 end credits. Use one or two effects a page. The full list by job is the effects index:
-https://github.com/bar181/practical-ai/blob/main/projects/artifact-studio/level-2-files/artifact-studio/references/effects-index.md
+https://github.com/bar181/practical-ai/blob/main/projects/artifact-studio/skills/artifact-studio/references/effects-index.md
 
 If a Tone Studio or Web Sections skill is loaded, take the words or the sections from it and do the
 design here.

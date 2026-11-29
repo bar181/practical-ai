@@ -33,7 +33,7 @@ def project(slug):
     promise = re.search(r"<h3[^>]*>(.+?)</h3>|<p align=\"center\"><b>(.+?)</b>", readme)
     if not name or not promise:
         sys.exit(f"{slug}: README needs a title and a one-line promise")
-    skill = next((p for p in ("base/SKILL.md", f"level-2-files/{slug}/SKILL.md") if os.path.exists(os.path.join(folder, p))), None)
+    skill = next((p for p in (f"skills/{slug}/SKILL.md", "base/SKILL.md", f"level-2-files/{slug}/SKILL.md") if os.path.exists(os.path.join(folder, p))), None)
     parts = [f"[README]({RAW}/projects/{slug}/README.md)", f"[for agents]({RAW}/projects/{slug}/AGENTS.md)"]
     if skill:
         parts.append(f"[skill]({RAW}/projects/{slug}/{skill})")

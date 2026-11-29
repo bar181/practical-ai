@@ -15,7 +15,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))                       # the project folder
+ROOT = os.path.normpath(os.path.join(HERE, ".."))                             # the project folder
 LIBRARY = os.path.join(HERE, "library")                                       # the index, reference code and a copy of the skill, written by the build
 SKILL = os.path.join(LIBRARY, "skill")                                        # rules, cards and starter files. A copy, so this folder works when moved by itself
 sys.path.insert(0, HERE)
@@ -34,7 +34,7 @@ def _read(rel):
     """Read a file named by the index. Index paths start at the project folder. The two kinds this server serves,
     library files and skill files, are found inside this folder's own library, so the server works when its folder is copied alone."""
     rel = rel.replace("\\", "/")
-    for prefix, base in (("level-3-files/mcp/library/", LIBRARY), ("level-2-files/artifact-studio/", SKILL)):
+    for prefix, base in (("mcp/library/", LIBRARY), ("skills/artifact-studio/", SKILL)):
         if rel.startswith(prefix):
             path = os.path.normpath(os.path.join(base, rel[len(prefix):])); root = base
             break
@@ -112,11 +112,11 @@ def get_template(id: str, part: str = "options") -> dict:
     if part == "options":
         return dict(t, styles=_index()["social_styles"]) if t["kind"] == "social" else t
     if part == "source":
-        return {"id": id, "note": "Reference code: one style block, the markup, one script. It is not a complete file. Shared styles and helpers are in level-3-files/mcp/library/sources/shell.html. For a deck or a social format, part='starter' is complete.", "source": _read(t["source"])}
+        return {"id": id, "note": "Reference code: one style block, the markup, one script. It is not a complete file. Shared styles and helpers are in mcp/library/sources/shell.html. For a deck or a social format, part='starter' is complete.", "source": _read(t["source"])}
     if part == "starter":
         st = t.get("starter")
         if not st:
-            return {"id": id, "note": "Pages and voices have no starter. Build on the skeleton below, and read part='source' for this template's markup and styles.", "files": {"level-2-files/artifact-studio/assets/page-skeleton.html": open(os.path.join(SKILL, "assets", "page-skeleton.html"), encoding="utf-8").read()}}
+            return {"id": id, "note": "Pages and voices have no starter. Build on the skeleton below, and read part='source' for this template's markup and styles.", "files": {"skills/artifact-studio/assets/page-skeleton.html": open(os.path.join(SKILL, "assets", "page-skeleton.html"), encoding="utf-8").read()}}
         return {"id": id, "note": "Complete files with system fonts and no photograph. Copy, then replace the text. The comment at the top of each says how.", "files": {f: _read(f) for f in ([st] if isinstance(st, str) else st)}}
     raise ToolError("part must be one of: options, starter, source.")
 
@@ -214,7 +214,7 @@ def add_inspiration(title: str, what_works: str, source: str = "", tags: str = "
             f"## What works\n\n{what_works.strip()[:4000]}\n\n## Closest thing in the library\n\nNot yet compared.\n\n## Decision\n\nNot yet decided: keep as a note, adapt an existing template, or build a new part.\n")
     with open(path, "w", encoding="utf-8") as f:
         f.write(card)
-    return {"saved": os.path.relpath(path, ROOT), "next": "A person reviews the inbox using level-3-files/mcp/inspiration/README.md."}
+    return {"saved": os.path.relpath(path, ROOT), "next": "A person reviews the inbox using mcp/inspiration/README.md."}
 
 
 if "--read-only" not in sys.argv:                                               # the one tool that writes a file

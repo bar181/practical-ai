@@ -1,5 +1,6 @@
 import type { GuideBlock, GuideDoc, Inline } from "../content/types";
 import { media } from "../lib/paths";
+import { Clip } from "./Clip";
 import { CopyButton } from "./CopyButton";
 import { SmartLink } from "./SmartLink";
 
@@ -18,6 +19,9 @@ function Line({ c }: { c: Inline[] }) {
     </>
   );
 }
+
+/** The plain words of a line, for a label. */
+const words = (c: Inline[]): string => c.map((n) => ("v" in n ? n.v : words(n.c))).join("");
 
 // What a code block is, from its language in the guide. One with no language is a prompt.
 const kinds: Record<string, { bar: string; copy: string }> = {
@@ -51,15 +55,17 @@ function Block({ b }: { b: GuideBlock }) {
       return (
         <div className="guide-pics">
           {/* A capture taller than it is wide is a phone screen: two sit side by side, even on a phone. */}
-          {b.pics.map((p) => (
-            <img key={p.src} src={media(p.src)} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async"
-              className={p.width && p.height && p.height > p.width ? "pic-tall" : "pic-wide"} />
-          ))}
+          {b.pics.map((p) => {
+            const shape = p.width && p.height && p.height > p.width ? "pic-tall" : "pic-wide";
+            return p.video
+              ? <Clip key={p.src} src={p.src} alt={p.alt} width={p.width} height={p.height} className={shape} />
+              : <img key={p.src} src={media(p.src)} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" className={shape} />;
+          })}
         </div>
       );
     case "table":
       return (
-        <div className="table-wrap" tabIndex={0} role="region" aria-label="Table">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label={`Table: ${b.head.map(words).join(", ")}`}>
           <table>
             <thead><tr>{b.head.map((h, i) => <th key={i} scope="col"><Line c={h} /></th>)}</tr></thead>
             <tbody>
@@ -67,7 +73,7 @@ function Block({ b }: { b: GuideBlock }) {
                 <tr key={j}>
                   {r.map((c, k) => k === 0
                     ? <th key={k} scope="row"><Line c={c} /></th>
-                    : <td key={k} data-label={b.head[k].map((n) => ("v" in n ? n.v : "")).join("")}><Line c={c} /></td>)}
+                    : <td key={k} data-label={words(b.head[k])}><Line c={c} /></td>)}
                 </tr>
               ))}
             </tbody>

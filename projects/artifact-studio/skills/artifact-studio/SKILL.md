@@ -119,7 +119,7 @@ works without them.
 ## Choosing for the person
 
 When the person says what they need and not which template, choose for them. If you can read the
-library's index, `level-3-files/mcp/library/index.json` in the project this skill came from, use
+library's index, `mcp/library/index.json` in the project this skill came from, use
 its scores. If you cannot, choose by the tables above and say so. Each template has a fit score from 0 to 3
 for six goals (report, decide, sell, teach, inspire, announce) and five readers (customer,
 executive, team, public, learner). Score each as three times the goal fit plus twice the reader
@@ -158,9 +158,9 @@ Record the idea, never the thing. Write a short card in your own words: what it 
 about it (structure, order, rhythm, how a number is shown), the closest template in the library,
 and whether it should stay a note, change an existing template or become a new part. Do not copy
 its text, pictures, logo, characters or code. The process is in
-`level-3-files/mcp/inspiration/README.md` in the project. With the MCP server connected, file the card
+`mcp/inspiration/README.md` in the project. With the MCP server connected, file the card
 with `artifact-studio:add_inspiration`. Before you choose a voice, a look and parts, read the person's
-saved finds with `artifact-studio:list_inspiration`, or in `level-3-files/mcp/inspiration/`.
+saved finds with `artifact-studio:list_inspiration`, or in `mcp/inspiration/`.
 
 ## Rules that never bend
 

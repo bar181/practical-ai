@@ -1,0 +1,18 @@
+{
+  "name": "practical-ai",
+  "description": "Practical AI: free tools by Bradley Ross for the jobs people repeat. Each plugin is one project's skill.",
+  "owner": {
+    "name": "Bradley Ross",
+    "url": "https://www.linkedin.com/in/bradaross/"
+  },
+  "plugins": [
+    {
+      "name": "artifact-studio",
+      "source": "./projects/artifact-studio/skills/artifact-studio",
+      "description": "Turns notes, documents and data into one designed page, slide deck or social picture, from the person's own facts.",
+      "homepage": "https://github.com/bar181/practical-ai/tree/main/projects/artifact-studio",
+      "license": "Apache-2.0",
+      "keywords": ["design", "report", "slides", "html", "artifact"]
+    }
+  ]
+}

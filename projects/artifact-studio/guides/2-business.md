@@ -125,15 +125,16 @@ To add one effect to a page you already have, ask in one sentence:
 Use one or two effects on a page, three at most. The eight cinematic effects were checked by the
 author only. See them all in
 [the showcase](https://bar181.github.io/practical-ai/artifact-studio/showcase.html), and pick by
-job in the [effects index](../level-2-files/artifact-studio/references/effects-index.md).
+job in the [effects index](../skills/artifact-studio/references/effects-index.md).
 
 ## Your brand as the standard
 
 For someone who makes pages every week. Set it up once and a short ask comes back in your style.
 
 1. Paste [`base/AI-INSTRUCTIONS.md`](../base/AI-INSTRUCTIONS.md) into a Claude or ChatGPT Project, or a Gemini Gem.
-2. Download [`preferences.md`](../level-2-files/preferences.md) and fill in the parts you care about: your colours, your usual voice, the things you never want.
-3. Add the file to the same Project.
+2. Download [`preferences.md`](../templates/preferences.md) and fill in the parts you care about: your usual voice and look, your layout habits, the things you never want. A blank line means "you choose".
+3. For colours and fonts, open the **Design spec** tab of [the components page](https://bar181.github.io/practical-ai/artifact-studio/components.html#c-spec), copy the form, fill it in and paste it under "Brand" in your preferences file.
+4. Add the file to the same Project.
 
 After that, this is enough:
 
@@ -141,10 +142,15 @@ After that, this is enough:
 Make a proposal from the attached estimate and site notes.
 ```
 
-The note under the page must say which of your preferences it applied. If it does not, attach the
-file to the request and ask again. The full steps are in
-[the files folder](../level-2-files/README.md). No person has yet used the preferences file on a
-real page.
+Anything you say in a request beats the file. "Use the keynote voice for this one" changes that page
+and leaves your file alone.
+
+The note under the page says which of your preferences it applied. If it does not, attach the file
+to the request and ask again.
+
+Does your assistant load skills? Add the folder
+[`skills/artifact-studio/`](../skills/artifact-studio/) as a skill and it reads the full instructions by
+itself. The [engineer guide](3-engineers.md#install-the-skill) has the steps.
 
 ## Before you share
 
@@ -156,7 +162,5 @@ real page.
 ## Next
 
 - Want the words in the right tone first? Use [Tone Studio](../../tone-studio/README.md).
-- Teaching a group? [Teach it in 30 minutes](../base/TEACH-IN-30-MINUTES.md).
+- Teaching a group? [Teach it in 30 minutes](teach-it.md).
 - Building with a coding agent? Read the [engineer guide](3-engineers.md).
-
-This guide was written on 29 November 2026 and no one has followed it yet.

@@ -34,7 +34,9 @@ export const site = {
     projectLink: "The project on GitHub",
     readPrompt: "Read the prompt before you copy it",
     copyPrompt: "Copy the prompt",
-    readPromptFirst: "Read it first",
+    readPromptFirst: "See the prompt",
+    pauseDemo: "Pause the demo",
+    playDemo: "Play the demo",
     // The first two steps of "Try it now" on the simpler tool page. The third is the tool's own check.
     trySteps: ["Copy the prompt.", "Paste it into the chatbot you already use, and send it."],
     tryCardHeading: "Try it in a minute",

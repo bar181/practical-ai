@@ -25,8 +25,8 @@ Take the first of these that you can do.
 
 | You can | Do this |
 | --- | --- |
-| Load skills | Load [`level-2-files/artifact-studio/SKILL.md`](level-2-files/artifact-studio/SKILL.md) and follow it. It is the whole procedure, with reference cards it reads when needed |
-| Call MCP tools, and the `artifact-studio` server is connected | Call `studio_overview`, then `recommend`. [`level-3-files/README.md`](level-3-files/README.md) lists every tool |
+| Load skills | Load [`skills/artifact-studio/SKILL.md`](skills/artifact-studio/SKILL.md) and follow it. It is the whole procedure, with reference cards it reads when needed |
+| Call MCP tools, and the `artifact-studio` server is connected | Call `studio_overview`, then `recommend`. [`mcp/README.md`](mcp/README.md) lists every tool |
 | Neither | Read [`base/AI-INSTRUCTIONS.md`](base/AI-INSTRUCTIONS.md). It is the same procedure in one file |
 
 Whichever you use, the steps are the same: find out the job, the reader and the shape; choose a
@@ -37,17 +37,17 @@ person's content only; check it; return it with the delivery note below.
 
 | You need | Read |
 | --- | --- |
-| A complete small file to copy and fill, for a deck or a social picture | [`level-2-files/artifact-studio/assets/starters/`](level-2-files/artifact-studio/assets/starters/) |
+| A complete small file to copy and fill, for a deck or a social picture | [`skills/artifact-studio/assets/starters/`](skills/artifact-studio/assets/starters/) |
 | How to show a social post, an email or a blog as its audience will see it | Moved to [Web Sections](../web-sections/AGENTS.md) on 21 November 2026: its post previews page and reference |
-| The skeleton every page is built on | [`page-skeleton.html`](level-2-files/artifact-studio/assets/page-skeleton.html) |
-| Which effect fits which job, including the cinematic effects | [`effects-index.md`](level-2-files/artifact-studio/references/effects-index.md) |
-| The rules, and the cards for each recipe, voice and look | [`level-2-files/artifact-studio/references/`](level-2-files/artifact-studio/references/) |
-| Every template with its fit scores, and reference code for each | [`level-3-files/mcp/library/`](level-3-files/mcp/library/): `index.json`, `sources/` and `svg/` |
+| The skeleton every page is built on | [`page-skeleton.html`](skills/artifact-studio/assets/page-skeleton.html) |
+| Which effect fits which job, including the cinematic effects | [`effects-index.md`](skills/artifact-studio/references/effects-index.md) |
+| The rules, and the cards for each recipe, voice and look | [`skills/artifact-studio/references/`](skills/artifact-studio/references/) |
+| Every template with its fit scores, and reference code for each | [`mcp/library/`](mcp/library/): `index.json`, `sources/` and `svg/` |
 | Every template, voice and effect, open in a browser | [`showcase.html`](showcase.html) (photo, scroll and cinematic effects, layouts, social picture sizes, voices) and [`components.html`](components.html) (pages, decks, parts, design ideas, the picker, the skill). Live at https://bar181.github.io/practical-ai/artifact-studio/showcase.html and https://bar181.github.io/practical-ai/artifact-studio/components.html |
 | What to tell a person who asks how to use it | [`guides/1-quick-start.md`](guides/1-quick-start.md) (see the demo, one prompt), [`guides/2-business.md`](guides/2-business.md) (six jobs for a chatbot user, each with the request that made its worked example) and [`guides/3-engineers.md`](guides/3-engineers.md) (the skill, the MCP server and this contract, for a coding agent) |
 | What a good result looks like | [`base/examples/`](base/examples/): one worked example for each voice, for photo effects and for a report. Each shows the prompt, the sample input and the finished page. [`before-after/`](base/examples/before-after/) is one lesson the author made for a client three ways (plain, teacher, story) from one source, with that source |
-| The person's standing preferences | A file named `preferences.md`, if they have one. The template is [`level-2-files/preferences.md`](level-2-files/preferences.md) |
-| Designs the person liked, in their own words | [`level-3-files/mcp/inspiration/`](level-3-files/mcp/inspiration/), or call `list_inspiration` |
+| The person's standing preferences | A file named `preferences.md`, if they have one. The template is [`templates/preferences.md`](templates/preferences.md) |
+| Designs the person liked, in their own words | [`mcp/inspiration/`](mcp/inspiration/), or call `list_inspiration` |
 
 ## Inputs you can expect
 
@@ -83,6 +83,20 @@ Check before sharing: <the numbers, names and claims a person must verify>
 4. When the person shows you a design they like, record the idea in your own words. Do not copy
    its text, pictures, logo, characters or code.
 5. Stop before anything is posted, sent or published. A person decides.
+
+## How the folder is laid out
+
+| Folder | Holds |
+| --- | --- |
+| [`guides/`](guides/) | For people: the quick start, the business guide, the engineer guide and a lesson plan |
+| [`base/`](base/) | The one file a chatbot reads from a link, `AI-INSTRUCTIONS.md`, and the worked examples. Prompts in use link here: never move it |
+| [`skills/artifact-studio/`](skills/artifact-studio/) | The skill, in the Agent Skills layout: `SKILL.md`, `references/`, `assets/`, `evals/` |
+| [`templates/`](templates/) | Files a person copies and fills in: `preferences.md` |
+| [`mcp/`](mcp/) | The MCP server and the library it serves |
+| [`quality-results/`](quality-results/), [`_build/`](_build/) | The evidence, and what everything is built from |
+
+The repository's [`.claude-plugin/marketplace.json`](../../.claude-plugin/marketplace.json) lists the skill
+folder as a plugin, so `/plugin install artifact-studio@practical-ai` installs it in Claude Code.
 
 ## To change the README or a guide
 

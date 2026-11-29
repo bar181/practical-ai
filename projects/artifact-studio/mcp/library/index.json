@@ -1,6 +1,6 @@
 {
  "name": "artifact-studio",
- "generated": "2026-11-21",
+ "generated": "2026-11-29",
  "read_me": "Paths are relative to the project folder. \"preview\" is the master page (showcase.html or components.html) and the tab that shows it. \"example\", where present, is a worked example: one file with the prompt, the sample input and the finished page. \"starter\", where present, is a small complete file to copy and fill. \"source\" is reference code: one style block, the markup and one script, not a complete file. Post previews moved to the Web Sections project. \"fit\" scores run 0 to 3. To choose, score = 3 x goal fit + 2 x audience fit, highest first.",
  "counts": {
   "templates": 20,
@@ -142,7 +142,7 @@
    "title": "One-page report",
    "summary": "How a week, month or project went: the answer, the numbers, what changed, what is next.",
    "preview": "components.html#recipe-report",
-   "source": "level-3-files/mcp/library/sources/51-recipe-report.html",
+   "source": "mcp/library/sources/51-recipe-report.html",
    "fit": {
     "goal": {
      "report": 3,
@@ -168,7 +168,7 @@
    "title": "Proposal",
    "summary": "Something a customer has to say yes to: the job as understood, three options, a schedule, one accept button.",
    "preview": "components.html#recipe-proposal",
-   "source": "level-3-files/mcp/library/sources/52-recipe-proposal.html",
+   "source": "mcp/library/sources/52-recipe-proposal.html",
    "fit": {
     "goal": {
      "sell": 3,
@@ -192,7 +192,7 @@
    "title": "Scrolling explainer",
    "summary": "How something works, told as a picture that changes while short steps scroll past.",
    "preview": "components.html#recipe-explainer",
-   "source": "level-3-files/mcp/library/sources/53-recipe-explainer.html",
+   "source": "mcp/library/sources/53-recipe-explainer.html",
    "fit": {
     "goal": {
      "teach": 3,
@@ -219,7 +219,7 @@
    "title": "Landing page",
    "summary": "One offer and one action for people arriving cold: promise, proof, plan, price, questions.",
    "preview": "components.html#recipe-landing",
-   "source": "level-3-files/mcp/library/sources/54-recipe-landing.html",
+   "source": "mcp/library/sources/54-recipe-landing.html",
    "fit": {
     "goal": {
      "sell": 3,
@@ -245,7 +245,7 @@
    "summary": "One idea per screen, huge type, almost no words, and \"one more thing\".",
    "preview": "showcase.html#voice-keynote",
    "example": "base/examples/voice-visionary.html",
-   "source": "level-3-files/mcp/library/sources/41-voice-keynote.html",
+   "source": "mcp/library/sources/41-voice-keynote.html",
    "fit": {
     "goal": {
      "inspire": 3,
@@ -274,7 +274,7 @@
    "summary": "The customer is the hero and you are the guide: hook, problem, plan, stakes, ending.",
    "preview": "showcase.html#voice-story",
    "example": "base/examples/voice-storyteller.html",
-   "source": "level-3-files/mcp/library/sources/42-voice-story.html",
+   "source": "mcp/library/sources/42-voice-story.html",
    "fit": {
     "goal": {
      "sell": 3,
@@ -301,7 +301,7 @@
    "summary": "First person. One true memory, the feeling it carries, and the offer named only at the end.",
    "preview": "showcase.html#voice-emotional",
    "example": "base/examples/voice-emotional.html",
-   "source": "level-3-files/mcp/library/sources/44-voice-emotional.html",
+   "source": "mcp/library/sources/44-voice-emotional.html",
    "fit": {
     "goal": {
      "inspire": 3,
@@ -327,7 +327,7 @@
    "summary": "An everyday analogy first, then one worked example, the detail, and questions to check yourself.",
    "preview": "showcase.html#voice-teacher",
    "example": "base/examples/voice-explainer.html",
-   "source": "level-3-files/mcp/library/sources/43-voice-teacher.html",
+   "source": "mcp/library/sources/43-voice-teacher.html",
    "fit": {
     "goal": {
      "teach": 3
@@ -353,7 +353,7 @@
    "summary": "The idea in one sentence, one analogy, numbered steps with a time on each, one next step.",
    "preview": "showcase.html#voice-practical",
    "example": "base/examples/voice-practical.html",
-   "source": "level-3-files/mcp/library/sources/45-voice-practical.html",
+   "source": "mcp/library/sources/45-voice-practical.html",
    "fit": {
     "goal": {
      "teach": 3,
@@ -381,7 +381,7 @@
    "summary": "The answer first, then findings whose headings are full sentences, each with one chart and a \"so what\".",
    "preview": "showcase.html#voice-analyst",
    "example": "base/examples/voice-analyst.html",
-   "source": "level-3-files/mcp/library/sources/46-voice-analyst.html",
+   "source": "mcp/library/sources/46-voice-analyst.html",
    "fit": {
     "goal": {
      "report": 3,
@@ -407,7 +407,7 @@
    "summary": "The decision first, numbered background, one options table including \"do nothing\", risks, next steps.",
    "preview": "showcase.html#voice-brief",
    "example": "base/examples/voice-brief.html",
-   "source": "level-3-files/mcp/library/sources/47-voice-brief.html",
+   "source": "mcp/library/sources/47-voice-brief.html",
    "fit": {
     "goal": {
      "decide": 3,
@@ -431,7 +431,7 @@
    "title": "Visionary deck",
    "summary": "Eight black slides in the keynote manner: a villain, one rule, three things, one number, one more thing.",
    "preview": "components.html#deck-visionary",
-   "source": "level-3-files/mcp/library/sources/81-deck-visionary.html",
+   "source": "mcp/library/sources/81-deck-visionary.html",
    "fit": {
     "goal": {
      "inspire": 3,
@@ -453,7 +453,7 @@
    },
    "look": "Keynote black",
    "voice": "voice-keynote",
-   "starter": "level-2-files/artifact-studio/assets/starters/deck-visionary.html"
+   "starter": "skills/artifact-studio/assets/starters/deck-visionary.html"
   },
   {
    "id": "deck-story",
@@ -461,7 +461,7 @@
    "title": "Story deck",
    "summary": "Seven warm slides that follow a story: a person, a problem, a guide, a plan, an ask, the stakes, the ending.",
    "preview": "components.html#deck-story",
-   "source": "level-3-files/mcp/library/sources/82-deck-story.html",
+   "source": "mcp/library/sources/82-deck-story.html",
    "fit": {
     "goal": {
      "sell": 3,
@@ -480,7 +480,7 @@
    },
    "look": "Editorial",
    "voice": "voice-story",
-   "starter": "level-2-files/artifact-studio/assets/starters/deck-story.html"
+   "starter": "skills/artifact-studio/assets/starters/deck-story.html"
   },
   {
    "id": "deck-briefing",
@@ -488,7 +488,7 @@
    "title": "Briefing deck",
    "summary": "Six light slides for a decision: the answer first, three reasons, two numbers, the options, what is not known, the decision and a date.",
    "preview": "components.html#deck-briefing",
-   "source": "level-3-files/mcp/library/sources/83-deck-briefing.html",
+   "source": "mcp/library/sources/83-deck-briefing.html",
    "fit": {
     "goal": {
      "decide": 3,
@@ -509,7 +509,7 @@
    },
    "look": "Clean",
    "voice": "voice-brief",
-   "starter": "level-2-files/artifact-studio/assets/starters/deck-briefing.html"
+   "starter": "skills/artifact-studio/assets/starters/deck-briefing.html"
   },
   {
    "id": "deck-workshop",
@@ -517,7 +517,7 @@
    "title": "Workshop deck",
    "summary": "Seven slides that teach one skill: a promise, a picture, three steps, a worked example, an exercise, a check and a card to keep.",
    "preview": "components.html#deck-workshop",
-   "source": "level-3-files/mcp/library/sources/84-deck-workshop.html",
+   "source": "mcp/library/sources/84-deck-workshop.html",
    "fit": {
     "goal": {
      "teach": 3,
@@ -537,7 +537,7 @@
    },
    "look": "Warm",
    "voice": "voice-teacher",
-   "starter": "level-2-files/artifact-studio/assets/starters/deck-workshop.html"
+   "starter": "skills/artifact-studio/assets/starters/deck-workshop.html"
   },
   {
    "id": "social-square",
@@ -545,7 +545,7 @@
    "title": "Square post",
    "summary": "1080 by 1080. One claim or quote in seven words or fewer.",
    "preview": "showcase.html#social",
-   "source": "level-3-files/mcp/library/sources/85-social.html",
+   "source": "mcp/library/sources/85-social.html",
    "fit": {
     "goal": {
      "announce": 3,
@@ -562,7 +562,7 @@
     "short": "Make a square social post from this one sentence, in my colours."
    },
    "size": "1080x1080",
-   "starter": "level-2-files/artifact-studio/assets/starters/social-square.svg"
+   "starter": "skills/artifact-studio/assets/starters/social-square.svg"
   },
   {
    "id": "social-portrait",
@@ -570,7 +570,7 @@
    "title": "Portrait stat post",
    "summary": "1080 by 1350. One number, what it means, and a before-and-after bar.",
    "preview": "showcase.html#social",
-   "source": "level-3-files/mcp/library/sources/85-social.html",
+   "source": "mcp/library/sources/85-social.html",
    "fit": {
     "goal": {
      "report": 3,
@@ -588,7 +588,7 @@
     "short": "Make a portrait social post with my best number, what it means, and a before-and-after bar."
    },
    "size": "1080x1350",
-   "starter": "level-2-files/artifact-studio/assets/starters/social-portrait.svg"
+   "starter": "skills/artifact-studio/assets/starters/social-portrait.svg"
   },
   {
    "id": "social-story",
@@ -596,7 +596,7 @@
    "title": "Story",
    "summary": "1080 by 1920. A photograph above, two short lines below.",
    "preview": "showcase.html#social",
-   "source": "level-3-files/mcp/library/sources/85-social.html",
+   "source": "mcp/library/sources/85-social.html",
    "fit": {
     "goal": {
      "inspire": 3,
@@ -613,7 +613,7 @@
     "short": "Make an upright story picture from my photo with two short lines under it."
    },
    "size": "1080x1920",
-   "starter": "level-2-files/artifact-studio/assets/starters/social-story.svg"
+   "starter": "skills/artifact-studio/assets/starters/social-story.svg"
   },
   {
    "id": "social-carousel",
@@ -621,7 +621,7 @@
    "title": "Three-slide carousel",
    "summary": "Three pictures of 1080 by 1350: the hook, the steps, the ask.",
    "preview": "showcase.html#social",
-   "source": "level-3-files/mcp/library/sources/85-social.html",
+   "source": "mcp/library/sources/85-social.html",
    "fit": {
     "goal": {
      "teach": 3,
@@ -640,9 +640,9 @@
    },
    "size": "3 x 1080x1350",
    "starter": [
-    "level-2-files/artifact-studio/assets/starters/social-carousel-1.svg",
-    "level-2-files/artifact-studio/assets/starters/social-carousel-2.svg",
-    "level-2-files/artifact-studio/assets/starters/social-carousel-3.svg"
+    "skills/artifact-studio/assets/starters/social-carousel-1.svg",
+    "skills/artifact-studio/assets/starters/social-carousel-2.svg",
+    "skills/artifact-studio/assets/starters/social-carousel-3.svg"
    ]
   },
   {
@@ -651,7 +651,7 @@
    "title": "Link preview",
    "summary": "1200 by 630. The picture shown when a page is shared as a link.",
    "preview": "showcase.html#social",
-   "source": "level-3-files/mcp/library/sources/85-social.html",
+   "source": "mcp/library/sources/85-social.html",
    "fit": {
     "goal": {
      "announce": 3,
@@ -669,7 +669,7 @@
     "short": "Make the link preview picture for my page: the title large, my company name small."
    },
    "size": "1200x630",
-   "starter": "level-2-files/artifact-studio/assets/starters/social-link.svg"
+   "starter": "skills/artifact-studio/assets/starters/social-link.svg"
   }
  ],
  "components": [
@@ -681,7 +681,7 @@
    "ask": "Show my three key numbers as large tiles that count up from zero when they scroll into view. One short label under each.",
    "effort": "Easy. One sentence.",
    "preview": "components.html#parts",
-   "source": "level-3-files/mcp/library/sources/30-parts.html"
+   "source": "mcp/library/sources/30-parts.html"
   },
   {
    "id": "page-timeline",
@@ -691,7 +691,7 @@
    "ask": "Lay out these five stages as a vertical timeline with a date and one line each. Fill the line with colour as I scroll down it.",
    "effort": "Easy. One sentence and your dates.",
    "preview": "components.html#parts",
-   "source": "level-3-files/mcp/library/sources/30-parts.html"
+   "source": "mcp/library/sources/30-parts.html"
   },
   {
    "id": "page-process-flow",
@@ -701,7 +701,7 @@
    "ask": "Draw my four-step process as a simple diagram: numbered circles joined by a line, with a one-word label under each. Draw the line when it scrolls into view.",
    "effort": "Easy. One sentence and your steps.",
    "preview": "components.html#parts",
-   "source": "level-3-files/mcp/library/sources/30-parts.html"
+   "source": "mcp/library/sources/30-parts.html"
   },
   {
    "id": "page-comparison-table",
@@ -711,7 +711,7 @@
    "ask": "Compare my three options in a table with four rows. Use ticks and dashes, put cost on the last row, and pick out the recommended column in a solid colour.",
    "effort": "Easy. One sentence and your options.",
    "preview": "components.html#parts",
-   "source": "level-3-files/mcp/library/sources/30-parts.html"
+   "source": "mcp/library/sources/30-parts.html"
   },
   {
    "id": "page-price-table",
@@ -721,7 +721,7 @@
    "ask": "Show my three plans as price cards with a switch between monthly and yearly prices. Highlight the middle plan. One line under each price.",
    "effort": "Easy. One sentence and your prices.",
    "preview": "components.html#parts",
-   "source": "level-3-files/mcp/library/sources/30-parts.html"
+   "source": "mcp/library/sources/30-parts.html"
   },
   {
    "id": "page-questions-and-answers",
@@ -731,7 +731,7 @@
    "ask": "Add a questions and answers section where each question opens when I tap it. Use a plus sign that turns into a cross.",
    "effort": "Easy. One sentence and your questions.",
    "preview": "components.html#parts",
-   "source": "level-3-files/mcp/library/sources/30-parts.html"
+   "source": "mcp/library/sources/30-parts.html"
   },
   {
    "id": "page-customer-quote",
@@ -741,7 +741,7 @@
    "ask": "Set this customer quote large in italics on a dark panel, with the customer's first name and town underneath.",
    "effort": "Easy. One sentence and a real quote.",
    "preview": "components.html#parts",
-   "source": "level-3-files/mcp/library/sources/30-parts.html"
+   "source": "mcp/library/sources/30-parts.html"
   },
   {
    "id": "page-tabs",
@@ -751,7 +751,7 @@
    "ask": "Put these three short answers behind tabs, one tab per audience. Make the tabs work with the arrow keys.",
    "effort": "Easy. One sentence.",
    "preview": "components.html#parts",
-   "source": "level-3-files/mcp/library/sources/30-parts.html"
+   "source": "mcp/library/sources/30-parts.html"
   },
   {
    "id": "page-bar-chart",
@@ -761,7 +761,7 @@
    "ask": "Chart these four values as thin horizontal bars with the number at the end of each. Make the \"before\" bar grey and the rest one colour. Grow the bars when they scroll into view.",
    "effort": "Easy. One sentence and your numbers.",
    "preview": "components.html#parts",
-   "source": "level-3-files/mcp/library/sources/30-parts.html"
+   "source": "mcp/library/sources/30-parts.html"
   },
   {
    "id": "page-progress-ring",
@@ -771,7 +771,7 @@
    "ask": "Show 81% as a ring that fills when it scrolls into view, with the number and one line of explanation beside it.",
    "effort": "Easy. One sentence.",
    "preview": "components.html#parts",
-   "source": "level-3-files/mcp/library/sources/30-parts.html"
+   "source": "mcp/library/sources/30-parts.html"
   },
   {
    "id": "page-callouts",
@@ -781,7 +781,7 @@
    "ask": "Add three callout boxes: a note, a warning and a confirmation. Give each an icon and a bold label as well as its colour.",
    "effort": "Easy. One sentence.",
    "preview": "components.html#parts",
-   "source": "level-3-files/mcp/library/sources/30-parts.html"
+   "source": "mcp/library/sources/30-parts.html"
   },
   {
    "id": "page-old-way-new-way",
@@ -791,7 +791,7 @@
    "ask": "Show the change as two lists side by side: the old way struck through on a pale panel, the new way on a dark panel. Three lines each.",
    "effort": "Easy. One sentence.",
    "preview": "components.html#parts",
-   "source": "level-3-files/mcp/library/sources/30-parts.html"
+   "source": "mcp/library/sources/30-parts.html"
   },
   {
    "id": "photo-pan-and-zoom",
@@ -801,7 +801,7 @@
    "ask": "Fill the frame with my photo and zoom in very slowly toward the family on the lawn, like a documentary shot. Loop it back out.",
    "effort": "Easy. One sentence.",
    "preview": "showcase.html#photo",
-   "source": "level-3-files/mcp/library/sources/20-photo.html"
+   "source": "mcp/library/sources/20-photo.html"
   },
   {
    "id": "photo-parallax-window",
@@ -811,7 +811,7 @@
    "ask": "Put my photo in a wide window and move it slower than the page as I scroll. Float a small caption card over it that moves the other way.",
    "effort": "Easy. One sentence.",
    "preview": "showcase.html#photo",
-   "source": "level-3-files/mcp/library/sources/20-photo.html"
+   "source": "mcp/library/sources/20-photo.html"
   },
   {
    "id": "photo-photo-filled-type",
@@ -821,7 +821,7 @@
    "ask": "Write one huge word on a dark band and fill the letters with my photo. Slide the photo sideways inside the letters as I scroll.",
    "effort": "Easy. One sentence.",
    "preview": "showcase.html#photo",
-   "source": "level-3-files/mcp/library/sources/20-photo.html"
+   "source": "mcp/library/sources/20-photo.html"
   },
   {
    "id": "photo-before-and-after",
@@ -831,7 +831,7 @@
    "ask": "Show my photo as shot and with a warm sunset grade, as one picture with a divider I can drag from side to side.",
    "effort": "Easy. One sentence.",
    "preview": "showcase.html#photo",
-   "source": "level-3-files/mcp/library/sources/20-photo.html"
+   "source": "mcp/library/sources/20-photo.html"
   },
   {
    "id": "photo-frosted-glass-card",
@@ -841,7 +841,7 @@
    "ask": "Float the key facts in a frosted glass card over my photo. Keep the card over the sky so dark text stays readable.",
    "effort": "Easy. One sentence.",
    "preview": "showcase.html#photo",
-   "source": "level-3-files/mcp/library/sources/20-photo.html"
+   "source": "mcp/library/sources/20-photo.html"
   },
   {
    "id": "photo-flip-postcard",
@@ -851,7 +851,7 @@
    "ask": "Make my photo a postcard with a white border. When I tap it, flip it over in 3D and show a short handwritten-style note, a stamp and address lines on the back.",
    "effort": "Easy. One sentence.",
    "preview": "showcase.html#photo",
-   "source": "level-3-files/mcp/library/sources/20-photo.html"
+   "source": "mcp/library/sources/20-photo.html"
   },
   {
    "id": "photo-swipe-gallery",
@@ -861,7 +861,7 @@
    "ask": "Show my six pictures as cards I can swipe sideways, snapping one card at a time. Give each a two-word title and one line.",
    "effort": "Easy. One sentence.",
    "preview": "showcase.html#photo",
-   "source": "level-3-files/mcp/library/sources/20-photo.html"
+   "source": "mcp/library/sources/20-photo.html"
   },
   {
    "id": "photo-bento-grid",
@@ -871,7 +871,7 @@
    "ask": "Summarise this as a bento grid: one tall photo tile, three big-number tiles, a colour palette tile and a small chart tile.",
    "effort": "Easy. List the tiles you want.",
    "preview": "showcase.html#photo",
-   "source": "level-3-files/mcp/library/sources/20-photo.html"
+   "source": "mcp/library/sources/20-photo.html"
   },
   {
    "id": "photo-chart-from-the-photo",
@@ -881,7 +881,7 @@
    "ask": "Measure how bright my photo is from top to bottom and chart it as a line with a soft fill. Put a strip of the real colours under the axis. Label only the highest and lowest points, and let me touch the chart to read the rest.",
    "effort": "Moderate. The chart is easy; ask the assistant to show how it measured.",
    "preview": "showcase.html#photo",
-   "source": "level-3-files/mcp/library/sources/20-photo.html"
+   "source": "mcp/library/sources/20-photo.html"
   },
   {
    "id": "photo-scrolling-photo-tour",
@@ -891,7 +891,7 @@
    "ask": "Pin my photo while I scroll. I will give you seven short paragraphs. For each one, zoom the photo to the part it describes.",
    "effort": "Moderate. You say where to look; expect one round of nudging the zooms.",
    "preview": "showcase.html#scroll",
-   "source": "level-3-files/mcp/library/sources/21-scroll.html"
+   "source": "mcp/library/sources/21-scroll.html"
   },
   {
    "id": "photo-self-drawing-line-art",
@@ -901,7 +901,7 @@
    "ask": "Trace the main shapes in my photo as a simple line drawing. Draw the lines as I scroll, far things first, then fade the real photo in underneath.",
    "effort": "Harder. The assistant has to analyse the photo. Ask for a looser sketch if the first one is off.",
    "preview": "showcase.html#scroll",
-   "source": "level-3-files/mcp/library/sources/21-scroll.html"
+   "source": "mcp/library/sources/21-scroll.html"
   },
   {
    "id": "photo-scrollytelling",
@@ -911,7 +911,7 @@
    "ask": "Pin a picture while I scroll. I will give you four short steps and a picture for each. Change the picture when its step reaches the middle of the screen, and show which step I am on.",
    "effort": "Easy. Give the steps and a picture for each.",
    "preview": "showcase.html#scroll",
-   "source": "level-3-files/mcp/library/sources/21-scroll.html"
+   "source": "mcp/library/sources/21-scroll.html"
   },
   {
    "id": "photo-looks-and-voices",
@@ -921,7 +921,7 @@
    "ask": "",
    "effort": "Easy. Name the look and the voice in the same sentence.",
    "preview": "showcase.html#lookvoice",
-   "source": "level-3-files/mcp/library/sources/22-lookvoice.html"
+   "source": "mcp/library/sources/22-lookvoice.html"
   },
   {
    "id": "card-summary-card",
@@ -931,7 +931,7 @@
    "ask": "Show my three services as summary cards in a row: a short title, one sentence, and one link each. Same padding and same order in every card.",
    "effort": "Easy. One sentence.",
    "preview": "components.html#cards",
-   "source": "level-3-files/mcp/library/sources/31-cards.html"
+   "source": "mcp/library/sources/31-cards.html"
   },
   {
    "id": "card-stat-card",
@@ -941,7 +941,7 @@
    "ask": "Show my three key figures as stat cards: the label on top, the number large, and one line under it saying what it was before. Say the change in words, not only in colour.",
    "effort": "Easy. One sentence.",
    "preview": "components.html#cards",
-   "source": "level-3-files/mcp/library/sources/31-cards.html"
+   "source": "mcp/library/sources/31-cards.html"
   },
   {
    "id": "card-media-card",
@@ -951,7 +951,7 @@
    "ask": "Show these three case studies as media cards: a 16 by 9 photo on top, a small label, a title, one line of detail and one link. Use my photos, cropped to the same shape.",
    "effort": "Easy with photos attached",
    "preview": "components.html#cards",
-   "source": "level-3-files/mcp/library/sources/31-cards.html"
+   "source": "mcp/library/sources/31-cards.html"
   },
   {
    "id": "card-quote-card",
@@ -961,7 +961,7 @@
    "ask": "Show these two customer quotes as quote cards: the quote in a serif face, then the person's initials in a circle, their name, and what we did for them. Use only the quotes I attached.",
    "effort": "Easy. One sentence.",
    "preview": "components.html#cards",
-   "source": "level-3-files/mcp/library/sources/31-cards.html"
+   "source": "mcp/library/sources/31-cards.html"
   },
   {
    "id": "card-option-card",
@@ -971,7 +971,7 @@
    "ask": "Show my three options as option cards: name, price, three things each includes and one button. Mark the middle one as most chosen with a small label and a stronger border. Use my prices exactly.",
    "effort": "Easy. Check every price.",
    "preview": "components.html#cards",
-   "source": "level-3-files/mcp/library/sources/31-cards.html"
+   "source": "mcp/library/sources/31-cards.html"
   },
   {
    "id": "card-action-card",
@@ -981,7 +981,7 @@
    "ask": "Show the next three things my customer has to do as action cards: a status label in words, the task, the due date, one line of help and one button. Finished tasks show no button.",
    "effort": "Medium. Needs real dates and states.",
    "preview": "components.html#cards",
-   "source": "level-3-files/mcp/library/sources/31-cards.html"
+   "source": "mcp/library/sources/31-cards.html"
   },
   {
    "id": "layout-single-column",
@@ -991,7 +991,7 @@
    "ask": "Lay this out as one reading column, about 65 characters wide, centred on wide screens. Nothing in the margins.",
    "effort": "Easy. One sentence.",
    "preview": "showcase.html#layouts",
-   "source": "level-3-files/mcp/library/sources/32-layouts.html"
+   "source": "mcp/library/sources/32-layouts.html"
   },
   {
    "id": "layout-headings-down-the-left",
@@ -1001,7 +1001,7 @@
    "ask": "This page will be scanned, not read. Put a plain heading on every section, start each heading with its key word, and put the answer in the first sentence under it.",
    "effort": "Easy. Mostly a writing job.",
    "preview": "showcase.html#layouts",
-   "source": "level-3-files/mcp/library/sources/32-layouts.html"
+   "source": "mcp/library/sources/32-layouts.html"
   },
   {
    "id": "layout-corner-to-corner",
@@ -1011,7 +1011,7 @@
    "ask": "Make the first screen follow the eye from corner to corner: our name top left, one small link top right, the main message low on the left and one button low on the right. One action only.",
    "effort": "Easy. One sentence.",
    "preview": "showcase.html#layouts",
-   "source": "level-3-files/mcp/library/sources/32-layouts.html"
+   "source": "mcp/library/sources/32-layouts.html"
   },
   {
    "id": "layout-split-screen",
@@ -1021,7 +1021,7 @@
    "ask": "Make this a split screen: the message and one button on the left, my photo filling the right. On a phone, show the message first and the photo under it.",
    "effort": "Easy with a photo attached",
    "preview": "showcase.html#layouts",
-   "source": "level-3-files/mcp/library/sources/32-layouts.html"
+   "source": "mcp/library/sources/32-layouts.html"
   },
   {
    "id": "layout-card-grid",
@@ -1031,7 +1031,7 @@
    "ask": "Show these as a card grid: three across on a wide screen, one on a phone. Every card the same height and every photo the same shape.",
    "effort": "Easy. One sentence.",
    "preview": "showcase.html#layouts",
-   "source": "level-3-files/mcp/library/sources/32-layouts.html"
+   "source": "mcp/library/sources/32-layouts.html"
   },
   {
    "id": "layout-bento-grid",
@@ -1041,7 +1041,7 @@
    "ask": "Summarise this as a bento grid: one large tile for the main result, and four or five smaller tiles for a number, a quote, a photo and the next step. Same padding and corners on every tile. Stack to one column on a phone.",
    "effort": "Medium. Decide the main tile first.",
    "preview": "showcase.html#layouts",
-   "source": "level-3-files/mcp/library/sources/32-layouts.html"
+   "source": "mcp/library/sources/32-layouts.html"
   },
   {
    "id": "colour-a-palette-from-one-colour",
@@ -1051,7 +1051,7 @@
    "ask": "Build my colours from one brand colour: a page background, a panel colour, a border, main text, secondary text, one accent for buttons and links, and a soft highlight. Keep a trace of the brand colour in the greys. Check every text and background pair for contrast and list the ratios.",
    "effort": "Easy. Give it your one colour.",
    "preview": "components.html#colour",
-   "source": "level-3-files/mcp/library/sources/33-colour.html"
+   "source": "mcp/library/sources/33-colour.html"
   },
   {
    "id": "colour-60-30-10",
@@ -1061,7 +1061,7 @@
    "ask": "Use my colours in a 60, 30, 10 balance: about 60 percent calm background, 30 percent text and structure, and 10 percent accent. Use the accent only on the things I want people to click or notice first.",
    "effort": "Easy. One sentence.",
    "preview": "components.html#colour",
-   "source": "level-3-files/mcp/library/sources/33-colour.html"
+   "source": "mcp/library/sources/33-colour.html"
   },
   {
    "id": "colour-one-colour-in-even-steps",
@@ -1071,7 +1071,7 @@
    "ask": "Make a nine-step scale of my brand colour from nearly white to nearly black, with even steps of lightness. Write the colours in OKLCH with a hex value beside each. Use the scale for backgrounds, borders and text of that colour.",
    "effort": "Easy. One sentence.",
    "preview": "components.html#colour",
-   "source": "level-3-files/mcp/library/sources/33-colour.html"
+   "source": "mcp/library/sources/33-colour.html"
   },
   {
    "id": "colour-colours-that-go-together",
@@ -1081,7 +1081,7 @@
    "ask": "Give me two more colours that go with my brand colour, for charts and labels: keep the same lightness and strength and change only the hue. Show neighbours, the opposite, and the softened opposite, and say which you would use.",
    "effort": "Easy. One sentence.",
    "preview": "components.html#colour",
-   "source": "level-3-files/mcp/library/sources/33-colour.html"
+   "source": "mcp/library/sources/33-colour.html"
   },
   {
    "id": "colour-contrast-you-can-read",
@@ -1091,7 +1091,7 @@
    "ask": "Check every pair of text colour and background on this page. List each pair with its contrast ratio, and fix any ordinary text under 4.5 to 1 or large text under 3 to 1 by changing the lightness, not the hue.",
    "effort": "Easy. One sentence.",
    "preview": "components.html#colour",
-   "source": "level-3-files/mcp/library/sources/33-colour.html"
+   "source": "mcp/library/sources/33-colour.html"
   },
   {
    "id": "svg-bars-grow",
@@ -1100,8 +1100,8 @@
    "use": "Use for a small comparison of up to five values. Plays once. At rest it shows the full bars.",
    "ask": "Add the \"bars-grow\" animated SVG from the artifact studio, recoloured to my accent colour.",
    "effort": "Copy one file",
-   "file": "level-3-files/mcp/library/svg/bars-grow.svg",
-   "source": "level-3-files/mcp/library/svg/bars-grow.svg"
+   "file": "mcp/library/svg/bars-grow.svg",
+   "source": "mcp/library/svg/bars-grow.svg"
   },
   {
    "id": "svg-check-draw",
@@ -1110,8 +1110,8 @@
    "use": "Use to confirm that something is done or included. Plays once.",
    "ask": "Add the \"check-draw\" animated SVG from the artifact studio, recoloured to my accent colour.",
    "effort": "Copy one file",
-   "file": "level-3-files/mcp/library/svg/check-draw.svg",
-   "source": "level-3-files/mcp/library/svg/check-draw.svg"
+   "file": "mcp/library/svg/check-draw.svg",
+   "source": "mcp/library/svg/check-draw.svg"
   },
   {
    "id": "svg-flow-steps",
@@ -1120,8 +1120,8 @@
    "use": "Use above a three-step process. Loops. At rest it shows the three steps joined by a line.",
    "ask": "Add the \"flow-steps\" animated SVG from the artifact studio, recoloured to my accent colour.",
    "effort": "Copy one file",
-   "file": "level-3-files/mcp/library/svg/flow-steps.svg",
-   "source": "level-3-files/mcp/library/svg/flow-steps.svg"
+   "file": "mcp/library/svg/flow-steps.svg",
+   "source": "mcp/library/svg/flow-steps.svg"
   },
   {
    "id": "svg-line-draw",
@@ -1130,8 +1130,8 @@
    "use": "Use beside a claim about change over time. Plays once. At rest it shows the finished line.",
    "ask": "Add the \"line-draw\" animated SVG from the artifact studio, recoloured to my accent colour.",
    "effort": "Copy one file",
-   "file": "level-3-files/mcp/library/svg/line-draw.svg",
-   "source": "level-3-files/mcp/library/svg/line-draw.svg"
+   "file": "mcp/library/svg/line-draw.svg",
+   "source": "mcp/library/svg/line-draw.svg"
   },
   {
    "id": "svg-orbit",
@@ -1140,8 +1140,8 @@
    "use": "Use for one idea with three supports, or a team around a customer. Loops slowly.",
    "ask": "Add the \"orbit\" animated SVG from the artifact studio, recoloured to my accent colour.",
    "effort": "Copy one file",
-   "file": "level-3-files/mcp/library/svg/orbit.svg",
-   "source": "level-3-files/mcp/library/svg/orbit.svg"
+   "file": "mcp/library/svg/orbit.svg",
+   "source": "mcp/library/svg/orbit.svg"
   },
   {
    "id": "svg-pulse-dot",
@@ -1150,8 +1150,8 @@
    "use": "Use to mark something live or waiting, such as an open enquiry. Loops. At rest it shows the dot and one ring.",
    "ask": "Add the \"pulse-dot\" animated SVG from the artifact studio, recoloured to my accent colour.",
    "effort": "Copy one file",
-   "file": "level-3-files/mcp/library/svg/pulse-dot.svg",
-   "source": "level-3-files/mcp/library/svg/pulse-dot.svg"
+   "file": "mcp/library/svg/pulse-dot.svg",
+   "source": "mcp/library/svg/pulse-dot.svg"
   },
   {
    "id": "svg-ring-progress",
@@ -1160,8 +1160,8 @@
    "use": "Use for one percentage. Change the number in the text and the dash length to match. Plays once.",
    "ask": "Add the \"ring-progress\" animated SVG from the artifact studio, recoloured to my accent colour.",
    "effort": "Copy one file",
-   "file": "level-3-files/mcp/library/svg/ring-progress.svg",
-   "source": "level-3-files/mcp/library/svg/ring-progress.svg"
+   "file": "mcp/library/svg/ring-progress.svg",
+   "source": "mcp/library/svg/ring-progress.svg"
   },
   {
    "id": "svg-spark-burst",
@@ -1170,8 +1170,8 @@
    "use": "Use once beside a win, such as a target met. Plays once and fades to a small star.",
    "ask": "Add the \"spark-burst\" animated SVG from the artifact studio, recoloured to my accent colour.",
    "effort": "Copy one file",
-   "file": "level-3-files/mcp/library/svg/spark-burst.svg",
-   "source": "level-3-files/mcp/library/svg/spark-burst.svg"
+   "file": "mcp/library/svg/spark-burst.svg",
+   "source": "mcp/library/svg/spark-burst.svg"
   },
   {
    "id": "svg-sunrise",
@@ -1180,8 +1180,8 @@
    "use": "Use as a small opening picture for a fresh start or a result. Plays once. At rest the sun is up.",
    "ask": "Add the \"sunrise\" animated SVG from the artifact studio, recoloured to my accent colour.",
    "effort": "Copy one file",
-   "file": "level-3-files/mcp/library/svg/sunrise.svg",
-   "source": "level-3-files/mcp/library/svg/sunrise.svg"
+   "file": "mcp/library/svg/sunrise.svg",
+   "source": "mcp/library/svg/sunrise.svg"
   },
   {
    "id": "svg-typing-dots",
@@ -1190,8 +1190,8 @@
    "use": "Use while something is being worked out, or to show an assistant drafting. Loops.",
    "ask": "Add the \"typing-dots\" animated SVG from the artifact studio, recoloured to my accent colour.",
    "effort": "Copy one file",
-   "file": "level-3-files/mcp/library/svg/typing-dots.svg",
-   "source": "level-3-files/mcp/library/svg/typing-dots.svg"
+   "file": "mcp/library/svg/typing-dots.svg",
+   "source": "mcp/library/svg/typing-dots.svg"
   },
   {
    "id": "svg-underline-draw",
@@ -1200,8 +1200,8 @@
    "use": "Place under the one phrase that matters. Stretch to the width of the words. Plays once.",
    "ask": "Add the \"underline-draw\" animated SVG from the artifact studio, recoloured to my accent colour.",
    "effort": "Copy one file",
-   "file": "level-3-files/mcp/library/svg/underline-draw.svg",
-   "source": "level-3-files/mcp/library/svg/underline-draw.svg"
+   "file": "mcp/library/svg/underline-draw.svg",
+   "source": "mcp/library/svg/underline-draw.svg"
   },
   {
    "id": "svg-wave-divider",
@@ -1210,55 +1210,55 @@
    "use": "Use between two sections in place of a rule. Stretch it to the full width. Loops slowly.",
    "ask": "Add the \"wave-divider\" animated SVG from the artifact studio, recoloured to my accent colour.",
    "effort": "Copy one file",
-   "file": "level-3-files/mcp/library/svg/wave-divider.svg",
-   "source": "level-3-files/mcp/library/svg/wave-divider.svg"
+   "file": "mcp/library/svg/wave-divider.svg",
+   "source": "mcp/library/svg/wave-divider.svg"
   }
  ],
  "looks": [
   {
    "name": "Clean",
    "preview": "showcase.html#looks",
-   "card": "level-2-files/artifact-studio/references/looks.md"
+   "card": "skills/artifact-studio/references/looks.md"
   },
   {
    "name": "Cinematic",
    "preview": "showcase.html#looks",
-   "card": "level-2-files/artifact-studio/references/looks.md"
+   "card": "skills/artifact-studio/references/looks.md"
   },
   {
    "name": "Scrollytelling",
    "preview": "showcase.html#looks",
-   "card": "level-2-files/artifact-studio/references/looks.md"
+   "card": "skills/artifact-studio/references/looks.md"
   },
   {
    "name": "Dashboard",
    "preview": "showcase.html#looks",
-   "card": "level-2-files/artifact-studio/references/looks.md"
+   "card": "skills/artifact-studio/references/looks.md"
   },
   {
    "name": "Editorial",
    "preview": "showcase.html#looks",
-   "card": "level-2-files/artifact-studio/references/looks.md"
+   "card": "skills/artifact-studio/references/looks.md"
   },
   {
    "name": "Keynote black",
    "preview": "showcase.html#looks",
-   "card": "level-2-files/artifact-studio/references/looks.md"
+   "card": "skills/artifact-studio/references/looks.md"
   },
   {
    "name": "Paper memo",
    "preview": "showcase.html#looks",
-   "card": "level-2-files/artifact-studio/references/looks.md"
+   "card": "skills/artifact-studio/references/looks.md"
   },
   {
    "name": "Field guide",
    "preview": "showcase.html#looks",
-   "card": "level-2-files/artifact-studio/references/looks.md"
+   "card": "skills/artifact-studio/references/looks.md"
   },
   {
    "name": "Faded film",
    "preview": "showcase.html#looks",
-   "card": "level-2-files/artifact-studio/references/looks.md"
+   "card": "skills/artifact-studio/references/looks.md"
   }
  ]
 }

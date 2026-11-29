@@ -15,12 +15,13 @@ import { media } from "../lib/paths";
 import { SceneImage } from "../components/Scene";
 import { SplitText } from "../components/SplitText";
 import { Glyph } from "../components/Glyph";
-import { pageMeta } from "../lib/meta";
+import { pageMeta, toolJsonLd } from "../lib/meta";
 
 export const meta: Route.MetaFunction = ({ params }) => {
   const t = getTool(params.slug);
   if (!t) return [{ title: `Not found | ${site.brand}` }];
-  return pageMeta(`${t.simple?.title ?? t.name} | ${site.brand}`, `${t.promise} ${t.sub}`.slice(0, 300), `/tools/${t.slug}/`);
+  const description = t.simple?.description ?? `${t.promise} ${t.sub}`.slice(0, 300);
+  return [...pageMeta(t.simple?.title ?? `${t.name} | ${site.brand}`, description, `/tools/${t.slug}/`, t.simple?.card), ...toolJsonLd(t, description)];
 };
 
 // The guides scripts/sync.mjs read from each project's guides/ folder. Most tools have none yet.

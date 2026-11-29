@@ -4,8 +4,9 @@ Written on 29 November 2026 at the owner's request, by an AI coding session. It 
 how every project is presented today, what the most successful repositories and sites do, the
 format proposed, a pilot on one project and its website page, and the order for the rest.
 
-**Where it stands:** the pilot is built on Artifact Studio and waits for the owner's review. No
-other project has been changed. No person has read the new pages yet.
+**Where it stands:** the owner reviewed the first pilot on 29 November 2026 and decided the open
+points (below). Artifact Studio, its website page and the repository README are now in the final
+format, with the final folder layout. The other fifteen projects are on [the to-do list](#to-do).
 
 **Think of it as** a shop window. Today each project meets the visitor at the door with the whole
 stockroom catalogue. A shop window shows one thing working, has one door to walk through, and has
@@ -45,16 +46,28 @@ staff inside who know where everything else is kept.
 
 **The pilot, measured**
 
-| Artifact Studio | Before | After |
+| | Before | After |
 | --- | --- | --- |
-| README, words a visitor sees | 1,110 | 439 |
-| README, words before the first picture of a result | 203 | 42 |
-| README, words before the prompt | 274 | 148 |
+| Artifact Studio README, words a visitor sees | 1,110 | 350 |
+| Artifact Studio README, words before the first picture | 203 | 0: it opens on an animated title card |
+| Artifact Studio README, words before the prompt | 274 | 141 |
+| Repository README, words | 2,933 | 604 |
 | Website, where the first result picture is (phone screens down) | 1.7 | 0.4, on the first screen |
-| Website, where the prompt text is (phone screens down) | 5.3 | 2.0 |
-| Website, sections on the first tab | 11 | 5 |
+| Website, where the prompt is (phone screens down) | 5.3 | 2.3 |
+| Website, sections on the first tab | 11 | 6 |
+| Website, weight of the pictures on the first screen | 1.9 MB | 52 KB, then 0.6 MB of video |
 
 <p align="center"><img src="img/first-screen-phone.webp" width="640" alt="The first screen of the Artifact Studio page on a phone, before and after. Before: a photograph of a light bulb splashed with paint, the name, the promise, three lines of text and one button. After: the name, the promise, two buttons, then two phone screens side by side, the plain version without Artifact Studio and the designed lesson with it."></p>
+
+## Decided by the owner, 29 November 2026
+
+| Point | Decision | What it changed |
+| --- | --- | --- |
+| Guide names | Agreed: quick start, business guide, engineer guide, each labelled with where it is used | Nothing more to do |
+| Folders | Review best practice and what a user expects, and do it properly once. Moving files is acceptable | The level folders are gone from the pilot. See [the folder layout](#the-folder-layout) |
+| User numbers | Publish none. Treat the tools as in use | Status lines are one short sentence. No counts of runs, users or students on the pages changed here |
+| The live website | Link to the GitHub Pages site. `bradley.academy` follows when the site is fully updated | Every link points at the live site |
+| The README | It should have the impact of a product website | An animated title card, pictures for each outcome, and the same order as the website page |
 
 ## What to review
 
@@ -63,7 +76,9 @@ staff inside who know where everything else is kept.
 | The new README | [`projects/artifact-studio/README.md`](../../../projects/artifact-studio/README.md) |
 | The three guides | [`quick start`](../../../projects/artifact-studio/guides/1-quick-start.md), [`business`](../../../projects/artifact-studio/guides/2-business.md), [`engineers`](../../../projects/artifact-studio/guides/3-engineers.md) |
 | The website page | `cd projects/site-studio/base/examples/bradley-academy && npm install && npm run dev`, then open `/practical-ai/tools/artifact-studio/`. The pictures open; the links to published examples load only on the live site |
+| The repository README | [`README.md`](../../../README.md) |
 | The first screens, side by side | [phone](img/first-screen-phone.webp), [laptop](img/first-screen-laptop.webp) |
+| The audits of the page: search, AI search, accessibility, design, copy | [`PAGE-AUDIT.md`](PAGE-AUDIT.md) |
 | What other projects do | [`LANDSCAPE.md`](LANDSCAPE.md) |
 
 ## Evaluation of the format today
@@ -164,7 +179,7 @@ Counted on 29 November 2026. The full tables are in [`LANDSCAPE.md`](LANDSCAPE.m
 | A split by audience | 0 of 12 item pages | Name the place in every guide's label, not only the job title |
 | A line that sends agents to their own file | browser-use; the agents.md convention | One line in the README, then `AGENTS.md` |
 | An FAQ | 3 of 36 READMEs, 2 of 12 item pages | Keep it, folded and short. It answers cost and privacy. It is not what keeps a visitor |
-| A usage number | 7 of 12 item pages | The repository records none. Do not invent one. See the decisions below |
+| A usage number | 7 of 12 item pages | The owner decided: publish none at this stage |
 
 **One finding goes against the brief.** The request was for levels by audience: business users and
 agentic engineers. No successful page splits that way. They split by where the tool is used. The two
@@ -186,16 +201,18 @@ In this order. Budgets are checked by `check_project.py` for any project with a 
 
 | Part | What it holds | Limit |
 | --- | --- | --- |
-| 1. Name and promise | The icon, the name, one line of promise, one line of what goes in and what comes out | |
-| 2. Two buttons | "See the live demo", then "Try it with one prompt" | |
-| 3. The result | The strongest picture of what you get, moving if it can. For most projects this is the animated how-it-works drawing or a capture of the result | Before the first heading |
-| 4. What you get | Three outcomes | Three bullets |
-| 5. Try it now | The one tested prompt, and one line on what comes back | The prompt is repeated word for word in the quick start |
-| 6. Get started: pick your guide | A table of up to three guides: who you are, where you work, what you will do | |
-| 7. Works well with | Two or three other projects, by need | |
-| 8. Questions | Cost, privacy, which chatbots, what it does not do | Folded |
-| 9. Status | One paragraph: who has and has not tried it, and a link to the evidence | |
-| 10. For agents, and who made it | One line each | |
+| 1. The title card | An animated picture across the page: the name, the promise, and the result arriving. It links to the live page | Before the first heading |
+| 2. Name and promise | The name, one line of promise, one line of what goes in and what comes out, as real text | |
+| 3. Two buttons | "See the live demo", then "Try it with one prompt" | |
+| 4. See the difference | Captures of the real result, beside the plain version where there is one | |
+| 5. What you get | Three outcomes, with a picture for each | Three bullets |
+| 6. How it works | The animated how-it-works drawing | |
+| 7. Try it now | The one tested prompt, and one line on what comes back | The prompt is repeated word for word in the quick start |
+| 8. Get started: pick your guide | A table of up to three guides: who you are, where you work, what you will do | |
+| 9. Works well with | Two or three other projects, by need | |
+| 10. Questions | Cost, privacy, which chatbots, what it does not do | Folded |
+| 11. Status | One or two sentences, and a link to what was checked. No counts | |
+| 12. For agents, and who made it | One line each, with the install line for a coding agent | |
 | **Whole page** | | **At most 450 words outside the prompt and the folded answers** |
 
 The animated how-it-works drawing stays. It is the best explanation each project has. Each one
@@ -239,8 +256,8 @@ hand-off table and a note on how to change the README and the guides.
 
 | Part | What it shows |
 | --- | --- |
-| The first screen | The name, the promise, "Copy the prompt", and the result: the same content without the tool and with it, as two captures that play by themselves. A switch changes the designed version |
-| Overview tab | Five short sections: what you get, try it now, pick your guide, works well with, questions. Then the status |
+| The first screen | The name, the promise, "Copy the prompt", and the result: the same content without the tool and with it, as two captures that play by themselves and can be paused. A switch changes the designed version |
+| Overview tab | Six short sections: what you get, with a picture for each outcome; how it works; try it now; pick your guide; works well with; questions. Then the status |
 | One tab for each guide | The guide from the project's `guides/` folder, drawn in the site's own look. Prompts and commands have a copy button |
 | Examples tab | Pictures that open the live pages |
 
@@ -249,32 +266,45 @@ in both places. A link to a guide, such as `/tools/artifact-studio/#business`, o
 
 ### The folder layout
 
-Keep what exists and add one folder.
+Decided once, from the standards the tools themselves follow. A project sorts its files by what
+they are, and the guides say who each is for.
 
 ```
 a-project/
-  README.md          the product page, for people
-  AGENTS.md          the dense file, for agents
+  README.md             the product page, for people
+  AGENTS.md             the dense file, for agents
   CLAUDE.md, LICENSE
-  base/              the tool and its examples. Unchanged: prompts in use link here
-  guides/            new: 1-quick-start.md, 2-business.md, 3-engineers.md
-  level-2-files/     the files a guide sets up
-  level-3-files/     connections for agents
-  quality-results/   the evidence
-  _build/            what it is built from
+  guides/               1-quick-start.md, 2-business.md, 3-engineers.md, and any extra guide for one reader
+  base/                 the one file a chatbot reads from a link, and the worked examples
+  skills/<name>/        the skill, in the Agent Skills layout: SKILL.md, references/, assets/, evals/
+  templates/            files a person copies and fills in
+  mcp/                  an MCP server, where there is one
+  quality-results/      the evidence
+  _build/               what it is built from, and its pictures
+.claude-plugin/marketplace.json   at the repository root: one entry for each skill
 ```
 
-`base/` must not move. Every try-it prompt links to a file inside it, and people have saved those
-prompts. The two level folders keep their names for now, for the reason in the decisions below.
+| Rule | Why | Source |
+| --- | --- | --- |
+| A skill lives in a folder with its own name | "Must match the parent directory name" is in the specification. A skill at `base/SKILL.md` breaks it | [Agent Skills specification](https://agentskills.io/specification) |
+| Skills sit under `skills/` | It is where a Claude Code plugin keeps them and the first place the open installer looks | [Claude Code plugin reference](https://code.claude.com/docs/en/plugins-reference), [skills installer](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md) |
+| The repository has a marketplace file | It lets each project stay a folder of its own and still be found: both installers read it. The entry points at the skill folder, so an install copies 216 KB, not the 22 MB project | [Claude Code marketplaces](https://code.claude.com/docs/en/plugin-marketplaces) |
+| `level-2-files/` and `level-3-files/` go | A level used to mean how deep the setup went. The guides now carry "who is this for", and a skill is used by two kinds of reader, so it cannot sit under one of them | The review in this plan |
+| `base/` stays, and never moves | Every prompt in use links to a file inside it, and the published examples live under it. An address on `raw.githubusercontent.com` cannot be redirected | This repository's own prompts |
+| Where a skill is one file, `base/SKILL.md` and `skills/<name>/SKILL.md` are the same file at two addresses | Old prompts keep working, and installers find the skill. The checker fails if the two differ | `check_project.py` |
+
+**Tested on 29 November 2026.** `claude plugin validate` passed on the marketplace file. From a
+local copy of the repository, in a throwaway configuration, Claude Code 2.1.332 added the
+marketplace, installed `artifact-studio` and loaded its skill. The open `skills` installer was not
+run: this session was not allowed to run it. Its documentation says it reads the same marketplace
+file.
 
 ### The repository front page and the tools page
 
-Not part of the pilot. Proposed for the step after it, because they are where a visitor starts.
-
-- **The repository README:** from 2,933 words to about 400. The promise, the animated drawing, the
-  grid of tiles, the starter prompt, three tools to start with, and a link to the website. The
-  sixteen descriptions leave; each tile already opens its project.
-- **The tools page on the website:** each card gains a small picture of its result.
+- **The repository README: done.** From 2,933 words to 604. An animated title card, the starter
+  prompt, the sixteen tiles in the website's three groups, the animated drawing kept under "How it
+  works", three ways to use a tool, and five folded questions.
+- **The tools page on the website: to do.** Each card should gain a small picture of its result.
 
 ## The pilot: Artifact Studio
 
@@ -283,20 +313,25 @@ hardest case: all three guides apply, and it has generated files.
 
 | Changed | What |
 | --- | --- |
-| [`README.md`](../../../projects/artifact-studio/README.md) | Rewritten to the format above. The try-it prompt is unchanged, so its test runs still stand |
-| [`guides/`](../../../projects/artifact-studio/guides/) | Three new guides. The business guide has six jobs, each with the request that made its worked example |
-| [`AGENTS.md`](../../../projects/artifact-studio/AGENTS.md) | A hand-off table to four other projects, the guides in the file map, and how to change the README |
-| `level-2-files/README.md`, `level-3-files/README.md` | New titles and first lines that point to the guides. The steps are unchanged |
-| `_build/img/` | An icon, two buttons, an animated how-it-works drawing, and two stills of worked examples |
-| The website | A simpler page for any tool marked for it, a demo on the first screen, and guides read from the project folder. The other fifteen pages are untouched |
-| [`check_project.py`](../../tools/check_project.py) | Checks the short README for a project with `guides/` |
+| [`README.md`](../../../projects/artifact-studio/README.md) | Rewritten as a product page. The try-it prompt is unchanged, so its test runs still stand |
+| [`guides/`](../../../projects/artifact-studio/guides/) | Three guides and the lesson plan. The business guide has six jobs, each with the request that made its worked example |
+| The folders | `level-2-files/artifact-studio/` is now `skills/artifact-studio/`, `level-2-files/preferences.md` is `templates/preferences.md`, and `level-3-files/mcp/` is `mcp/`. The build, the server and every link follow. `base/` did not move |
+| [`.claude-plugin/marketplace.json`](../../../.claude-plugin/marketplace.json) | New. Lists the skill, so it installs with two commands in Claude Code |
+| [`AGENTS.md`](../../../projects/artifact-studio/AGENTS.md) | A hand-off table to four other projects, the folder map, and how to change the README |
+| `_build/img/` | An animated title card, an animated how-it-works drawing, an icon, two buttons, a share card, two stills of worked examples, and a light video with a still for each of four captures |
+| The generated pages | The "How to use" tab of the components page speaks of three ways in, not three levels. Rebuilt from source |
+| The website | A simpler page for any tool marked for it: a demo on the first screen that can be paused, pictures for each outcome, the guides read from the project folder, structured data and a share card. The other fifteen pages are untouched but for structured data |
+| [`check_project.py`](../../tools/check_project.py) | Checks the short README, the skill folders, the marketplace entry, and that no level folder sits beside `guides/` |
 | [`measure_readmes.py`](../../tools/measure_readmes.py) | New. The numbers in this plan |
 
-**Checked:** every link, the layout of all sixteen projects, the site's type check and build. In a
-headless browser at phone and laptop width: no sideways scrolling, no script errors, buttons and
-tabs at least 44 pixels tall, the switch, the copy button, links to a guide, links inside a guide, arriving at a
-guide's address, and every tab readable with scripts off. Three older tool pages still open their
-tabs. The MCP check and the skill copy in the engineer guide were run again and worked.
+**Checked:** every link, the layout of all sixteen projects, Artifact Studio's own build and its
+server check in the new folders, and the site's type check and build. In a headless browser at
+phone and laptop width: an automated accessibility scan of every tab, no sideways scrolling down to
+320 pixels, no script errors, the keyboard order, the pause button, the switch, the copy button,
+links to a guide and inside one, arriving at a guide's address, every tab readable with scripts off,
+and nothing moving for a reader who asks for less motion. Three older tool pages still open their
+tabs. The plugin installed and loaded in Claude Code. The findings are in
+[`PAGE-AUDIT.md`](PAGE-AUDIT.md).
 
 **Not checked:** see the last section.
 
@@ -324,67 +359,87 @@ is listed only where the project has code, a skill for a coding agent or a conne
 | Rare Find | The game itself, playable on the page | "Play" is the quick start | No | How it was made |
 | Agentic Process | The two briefs from the pilot, side by side: 93 and 73 out of 100 | Yes | Yes: set up a job you repeat | Yes: the builder skill and the template |
 
-## Rollout
+## To do
 
 One project to a pull request, as the first build taught. Each is smaller than the pilot, because
 none of the others has a generated library.
 
-| Step | What | Done when |
-| --- | --- | --- |
-| 0 | The pilot: Artifact Studio and its page. **This change** | The owner has reviewed it and said what to change |
-| 1 | Fix the format from the review. Then the front door: the repository README and the tools page | The repository README is under 450 words seen, and each card on the tools page shows a result |
-| 2 | The other two of the design set: Tone Studio, Web Sections | Each passes the checker and shows a result on its first screen |
-| 3 | The three starting tools on the website: Meeting notes to actions, Write and edit in my voice, Document to action brief | The same |
-| 4 | The rest, with the two drafts and the game last: Website audit, Site Studio, Learnings database, Agentic Process, Practical AI guide, Research brief, Decision support, Rubric reviewer, Weekly status update, then Rare Find | The same |
-| 5 | Remove the longer page from the website and its unused fields. Make the checker require the short README everywhere. Update the Agentic Process template and builder skill, so a new tool starts in this format | Every project passes one checker, and the builder makes this format |
+**For each of the fifteen projects**
 
-**Done, for one project:** `check_project.py` and `check_links.py` pass; `measure_readmes.py` shows
-at most 450 words seen and a result picture in the first 60 words; the website page shows a result
-on the first phone screen; every prompt in a guide has a run behind it or says it has none; the
-status says who has followed the new guides.
+- [ ] Write `guides/1-quick-start.md`, and `2-business.md` and `3-engineers.md` where they apply.
+      Every prompt has a recorded run behind it, or says it has none.
+- [ ] Move the skill to `skills/<name>/`. Where the skill is `base/SKILL.md`, keep that file as the
+      same skill at its old address.
+- [ ] Move the files a person fills in to `templates/`, and a server to `mcp/`. Delete
+      `level-2-files/` and `level-3-files/`.
+- [ ] Add the skill to `.claude-plugin/marketplace.json`.
+- [ ] Rewrite the README to the format above: a title card, the result, one prompt, the guides, a
+      short status with no counts.
+- [ ] Mark the tool for the simpler website page, with a demo, a title and a description of its
+      own, and a share card.
+- [ ] Make a video and a still for any animated capture the page uses.
+- [ ] Run `check_project.py`, `check_links.py` and `measure_readmes.py`, and the page checks in
+      [`PAGE-AUDIT.md`](PAGE-AUDIT.md).
 
-## Decisions for the owner
+**The order proposed**
 
-Each has a recommendation, given first.
+| Step | What |
+| --- | --- |
+| 1 | Tone Studio and Web Sections, the other two of the design set |
+| 2 | The three starting tools on the website: Meeting notes to actions, Write and edit in my voice, Document to action brief |
+| 3 | Website audit, Site Studio, Learnings database, Agentic Process, Practical AI guide, Research brief, Decision support |
+| 4 | Rubric reviewer, Weekly status update, then Rare Find, whose quick start is "Play" |
 
-1. **Guide names.** Recommended: "Quick start", "Business guide", "Engineer guide", each labelled
-   with the place it is used. The other choice is to name them by place only: "In a chatbot", "In a
-   coding agent". The evidence leans to place; the owner's audience knows itself by role.
-2. **Folder names.** Recommended: keep `level-2-files/` and `level-3-files/`, and add `guides/`. A
-   rename to something plainer would read better, but it breaks links people have saved, the Pages
-   paths and the plugin path, and the first build recorded that changing the layout four times cost
-   more than anything else. Decide again after the review if the names get in a reader's way.
-3. **The FAQ.** Recommended: keep it, six questions at most, folded. It is rare on successful pages
-   and earns no search feature now. It does answer cost and privacy, which a business reader asks.
-4. **A usage number.** Seven of twelve successful pages show one. The repository records none, and
-   says so. Recommended: do not show one until a real count exists. The courses' numbers are real
-   and are already on the website.
-5. **GitHub's own fields.** The repository has a description, no website link and no topics.
-   Recommended, as an owner step: set the website link to the site, add topics, and add a social
-   preview picture. GitHub search reads only the name, the description and the topics.
-6. **The demo captures are heavy.** The three on the first screen are 0.7 to 1.2 megabytes each.
-   Recommended: keep them for the review, then try them as short videos, which are lighter.
-7. **Listing on outside directories,** such as skills.sh or the Claude plugin marketplace. Not now.
-   Decide once the format is settled.
+**Once, for the whole repository**
+
+- [ ] A title-card maker: a small script that draws a project's animated title card from its name,
+      promise and colour, so fifteen cards do not have to be drawn by hand.
+- [ ] The tools page on the website: a picture of the result on each card.
+- [ ] Remove the longer page layout from the website and its unused fields, when the last tool has
+      moved.
+- [ ] Make the checker require the short README and the new folders everywhere, and drop the two
+      level folders from what it allows.
+- [ ] Update the Agentic Process template and builder skill, so a new tool starts in this format.
+- [ ] Update `projects/README.md` and `docs/README.md`, which still describe three tools and three
+      levels.
+- [ ] Decide whether the MCP server should install with the plugin. Today the plugin installs the
+      skill, and the server is set up by hand from the engineer guide.
+
+**For the owner**
+
+- [ ] On GitHub: set the repository's website link, add topics, and upload the share card as the
+      social preview.
+- [ ] Publish to `bradley.academy` when the site is ready, then check Search Console.
+- [ ] The website's own pages, home and About, still show course and student numbers. They were not
+      touched. Say if those should go too.
+
+## Still open
+
+1. **The demo's weight.** The four captures are videos now, about half the size in WebM. The stills
+   show first. No further work is planned unless a real phone shows a problem.
+2. **Listing on outside directories,** such as skills.sh or the Claude plugin directory. Not now.
+   The marketplace file is the first step either would need.
+3. **The site's review skills.** The React review skills named in the site's `CLAUDE.md` are not
+   installed in this workspace. Add them, or take them out of the file.
 
 ## What was not checked
 
-- **No person has read the new README, the guides or the page.** That it keeps a visitor longer is
-  a claim. The site's analytics are off unless the owner turns them on, so there is no bounce rate
-  to compare. A fair test: show five people the first screen for ten seconds and ask what the tool
-  does and what they would click.
-- **The README was not seen on github.com in a browser.** GitHub's own rendering of it was fetched
-  after the push and drawn with GitHub's stylesheet: seven pictures, six folded answers, both tables
-  and the alignment all came through, and no picture was broken.
-- **Nothing was tried in ChatGPT or Gemini.** No prompt was run in any chatbot for this plan; the
-  prompts are the ones already tested.
-- **The skill was not loaded into Claude Code** for the engineer guide. The copy command and the
-  MCP check were run.
-- **The website was checked in headless Chrome only,** at 390 and 1,440 pixels wide. Not on a real
-  phone, in Safari or Firefox, or with a screen reader.
+- **No person has read the new pages.** That they keep a visitor longer is a claim. The site's
+  analytics are off unless the owner turns them on, so there is no bounce rate to compare. A fair
+  test: show five people the first screen for ten seconds and ask what the tool does and what they
+  would click.
+- **The READMEs were not opened on github.com in a browser.** GitHub's own rendering of each was
+  fetched after the push and drawn with GitHub's stylesheet.
+- **Nothing was tried in ChatGPT or Gemini,** and no prompt was run in any chatbot for this plan.
+  The prompts are the ones already tested.
+- **The skill was installed in Claude Code, not used there.** The plugin loaded; no page was made
+  with it in this session.
+- **The plugin installs from a local copy.** Installing from `bar181/practical-ai` on GitHub works
+  only once this change is on the main branch.
+- **The open `skills` installer was not run.** The session was not allowed to.
+- **The website was checked in headless Chrome only.** Not on a real phone, in Safari or Firefox, or
+  with a screen reader. Video in WebM plays in current browsers; MP4 is the fallback.
 - **The "See the live demo" button** points at the live site. Its `#demo` target exists only after
   this change is merged and published.
-- **The site's React review skills** named in its `CLAUDE.md` were not available in this session.
-  The design skill was used.
 - **The fifteen proposals in the table above** come from each project's file list and summary, not
   from a full read of each README.

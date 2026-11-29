@@ -83,7 +83,7 @@ Not everything with AI is work. Light projects that show the fun side of having 
 
 | Plan | What it does | Where it stands |
 | --- | --- | --- |
-| [The project format](project-format/) | One simple page for each project, with a quick start, a business guide and an engineer guide, and the same on the website. Based on a review of 36 repositories and 12 sites | **Pilot built, waiting for the owner's review:** [Artifact Studio](../../projects/artifact-studio/) is the only project changed. [What other projects do](project-format/LANDSCAPE.md) |
+| [The project format](project-format/) | One simple page for each project, with a quick start, a business guide and an engineer guide, and the same on the website. Based on a review of 36 repositories and 12 sites | **One project done, fifteen to do:** [Artifact Studio](../../projects/artifact-studio/), its website page and the repository README are in the final format and folder layout. [The to-do list](project-format/README.md#to-do) · [what other projects do](project-format/LANDSCAPE.md) · [the page audits](project-format/PAGE-AUDIT.md) |
 
 ## Writing a plan
 

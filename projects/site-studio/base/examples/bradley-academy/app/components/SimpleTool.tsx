@@ -1,26 +1,37 @@
-import { Fragment } from "react";
 import { Link } from "react-router";
 import { site } from "../content/site";
 import type { GuideDoc, Simple, Tool } from "../content/types";
 import { media, pageHref } from "../lib/paths";
 import { Blocks } from "./Blocks";
+import { Clip } from "./Clip";
 import { CopyButton } from "./CopyButton";
 import { Demo } from "./Demo";
 import { Glyph } from "./Glyph";
 import { Guide } from "./Guide";
 import { PromptCard } from "./PromptCard";
 import { SmartLink } from "./SmartLink";
+import { SplitText } from "./SplitText";
 import { Tabs } from "./Tabs";
 
-/** The first tab: what you get, one prompt, the guides, what it works with, and a few questions. */
+/** The first tab: what you get, how it works, one prompt, the guides, what it works with, and a few questions. */
 function Overview({ t, s, prompt, guides }: { t: Tool; s: Simple; prompt: string; guides: GuideDoc[] }) {
   return (
     <div className="wrap simple">
       <section aria-labelledby="gets-h">
         <h2 id="gets-h">What you get</h2>
-        <ul className="ticks ticks-row">
-          {s.gets.map((g) => <li key={g.title}><strong>{g.title}</strong><span>{g.text}</span></li>)}
+        <ul className="gets">
+          {s.gets.map((g) => (
+            <li key={g.title}>
+              <img src={media(g.picture.src)} alt={g.picture.alt} width={g.picture.width} height={g.picture.height} loading="lazy" decoding="async" />
+              <h3>{g.title}</h3>
+              <p>{g.text}</p>
+            </li>
+          ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="how-h">
+        <h2 id="how-h">How it works</h2>
         <figure className="pic simple-how">
           <img src={media(s.how.src)} alt={s.how.alt} width={s.how.width} height={s.how.height} loading="lazy" decoding="async" />
         </figure>
@@ -33,14 +44,17 @@ function Overview({ t, s, prompt, guides }: { t: Tool; s: Simple; prompt: string
             {site.labels.trySteps.map((step) => <li key={step}>{step}</li>)}
             <li>{t.tryIt.after}</li>
           </ol>
-          <PromptCard prompt={prompt} label={t.tryIt.primaryLabel} />
+          <PromptCard prompt={prompt} label={site.labels.copyPrompt} />
         </div>
-        <figure className="pic pic-link simple-made">
-          <a href={pageHref(s.made.href)}>
-            <img src={media(s.made.src)} alt={s.made.alt} width={s.made.width} height={s.made.height} loading="lazy" decoding="async" />
-            <span className="pic-open"><strong>{s.made.caption}</strong><span>Open the live page</span></span>
-          </a>
-          <figcaption>{s.made.text}</figcaption>
+        <figure className="simple-made">
+          {s.made.video
+            ? <Clip src={s.made.src} alt={s.made.alt} width={s.made.width} height={s.made.height} />
+            : <img src={media(s.made.src)} alt={s.made.alt} width={s.made.width} height={s.made.height} loading="lazy" decoding="async" />}
+          <figcaption>
+            <strong>{s.made.caption}</strong>
+            <span>{s.made.text}</span>
+            <a href={pageHref(s.made.href)}>Open the live page</a>
+          </figcaption>
         </figure>
       </section>
 
@@ -81,7 +95,7 @@ function Overview({ t, s, prompt, guides }: { t: Tool; s: Simple; prompt: string
       </section>
 
       <p className="simple-status">
-        <span className="status-word">{t.status.label}, {t.status.date}</span> {t.status.text}{" "}
+        <span className="status-word">{t.status.label}</span> {t.status.text}{" "}
         <a href={t.readme} rel="noopener">{site.labels.projectLink}</a>
       </p>
     </div>
@@ -92,6 +106,10 @@ function Overview({ t, s, prompt, guides }: { t: Tool; s: Simple; prompt: string
  * The simpler tool page. The first screen shows the result, not a mood picture: the same content
  * without the tool and with it. Then one tab for the overview, one for each guide in the project's
  * guides/ folder, and one for the examples.
+ *
+ * The one piece of motion that plays by itself is the opening: the promise rises word by word, then
+ * the designed screen lights up. The two screens are never hidden while that happens, so the first
+ * picture a visitor sees is not held back by the animation.
  */
 export function SimpleToolPage({ t, s, prompt, guides }: { t: Tool; s: Simple; prompt: string; guides: GuideDoc[] }) {
   const items = [
@@ -114,19 +132,15 @@ export function SimpleToolPage({ t, s, prompt, guides }: { t: Tool; s: Simple; p
       <section className="hero-simple" aria-labelledby="tool-h">
         <div className="wrap hero-simple-grid">
           <div className="hero-simple-top">
-            <p className="crumb"><Link to="/tools" viewTransition>Practical AI</Link></p>
-            <div className="tool-title">
-              <Glyph slug={t.slug} />
-              <h1 id="tool-h">{t.name}</h1>
-            </div>
-            <p className="hero-simple-promise">
-              {t.promise.split(" ").map((word, i) => (
-                <Fragment key={i}>{i ? " " : null}{word.includes("-") ? <span className="nowrap">{word}</span> : word}</Fragment>
-              ))}
-            </p>
-            <p className="hero-simple-sub">{t.sub}</p>
+            <p className="crumb" data-cine-after="0"><Link to="/tools" viewTransition>Practical AI</Link></p>
+            {/* One heading holds the name and the promise: the name alone says nothing to a search engine or a screen reader. */}
+            <h1 id="tool-h">
+              <span className="tool-title" data-cine-after="0"><Glyph slug={t.slug} /><span>{t.name}</span></span>
+              <SplitText as="span" className="hero-simple-promise" cine="title" text={t.promise} once />
+            </h1>
+            <p className="hero-simple-sub" data-cine-after="1">{t.sub}</p>
           </div>
-          <div className="hero-simple-actions">
+          <div className="hero-simple-actions" data-cine-after="2">
             <div className="actions">
               <CopyButton text={prompt} label={site.labels.copyPrompt} />
               <a className="btn btn-ghost" href="#try-it">{site.labels.readPromptFirst}</a>

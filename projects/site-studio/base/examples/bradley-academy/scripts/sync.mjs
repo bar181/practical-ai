@@ -122,7 +122,10 @@ function readGuide(slug, file) {
     const target = posix.normalize(posix.join("projects", slug, "guides", t.href));
     const home = `projects/${slug}/_build/img/`;
     if (!target.startsWith(home) || !existsSync(join(repo, target))) fail(`the picture ${t.href} is not in ${home}`);
-    return { src: `${slug}/${target.slice(home.length)}`, alt: unescape(t.text), ...pictureSize(join(repo, target)) };
+    // An animated capture with a video of the same name beside it (made by the project's make_videos.py)
+    // plays as that video on the site, where it can be paused. GitHub keeps showing the WebP.
+    const video = existsSync(join(repo, target.replace(/\.webp$/, ".mp4"))) && target.endsWith(".webp");
+    return { src: `${slug}/${target.slice(home.length)}`, alt: unescape(t.text), ...pictureSize(join(repo, target)), ...(video ? { video: true } : {}) };
   };
   const inline = (tokens = []) => tokens.flatMap((t) => {
     switch (t.type) {

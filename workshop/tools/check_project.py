@@ -7,9 +7,14 @@ The showcase layout, used by everything in projects/. base/ is enough to try the
   LICENSE
   base/            the few files a beginner needs: six things at most, counting an optional template/ folder to copy and an optional examples/ folder of worked examples (a file, or a folder for a complete tool)
   guides/          optional. How to use it, by who you are: 1-quick-start.md, and where they apply 2-business.md
-                   and 3-engineers.md. A project with guides/ uses the short README (see below)
-  level-2-files/   optional. The files a guide sets up, with a README.md
-  level-3-files/   optional. Connections for agents, with a README.md
+                   and 3-engineers.md, plus any extra guide for one kind of reader. A project with guides/ uses
+                   the short README and sorts its other files by what they are (both below)
+  skills/          optional. Each skill in its own folder, named as the skill is, with a SKILL.md: the Agent Skills layout.
+                   Each is listed in the repository's .claude-plugin/marketplace.json, so standard installers find it
+  templates/       optional. Files a person copies and fills in
+  mcp/             optional. An MCP server, with a README.md
+  level-2-files/   the earlier home of skills and templates, with a README.md. Not beside guides/
+  level-3-files/   the earlier home of connections for agents, with a README.md. Not beside guides/
   _build/          optional. What the project is built from
   quality-results/ the evidence: README.md says what was checked, by whom, with links to the raw results
   *.html           optional. Generated master pages to open first, at most two, each saying so at the top
@@ -67,8 +72,10 @@ else:                                                                # the showc
         GUIDES = ("1-quick-start.md", "2-business.md", "3-engineers.md")
         found = sorted(os.listdir(os.path.join(root, "guides")))
         if "1-quick-start.md" not in found: problems.append("guides/ has no 1-quick-start.md")
-        odd = [f for f in found if f not in GUIDES]
-        if odd: problems.append("guides/ holds only " + ", ".join(GUIDES) + ". Found: " + ", ".join(odd))
+        odd = [f for f in found if not f.endswith(".md") or (re.match(r"\d", f) and f not in GUIDES)]
+        if odd: problems.append("guides/ holds Markdown guides, and the numbered ones are " + ", ".join(GUIDES) + ". Found: " + ", ".join(odd))
+        for lv in ("level-2-files", "level-3-files"):
+            if exists(lv): problems.append(f"{lv}/ sits beside guides/. Sort its files by what they are: skills/, templates/, mcp/")
         top = re.split(r"^## ", text, maxsplit=1, flags=re.M)[0]
         pictures = [m for m in re.findall(r"<img[^>]*?src=\"([^\"]+)\"|!\[[^\]]*\]\(([^)\s]+)", top) if not re.search(r"icon|btn-|avatar", m[0] or m[1])]
         if not pictures: problems.append("README.md shows no picture of the tool or its result before the first heading")
@@ -80,7 +87,19 @@ else:                                                                # the showc
         if not prompt: problems.append("README.md has no prompt in a code block under '## Try it now'")
         elif "1-quick-start.md" in found and prompt.group(1) not in open(os.path.join(root, "guides", "1-quick-start.md"), encoding="utf-8").read():
             problems.append("guides/1-quick-start.md does not repeat the README's try-it prompt word for word")
-    allowed = {"README.md", "AGENTS.md", "CLAUDE.md", "LICENSE", "base", "guides", "level-2-files", "level-3-files", "_build", "quality-results"}
+    if exists("skills"):                                             # the Agent Skills layout: skills/<name>/SKILL.md, name: <name>
+        for d in sorted(os.listdir(os.path.join(root, "skills"))):
+            if not exists("skills", d, "SKILL.md"): problems.append(f"skills/{d} has no SKILL.md"); continue
+            named = re.search(r"^name:\s*(\S+)", open(os.path.join(root, "skills", d, "SKILL.md"), encoding="utf-8").read(), re.M)
+            if not named or named.group(1) != d: problems.append(f"skills/{d}/SKILL.md must say 'name: {d}': a skill is named as its folder is")
+            # base/SKILL.md is the address prompts in use link to. Where a project keeps it beside the skill folder, the two must not drift.
+            if d == name and exists("base", "SKILL.md") and open(os.path.join(root, "base", "SKILL.md"), encoding="utf-8").read() != open(os.path.join(root, "skills", d, "SKILL.md"), encoding="utf-8").read():
+                problems.append(f"base/SKILL.md and skills/{d}/SKILL.md differ. They are one skill at two addresses: copy skills/{d}/SKILL.md over base/SKILL.md")
+            market = os.path.join(root, "..", "..", ".claude-plugin", "marketplace.json")
+            if os.path.exists(market) and f"./projects/{name}/skills/{d}" not in [p.get("source") for p in json.load(open(market, encoding="utf-8")).get("plugins", [])]:
+                problems.append(f"skills/{d} is not in .claude-plugin/marketplace.json. Add an entry with source ./projects/{name}/skills/{d}, so installers find it")
+    if exists("mcp") and not exists("mcp", "README.md"): problems.append("mcp/ has no README.md")
+    allowed = {"README.md", "AGENTS.md", "CLAUDE.md", "LICENSE", "base", "guides", "skills", "templates", "mcp", "level-2-files", "level-3-files", "_build", "quality-results"}
     pages = sorted(d for d in os.listdir(root) if d.endswith(".html") and os.path.isfile(os.path.join(root, d)))
     if len(pages) > 2: problems.append(f"{len(pages)} pages at the root. Two at most: the master pages to open first")
     extra = sorted(d for d in os.listdir(root) if d not in allowed and d not in pages and not d.startswith("."))

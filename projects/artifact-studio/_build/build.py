@@ -1,14 +1,14 @@
 """build.py: rebuild everything the artifact studio generates, from one catalogue and a folder of views.
 
 Reads   catalog.py (templates, fit scores, social styles, the palette rule), shell.html, base.css, assets.json,
-        views/*.html, svg/*.svg, forms/*.md and the skill's Markdown files in ../level-2-files/artifact-studio/
+        views/*.html, svg/*.svg, forms/*.md and the skill's Markdown files in ../skills/artifact-studio/
 Writes  ../showcase.html                                     master 1: photo effects, scroll effects, layouts, posts, seven voices
         ../components.html                                   master 2: pages, decks, parts, design ideas, the picker, the reference sheets
         ../base/examples/                                    the worked examples
         ../base/AI-INSTRUCTIONS.md                           a copy of the skill's single-file edition
-        ../level-2-files/artifact-studio/assets/starters/    each deck and social picture as one small file
-        ../level-2-files/artifact-studio/references/         components.md and design-ideas.md
-        ../level-3-files/mcp/catalog.py and library/         what the MCP server reads: the index, the template sources, the SVG parts
+        ../skills/artifact-studio/assets/starters/    each deck and social picture as one small file
+        ../skills/artifact-studio/references/         components.md and design-ideas.md
+        ../mcp/catalog.py and library/         what the MCP server reads: the index, the template sources, the SVG parts
         sentences.md                                         every ask, in one list (shown as a tab)
         the counts line in ../README.md
 
@@ -46,7 +46,7 @@ def levels_macro(m):
 import markdown, base64
 import catalog as C
 ROOT=os.path.normpath(os.path.join(HERE,'..'))                 # the project folder
-SKILL=os.path.join(ROOT,'level-2-files','artifact-studio'); LIBRARY=os.path.join(ROOT,'level-3-files','mcp','library')
+SKILL=os.path.join(ROOT,'skills','artifact-studio'); LIBRARY=os.path.join(ROOT,'mcp','library')
 def md_html(path,drop_h1=False):
     src=open(path).read()
     if src.startswith('---'):
@@ -114,18 +114,18 @@ for f in sorted(glob.glob(os.path.join(HERE,'views','*.html'))):
     if m and lvm: LV[m.group(1)]=[x.strip() for x in lvm.group(1).split('||')]
     if not m: LIB+=sc; continue
     VFILE[m.group(1)]=os.path.basename(f); VIEW[m.group(1)]=t; VJS[m.group(1)]=sc; VCSS[m.group(1)]='\n'.join(own)
-# level 1's instructions for the assistant are the single-file skill without its header, written first so the tab below can show them
+# the instructions a chatbot reads from a link are the single-file skill without its header, written first so the tab below can show them
 _one=open(os.path.join(SKILL,'SKILL-single-file.md')).read().split('---',2)[2].strip()
-open(os.path.join(ROOT,'base','AI-INSTRUCTIONS.md'),'w').write('<!-- Generated from level-2-files/artifact-studio/SKILL-single-file.md by _build/build.py. Edit that file, not this one. -->\n\n'+_one+'\n')
+open(os.path.join(ROOT,'base','AI-INSTRUCTIONS.md'),'w').write('<!-- Generated from skills/artifact-studio/SKILL-single-file.md by _build/build.py. Edit that file, not this one. -->\n\n'+_one+'\n')
 MD={ # name: (title, path, note shown above a copy-ready block or None to render the Markdown)
  'c-recipes':('Recipe cards',SKILL+'/references/recipes.md',None),
  'c-voices':('Voice cards',SKILL+'/references/voices.md',None),
  'c-parts':('Parts list',SKILL+'/references/components.md',None),
- 'c-spec':('Design spec',HERE+'/forms/design-spec.md','Your colours and type on one page. Fill it in once and attach it to a request, or paste it into your preferences file at level 2. Copy it, then replace the parts in brackets.'),
+ 'c-spec':('Design spec',HERE+'/forms/design-spec.md','Your colours and type on one page. Fill it in once and attach it to a request, or paste it into your preferences file. Copy it, then replace the parts in brackets.'),
  'c-brief':('Content brief',HERE+'/forms/content-brief.md','Fill this in for each page. Five lines that tell the assistant who the page is for and what it must do. Copy it, then replace the parts in brackets.'),
  'c-sentences':('All sentences',HERE+'/sentences.md',None),
  's-skill':('The skill',SKILL+'/SKILL.md',None),
- 's-single':('AI instructions',ROOT+'/base/AI-INSTRUCTIONS.md','Level 1 needs only this. It is the whole skill in one file. Copy it and paste it into the instructions of a Project, or into the first message of a chat.'),
+ 's-single':('AI instructions',ROOT+'/base/AI-INSTRUCTIONS.md','A chatbot needs only this. It is the whole skill in one file. Copy it and paste it into the instructions of a Project, or into the first message of a chat.'),
  's-skel':('Page skeleton',SKILL+'/assets/page-skeleton.html','The starting file the skill builds from. One self-contained page with the tokens, the type scale and the motion rules already in place.'),
  's-rules':('Build rules',SKILL+'/references/build-rules.md',None),
  's-check':('Checklist',SKILL+'/references/pre-ship-checklist.md',None)}
@@ -361,7 +361,7 @@ PHOTO_AT={}
 def write_index(parts,photo):
     import datetime
     slug=lambda x: re.sub(r'[^a-z0-9]+','-',x.lower()).strip('-')
-    SRC='level-3-files/mcp/library/sources/'; SVG='level-3-files/mcp/library/svg/'; ST='level-2-files/artifact-studio/assets/starters/'; looks=re.findall(r'^## (.+)$',open(SKILL+'/references/looks.md').read(),re.M)
+    SRC='mcp/library/sources/'; SVG='mcp/library/svg/'; ST='skills/artifact-studio/assets/starters/'; looks=re.findall(r'^## (.+)$',open(SKILL+'/references/looks.md').read(),re.M)
     looks=[l for l in looks if l in ('Clean','Cinematic','Scrollytelling','Dashboard','Editorial','Keynote black','Paper memo','Field guide','Faded film')]
     tpl=[]
     for t in C.TEMPLATES:
@@ -392,7 +392,7 @@ def write_index(parts,photo):
     idx=dict(name='artifact-studio',generated=datetime.date.today().isoformat(),
              read_me='Paths are relative to the project folder. "preview" is the master page (showcase.html or components.html) and the tab that shows it. "example", where present, is a worked example: one file with the prompt, the sample input and the finished page. "starter", where present, is a small complete file to copy and fill. "source" is reference code: one style block, the markup and one script, not a complete file. Post previews moved to the Web Sections project. "fit" scores run 0 to 3. To choose, score = 3 x goal fit + 2 x audience fit, highest first.',
              counts=counts,social_styles=C.SOCIAL_STYLES,facets={f:[dict(id=k,label=v) for k,v in v2] for f,v2 in C.FACETS.items()},rules=C.RULES,templates=tpl,components=comp,
-             looks=[dict(name=l,preview=pv('looks'),card='level-2-files/artifact-studio/references/looks.md') for l in looks])
+             looks=[dict(name=l,preview=pv('looks'),card='skills/artifact-studio/references/looks.md') for l in looks])
     os.makedirs(os.path.join(LIBRARY,'sources'),exist_ok=True); os.makedirs(os.path.join(LIBRARY,'svg'),exist_ok=True)
     json.dump(idx,open(os.path.join(LIBRARY,'index.json'),'w'),indent=1)
     # a copy of the skill inside the library, so the server's folder works when it is moved by itself
@@ -404,7 +404,7 @@ def write_index(parts,photo):
     for f in sorted(keep): shutil.copy(os.path.join(HERE,'views',f),os.path.join(LIBRARY,'sources',f))
     for f in sorted(glob.glob(os.path.join(SVGDIR,'*.svg'))): shutil.copy(f,os.path.join(LIBRARY,'svg'))
     shutil.copy(os.path.join(HERE,'shell.html'),os.path.join(LIBRARY,'sources','shell.html'))
-    open(os.path.join(ROOT,'level-3-files','mcp','catalog.py'),'w').write('# Generated: a copy of _build/catalog.py, made by _build/build.py so the server needs nothing outside this folder and the skill. Edit that file, not this one.\n'+open(os.path.join(HERE,'catalog.py')).read())
+    open(os.path.join(ROOT,'mcp','catalog.py'),'w').write('# Generated: a copy of _build/catalog.py, made by _build/build.py so the server needs nothing outside this folder and the skill. Edit that file, not this one.\n'+open(os.path.join(HERE,'catalog.py')).read())
     line=f"{counts['templates']} templates ({counts['pages']} pages, {counts['voices']} voices, {counts['decks']} decks, {counts['social_formats']} social formats), {counts['components']} components ({counts['page_parts']} page parts, {counts['photo_parts']} photo parts, {counts['animated_svg']} animated SVG files, {counts['design_ideas']} design ideas for cards, layouts and colour, {counts['post_previews']} post previews) and {counts['looks']} looks"
     for readme in (os.path.join(ROOT,'README.md'),):
         t=open(readme).read(); t2=re.sub(r'<!-- counts -->.*?<!-- /counts -->',f'<!-- counts -->{line}<!-- /counts -->',t,flags=re.S)

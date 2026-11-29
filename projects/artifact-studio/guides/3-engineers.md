@@ -4,16 +4,16 @@
 
 - **For:** agentic engineers who use Claude Code, Codex or another agent that loads Agent Skills or calls MCP tools.
 - **You need:** a clone of this repository. For the MCP server, Python 3.10 or later.
-- **Tested:** a second agent ran the skill end to end on 16 November 2026, and an agent built a page from the MCP tools alone. Both worked and both reported friction. Not yet tried inside a desktop assistant.
+- **Tested:** an agent ran the skill end to end, and an agent built a page from the MCP tools alone. The plugin installs and loads in Claude Code 2.1.332. The server is not yet tried inside a desktop assistant.
 
 The dense files are written for your agent, not for you: [`AGENTS.md`](../AGENTS.md) is the entry
-point, and [`SKILL.md`](../level-2-files/artifact-studio/SKILL.md) is the whole procedure.
+point, and [`SKILL.md`](../skills/artifact-studio/SKILL.md) is the whole procedure.
 
 ## Three ways in
 
 | Your agent can | Use | Entry point |
 | --- | --- | --- |
-| Load Agent Skills | The skill | [`level-2-files/artifact-studio/SKILL.md`](../level-2-files/artifact-studio/SKILL.md) |
+| Load Agent Skills | The skill | [`skills/artifact-studio/SKILL.md`](../skills/artifact-studio/SKILL.md) |
 | Call MCP tools | The MCP server | `studio_overview`, then `recommend` |
 | Neither | One file of instructions | [`base/AI-INSTRUCTIONS.md`](../base/AI-INSTRUCTIONS.md) |
 
@@ -24,16 +24,29 @@ delivery note.
 ## Install the skill
 
 The skill is a folder in the open Agent Skills format: a `SKILL.md`, eight reference cards it reads
-when needed, starter files and evals.
+when needed, starter files and evals. It lives in [`skills/artifact-studio/`](../skills/artifact-studio/).
+
+**In Claude Code, as a plugin.** Two commands, inside a session:
+
+```text
+/plugin marketplace add bar181/practical-ai
+/plugin install artifact-studio@practical-ai
+```
+
+Then ask for a page, or call the skill by name: `/artifact-studio:artifact-studio`.
+
+**In any agent that reads skill folders.** Copy the folder into the agent's skills folder.
+
+| Agent | For you, in every project | For one repository |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
 
 ```sh
 git clone https://github.com/bar181/practical-ai
 mkdir -p ~/.claude/skills
-cp -r practical-ai/projects/artifact-studio/level-2-files/artifact-studio ~/.claude/skills/
+cp -r practical-ai/projects/artifact-studio/skills/artifact-studio ~/.claude/skills/
 ```
-
-That path is for Claude Code, for every project you open. For one project, copy it to
-`.claude/skills/` in that project. For another agent, copy the folder to its skills directory.
 
 Then ask:
 
@@ -49,7 +62,7 @@ The server lets an agent browse the library, get a scored recommendation and pul
 itself. It runs on your own computer and nothing is hosted.
 
 ```sh
-cd practical-ai/projects/artifact-studio/level-3-files
+cd practical-ai/projects/artifact-studio
 python3 -m pip install "mcp>=2"
 python3 mcp/server.py
 ```
@@ -62,7 +75,7 @@ add this to its MCP settings, with the real path:
   "mcpServers": {
     "artifact-studio": {
       "command": "python3",
-      "args": ["/full/path/to/artifact-studio/level-3-files/mcp/server.py"]
+      "args": ["/full/path/to/artifact-studio/mcp/server.py"]
     }
   }
 }
@@ -84,7 +97,7 @@ python3 mcp/test_client.py
 
 Ten tools in all. One of them, `add_inspiration`, writes a small text file; start the server with
 `--read-only` to leave it out. The full list, the web address option and its warning are in
-[the server's reference](../level-3-files/README.md). **The server has no sign-in.** Use
+[the server's reference](../mcp/README.md). **The server has no sign-in.** Use
 `--read-only` whenever it is reachable from outside your computer.
 
 ## The output contract
@@ -125,7 +138,7 @@ committed pages differ from their source.
 | --- | --- |
 | Every recorded run, with its prompt, reply, page and friction notes | [`_build/examples/runs/`](../_build/examples/runs/README.md) |
 | What was checked, by whom, and what was not | [`quality-results/README.md`](../quality-results/README.md) |
-| The skill's evals | [`evals.json`](../level-2-files/artifact-studio/evals/evals.json) |
+| The skill's evals | [`evals.json`](../skills/artifact-studio/evals/evals.json) |
 
 Read `friction.md` in a run folder before you trust a rule that looks odd.
 
@@ -133,7 +146,3 @@ Read `friction.md` in a run folder before you trust a rule that looks odd.
 
 - Design is one step of three. For the words, hand off to [Tone Studio](../../tone-studio/AGENTS.md). For the sections of a site, [Web Sections](../../web-sections/AGENTS.md). To publish, [Site Studio](../../site-studio/AGENTS.md).
 - For people on your team who do not code: the [business guide](2-business.md).
-
-This guide was written on 29 November 2026 from the project's existing files. The skill copy and
-the MCP check were run again that day in a Linux container, with `mcp` 2.3.0, and both worked. The
-skill was not loaded into Claude Code for this guide, and no one else has followed it yet.

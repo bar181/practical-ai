@@ -84,6 +84,3 @@ Swap the sample notes for your own. Then change the page in one sentence:
 
 - [Business guide](2-business.md): six everyday jobs, step by step.
 - [Engineer guide](3-engineers.md): the skill and the MCP server, for coding agents.
-
-Tested in Claude only so far. This guide was written on 29 November 2026 and no one has followed it
-yet.
