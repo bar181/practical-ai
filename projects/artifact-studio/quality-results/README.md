@@ -63,7 +63,9 @@ An AI coding session rewrote the README as a short product page and added three 
   (`level-3-files/mcp/test_client.py`, with `mcp` 2.3.0) and the skill copy command in the engineer
   guide, in a Linux container. The website page in headless Chrome at phone and laptop width.
 - **Not checked:** no person has followed any of the three guides. The skill was not loaded into
-  Claude Code. Nothing was run in a chatbot for this change. The README was not seen on github.com.
+  Claude Code. Nothing was run in a chatbot for this change. The README was not opened on github.com
+  in a browser; GitHub's own rendering of it was fetched after the push, and every picture, table and
+  folded answer came through.
 
 ## Not yet checked
 

@@ -215,8 +215,11 @@ One row for each thing that already exists. Nothing here has a price.
 ## 5. Not confirmed
 
 - Whether GitHub promises to play an animated SVG in a README. No statement from GitHub was found.
-  The READMEs here already rely on it, and each animation ends on a complete picture, so a browser
-  that plays nothing still shows the whole thing.
+  The READMEs here already rely on it. In headless Chrome, with GitHub's own rendering of the pilot
+  README, the drawing waited until it was on screen, played once and ended on a complete picture. A
+  reader who asks for less motion gets the complete picture at once. A viewer that holds the drawing
+  on its first frame would show it mostly empty; none was found, and none was looked for beyond
+  Chrome.
 - The original of "Art of README": it returned 404, and the quote is from a fork.
 - Whether Zapier, n8n, Notion, Replicate and prompts.chat ask for sign-up at the first action. Their
   buttons were drawn by script and could not be followed.

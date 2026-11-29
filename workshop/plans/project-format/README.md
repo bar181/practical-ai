@@ -198,8 +198,9 @@ In this order. Budgets are checked by `check_project.py` for any project with a 
 | 10. For agents, and who made it | One line each | |
 | **Whole page** | | **At most 450 words outside the prompt and the folded answers** |
 
-The animated how-it-works drawing stays. It is the best explanation each project has. Every one
-ends on a complete picture, so it still reads where nothing moves.
+The animated how-it-works drawing stays. It is the best explanation each project has. Each one
+plays once when it comes on screen and ends on a complete picture. A reader who asks for less
+motion sees the complete picture at once.
 
 What leaves the README: the test history (to `quality-results/`), the file map (to `AGENTS.md`),
 long worked examples and galleries (to the guides), setup steps (to the guides), and anything
@@ -372,7 +373,9 @@ Each has a recommendation, given first.
   a claim. The site's analytics are off unless the owner turns them on, so there is no bounce rate
   to compare. A fair test: show five people the first screen for ten seconds and ask what the tool
   does and what they would click.
-- **The README was not seen on github.com.** It uses the same HTML as the other project READMEs.
+- **The README was not seen on github.com in a browser.** GitHub's own rendering of it was fetched
+  after the push and drawn with GitHub's stylesheet: seven pictures, six folded answers, both tables
+  and the alignment all came through, and no picture was broken.
 - **Nothing was tried in ChatGPT or Gemini.** No prompt was run in any chatbot for this plan; the
   prompts are the ones already tested.
 - **The skill was not loaded into Claude Code** for the engineer guide. The copy command and the
