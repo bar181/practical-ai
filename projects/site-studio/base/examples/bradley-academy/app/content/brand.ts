@@ -67,11 +67,11 @@ export const brand = {
   },
 
   proof: [
-    { strong: "Harvard University", rest: "ALM graduate, 4.0 GPA" },
-    { strong: "25 years", rest: "software architect and developer" },
-    { strong: "MVP to global production", rest: "from start-up to enterprise" },
-    { strong: "Data prediction", rest: "and advanced data science" },
     { strong: "Creator", rest: "of AISP and BAR Observatory" },
+    { strong: "Research lead", rest: "in deterministic AI" },
+    { strong: "25 years", rest: "software architect and developer" },
+    { strong: "Data prediction", rest: "and advanced data science" },
+    { strong: "Harvard University", rest: "ALM graduate, 4.0 GPA" },
   ],
 
   // Three doors, each with a picture of what is behind it: the researcher, the architect, and the tools as proof.

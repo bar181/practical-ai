@@ -2,8 +2,6 @@
 
 <h1 align="center">Artifact Studio</h1>
 
-<p align="center">Paste your notes into Claude, ChatGPT or Gemini. Get back a page, a deck or a report that looks designed.</p>
-
 <p align="center">
   <a href="#try-it-now"><img src="_build/img/btn-try.svg" height="48" alt="Try it with one prompt"></a>
   &nbsp;
@@ -79,7 +77,7 @@ against your notes.
 
 | You are | Open | You will |
 | --- | --- | --- |
-| New to this | [**Quick start**](guides/1-quick-start.md) | See the demo, then make your first page. One minute, no setup |
+| New to this | [**Quick start**](guides/1-quick-start.md) | See the demo, then make your first page. A few minutes, no setup |
 | A business user, in a chatbot | [**Business guide**](guides/2-business.md) | Follow six everyday jobs: a report, a brief, a keynote, a story, photo effects, your brand |
 | An agentic engineer, in a coding agent | [**Engineer guide**](guides/3-engineers.md) | Install the skill, connect the MCP server and read the output contract |
 

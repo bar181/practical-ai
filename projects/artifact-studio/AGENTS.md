@@ -91,9 +91,21 @@ Check before sharing: <the numbers, names and claims a person must verify>
 | [`guides/`](guides/) | For people: the quick start, the business guide and the engineer guide |
 | [`base/`](base/) | The one file a chatbot reads from a link, `AI-INSTRUCTIONS.md`, the worked examples and the lesson plan, `TEACH-IN-30-MINUTES.md`. Prompts in use link here: never move it |
 | [`skills/artifact-studio/`](skills/artifact-studio/) | The skill, in the Agent Skills layout: `SKILL.md`, `references/`, `assets/`, `evals/` |
-| [`templates/`](templates/) | Files a person copies and fills in: `preferences.md` |
+| [`templates/`](templates/) | Files a person copies and fills in: `preferences.md`, `design-spec.md` (colours and type) and `content-brief.md` (who one page is for) |
 | [`mcp/`](mcp/) | The MCP server and the library it serves |
 | [`quality-results/`](quality-results/), [`_build/`](_build/) | The evidence, and what everything is built from |
+
+**Where a new file goes**
+
+| A new | Goes in |
+| --- | --- |
+| Worked example, made by a fresh session from its prompt | `quality-results/runs/<date>-<name>/`, then the build wraps it into `base/examples/` |
+| File a person fills in | `templates/` |
+| Card, starter or rule the skill reads | `skills/artifact-studio/references/` or `assets/`, then rebuild |
+| Template, effect or component for the library | `_build/views/` or `_build/svg/`, then rebuild |
+| Guide for a kind of reader | `guides/`, and a row in the README's guide table |
+| Picture for the README or the website | `_build/img/` |
+| Record of a check | `quality-results/README.md`, with its raw output in `quality-results/runs/` |
 
 The repository's [`.claude-plugin/marketplace.json`](../../.claude-plugin/marketplace.json) lists the skill
 folder as a plugin, so `/plugin install artifact-studio@practical-ai` installs it in Claude Code.

@@ -1,7 +1,7 @@
-# base: the stable addresses
+# base: files with public addresses
 
-Prompts, guides and other pages link to the files in this folder by their full address, so this
-folder never moves and its files keep their names.
+Prompts in use, guides and other websites link to these files by their full address on GitHub. So
+this folder never moves and its files keep their names, even when the rest of the project changes.
 
 | File | What it is |
 | --- | --- |

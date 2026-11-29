@@ -76,7 +76,7 @@ if os.path.exists(OUT):
 # Artifact Studio: the two master pages, the worked examples, and the page the try-it prompt made
 copy("projects/artifact-studio/showcase.html", "artifact-studio/showcase.html")
 copy("projects/artifact-studio/components.html", "artifact-studio/components.html")
-copy("projects/artifact-studio/_build/examples/runs/2026-11-17-try-it-keynote-photo/report.html", "artifact-studio/try-it-keynote.html")
+copy("projects/artifact-studio/quality-results/runs/2026-11-17-try-it-keynote-photo/report.html", "artifact-studio/try-it-keynote.html")
 examples, lesson = [], []
 for dirpath, _, files in os.walk(os.path.join(STUDIO, "base", "examples")):
     for f in sorted(files):

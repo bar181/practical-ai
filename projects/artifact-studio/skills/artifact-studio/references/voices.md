@@ -26,15 +26,18 @@ Never write as if a person said it, and never put a person's name on a page.
 
 ## Choosing
 
-| If the reader should | Use |
-| --- | --- |
-| Feel that something new is possible | Keynote |
-| See themselves in the problem and act | Storyteller |
-| Feel something first and remember it | Personal story |
-| Understand how something works | Teacher |
-| Do the thing today | Practical instructor |
-| Be convinced by evidence | Analyst |
-| Make a decision in three minutes | Executive brief |
+| If the reader should | Use | Worked example |
+| --- | --- | --- |
+| Feel that something new is possible | Keynote | `base/examples/voice-visionary.html` |
+| See themselves in the problem and act | Storyteller | `base/examples/voice-storyteller.html` |
+| Feel something first and remember it | Personal story | `base/examples/voice-emotional.html` |
+| Understand how something works | Teacher | `base/examples/voice-explainer.html` |
+| Do the thing today | Practical instructor | `base/examples/voice-practical.html` |
+| Be convinced by evidence | Analyst | `base/examples/voice-analyst.html` |
+| Make a decision in three minutes | Executive brief | `base/examples/voice-brief.html` |
+
+The file names use Tone Studio's names for the same voices (visionary, emotional, explainer); the
+cards use the names above.
 
 ## Keynote
 

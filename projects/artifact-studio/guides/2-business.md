@@ -39,13 +39,14 @@ Read the Artifact Studio design guide at
 https://raw.githubusercontent.com/bar181/practical-ai/main/projects/artifact-studio/base/AI-INSTRUCTIONS.md
 and follow it.
 
-Then show me a one-page report as an HTML
-page, from these notes:
+Then show me a one-page report as an
+HTML page, from these notes:
 
 [your notes]
 
-My business partner reads on her phone and
-wants the answer first. Our colour is green.
+My business partner reads on her phone
+and wants the answer first. Our colour
+is green.
 ```
 
 [Open the worked example](https://bar181.github.io/practical-ai/artifact-studio/base/examples/report.html)
@@ -61,9 +62,10 @@ Read the Artifact Studio design guide at
 https://raw.githubusercontent.com/bar181/practical-ai/main/projects/artifact-studio/base/AI-INSTRUCTIONS.md
 and follow it.
 
-Write this as a one-page decision brief for
-busy executives. Decision first, then
-background, options, recommendation and risks.
+Write this as a one-page decision
+brief for busy executives. Decision
+first, then background, options,
+recommendation and risks.
 
 My notes:
 
@@ -85,8 +87,9 @@ Read the Artifact Studio design guide at
 https://raw.githubusercontent.com/bar181/practical-ai/main/projects/artifact-studio/base/AI-INSTRUCTIONS.md
 and follow it.
 
-Turn my notes into a keynote-style page: one
-idea per screen, huge type, almost no words.
+Turn my notes into a keynote-style
+page: one idea per screen, huge type,
+almost no words.
 
 My notes:
 
@@ -107,9 +110,9 @@ Read the Artifact Studio design guide at
 https://raw.githubusercontent.com/bar181/practical-ai/main/projects/artifact-studio/base/AI-INSTRUCTIONS.md
 and follow it.
 
-Tell this as a story on one page, with my
-customer as the hero and us as the guide. Use
-my photo large.
+Tell this as a story on one page, with
+my customer as the hero and us as the
+guide. Use my photo large.
 
 My notes:
 
@@ -130,11 +133,12 @@ Read the Artifact Studio design guide at
 https://raw.githubusercontent.com/bar181/practical-ai/main/projects/artifact-studio/base/AI-INSTRUCTIONS.md
 and follow it.
 
-Open with my picture as a slow pan and zoom,
-like a documentary shot. Then set one word in
-huge letters filled with the picture, and
-finish with the picture as a postcard I can
-tap to turn over.
+Open with my picture as a slow pan and
+zoom, like a documentary shot. Then
+set one word in huge letters filled
+with the picture, and finish with the
+picture as a postcard I can tap to
+turn over.
 ```
 
 [Open the worked example](https://bar181.github.io/practical-ai/artifact-studio/base/examples/photo-effects.html)
@@ -161,7 +165,7 @@ For someone who makes pages every week. Set it up once and a short ask comes bac
 
 1. Paste [`base/AI-INSTRUCTIONS.md`](../base/AI-INSTRUCTIONS.md) into a Claude or ChatGPT Project, or a Gemini Gem.
 2. Download [`preferences.md`](../templates/preferences.md) and fill in the parts you care about: your usual voice and look, your layout habits, the things you never want. A blank line means "you choose".
-3. For colours and fonts, open the **Design spec** tab of [the components page](https://bar181.github.io/practical-ai/artifact-studio/components.html#c-spec), copy the form, fill it in and paste it under "Brand" in your preferences file.
+3. For colours and fonts, fill in [`design-spec.md`](../templates/design-spec.md) and paste it under "Brand" in your preferences file.
 4. Add the file to the same Project.
 
 After that, this is enough:
@@ -196,4 +200,4 @@ itself. The [engineer guide](3-engineers.md#install-the-skill) has the steps.
 ---
 
 **Artifact Studio guides:** [Quick start](1-quick-start.md) · Business guide · [Engineer guide](3-engineers.md) ·
-[Back to the README](../README.md) · [On the website](https://bar181.github.io/practical-ai/tools/artifact-studio/)
+[Back to the README](../README.md) · [On the website](https://bar181.github.io/practical-ai/tools/artifact-studio/#business)

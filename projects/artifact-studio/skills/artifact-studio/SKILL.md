@@ -81,7 +81,15 @@ craft. Where it and this skill disagree, this skill wins. This
    it once at phone width and fix what you see.
 9. **Deliver.** Give the page, then a short note with four things: what you chose (recipe, voice,
    look), what you assumed, what is missing, and what the person should check before sharing. Show the page as a rendered page if you can:
-   an artifact, a canvas or a preview. A bare HTML file opens as code on many phones.
+   an artifact, a canvas or a preview. A bare HTML file opens as code on many phones. The note uses
+   these four headings, in this order:
+
+   ```
+   Chose: <template>, <voice>, <look>. <one line on why, if you chose>
+   Assumed: <each assumption, one per line, or "nothing">
+   Missing: <every gap, one per line, or "nothing". Say which are marked [needs: ...] on the page>
+   Check before sharing: <the numbers, names and claims a person must verify>
+   ```
 
 ## Working with Tone Studio and Web Sections
 

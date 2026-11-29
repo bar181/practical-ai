@@ -46,11 +46,17 @@ def card(pictures):
         return im.crop((0, 0, W, H))                              # keep the top left: the answer comes first
     out = Image.new("RGB", (W, H), MAT)
     gap, pad = 20, 28
-    each = (W - 2 * pad - gap * (len(pictures) - 1)) // len(pictures)
-    for i, im in enumerate(pictures):
-        scale = each / im.width
-        im = im.resize((each, round(im.height * scale)), Image.LANCZOS).crop((0, 0, each, min(round(im.height * scale), H - pad)))
-        out.paste(im, (pad + i * (each + gap), pad))
+    # Phones side by side, as tall as the card allows, then shrunk together to fit its width; centred.
+    hh = H - 2 * pad
+    sized = [im.resize((round(im.width * hh / im.height), hh), Image.LANCZOS) for im in pictures]
+    total = sum(im.width for im in sized) + gap * (len(sized) - 1)
+    if total > W - 2 * pad:
+        k = (W - 2 * pad) / total
+        sized = [im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS) for im in sized]
+        total = sum(im.width for im in sized) + gap * (len(sized) - 1)
+    x = (W - total) // 2
+    for im in sized:
+        out.paste(im, (x, (H - im.height) // 2)); x += im.width + gap
     return out
 
 

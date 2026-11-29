@@ -1,6 +1,6 @@
 # Artifact Studio: quick start
 
-> See what it does, then make your first page. One minute. No setup and no design skill.
+> See what it does, then make your first page in a few minutes. No setup and no design skill.
 
 ## See it first
 
@@ -88,4 +88,4 @@ Swap the sample notes for your own. Then change the page in one sentence:
 ---
 
 **Artifact Studio guides:** Quick start · [Business guide](2-business.md) · [Engineer guide](3-engineers.md) ·
-[Back to the README](../README.md) · [On the website](https://bar181.github.io/practical-ai/tools/artifact-studio/)
+[Back to the README](../README.md) · [On the website](https://bar181.github.io/practical-ai/tools/artifact-studio/#quick-start)

@@ -21,7 +21,7 @@ export const site = {
     authorAvatar: "shared/bradley-ross-avatar.webp",
     footerTagline: "Agentic systems, deterministic AI research, and teaching at every level",
     licence: "Free to use, change and share under the Apache 2.0 licence. All examples use invented businesses and data.",
-    worksIn: "Free. Works in the chatbot you already use.",
+    worksIn: "Free. Paste it into the chatbot you already use.",
     homeTitle: "Practical AI: free tools for the jobs you repeat",
     seeTools: "See the tools",
     toolsListName: "Every tool",

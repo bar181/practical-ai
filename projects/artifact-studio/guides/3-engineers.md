@@ -76,8 +76,9 @@ reachable from outside your computer.
 
 Every run returns one self-contained HTML file, phone first and readable with motion and scripts
 off, and a delivery note with four headings in this order: **Chose**, **Assumed**, **Missing** and
-**Check before sharing**. The exact format, and the rules that never bend, are in
-[`AGENTS.md`](../AGENTS.md#output-contract): one copy, so it cannot drift.
+**Check before sharing**. The exact format is in [`AGENTS.md`](../AGENTS.md#output-contract) and,
+word for word, in the skill's last step, so a plugin install has it too. The rules that never bend
+are in `AGENTS.md`.
 
 ## Change the library
 
@@ -112,4 +113,4 @@ Read `friction.md` in a run folder before you trust a rule that looks odd.
 ---
 
 **Artifact Studio guides:** [Quick start](1-quick-start.md) · [Business guide](2-business.md) · Engineer guide ·
-[Back to the README](../README.md) · [On the website](https://bar181.github.io/practical-ai/tools/artifact-studio/)
+[Back to the README](../README.md) · [On the website](https://bar181.github.io/practical-ai/tools/artifact-studio/#engineers)

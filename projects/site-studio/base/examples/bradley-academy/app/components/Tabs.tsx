@@ -82,8 +82,14 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
 
   useEffect(() => {
     const el = buttons.current[items.findIndex((t) => t.id === active)];
-    // Keep the selected tab visible in a scrolled tab row, without scrolling the page.
-    el?.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" } as ScrollIntoViewOptions);
+    const row = list.current;
+    // Keep the selected tab visible in a scrolled tab row by moving the row itself. scrollIntoView
+    // would also scroll the page, and a tool page would open past its own headline.
+    if (el && row && row.scrollWidth > row.clientWidth) {
+      const left = el.offsetLeft - row.offsetLeft, right = left + el.offsetWidth;
+      if (left < row.scrollLeft) row.scrollLeft = left - 8;
+      else if (right > row.scrollLeft + row.clientWidth) row.scrollLeft = right - row.clientWidth + 8;
+    }
   }, [active, items]);
 
   function onKey(e: KeyboardEvent<HTMLDivElement>) {

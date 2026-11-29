@@ -15,11 +15,11 @@ runs it and fails if the committed pages differ from their source.
 | --- | --- |
 | `catalog.py` | Every template, its fit scores and the rules that pick between them. The one source |
 | `views/` | One file per tab of the master pages: style, markup, script. `build.py` lists the tabs and which views also become worked examples. The post preview views moved to Web Sections on 21 November 2026 |
-| `../quality-results/runs/` | Not here: every recorded run (the prompt, the reply and the page, plus friction notes) is evidence, so it lives in `quality-results/runs/`. The worked examples are built from `runs/*/prompt.txt` and `out.html`. [Index](examples/runs/README.md) |
+| `../quality-results/runs/` | Not here: every recorded run (the prompt, the reply and the page, plus friction notes) is evidence, so it lives in `quality-results/runs/`. The worked examples are built from `runs/*/prompt.txt` and `out.html`. [Index](../quality-results/runs/README.md) |
 | `capture_tryit.py` | Captures the try-it prompt's page as the animated picture on the README |
 | `shell.html`, `base.css` | The page frame and shared styles |
 | `svg/` | The twelve animated SVG parts |
-| `forms/`, `sentences.md` | Text shown as tabs in the studio page. `sentences.md` is written by the build |
+| `sentences.md` | Text shown as a tab in the studio page, written by the build. The fill-in forms shown as tabs are the person's files in [`../templates/`](../templates/) |
 | `assets.json` | Fonts and photographs, already encoded, so the build needs nothing else |
 | `photos/`, `prepare_assets.py` | The sixteen pictures, and a small portrait of the creator for the note at the foot of each page. `prepare_assets.py` encodes the lake and the sunset into `assets.json`; `build.py` reads the other fourteen straight from this folder, and each becomes a CSS variable named `--ph-NAME` |
 | `licences/` | The licence for each embedded font |

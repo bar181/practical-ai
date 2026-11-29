@@ -2,8 +2,6 @@
 
 <h1 align="center">Practical AI</h1>
 
-<p align="center">Free tools for the jobs you repeat. Each one is a prompt you paste into Claude, ChatGPT or Gemini.</p>
-
 <p align="center">
   <a href="#start-here"><img src="assets/images/btn-start.svg" height="48" alt="Get the starter prompt"></a>
   &nbsp;
