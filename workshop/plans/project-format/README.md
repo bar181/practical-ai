@@ -10,7 +10,10 @@ format, with the final folder layout. Two independent reviewers then scored the 
 100 and the new one 84: see [the review](#the-review-old-format-against-new). It found seven things
 to fix first. The other fifteen projects are on [the to-do list](#to-do). The same day the owner asked for the
 whole website to follow, with fewer words and more pictures: see
-[the website, second round](#the-website-second-round).
+[the website, second round](#the-website-second-round). Then a structure sprint: four more AI reviewers scored the
+website, the READMEs, the folder and the guides at 77.8, then 82.3 after fixes to the reference. The
+proposal for the final structure waits for the owner's approval: [`PROPOSAL.md`](PROPOSAL.md) and
+[the sprint review](sprint-review.html).
 
 **Think of it as** a shop window. Today each project meets the visitor at the door with the whole
 stockroom catalogue. A shop window shows one thing working, has one door to walk through, and has
@@ -498,9 +501,8 @@ Fix these on Artifact Studio before the next project is moved, so no project cop
       the README prompt, and link a demo made with no photo. Change "Nothing is invented" to say the
       tool is told to invent nothing. Make the one-minute and five-minute lines say what each
       measures.
-- [ ] **Decide about the lesson plan's old address.** It moved from `base/TEACH-IN-30-MINUTES.md` to
-      `guides/teach-it.md`. Nothing in the repository links to the old address. A link saved outside
-      it would break. Say if a pointer should stay at the old address. For the owner.
+- [x] **The lesson plan's address.** Moved back to `base/TEACH-IN-30-MINUTES.md` on 29 November 2026:
+      `base/` never moves, and its address was public on `main`. The business guide links to it.
 - [x] **Three errors in the engineer guide,** fixed on 29 November 2026: each command says which
       folder it runs from, the plugin route no longer asks for a clone, and the plugin check carries
       its date and says no person has installed it yet.
