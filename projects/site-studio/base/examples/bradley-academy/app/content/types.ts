@@ -40,6 +40,29 @@ export type Question = { q: string; a: GuideBlock[]; text: string };
 /** A guide from a project's guides/ folder, read by scripts/sync.mjs. Each one is a tab on the tool page. */
 export type GuideDoc = { id: string; label: string; title: string; lead: Inline[] | null; blocks: GuideBlock[] };
 
+/**
+ * One way to use a tool, from its project's _build/site.json (projects/agentic-process/base/LEVELS.md),
+ * read by scripts/sync.mjs. The levels are about who is using the tool: 1 everyone, at once; 2 business
+ * users and their AI assistants, every week; 3 agentic developers, inside their systems.
+ */
+export type Level =
+  | { n: "1" | "2" | "3"; applies: false; reason: string }
+  | {
+      n: "1" | "2" | "3";
+      applies: true;
+      title: string;
+      headline: string;
+      line: string;
+      audience: string;
+      configuration: string;
+      cta: string;
+      how?: string;
+      tab: string | null;
+      demo?: { before: Shot; after: Shot; caption: string };
+      evidence: { status: string; text: string };
+    };
+export type Levels = { name: string; levels: Level[] };
+
 /** One capture of what a tool makes: a real reply or a real page. `name` labels it on the page. */
 export type Shot = { name: string; src: string; alt: string; href?: string };
 

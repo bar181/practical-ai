@@ -1,10 +1,69 @@
-# Artifact Studio: business guide
+# Artifact Studio: business design assistant
 
-> Six everyday jobs, step by step, in the chatbot you already use. Each one starts from your own notes.
+> Give your AI assistant professional design skills once. Then use them for the reports, briefs, decks and stories you make every week.
 
-- **For:** owners, managers, teachers and anyone who shares reports.
-- **You need:** a chatbot that can show a web page, your notes, and a photo if you have one.
-- **Tested in:** Claude. Not yet tried in ChatGPT or Gemini.
+- **For:** owners, managers, teachers and anyone who shares reports, and the AI assistant that works for them.
+- **You need:** a chatbot that can show a web page, or a personal AI assistant such as GrokBot or Muse that keeps standing instructions. Your notes, and a photo if you have one.
+- **Tested in:** Claude. Not yet tried in ChatGPT, Gemini, Grok or a personal AI assistant.
+
+## Your first page, from sample notes
+
+Copy this into your chatbot and send it. Keep the sample notes for a first try, or paste your own.
+
+```
+Make my information look stunning. Use
+the Artifact Studio design guide at
+https://raw.githubusercontent.com/bar181/practical-ai/main/projects/artifact-studio/base/AI-INSTRUCTIONS.md
+Make it a scrolling keynote page: huge
+numbers that count up, a chart that
+draws itself as I scroll, and my photo
+as a slow pan and zoom. No photo? Use a
+line drawing that draws itself.
+
+My information:
+- We are a landscaping company with
+  two crews
+- October revenue $84,200.
+  September was $71,500
+- Jobs completed: 23 in October,
+  19 in September
+- Quotes that became jobs: 46%,
+  up from 38%
+- Need to decide about a second van
+  by 5 December
+
+Who reads it: my business partner,
+on her phone.
+```
+
+![The page the prompt made, as an animated phone capture: a garden picture in a slow pan and zoom under the words Two crews, October revenue counting up to 84,200 dollars, a bar chart against September, 23 jobs, 46 percent of quotes won and the van decision due 5 December](../_build/img/example-tryit.webp)
+
+A fresh Claude session made [this page](https://bar181.github.io/practical-ai/artifact-studio/try-it-keynote.html)
+from the prompt and one photo, in one try, unedited. The landscaping company and its numbers are
+invented.
+
+## Set it up once
+
+Give your assistant the design guide once, and every request after that starts from it.
+
+1. Paste [`base/AI-INSTRUCTIONS.md`](../base/AI-INSTRUCTIONS.md) into a Claude or ChatGPT Project, a Gemini Gem, or your personal assistant's standing instructions.
+2. Download [`preferences.md`](../templates/preferences.md) and fill in the parts you care about: your usual voice and look, your layout habits, the things you never want. A blank line means "you choose".
+3. For colours and fonts, fill in [`design-spec.md`](../templates/design-spec.md) and paste it under "Brand" in your preferences file.
+4. Add the file to the same place.
+
+After that, this is enough:
+
+```
+Make a proposal from the attached estimate and site notes.
+```
+
+Anything you say in a request beats the file. "Use the keynote voice for this one" changes that page
+and leaves your file alone. The note under the page says which of your preferences it applied. If it
+does not, attach the file to the request and ask again.
+
+Does your assistant load skills? Add the folder
+[`skills/artifact-studio/`](../skills/artifact-studio/) as a skill and it reads the full instructions by
+itself. The [engineer guide](3-engineers.md#install-the-skill) has the steps.
 
 ## Pick your job
 
@@ -15,11 +74,10 @@
 | One idea per screen, for a talk | [A keynote page](#a-keynote-page) |
 | A result people remember | [A customer story](#a-customer-story) |
 | One photo doing the work | [Photo and cinematic effects](#photo-and-cinematic-effects) |
-| The same look every time | [Your brand as the standard](#your-brand-as-the-standard) |
 
 ## How every job works
 
-1. Copy the prompt for your job. It holds the link to the design guide and the request.
+1. Copy the prompt for your job. It holds the link to the design guide and the request. Set it up once, and you can drop the first three lines.
 2. Replace `[your notes]` with your notes, and send it.
 3. Read the note under the page. It lists what was assumed, what is missing and what to check.
 4. Check the numbers against your notes. Then share.
@@ -159,31 +217,6 @@ author only. See them all in
 [the showcase](https://bar181.github.io/practical-ai/artifact-studio/showcase.html), and pick by
 job in the [effects index](../skills/artifact-studio/references/effects-index.md).
 
-## Your brand as the standard
-
-For someone who makes pages every week. Set it up once and a short ask comes back in your style.
-
-1. Paste [`base/AI-INSTRUCTIONS.md`](../base/AI-INSTRUCTIONS.md) into a Claude or ChatGPT Project, or a Gemini Gem.
-2. Download [`preferences.md`](../templates/preferences.md) and fill in the parts you care about: your usual voice and look, your layout habits, the things you never want. A blank line means "you choose".
-3. For colours and fonts, fill in [`design-spec.md`](../templates/design-spec.md) and paste it under "Brand" in your preferences file.
-4. Add the file to the same Project.
-
-After that, this is enough:
-
-```
-Make a proposal from the attached estimate and site notes.
-```
-
-Anything you say in a request beats the file. "Use the keynote voice for this one" changes that page
-and leaves your file alone.
-
-The note under the page says which of your preferences it applied. If it does not, attach the file
-to the request and ask again.
-
-Does your assistant load skills? Add the folder
-[`skills/artifact-studio/`](../skills/artifact-studio/) as a skill and it reads the full instructions by
-itself. The [engineer guide](3-engineers.md#install-the-skill) has the steps.
-
 ## Before you share
 
 - Every number matches your notes.
@@ -199,5 +232,5 @@ itself. The [engineer guide](3-engineers.md#install-the-skill) has the steps.
 
 ---
 
-**Artifact Studio guides:** [Quick start](1-quick-start.md) · Business guide · [Engineer guide](3-engineers.md) ·
+**Artifact Studio guides:** [Level 1, instant](1-instant.md) · Level 2, business · [Level 3, engineers](3-engineers.md) ·
 [Back to the README](../README.md) · [On the website](https://bar181.github.io/practical-ai/tools/artifact-studio/#business)

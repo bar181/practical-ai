@@ -1,6 +1,6 @@
 ---
 name: artifact-studio
-description: The design step. Turns content (notes, documents, data, images, finished words) into one polished, self-contained HTML page by choosing a recipe (page type), a voice and a look, then building and checking it. Use when asked to "make a page", "build an artifact", "turn this into a report", "make a proposal page", "make this look good", "make it cinematic", or "use the artifact studio".
+description: The design step. Turns content (notes, documents, data, images, finished words) into one polished, self-contained HTML page by choosing a recipe (page type), a voice and a look, then building and checking it. Use when asked to "make a page", "build an artifact", "turn this into a report", "make a proposal page", "make this look good", "enhance my existing artifact", "improve this page", "make it cinematic", or "use the artifact studio".
 ---
 
 # Artifact studio (single-file edition)
@@ -70,6 +70,36 @@ craft. Where it and this guide disagree, this guide wins.
 | A social post, an email or a blog post shown as its audience will see it | Web Sections' post previews. Say so, and offer a social picture here |
 | A page led by pictures or photo effects | No recipe and no voice. Use the parts the person names, in the order they name them |
 | A picture for a post | The social post picture in the deck section below |
+
+## Enhance something already made
+
+The person gives you a page, an artifact, a deck or a document that already exists (in the
+conversation, attached or pasted) and asks you to enhance, improve or redesign it. Its content is
+fixed. Only the design changes. No intake questions: the artifact answers them.
+
+1. **List what it holds.** Before you change anything, list every heading, sentence, number, name,
+   date, link, picture and table row, and every working part: a button, a tab, a form, a toggle, a
+   calculation, a chart's data. That list is your contract.
+2. **Keep all of it.** Same words, same numbers, and every working part still working. You may
+   reorder for the reader, group, and show a table's numbers as a chart, with the table kept
+   underneath. Do not reword. If you fix a typo, list it. Keeping the words wins over any rule that
+   asks for new ones, such as a sentence heading or a source line: list what you left out under
+   Missing.
+3. **Choose** the voice and the look as in the steps, from what the artifact already is. Keep its
+   brand colours and fonts if it has them.
+4. **Add the craft.** One or two effects, at most three moving parts, all readable with motion off.
+   - Photography: the artifact's own pictures get the treatment: a slow pan and zoom, one film
+     grade, photo-filled type, a frame with depth. With no pictures, use type, colour and drawn
+     parts. Never add a stock photo or a generated image unless asked.
+   - Motion: reveals as you scroll, numbers that count up, a chart that draws itself.
+   - Depth and presentation: an opening screen, a type scale, spacing, layered cards, one accent.
+5. **Update it in place.** Where you can edit the artifact (an artifact, a canvas), update that one
+   instead of making a second. Otherwise return the whole new file, never a fragment. Never retype
+   an embedded picture or a long block of data: edit around it, or ask the person to attach it again.
+6. **Check** the page as for any other, then tick off the list from step 1: every item is still
+   there and every working part still works.
+7. **Deliver** with the usual note. Under Chose, add one line on what changed. Under Check before
+   sharing, name anything you moved, merged or turned into a chart.
 
 ## Recipes
 

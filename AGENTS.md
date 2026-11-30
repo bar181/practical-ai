@@ -2,9 +2,10 @@
 
 Practical AI is a set of tools that save people time on work they already do. The tool is the
 product. Each tool does one job: a README for people, a skill in the open Agent Skills format that
-also works pasted into any chatbot, and a worked example. A person starts with one prompt in any
-chatbot, saves the tool as a skill or project once they use it every week, and connects it only
-where that removes recurring work. Reuse first: use an existing capability, wrap it, or build only
+also works pasted into any chatbot, and a worked example. Each tool offers up to three ways in,
+by who is using it: an instant experience for everyone (one message, no setup), everyday
+productivity for business users and their AI assistants, and agentic engineering for developers.
+[The level standard](projects/agentic-process/base/LEVELS.md) defines them. Reuse first: use an existing capability, wrap it, or build only
 the missing piece.
 
 | You were asked to | Go to |
@@ -34,7 +35,7 @@ the missing piece.
 
 | Folder | Holds |
 | --- | --- |
-| `projects/<name>/` | A finished project: `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE`, `base/`, `quality-results/README.md` (its evidence) and `_build/`. Its own images live in `_build/img/` so the folder works when copied alone. **The final layout** (Artifact Studio has it; the other fifteen are on [the to-do list](workshop/plans/project-format/README.md#to-do)): `guides/` for people (a quick start, a business guide, an engineer guide), `skills/<name>/` for the skill in the Agent Skills layout, `templates/` for files a person fills in, `mcp/` for a server, and a short README that opens on the result. **The earlier layout** (the other fifteen, until each is moved): `level-2-files/` and `level-3-files/`. Never move `base/`: prompts in use link into it. Move a project only when the owner asks for it |
+| `projects/<name>/` | A finished project: `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE`, `base/`, `quality-results/README.md` (its evidence) and `_build/`. Its own images live in `_build/img/` so the folder works when copied alone. **The final layout** (Artifact Studio has it; the other fifteen are on [the to-do list](workshop/plans/project-format/README.md#to-do)): `guides/` for the three levels (`1-instant.md`, `2-business.md`, `3-engineers.md`), `_build/site.json` for the level metadata the README, the guides and the website follow, `skills/<name>/` for the skill in the Agent Skills layout, `templates/` for files a person fills in, `mcp/` for a server, and a short README that opens on the result. **The earlier layout** (the other fifteen, until each is moved): `level-2-files/` and `level-3-files/`. Never move `base/`: prompts in use link into it. Move a project only when the owner asks for it |
 | `.claude-plugin/marketplace.json` | One entry for each skill in a `skills/` folder, so `/plugin install <name>@practical-ai` and the open skills installer find it. `check_project.py` fails when a skill is missing from it |
 | `assets/images/` | Images shared across the repository |
 | `docs/` | `README.md` (the projects and the priority list) and `reports/` (one explainer page per project) |

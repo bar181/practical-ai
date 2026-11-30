@@ -1067,3 +1067,52 @@ td { color: var(--ivory-dim); }
 .start-card .prompt pre { max-height: none; }
 /* The drawings are made for a wide screen; on a phone the output above and the three gains carry the page */
 @media (max-width: 599px) { .tool-over section:has(> .tool-how) { display: none; } }
+
+/* Three ways to use a tool: one card per level, the same names and order on every tool (projects/agentic-process/base/LEVELS.md).
+   The level's mark carries its colour: brass for now, ivory for work, crimson for systems. */
+.ways h2 { max-width: 20ch; }
+.way-cards { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.way { position: relative; display: flex; flex-direction: column; min-width: 0; padding: clamp(1.15rem, 0.9rem + 1vw, 1.6rem); border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(180deg, var(--velvet-2), var(--velvet)); box-shadow: 0 1px 0 rgb(244 235 221 / 0.06) inset, 0 18px 40px -28px rgb(0 0 0 / 0.9); }
+.way-1 { border-color: rgb(217 173 85 / 0.45); }
+.way-level { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.85rem; color: var(--ivory-dim); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.way-icon { flex: none; }
+.way-icon-1 { color: var(--brass); }
+.way-icon-2 { color: var(--ivory); }
+.way-icon-3 { color: var(--crimson-hi); }
+.way h3 { font: 600 var(--step-2)/1.1 var(--display); letter-spacing: -0.01em; margin: 0 0 0.6rem; }
+.way p { margin: 0 0 0.75rem; }
+.way-for { color: var(--ivory-dim); font-size: 0.95rem; }
+.way-cta { margin-top: auto; align-self: flex-start; }
+.way-agents { margin: 0.9rem 0 0 !important; color: var(--ivory-dim); font-size: 0.9rem; }
+.way-off { opacity: 0.75; }
+
+/* Level 1: the prompt beside the same artifact before and after */
+.tool-try .section-lead { margin-bottom: 0; }
+.try-grid { display: grid; gap: 1.5rem; margin-top: 1.5rem; align-items: start; }
+.try-prompt { min-width: 0; }
+.try-prompt .prompt { margin: 0 0 0.9rem; }
+.try-prompt .prompt pre { max-height: none; }
+@media (min-width: 900px) { .try-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2.25rem; } }
+
+/* The toggle: before the page's script runs, both captures show side by side; then one frame, one switch */
+.ba { min-width: 0; }
+.ba-frame { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; max-width: 34rem; }
+.ba-pane { margin: 0; min-width: 0; }
+.ba-pane img, .ba-pane video { display: block; width: 100%; height: auto; border-radius: clamp(14px, 3vw, 24px); border: 1px solid var(--line); background: var(--ivory); box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.95); }
+.ba-pane figcaption { margin-top: 0.5rem; color: var(--ivory-dim); font-size: 0.9rem; font-weight: 700; }
+.ba-live .ba-frame { grid-template-columns: 1fr; max-width: 21rem; margin-inline: auto; }
+.ba-live .ba-pane { grid-area: 1 / 1; transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }
+.ba-live[data-side="before"] .ba-after, .ba-live[data-side="after"] .ba-before { opacity: 0; transform: scale(0.97); visibility: hidden; transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), visibility 0s 0.5s; }
+.ba-live .ba-pane figcaption { position: absolute; left: 0.75rem; top: 0.75rem; margin: 0; padding: 0.2rem 0.65rem; border-radius: 999px; background: var(--glass); color: var(--ivory); backdrop-filter: blur(6px); }
+.ba-live .ba-pane { position: relative; }
+.ba-switch { display: flex; width: fit-content; margin: 1rem auto 0; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--line); border-radius: 26px; }
+.ba-switch button { min-height: 44px; min-width: 6.5rem; padding: 0 1.05rem; border: 0; border-radius: 999px; background: none; color: var(--ivory-dim); font: 700 0.97rem/1.1 var(--body); cursor: pointer; }
+.ba-switch button:hover { color: var(--ivory); }
+.ba-switch button[aria-pressed="true"] { background: var(--ivory); color: var(--velvet); }
+.ba .stage-caption { margin-inline: auto; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .ba-live .ba-pane { transition: none !important; } }
+
+/* The footer of a tool with levels: the places on the page, in one line */
+.tool-foot { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.tool-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ivory-dim); }
+.tool-foot a:hover { color: var(--ivory); }

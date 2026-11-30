@@ -3,8 +3,19 @@
 You are here because a person wants a web page, a slide deck or a social post picture made from
 their own content, and wants it to look designed. This file is written for you, and it is dense on
 purpose. People start at the [README](README.md), which is short, and at the three
-[guides](guides/): a quick start, a business guide and an engineer guide. Send a person there; do not
-paste this file to them.
+[guides](guides/), one for each level. Send a person there; do not paste this file to them.
+
+## Three ways to use it
+
+The levels are about who is using it, not how much set-up it takes. Their definitions, the cards'
+words and the evidence for each are in [`_build/site.json`](_build/site.json); the standard is
+[the level standard](../agentic-process/base/LEVELS.md).
+
+| Level | Who | The request looks like | Guide |
+| --- | --- | --- | --- |
+| 1. Instant artifact transformation | Everyone | "Enhance my existing artifact": a page, report or deck already in the chat | [`guides/1-instant.md`](guides/1-instant.md). Follow "Enhance something already made" in the skill |
+| 2. Business design assistant | Business users and their AI assistants | A recurring job: a report, a brief, a keynote, a story, in the house style | [`guides/2-business.md`](guides/2-business.md) |
+| 3. Agentic design capabilities | Agentic developers | The skill, the server, the starters or the contract inside their own system | [`guides/3-engineers.md`](guides/3-engineers.md) |
 
 ## Hand off to another project when
 
@@ -44,7 +55,7 @@ person's content only; check it; return it with the delivery note below.
 | The rules, and the cards for each recipe, voice and look | [`skills/artifact-studio/references/`](skills/artifact-studio/references/) |
 | Every template with its fit scores, and reference code for each | [`mcp/library/`](mcp/library/): `index.json`, `sources/` and `svg/` |
 | Every template, voice and effect, open in a browser | [`showcase.html`](showcase.html) (photo, scroll and cinematic effects, layouts, social picture sizes, voices) and [`components.html`](components.html) (pages, decks, parts, design ideas, the picker, the skill). Live at https://bar181.github.io/practical-ai/artifact-studio/showcase.html and https://bar181.github.io/practical-ai/artifact-studio/components.html |
-| What to tell a person who asks how to use it | [`guides/1-quick-start.md`](guides/1-quick-start.md) (see the demo, one prompt), [`guides/2-business.md`](guides/2-business.md) (six jobs for a chatbot user, each with the request that made its worked example) and [`guides/3-engineers.md`](guides/3-engineers.md) (the skill, the MCP server and this contract, for a coding agent) |
+| What to tell a person who asks how to use it | [`guides/1-instant.md`](guides/1-instant.md) (one message on a page they already have), [`guides/2-business.md`](guides/2-business.md) (six jobs for a chatbot user, each with the request that made its worked example) and [`guides/3-engineers.md`](guides/3-engineers.md) (the skill, the MCP server and this contract, for a coding agent) |
 | What a good result looks like | [`base/examples/`](base/examples/): one worked example for each voice, for photo effects and for a report. Each shows the prompt, the sample input and the finished page. [`before-after/`](base/examples/before-after/) is one lesson the author made for a client three ways (plain, teacher, story) from one source, with that source |
 | The person's standing preferences | A file named `preferences.md`, if they have one. The template is [`templates/preferences.md`](templates/preferences.md) |
 | Designs the person liked, in their own words | [`mcp/inspiration/`](mcp/inspiration/), or call `list_inspiration` |
@@ -88,7 +99,7 @@ Check before sharing: <the numbers, names and claims a person must verify>
 
 | Folder | Holds |
 | --- | --- |
-| [`guides/`](guides/) | For people: the quick start, the business guide and the engineer guide |
+| [`guides/`](guides/) | For people, one guide per level: `1-instant.md`, `2-business.md`, `3-engineers.md` |
 | [`base/`](base/) | The one file a chatbot reads from a link, `AI-INSTRUCTIONS.md`, the worked examples and the lesson plan, `TEACH-IN-30-MINUTES.md`. Prompts in use link here: never move it |
 | [`skills/artifact-studio/`](skills/artifact-studio/) | The skill, in the Agent Skills layout: `SKILL.md`, `references/`, `assets/`, `evals/` |
 | [`templates/`](templates/) | Files a person copies and fills in: `preferences.md`, `design-spec.md` (colours and type) and `content-brief.md` (who one page is for) |
@@ -103,7 +114,7 @@ Check before sharing: <the numbers, names and claims a person must verify>
 | File a person fills in | `templates/` |
 | Card, starter or rule the skill reads | `skills/artifact-studio/references/` or `assets/`, then rebuild |
 | Template, effect or component for the library | `_build/views/` or `_build/svg/`, then rebuild |
-| Guide for a kind of reader | `guides/`, and a row in the README's guide table |
+| Guide for a level | `guides/1-instant.md`, `2-business.md` or `3-engineers.md`, named in `_build/site.json` |
 | Picture for the README or the website | `_build/img/` |
 | Record of a check | `quality-results/README.md`, with its raw output in `quality-results/runs/` |
 
@@ -112,12 +123,17 @@ folder as a plugin, so `/plugin install artifact-studio@practical-ai` installs i
 
 ## To change the README or a guide
 
-The README is the product page for people: the result first, one prompt, the three guides, then the
-questions as plain headings, late, and one status paragraph. Keep it under 450 words above the
-Questions section, outside the prompt; `check_project.py` enforces that for a project with a `guides/` folder. Detail belongs in a guide or
-in this file. The prompt under `## Try it now` in the README is the tested one: the quick start must
-carry the same words, and the website copies it from the README at build time, along with the three
-guides. Change a prompt only with a fresh run to back it, and say so in the status.
+The README is the product page for people: the result first, the three ways to use it, the Level 1
+prompt, then the questions as plain headings, late, and one status paragraph. Keep it under 450
+words above the Questions section, outside the prompt; `check_project.py` enforces that. Detail
+belongs in a guide or in this file.
+
+Change a level's words in [`_build/site.json`](_build/site.json) first, then the README and the
+guide. `check_project.py` fails when the README's three ways section lacks a level's headline, a
+guide's title is not `Artifact Studio: <the level's title>`, or the Level 1 guide does not repeat the
+prompt under `## Try it now` word for word. The website reads the file, the prompt and the guides at
+build time. Change a prompt only with a fresh run to back it, record the run in the level's
+`evidence`, and say so in the status.
 
 ## To change the library
 

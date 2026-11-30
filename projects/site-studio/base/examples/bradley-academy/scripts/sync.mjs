@@ -102,10 +102,11 @@ writeFileSync(join(out, "pictures.json"), JSON.stringify(pictures, null, 2));
 // 3. Guides: a project's guides/*.md, read into plain blocks that app/components/Guide.tsx draws.
 // A guide is plain Markdown: headings, paragraphs, lists, tables, pictures, links and code blocks.
 // A code block with no language is a prompt; sh is a terminal command, json a settings file, text a format.
+// One guide per level of use (projects/agentic-process/base/LEVELS.md). The tab is named for who it serves.
 const GUIDES = {
-  "1-quick-start.md": { id: "quick-start", label: "Quick start" },
-  "2-business.md": { id: "business", label: "Business guide" },
-  "3-engineers.md": { id: "engineers", label: "Engineer guide" },
+  "1-instant.md": { id: "instant", label: "Instant", level: "1" },
+  "2-business.md": { id: "business", label: "Business", level: "2" },
+  "3-engineers.md": { id: "engineers", label: "Developers", level: "3" },
 };
 const GITHUB = "https://github.com/bar181/practical-ai";
 const unescape = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
@@ -242,8 +243,39 @@ function readQuestions(slug) {
   for (const item of items) item.text = item.a.map((b) => (b.t === "p" ? plainOf(b.c) : b.t === "code" ? b.v : b.items.map(plainOf).join("; "))).join(" ");
   return items;
 }
+// 5. Levels: the three ways to use a tool, from its _build/site.json. The tool page's cards, its Level 1
+// demonstration and its tab names follow this file, so they never drift from the project folder.
+function readLevels(slug) {
+  const file = join(repo, "projects", slug, "_build", "site.json");
+  if (!existsSync(file)) return null;
+  const card = JSON.parse(readFileSync(file, "utf8"));
+  const fail = (what) => { throw new Error(`projects/${slug}/_build/site.json: ${what}`); };
+  const ids = Object.fromEntries(Object.entries(GUIDES).map(([f, g]) => [`guides/${f}`, g.id]));
+  const picture = (src) => {
+    if (!src) return undefined;
+    if (!src.startsWith("_build/img/") || !existsSync(join(repo, "projects", slug, src))) fail(`the picture ${src} is not in _build/img/`);
+    return `${slug}/${src.slice("_build/img/".length)}`;
+  };
+  const levels = ["1", "2", "3"].map((n) => {
+    const lv = card.levels?.[n];
+    if (!lv) fail(`level ${n} is missing`);
+    if (lv.applies === false) return { n, applies: false, reason: lv.reason };
+    const shot = (side) => ({ name: side === "before" ? "Before" : "After", src: picture(lv.demo[side]?.src), alt: lv.demo[side]?.alt ?? fail(`the ${side} picture has no alt`) });
+    const demo = lv.demo ? { before: shot("before"), after: shot("after"), caption: lv.demo.caption } : undefined;
+    return {
+      n, applies: true, title: lv.title, headline: lv.headline, line: lv.line, audience: lv.audience,
+      configuration: lv.configuration, cta: lv.cta, how: lv.how, tab: ids[lv.guide] ?? null, demo,
+      evidence: { status: lv.evidence?.status, text: lv.evidence?.text },
+    };
+  });
+  return { name: card.name, levels };
+}
+const levelsByTool = {};
+for (const p of projects) { const l = readLevels(p); if (l) levelsByTool[p] = l; }
+writeFileSync(join(out, "levels.json"), JSON.stringify(levelsByTool, null, 2));
+
 const questions = { "practical-ai": readQuestions(null) };
 for (const p of projects) questions[p] = readQuestions(p);
 writeFileSync(join(out, "questions.json"), JSON.stringify(questions, null, 2));
 const withGuides = Object.values(guides).filter((g) => g.length).length;
-console.log(`sync: pictures for ${projects.length} projects, ${Object.keys(prompts).length} prompts, guides for ${withGuides}, questions for ${Object.values(questions).filter((q) => q.length).length}`);
+console.log(`sync: pictures for ${projects.length} projects, ${Object.keys(prompts).length} prompts, guides for ${withGuides}, questions for ${Object.values(questions).filter((q) => q.length).length}, levels for ${Object.keys(levelsByTool).length}`);

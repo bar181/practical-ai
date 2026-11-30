@@ -42,7 +42,7 @@ projects/<name>/
   AGENTS.md          for agents: the entry point, the output contract, the rules, where things are
   CLAUDE.md          one line: follow AGENTS.md
   LICENSE            Apache 2.0
-  guides/            1-quick-start.md, and where they apply 2-business.md and 3-engineers.md
+  guides/            one per level: 1-instant.md, 2-business.md, 3-engineers.md, where each applies
   skills/<name>/     SKILL.md, the source of the instructions, in the Agent Skills layout
   base/              the stable public addresses that prompts and links use; never moved
     examples/        one worked example at least, invented data, labelled as invented

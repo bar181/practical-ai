@@ -39,7 +39,7 @@ Vercel settings and its own rules. Bradley Academy links to it through `SITE_WIS
 | A tool's card picture | `projects/<tool>/_build/img/card.webp`, a 640 by 480 still of what the tool makes, written by [`workshop/tools/make_cards.py`](../../workshop/tools/make_cards.py). The tools page, its opening wall and the home page show it. Run it again after a source picture changes |
 | Structured data | `toolJsonLd` in `app/lib/meta.ts` gives every tool page plain facts for search engines and assistants: what it is, that it is free, the licence, who made it. No ratings and no counts |
 | A page's questions | A tool page's come from its README's `## Questions` section, one `### question` each: `scripts/sync.mjs` reads them into `app/content/generated/questions.json`, and the tools page reads the repository README's. Home and Research keep theirs in `faq` in `app/content/brand.ts`. `app/components/Questions.tsx` shows them, and `faqJsonLd` in `app/lib/meta.ts` gives them to search engines and AI assistants as FAQPage structured data |
-| A tool's guides (quick start, business, engineers) | `projects/<tool>/guides/*.md`, plain Markdown. `scripts/sync.mjs` reads each into blocks, `app/components/Guide.tsx` draws them, and each becomes a tab. A link to another guide becomes a tab link, a link to the README the overview, a link to another tool that tool's page, and any other file opens on GitHub. A code block with no language is a prompt; `sh`, `json` and `text` are labelled as a terminal command, a settings file and a format. HTML inside a guide stops the build |
+| A tool's guides (one per level: `1-instant.md`, `2-business.md`, `3-engineers.md`) | `projects/<tool>/guides/*.md`, plain Markdown. `scripts/sync.mjs` reads each into blocks, `app/components/Guide.tsx` draws them, and each becomes a tab. A link to another guide becomes a tab link, a link to the README the overview, a link to another tool that tool's page, and any other file opens on GitHub. A code block with no language is a prompt; `sh`, `json` and `text` are labelled as a terminal command, a settings file and a format. HTML inside a guide stops the build |
 | The look | `app/styles/site.css`: colour and type tokens at the top. A night at the cinema: velvet, ivory, Harvard crimson and brass, Bodoni Moda titles |
 | The motion | `app/lib/cinema.ts`: GSAP ScrollTrigger and Lenis, driven by `data-cine="..."` attributes on the pages. Off when the reader asks for reduced motion; every page reads fully without it |
 | The large pictures | `app/content/images.ts`: one slot per picture, each one of the owner's own photographs with its alt text. `scripts/make_webp.py` makes light WebP copies (1600 and 800 pixels wide) in `../../_build/photos-webp/`; the page serves those with `srcset` |
@@ -66,7 +66,18 @@ Vercel settings and its own rules. Bradley Academy links to it through `SITE_WIS
    the README's animated drawing; works best with (up to three other tools, each with one line); and
    **Start here**, with two cards: **Use this prompt to get started**, and **The details, for you and
    your agents** (the guides and example tabs for a person; `AGENTS.md`, the skill file and
-   `llms.txt` for an agent). Then the README's other questions, folded, and the status. Guides from
+   `llms.txt` for an agent). Then the README's other questions, folded, and the status.
+   **A tool with levels of use** (Bradley, 30 November 2026; the standard is
+   [`projects/agentic-process/base/LEVELS.md`](../agentic-process/base/LEVELS.md)) carries them in its
+   `_build/site.json`, which `scripts/sync.mjs` reads into `app/content/generated/levels.json`. Its
+   Overview then opens with **Three ways to use <tool>** (`app/components/Ways.tsx`: Level 1 instant
+   experience, Level 2 everyday productivity, Level 3 agentic engineering, each with the project's
+   own headline, line, audience and call to action), then **Try it now**: the Level 1 prompt beside
+   the same artifact before and after (`app/components/BeforeAfter.tsx`, a toggle that turns to After
+   once when it comes into view). The two Start here cards give way to a footer of links: how it
+   works, worked examples, works best with, questions, GitHub. Its guides' tabs are named for who
+   they serve: Instant, Business, Developers. Change the words in the project's `_build/site.json`,
+   never here. Guides from
    the project's `guides/` folder and the example tabs follow as tabs. `app/components/ToolPage.tsx`
    draws it. Each tool has a `title` of 60 characters at most and a `description` of about 150 that
    ends on what to do. **Word budget** (Bradley, 29 November 2026): a tool page 400 to 800 words,

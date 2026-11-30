@@ -86,17 +86,20 @@ Sixteen tools, one job each. Open one to see what it makes and to try it.
 
 ## Three ways to use a tool
 
-| You are | Start with | Where |
-| --- | --- | --- |
-| New to this | The try-it prompt on each tool's page | Any chatbot |
-| A business user | Save the tool once in a Project or a Gem, so every chat starts from it | Claude, ChatGPT, Gemini |
-| An agentic engineer | The tool's skill and its `AGENTS.md` | Claude Code, Codex and other coding agents |
+Experience it, use it, build with it. The levels are about who is using a tool and what for, not
+how much set-up it takes.
 
-[Artifact Studio](projects/artifact-studio/) is the first tool with a guide for each reader: a
-[quick start](projects/artifact-studio/guides/1-quick-start.md), a
-[business guide](projects/artifact-studio/guides/2-business.md) and an
-[engineer guide](projects/artifact-studio/guides/3-engineers.md). In Claude Code, add this repository
-as a marketplace with `/plugin marketplace add bar181/practical-ai`, then install it with
+| Level | For | What you do | Where |
+| --- | --- | --- | --- |
+| **1. Instant experience** | Everyone | Send one message and see the tool work on your own material. No setup | The chat you already have open |
+| **2. Everyday productivity** | Business users and their AI assistants | Set it up once, then use it every week | A Project, a Gem or a personal AI assistant |
+| **3. Agentic engineering** | Agentic developers | Build it into an agent, a pipeline or an app | Claude Code, Codex and other agents |
+
+[Artifact Studio](projects/artifact-studio/) is the first tool built this way:
+[enhance something you've already created](projects/artifact-studio/README.md#try-it-now), a
+[business design assistant](projects/artifact-studio/guides/2-business.md) and
+[agentic design capabilities](projects/artifact-studio/guides/3-engineers.md). In Claude Code, add
+this repository with `/plugin marketplace add bar181/practical-ai`, then
 `/plugin install artifact-studio@practical-ai`.
 
 ## Questions

@@ -108,6 +108,37 @@ works without them.
 | A sentence naming the recipe, voice, look and parts (a full ask) | Follow their choices exactly. If two of them conflict, say which you followed and why |
 | "Use the artifact-studio skill" with attachments | Run every step, including the check, and give the delivery note in full: every assumption and every gap listed |
 
+## Enhance something already made
+
+The person gives you a page, an artifact, a deck or a document that already exists (in the
+conversation, attached or pasted) and asks you to enhance, improve or redesign it. Its content is
+fixed. Only the design changes. No intake questions: the artifact answers them.
+
+1. **List what it holds.** Before you change anything, list every heading, sentence, number, name,
+   date, link, picture and table row, and every working part: a button, a tab, a form, a toggle, a
+   calculation, a chart's data. That list is your contract.
+2. **Keep all of it.** Same words, same numbers, and every working part still working. You may
+   reorder for the reader, group, and show a table's numbers as a chart, with the table kept
+   underneath. Do not reword. If you fix a typo, list it. Keeping the words wins over any rule that
+   asks for new ones, such as a sentence heading or a source line: list what you left out under
+   Missing.
+3. **Choose** the voice and the look as in the steps, from what the artifact already is. Keep its
+   brand colours and fonts if it has them.
+4. **Add the craft.** One or two effects, at most three moving parts, all readable with motion off.
+   Pick them from `references/effects-index.md`.
+   - Photography: the artifact's own pictures get the treatment: a slow pan and zoom, one film
+     grade, photo-filled type, a frame with depth. With no pictures, use type, colour and drawn
+     parts. Never add a stock photo or a generated image unless asked.
+   - Motion: reveals as you scroll, numbers that count up, a chart that draws itself.
+   - Depth and presentation: an opening screen, a type scale, spacing, layered cards, one accent.
+5. **Update it in place.** Where you can edit the artifact (an artifact, a canvas), update that one
+   instead of making a second. Otherwise return the whole new file, never a fragment. Never retype
+   an embedded picture or a long block of data: edit around it, or ask the person to attach it again.
+6. **Check** with `references/pre-ship-checklist.md`, then tick off the list from step 1: every item is still
+   there and every working part still works.
+7. **Deliver** with the usual note. Under Chose, add one line on what changed. Under Check before
+   sharing, name anything you moved, merged or turned into a chart.
+
 ## Media
 
 - **Images.** Use the person's images. Look at each one before placing it: say what it shows in

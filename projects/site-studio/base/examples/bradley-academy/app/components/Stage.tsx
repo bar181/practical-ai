@@ -7,7 +7,7 @@ import { pictureInfo } from "../lib/pictures";
 import { Clip } from "./Clip";
 
 /** One capture: a video when one sits beside the picture, so it can be paused; the picture otherwise. */
-function Capture({ shot, playing }: { shot: Shot; playing: boolean }) {
+export function Capture({ shot, playing }: { shot: Shot; playing: boolean }) {
   const info = pictureInfo(shot.src);
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {

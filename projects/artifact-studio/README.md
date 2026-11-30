@@ -20,7 +20,41 @@
 <p align="center"><sub><b>Without Artifact Studio</b> &nbsp;·&nbsp; <b>With it:</b> a lesson &nbsp;·&nbsp; <b>With it:</b> the same lesson as a story<br>
 One lesson, written once. The facts are the same in all three. Only the design changes.</sub></p>
 
-Artifact Studio is a free design guide for your chatbot. Paste your notes into Claude, ChatGPT or Gemini with one prompt and get back a page, a deck or a report that looks designed, with photo effects, motion and a clear story. It invents no facts and marks every gap.
+Artifact Studio is a free design guide for your chatbot. Send one message about a page you already made, or paste your notes, in Claude, ChatGPT or Gemini. Get back a page, a deck or a report that looks designed, with photo effects, motion and a clear story. It invents no facts and marks every gap.
+
+## Three ways to use Artifact Studio
+
+| | For | Start |
+| --- | --- | --- |
+| **1. Enhance something you've already created.** See professional design effects in seconds. | Everyone. No setup | [Try the instant transformation](#try-it-now) |
+| **2. Give your AI assistant professional design skills.** Create better business reports, presentations and communications every day. | Business users and their AI assistants | [Explore business use cases](guides/2-business.md) |
+| **3. Build professional design into your agents.** Integrate design capabilities into your agentic systems. | Agentic developers | [Explore developer capabilities](guides/3-engineers.md) |
+
+## Try it now
+
+Open the chat where your page, report or deck already is, and send this.
+
+```
+Enhance my existing artifact using
+Artifact Studio:
+https://raw.githubusercontent.com/bar181/practical-ai/main/projects/artifact-studio/base/AI-INSTRUCTIONS.md
+Preserve all existing information and
+functionality. Add professional
+photography effects, appropriate
+animations, visual depth and improved
+presentation. Update the artifact
+directly.
+```
+
+<p align="center">
+  <img src="_build/img/enhance-before.webp" width="40%" alt="Before: an animated phone capture of a plain monthly update a chatbot made for an invented landscaping company, with a green header, a garden photo, four number boxes, a table, two bars and a note about a second van">
+  <img src="_build/img/enhance-after.webp" width="40%" alt="After: an animated phone capture of the same update after one message, with the garden photo as a slow pan and zoom, numbers that count up, a chart that draws itself and the van decision on its own screen">
+</p>
+<p align="center"><sub><b>Before</b> &nbsp;·&nbsp; <b>After one message</b><br>The same artifact, with every number, the photo and the month switch kept. The company is invented.</sub></p>
+
+No artifact yet? Start from sample notes in the [business guide](guides/2-business.md#your-first-page-from-sample-notes).
+See everything it can make, live: [the showcase](https://bar181.github.io/practical-ai/artifact-studio/showcase.html)
+and [the components](https://bar181.github.io/practical-ai/artifact-studio/components.html).
 
 ## What you get
 
@@ -39,52 +73,6 @@ Artifact Studio is a free design guide for your chatbot. Paste your notes into C
 
 <p align="center"><img src="_build/img/how-it-works.svg" width="760" alt="How Artifact Studio works, played once. One: your notes, four plain lines from an invented landscaping company. Two: it designs the page, choosing a look and a voice, photo effects and motion. Three: a designed page on a phone, with a picture, October revenue of 84,200 dollars, a bar chart that grows and the van decision due 5 December. Same facts, now it looks designed. You check it, then you share it."></p>
 
-## Try it now
-
-Copy this into your chatbot. Keep the sample notes, or paste your own.
-
-```
-Make my information look stunning. Use
-the Artifact Studio design guide at
-https://raw.githubusercontent.com/bar181/practical-ai/main/projects/artifact-studio/base/AI-INSTRUCTIONS.md
-Make it a scrolling keynote page: huge
-numbers that count up, a chart that
-draws itself as I scroll, and my photo
-as a slow pan and zoom. No photo? Use a
-line drawing that draws itself.
-
-My information:
-- We are a landscaping company with
-  two crews
-- October revenue $84,200.
-  September was $71,500
-- Jobs completed: 23 in October,
-  19 in September
-- Quotes that became jobs: 46%,
-  up from 38%
-- Need to decide about a second van
-  by 5 December
-
-Who reads it: my business partner,
-on her phone.
-```
-
-**You get** a scrolling page like [this one](https://bar181.github.io/practical-ai/artifact-studio/try-it-keynote.html),
-made from this prompt and one photo in one try, unedited. Before you share, check every number
-against your notes.
-
-## Get started: pick your guide
-
-| You are | Open | You will |
-| --- | --- | --- |
-| New to this | [**Quick start**](guides/1-quick-start.md) | See the demo, then make your first page. A few minutes, no setup |
-| A business user, in a chatbot | [**Business guide**](guides/2-business.md) | Follow six everyday jobs: a report, a brief, a keynote, a story, photo effects, your brand |
-| An agentic engineer, in a coding agent | [**Engineer guide**](guides/3-engineers.md) | Install the skill, connect the MCP server and read the output contract |
-
-See everything it can make, live:
-[the showcase](https://bar181.github.io/practical-ai/artifact-studio/showcase.html) and
-[the components](https://bar181.github.io/practical-ai/artifact-studio/components.html).
-
 ## Works best with
 
 | When you | Use |
@@ -101,7 +89,16 @@ It is for anyone with rough notes and something to share: an owner, a manager or
 
 ### How do I try it?
 
-Copy the prompt under [Try it now](#try-it-now) into Claude, ChatGPT or Gemini and send it. Before you share, check every number against your notes.
+Open the chat where your page, report or deck already is, and send the prompt under
+[Try it now](#try-it-now). No artifact yet? The [business guide](guides/2-business.md) starts from
+sample notes. Before you share, check every number against the original.
+
+### How do I use it every week?
+
+Set it up once. Paste the design guide into a Claude or ChatGPT Project, a Gemini Gem or your
+personal AI assistant's standing instructions, with a preferences file for your look. Then a
+one-line request is enough. The [business guide](guides/2-business.md) has the steps and six
+everyday jobs.
 
 ### How do I use it with Claude Code, Codex or another agent?
 
@@ -115,7 +112,8 @@ does not replace it.
 
 ### Which AI tools does it work in?
 
-It is written for Claude, ChatGPT and Gemini. So far it is tested in Claude.
+It is written for Claude, ChatGPT and Gemini, and for personal AI assistants that keep standing
+instructions. So far it is tested in Claude.
 
 ### What does it cost?
 
@@ -140,7 +138,8 @@ as a file ending in `.html` and double-click it.
 ## Status
 
 **In use,** as reported by Bradley Ross; no results from that use are recorded here. Tested in Claude so
-far. All example content is invented.
+far. The Level 1 prompt is new: one fresh AI session ran it on 30 November 2026 and kept every word,
+the photo and the month switch. No person has tried it yet. All example content is invented.
 [What was checked, and what was not](quality-results/README.md).
 
 Made by **Bradley Ross**, who builds and teaches practical AI. Part of

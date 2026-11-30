@@ -6,9 +6,10 @@ The showcase layout, used by everything in projects/. base/ is enough to try the
   CLAUDE.md        points Claude Code at AGENTS.md
   LICENSE
   base/            the few files a beginner needs: six things at most, counting an optional template/ folder to copy and an optional examples/ folder of worked examples (a file, or a folder for a complete tool)
-  guides/          optional. How to use it, by who you are: 1-quick-start.md, and where they apply 2-business.md
-                   and 3-engineers.md, plus any extra guide for one kind of reader. A project with guides/ uses
-                   the short README and sorts its other files by what they are (both below)
+  guides/          optional. One guide per level of use (projects/agentic-process/base/LEVELS.md): 1-instant.md,
+                   2-business.md and 3-engineers.md, each only where its level applies, plus any extra guide for
+                   one kind of reader. A project with guides/ uses the short README, sorts its other files by what
+                   they are, and carries _build/site.json (all below)
   skills/          optional. Each skill in its own folder, named as the skill is, with a SKILL.md: the Agent Skills layout.
                    Each is listed in the repository's .claude-plugin/marketplace.json, so standard installers find it
   templates/       optional. Files a person copies and fills in
@@ -23,13 +24,88 @@ Nothing else sits beside them.
 The short README, for a project with guides/. It is a product page for people; detail goes in a guide or AGENTS.md.
   A picture of the tool or its result comes before the first heading (icons and buttons do not count).
   At most 450 words above the Questions section, outside the prompt and any folded answers (<details>).
-  The prompt under '## Try it now' is repeated word for word in guides/1-quick-start.md.
+  The prompt under '## Try it now' is repeated word for word in guides/1-instant.md.
+  A '## Three ways to use <Tool>' section carries each level's headline and links to its guide.
+
+The levels, for a project with guides/: _build/site.json holds "name" and "levels" "1" to "3". A level that
+applies has a title, headline, line, audience, use_case, interface, configuration, cta, guide, three to six
+acceptance lines and evidence (status: tested, partly tested or not yet tested; text; runs that exist).
+Level 1 has configuration "none" and prompt "## Try it now"; Level 3 lists capabilities whose paths exist.
+A level that adds nothing has "applies": false and a reason. Each guide is titled '<Tool>: <its level's title>'.
+The levels' titles, headlines and use cases differ from each other.
 
 The earlier layout, still used by drafts/project-method and its scaffold: README.md, AGENTS.md, gates.json,
 base/ with a README.md, and level-1/ to level-3/ folders each with a README.md.
 Exit code 1 if any rule is broken.
 """
 import json, os, re, sys
+
+LEVEL_NAMES = {"1": "instant", "2": "business", "3": "engineers"}
+LEVEL_FIELDS = ("title", "headline", "line", "audience", "use_case", "interface", "configuration", "cta", "guide", "acceptance", "evidence")
+EVIDENCE = ("tested", "partly tested", "not yet tested")
+
+
+def check_levels(root, readme, guides):
+    """The three levels of use in _build/site.json, against the README, the guides and the folder."""
+    out = []
+    at = lambda *p: os.path.join(root, *p)
+    if not os.path.exists(at("_build", "site.json")):
+        return ["a project with guides/ has no _build/site.json: the levels of use, which the README, the guides and the website follow (projects/agentic-process/base/LEVELS.md)"]
+    try:
+        card = json.load(open(at("_build", "site.json"), encoding="utf-8"))
+    except ValueError as e:
+        return [f"_build/site.json does not parse: {e}"]
+    name, levels = card.get("name", ""), card.get("levels") or {}
+    title = re.search(r"^<h1[^>]*>([^<]+)</h1>|^# (.+)$", readme, re.M)
+    if not name or not title or name != (title.group(1) or title.group(2)).strip():
+        out.append(f"_build/site.json's name '{name}' is not the README's title")
+    if sorted(levels) != ["1", "2", "3"]:
+        return out + [f"_build/site.json needs levels 1, 2 and 3 (a level that adds nothing says \"applies\": false and why). Found: {sorted(levels)}"]
+    ways = re.search(r"^## Three ways to use " + re.escape(name) + r"\s*$(.*?)(?=^## )", readme, re.M | re.S)
+    if not ways:
+        out.append(f"README.md has no '## Three ways to use {name}' section")
+    seen = {"title": {}, "headline": {}, "use_case": {}}
+    for n in ("1", "2", "3"):
+        lv, tag = levels[n], f"level {n}"
+        if lv.get("applies") is False:
+            if not lv.get("reason"): out.append(f"{tag} does not apply, and says no reason")
+            elif ways and lv["reason"] not in ways.group(1): out.append(f"README.md's three ways section does not give {tag}'s reason for leaving it out")
+            continue
+        missing = [f for f in LEVEL_FIELDS if not lv.get(f)]
+        if missing: out.append(f"{tag} in _build/site.json lacks: " + ", ".join(missing)); continue
+        for k in seen:
+            if lv[k] in seen[k].values(): out.append(f"{tag}'s {k} repeats another level's: each level does something different")
+            seen[k][n] = lv[k]
+        acc = lv["acceptance"]
+        if not isinstance(acc, list) or not 3 <= len(acc) <= 6: out.append(f"{tag} needs three to six acceptance lines")
+        ev = lv["evidence"]
+        if ev.get("status") not in EVIDENCE: out.append(f"{tag}'s evidence status is '{ev.get('status')}'. Use one of: " + ", ".join(EVIDENCE))
+        if not ev.get("text"): out.append(f"{tag}'s evidence says nothing about who has and has not tried it")
+        for r in ev.get("runs", []):
+            if not os.path.exists(at(r)): out.append(f"{tag}'s evidence links {r}, which does not exist")
+        if ev.get("status") == "tested" and not ev.get("runs"): out.append(f"{tag} is marked tested with no run linked")
+        guide = lv["guide"]
+        if guide != f"guides/{n}-{LEVEL_NAMES[n]}.md": out.append(f"{tag}'s guide is guides/{n}-{LEVEL_NAMES[n]}.md, not {guide}")
+        elif os.path.basename(guide) not in guides: out.append(f"{tag}'s guide {guide} is missing")
+        else:
+            first = open(at(guide), encoding="utf-8").readline().strip()
+            if first.lower() != f"# {name}: {lv['title']}".lower(): out.append(f"{guide} starts '{first}'; its title is '# {name}: {lv['title']}'")
+        if ways and lv["headline"] not in ways.group(1): out.append(f"README.md's three ways section lacks {tag}'s headline, word for word: {lv['headline']}")
+        if ways and n != "1" and guide not in ways.group(1): out.append(f"README.md's three ways section does not link {guide}")
+        if n == "1":
+            if lv["configuration"] != "none": out.append("level 1 needs no set-up: its configuration is \"none\"")
+            if lv.get("prompt") != "## Try it now": out.append("level 1's prompt is the README's '## Try it now'")
+            for side in ("before", "after"):
+                pic = (lv.get("demo") or {}).get(side)
+                if pic and not (pic.get("src") and pic.get("alt")): out.append(f"level 1's demo {side} needs a src and an alt")
+                elif pic and not os.path.exists(at(pic["src"])): out.append(f"level 1's demo picture {pic['src']} does not exist")
+        if n == "3":
+            caps = lv.get("capabilities") or []
+            if not caps: out.append("level 3 lists no capabilities: what an engineer gets beyond the Level 2 instructions")
+            for c in caps:
+                if not os.path.exists(at(c.get("path", ""))): out.append(f"level 3's capability {c.get('name')} points at {c.get('path')}, which does not exist")
+    return out
+
 
 if len(sys.argv) < 2:
     sys.exit(__doc__)
@@ -55,7 +131,7 @@ else:                                                                # the showc
     for need in ("README.md", "AGENTS.md", "CLAUDE.md", "LICENSE", "base", "quality-results/README.md"):
         if not exists(need): problems.append(f"missing {need}")
     if "## Status" not in text: problems.append("README.md has no '## Status' (who has and has not tried it)")
-    if not re.search(r"^## Get started", text, re.M): problems.append("README.md has no section starting '## Get started' (the first run)")
+    if not re.search(r"^## (Get started|Three ways to use)", text, re.M): problems.append("README.md has no section starting '## Get started' or '## Three ways to use' (the first run)")
     if exists("base"):
         inside = os.listdir(os.path.join(root, "base"))
         if not inside: problems.append("base/ is empty")
@@ -69,9 +145,8 @@ else:                                                                # the showc
         if exists(lv) and not exists(lv, "README.md"): problems.append(f"{lv}/ has no README.md")
     if exists("level-3-files") and not exists("level-2-files"): problems.append("level-3-files/ without level-2-files/")
     if exists("guides"):                                             # the short README and its guides
-        GUIDES = ("1-quick-start.md", "2-business.md", "3-engineers.md")
+        GUIDES = ("1-instant.md", "2-business.md", "3-engineers.md")
         found = sorted(os.listdir(os.path.join(root, "guides")))
-        if "1-quick-start.md" not in found: problems.append("guides/ has no 1-quick-start.md")
         odd = [f for f in found if not f.endswith(".md") or (re.match(r"\d", f) and f not in GUIDES)]
         if odd: problems.append("guides/ holds Markdown guides, and the numbered ones are " + ", ".join(GUIDES) + ". Found: " + ", ".join(odd))
         for lv in ("level-2-files", "level-3-files"):
@@ -86,8 +161,9 @@ else:                                                                # the showc
         if words > 450: problems.append(f"README.md has {words} words above the Questions section, outside the prompt. 450 at most: move detail to a guide")
         prompt = re.search(r"^## Try it now.*?```[a-z]*\n(.*?)\n```", text, re.M | re.S)
         if not prompt: problems.append("README.md has no prompt in a code block under '## Try it now'")
-        elif "1-quick-start.md" in found and prompt.group(1) not in open(os.path.join(root, "guides", "1-quick-start.md"), encoding="utf-8").read():
-            problems.append("guides/1-quick-start.md does not repeat the README's try-it prompt word for word")
+        elif "1-instant.md" in found and prompt.group(1) not in open(os.path.join(root, "guides", "1-instant.md"), encoding="utf-8").read():
+            problems.append("guides/1-instant.md does not repeat the README's try-it prompt word for word")
+        problems.extend(check_levels(root, text, found))
     if exists("skills"):                                             # the Agent Skills layout: skills/<name>/SKILL.md, name: <name>
         for d in sorted(os.listdir(os.path.join(root, "skills"))):
             if not exists("skills", d, "SKILL.md"): problems.append(f"skills/{d} has no SKILL.md"); continue

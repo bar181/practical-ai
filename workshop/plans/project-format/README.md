@@ -81,7 +81,7 @@ staff inside who know where everything else is kept.
 | Look at | Where |
 | --- | --- |
 | The new README | [`projects/artifact-studio/README.md`](../../../projects/artifact-studio/README.md) |
-| The three guides | [`quick start`](../../../projects/artifact-studio/guides/1-quick-start.md), [`business`](../../../projects/artifact-studio/guides/2-business.md), [`engineers`](../../../projects/artifact-studio/guides/3-engineers.md) |
+| The three guides | [`instant`](../../../projects/artifact-studio/guides/1-instant.md), [`business`](../../../projects/artifact-studio/guides/2-business.md), [`engineers`](../../../projects/artifact-studio/guides/3-engineers.md) |
 | The website page | `cd projects/site-studio/base/examples/bradley-academy && npm install && npm run dev`, then open `/practical-ai/tools/artifact-studio/`. The pictures open; the links to published examples load only on the live site |
 | The repository README | [`README.md`](../../../README.md) |
 | The first screens, side by side | [phone](img/first-screen-phone.webp), [laptop](img/first-screen-laptop.webp) |
@@ -239,7 +239,7 @@ went. A guide says who it is for.
 
 | Guide | For | Where they work | It holds | Was |
 | --- | --- | --- | --- | --- |
-| `1-quick-start.md` | Anyone | Any chatbot | See the result, paste one prompt, check it, fix what goes wrong. A demo with no skill needed | Level 1 |
+| `1-instant.md` (was `1-quick-start.md` until 30 November 2026) | Everyone | The chat already open | One message on something the person already has: an immediate result, no setup | Level 1 |
 | `2-business.md` | A business user | Claude, ChatGPT, Gemini and the like | The jobs a person does with it, each with a picture, the request to paste and a worked example. The last job is "make it your standard" | Level 2, plus the gallery |
 | `3-engineers.md` | An agentic engineer | Claude Code, Codex, plugins, MCP | Install the skill, connect the server, the output contract, where the evidence is | Level 3, plus the skill |
 
@@ -283,7 +283,7 @@ a-project/
   README.md             the product page, for people
   AGENTS.md             the dense file, for agents
   CLAUDE.md, LICENSE
-  guides/               1-quick-start.md, 2-business.md, 3-engineers.md, and any extra guide for one reader
+  guides/               1-instant.md, 2-business.md, 3-engineers.md (one per level), and any extra guide for one reader
   base/                 the one file a chatbot reads from a link, and the worked examples
   skills/<name>/        the skill, in the Agent Skills layout: SKILL.md, references/, assets/, evals/
   templates/            files a person copies and fills in
@@ -512,7 +512,7 @@ none of the others has a generated library.
 
 **For each of the fifteen projects**
 
-- [ ] Write `guides/1-quick-start.md`, and `2-business.md` and `3-engineers.md` where they apply.
+- [ ] Write `_build/site.json` with the three levels (`projects/agentic-process/base/LEVELS.md`), then `guides/1-instant.md`, `2-business.md` and `3-engineers.md` for the levels that apply.
       Every prompt has a recorded run behind it, or says it has none.
 - [ ] Move the skill to `skills/<name>/`. Where the skill is `base/SKILL.md`, keep that file as the
       same skill at its old address.

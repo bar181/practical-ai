@@ -47,6 +47,15 @@ export const site = {
     agentsNote: "Instructions for an AI agent",
     skillNote: "The skill, in the open Agent Skills format",
     indexNote: "The index of every tool",
+    // The three ways to use a tool. The names and their order are the same on every tool page.
+    levelNames: { "1": "Instant experience", "2": "Everyday productivity", "3": "Agentic engineering" },
+    waysTo: "Three ways to use",
+    seeWays: "Three ways to use it",
+    tryNow: "Try it now",
+    noSetup: "No setup",
+    before: "Before",
+    after: "After",
+    onThisPage: "On this page",
   },
   description:
     "Practical AI, free tools from Bradley Academy: expert work from the AI you already use, on the jobs you repeat. Paste one prompt into Claude, ChatGPT or Gemini to start.",

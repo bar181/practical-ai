@@ -29,6 +29,12 @@ Write five lines, each with an ID, before you build anything:
 | U4 | What makes it usable for them: the recipient test. For a brief, would they forward it as it is? For a file, does it open and contain the right things? For a connected workflow, is the result right in the destination system? |
 | U5 | One exception that matters: a missing or wrong input the tool must catch |
 
+Then write the three ways to use it, by who is using it (`base/LEVELS.md` in the Agentic Process
+project): **Level 1**, what everyone gets from one message with no setup; **Level 2**, what a
+business user or their AI assistant does every week once it is set up; **Level 3**, what an agentic
+developer builds with it. One line each, with its acceptance lines. A level that adds nothing is
+left out, with the reason.
+
 Then sort the job's parts (an idea from Anthropic's `build-agent` skill): **fixed** (the steps, the output shape, the
 rules), **varies** (names, dates, amounts, which file), and **judgement** (where a person decides:
 gate only what sends, spends, publishes, deletes, or where the person would hesitate).
@@ -44,7 +50,7 @@ take the first row that fits; rows can combine, such as a thin `SKILL.md` that c
 | Something existing does the whole job | A quick-start README only: the link, the platform it needs, setup, a small example |
 | The job is repeatable instructions and local rules | A thin `SKILL.md` (the default) |
 | A step needs exact behaviour: arithmetic, dates, matching, file formats | That step as a formula or a short script, called from the `SKILL.md` |
-| A connection removes recurring manual work | Level 3: the connection, with a person approving consequential steps |
+| A connection removes recurring manual work | The connection (part of Level 3, or of Level 2 where it serves a business user), with a person approving consequential steps |
 
 Record the choice and why in the hand-back. If a plan asks for more than this, follow this table
 and list the difference.
@@ -59,10 +65,14 @@ useful parts in your own words and test them with invented data.
 
 ## 4. Build
 
-Copy `base/template/` from the Agentic Process project. Fill in `SKILL.md`: it works pasted on its own, its Start section asks for
+Copy `base/template/` from the Agentic Process project to `projects/<name>/`, and rename
+`skills/tool-name/` to `skills/<name>/`. Fill in `_build/site.json` first: the three levels from step
+1. Then fill in `skills/<name>/SKILL.md`: it works pasted on its own, its Start section asks for
 missing input in one reply, it puts what the person will use first, and its `name` matches its
-folder. Write the README. Write the inputs for three test cases into `example.md`: one missing something,
-a normal case, and the U5 exception.
+folder. Write the README in the template's order, with the Level 1 prompt under `## Try it now`, and
+the guide for each level that applies. Write the inputs for three test cases into
+`base/examples/example.md`: one missing something, a normal case, and the U5 exception. Run
+`workshop/tools/check_project.py` on the folder until it passes.
 
 ## 5. Verify, then fix
 
@@ -77,6 +87,11 @@ paste: in Claude Code or Codex, start a new session or sub-agent. Read each resu
 - **Would the recipient use it as it is?** Read only the first screen, as they would. If they
   would have to dig, rewrite, or ask, it fails.
 
+Then run each level that applies once, in a separate session: Level 1 as a chatbot given only the
+README's prompt; Level 2 set up once as its guide says, then one recurring job; Level 3 the skill
+loaded by an agent, with one output checked against the contract. Record each run in
+`quality-results/` and its summary in the level's `evidence`.
+
 Fix what failed and rerun that case, at most twice; then hand back with the failures listed.
 Save the normal case's result, unedited, as `example.md`. If you cannot start a separate session
 (a builder running as a sub-agent often cannot), write "not yet run" against each check, never a
@@ -87,7 +102,8 @@ started you can run them in fresh sessions.
 ## Hand back
 
 Write `HANDBACK.md` beside the tool's folder, and record the check results in the tool's README.
-The note holds: the U1 to U5 lines, each with its check and result, and who ran it; the
+The note holds: the U1 to U5 lines, each with its check and result, and who ran it; the three
+levels with their runs, and the level rubric from `base/LEVELS.md` if a separate reviewer scored it; the
 implementation choice and why; external sources reviewed (source, version, licence); assumptions;
 and what a person decides next. Do not merge, publish or send anything.
 

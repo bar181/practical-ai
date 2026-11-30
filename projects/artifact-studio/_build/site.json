@@ -1,0 +1,133 @@
+{
+  "about": "Artifact Studio's three ways in, by who is using it. The README, the guides and the website follow this file: the website reads it at build time, and workshop/tools/check_project.py checks the README and the guides against it. The standard is projects/agentic-process/base/LEVELS.md.",
+  "name": "Artifact Studio",
+  "levels": {
+    "1": {
+      "title": "Instant artifact transformation",
+      "headline": "Enhance something you've already created",
+      "line": "See professional design effects in seconds.",
+      "audience": "Everyone",
+      "use_case": "Enhance a page, report or deck already in your chat",
+      "interface": "The chat you already have open: Claude, ChatGPT or Gemini",
+      "configuration": "none",
+      "cta": "Try the instant transformation",
+      "how": "Open the chat where your page, report or deck already is, and send this.",
+      "prompt": "## Try it now",
+      "guide": "guides/1-instant.md",
+      "demo": {
+        "before": {
+          "src": "_build/img/enhance-before.webp",
+          "alt": "Before: an animated phone capture of a plain monthly update a chatbot made for an invented landscaping company, with a green header, a garden photo, four number boxes, a table, two bars and a note about a second van"
+        },
+        "after": {
+          "src": "_build/img/enhance-after.webp",
+          "alt": "After: an animated phone capture of the same update after one message, with the garden photo as a slow pan and zoom, numbers that count up, a chart that draws itself and the van decision on its own screen"
+        },
+        "caption": "One artifact a chatbot made from a landscaping company's October numbers, before and after one message. The company and its numbers are invented."
+      },
+      "acceptance": [
+        "One message in the chat the person already has open. No setup, no sample data, no questions first.",
+        "Every heading, sentence, number, name, date, link and picture of the original is still there.",
+        "Every working part of the original still works: buttons, tabs, forms, calculations.",
+        "Visible craft is added: the person's own pictures treated as photography, motion that reads with motion off, depth and an opening screen.",
+        "The whole artifact comes back, updated in place where the chat allows, with the four-heading note."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "One fresh AI session ran the prompt on an invented artifact on 30 November 2026: every line of text, the photo and the month switch survived, checked in Chrome. Not yet run in a chat app, in ChatGPT or Gemini, or by a person.",
+        "runs": [
+          "quality-results/runs/2026-11-30-enhance-existing/"
+        ]
+      }
+    },
+    "2": {
+      "title": "Business design assistant",
+      "headline": "Give your AI assistant professional design skills",
+      "line": "Create better business reports, presentations and communications every day.",
+      "audience": "Business users, and personal AI assistants such as GrokBot and Muse",
+      "use_case": "Recurring reports, briefs, decks and stories in the house style",
+      "interface": "A Claude or ChatGPT Project, a Gemini Gem, or a personal AI assistant's standing instructions",
+      "configuration": "once: save the design guide and a preferences file where the assistant keeps instructions",
+      "cta": "Explore business use cases",
+      "guide": "guides/2-business.md",
+      "acceptance": [
+        "Set up once in the assistant the person already uses; after that a one-line request is enough.",
+        "Covers recurring jobs, each with its own prompt: a report, a decision brief, a keynote, a story, photo effects, the house style.",
+        "Each job has a worked example a fresh session made from its prompt, unedited.",
+        "The person's saved preferences and brand apply without being repeated.",
+        "No invented facts: every gap is marked and listed."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "Each worked example was made by a fresh Claude session from its prompt, unedited, on 16 and 17 November 2026. The set-up-once path, with a saved preferences file, has no recorded run. Not yet tried in ChatGPT, Gemini, Grok or a personal AI assistant.",
+        "runs": [
+          "quality-results/runs/report/",
+          "quality-results/runs/2026-11-17-try-it-keynote-photo/"
+        ]
+      }
+    },
+    "3": {
+      "title": "Agentic design capabilities",
+      "headline": "Build professional design into your agents",
+      "line": "Integrate design capabilities into your agentic systems.",
+      "audience": "Agentic developers",
+      "use_case": "Pages, decks and social pictures made inside an agent, a pipeline or an application",
+      "interface": "Claude Code, Codex, any agent that loads Agent Skills, or any MCP client",
+      "configuration": "as needed: a plugin, a skill folder or a local MCP server",
+      "cta": "Explore developer capabilities",
+      "guide": "guides/3-engineers.md",
+      "capabilities": [
+        {
+          "name": "Agent skill and plugin",
+          "path": "skills/artifact-studio/SKILL.md",
+          "what": "The whole procedure, installable with two commands in Claude Code"
+        },
+        {
+          "name": "Reference cards",
+          "path": "skills/artifact-studio/references/",
+          "what": "Recipes, voices, looks, components, effects, build rules and the pre-ship check, read when needed"
+        },
+        {
+          "name": "Starters and a page skeleton",
+          "path": "skills/artifact-studio/assets/",
+          "what": "Complete small files for four decks and seven social pictures, and the skeleton every page starts from"
+        },
+        {
+          "name": "A scored library",
+          "path": "mcp/library/index.json",
+          "what": "Every template with fit scores for six goals and five readers, and reference code for each"
+        },
+        {
+          "name": "MCP server",
+          "path": "mcp/server.py",
+          "what": "Browse the library, get a scored recommendation and pull starter code, on your own computer"
+        },
+        {
+          "name": "Evals",
+          "path": "skills/artifact-studio/evals/evals.json",
+          "what": "Requests with what a good result must contain"
+        },
+        {
+          "name": "Output contract",
+          "path": "AGENTS.md",
+          "what": "One self-contained HTML file and a four-heading delivery note, every time"
+        }
+      ],
+      "acceptance": [
+        "Installs as a plugin in Claude Code, or as a skill folder in any agent that reads Agent Skills.",
+        "Gives more than the Level 2 instructions: reference cards, starters, a scored library, an MCP server and evals.",
+        "A fixed output contract a pipeline can check: one self-contained HTML file and a note with four headings in order.",
+        "Each part works alone: the skill without the server, the server without the skill.",
+        "The library rebuilds from source with one command, and every generated file says so."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "An agent ran the skill end to end and an agent built a page from the MCP tools alone, on 16 November 2026. An agent installed the plugin from a local copy and it loaded in Claude Code on 29 November 2026. No person has installed it, and the server is not yet tried inside a desktop assistant.",
+        "runs": [
+          "quality-results/runs/skill-run/",
+          "quality-results/runs/mcp-run/"
+        ]
+      }
+    }
+  }
+}
