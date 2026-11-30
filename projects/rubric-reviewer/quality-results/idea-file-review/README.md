@@ -1,6 +1,6 @@
 # Review of the idea file, 30 November 2026
 
-The [idea file](../../level-2-files/gist/rubric-reviewer.md) for the public gist, scored with the
+The [idea file](../../level-2-files/gist/rubric-review.md) for the public gist, scored with the
 rubric reviewer itself. The [rubric](rubric.md), with a pass mark of 85, was written before either
 review. Each round was a fresh session on a different model from the one that wrote the file, with
 only the skill, the rubric, the file and the last frame of its picture.

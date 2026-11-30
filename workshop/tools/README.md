@@ -17,7 +17,7 @@ Run the first and the third before saying a project is ready.
 - a tool's technical paper (`docs/<slug>/paper.md` or `projects/<slug>/quality-results/paper.md`),
   as `practical-ai-<slug>.md`;
 - an idea file (`projects/<slug>/level-2-files/gist/<name>.md`), as `<name>.md`. The first is
-  [`rubric-reviewer.md`](../../projects/rubric-reviewer/level-2-files/gist/rubric-reviewer.md).
+  [`rubric-review.md`](../../projects/rubric-reviewer/level-2-files/gist/rubric-review.md).
 
 Either is published only if its last line is `Gist: not yet published.` or `Gist: <link>`. The
 script drops that line, turns relative links into links on `main`, and updates the same gist on
@@ -32,5 +32,5 @@ gists only, saved as an environment secret) is at the top of the workflow.
 See what a gist would hold, without publishing or a token:
 
 ```bash
-python3 workshop/tools/publish_gist.py projects/rubric-reviewer/level-2-files/gist/rubric-reviewer.md --dry-run
+python3 workshop/tools/publish_gist.py projects/rubric-reviewer/level-2-files/gist/rubric-review.md --dry-run
 ```
