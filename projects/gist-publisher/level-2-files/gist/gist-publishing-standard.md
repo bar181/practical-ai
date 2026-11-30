@@ -183,7 +183,7 @@ Before you publish, run your starter prompt in a brand-new chat and keep the rep
 **Level 3: connect and automate. Built and tested end to end once.** GitHub Actions, GitHub's built-in automation, publishes the gist when the file is merged to `main`, so the merge is the approval. Two files do the work: the workflow, [`publish-gists.yml`](../../../../.github/workflows/publish-gists.yml), and the script it runs, [`publish_gist.py`](../../../../workshop/tools/publish_gist.py) (Python, no extra packages). To use them in your own repository, copy both to the same paths. Then, once, before your first merge:
 
 1. Create a fine-grained personal access token: a GitHub key you limit to one permission. Give it only Gists, read and write.
-2. Save it as the secret `GIST_TOKEN` on a repository environment named `gists`, limited to `main`.
+2. In the repository's Settings, open Environments and create one named `gists`, limited to the `main` branch. Add the token there as the secret `GIST_TOKEN`.
 3. Merge the pull request that adds your gist file. The workflow turns relative links into full public addresses, publishes, and posts the gist link on the merge commit.
 
 It updates the same gist on later merges, never touches a gist it did not create, and skips files without the last `Gist:` line. Cloud AI sessions cannot write gists, so publishing always runs from the repository. Details are in [Level 3](../../level-3-files/README.md).
@@ -236,7 +236,7 @@ A release check as data, for an orchestrator (the program or agent that runs the
 - **The baseline:** the same notes in two fresh sessions with only "write a public GitHub Gist for my tool". One run stated both unsupported claims as fact; the other left them out. Neither had a quick reference, a "tested on" line, a section for agents or a verdict. Two runs per side is a small sample: it shows the difference the structure makes here, not how often a plain chat gets it wrong.
 - **The pictures:** rendered in light mode, dark mode and with reduced motion, and at 292 pixels wide, the width a gist gives a picture on a phone.
 - **The publishing workflow:** it published the rubric reviewer gist on 30 November 2026. An anonymous check found it on the public profile, its file matched the repository exactly, and its picture loaded.
-- **The independent review:** a separate fresh session scored this gist against [the release rubric](../../base/template/release-rubric.md). The scores are in [the release record](../../quality-results/README.md).
+- **The independent review:** separate fresh sessions scored this gist against [the release rubric](../../base/template/release-rubric.md), with a release threshold of 85: 81 the first time, 88 after fixes, and 88 again in a blind re-run that saw no earlier score. All three are in [the release record](../../quality-results/README.md).
 
 **Observed:** on a phone, the rubric reviewer gist showed its 760-unit-wide picture at 292 pixels, so its text appeared about 5 pixels high. That is why the pictures here are 480 units wide with large text.
 

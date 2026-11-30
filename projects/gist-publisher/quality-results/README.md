@@ -59,19 +59,34 @@ The [release rubric](../base/template/release-rubric.md) was written before any 
 release threshold of 85. The review is a separate fresh session on model B, given the rubric, the
 gist and its pictures, and nothing about how it was built.
 
-REVIEW_RECORD
+| Round | Given | Total | Gates | Review |
+| --- | --- | --- | --- | --- |
+| 1 | The rubric, the gist, its pictures | **81/100**: below 85, not released | All 6 pass | [review-round-1.md](release-review/review-round-1.md) |
+| 2 | The same, after fixes, plus the round 1 review to compare | **88/100** (88.4): passes | All 6 pass | [review-round-2.md](release-review/review-round-2.md) |
+| 3 | The same, blind: no earlier review or score | **88/100** (87.95): passes | All 6 pass | [review-round-3.md](release-review/review-round-3.md) |
+
+**Fixed after round 1:** the status beside the value line and second in the quick reference; the
+concept picture moved into the overview; the 8 release gates listed in plain words; the workflow
+and script named and linked for Level 3; levels marked built, proposed or out of scope;
+"orchestrator", "personal access token" and "GitHub Actions" explained; why model versions are not
+recorded. **After round 2:** the `<slug>` and `<name>` placeholders explained, and which steps come
+before the first merge. **After round 3, not scored:** where to create the `gists` environment.
+
+**Not fixed, and why:** every round asked for the two models to be named. This repository does not
+record model identifiers, so the gist says plainly that the versions are not recorded. Rounds 2 and
+3 suggested a shorter quick reference; it keeps the ten rows the standard requires.
 
 ## Release checklist
 
 | Gate | Status |
 | --- | --- |
 | The starter prompt has been tested | Pass: three fresh-session runs, above |
-| Links and pictures work | LINKS_STATUS |
+| Links and pictures work | Pass before release: every repository link resolves (link checker, 0 broken); every outside link opened, apart from the LinkedIn and GitHub profiles, which refuse automated checks; the pictures render at phone width. After release: check them inside the published gist |
 | Evidence supports every material claim | Pass, as far as the review found; see the review |
 | Test results and examples are not misrepresented | Pass: every quoted output is word for word; replies are unedited |
 | No secrets or confidential information | Pass: no keys, tokens or private data; all examples invented |
 | The For agents section is present | Pass |
 | Limitations and development status are stated | Pass |
-| The independent review meets the threshold | REVIEW_STATUS |
+| The independent review meets the threshold | Pass: 88 in rounds 2 and 3, against 85 |
 
-**Release status:** RELEASE_STATUS
+**Release status: ready to publish.** All 8 gates pass. The gist is published when its pull request is merged; a person approves that merge. After release: open the gist on a phone and record that the three pictures render inside it.
