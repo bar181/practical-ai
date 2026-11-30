@@ -1,0 +1,41 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2026-11-30",
+  "working_hours": { "default": ["09:00", "15:00"], "fri": ["09:00", "13:00"] },
+  "buffer_share": 0.15,
+  "fixed": [
+    { "day": "mon", "start": "13:00", "end": "14:00", "title": "Bank meeting" },
+    { "day": "wed", "start": "11:00", "end": "12:00", "title": "Health inspector visit" }
+  ],
+  "tasks": [
+    { "id": "t1", "title": "Holiday order form for the website", "hours": 3, "estimated": true, "due": "wed", "must": true },
+    { "id": "t2", "title": "Call the flour supplier about the price rise", "hours": 0.5, "estimated": true, "due": null, "must": false },
+    { "id": "t3", "title": "Payroll", "hours": 1.5, "estimated": true, "due": "thu", "must": true },
+    { "id": "t4", "title": "Train Jess on the new oven", "hours": 1.5, "estimated": true, "due": null, "must": false },
+    { "id": "t5", "title": "Redo the shelf labels with new prices", "hours": 1.5, "estimated": true, "due": null, "must": false },
+    { "id": "t6", "title": "Quotes for the 2 office party catering requests", "hours": 2, "estimated": true, "due": "fri", "must": true },
+    { "id": "t7", "title": "Clean out the walk-in", "hours": 2, "estimated": true, "due": null, "must": false },
+    { "id": "t8", "title": "Instagram posts for December", "hours": 3, "estimated": true, "due": null, "must": false },
+    { "id": "t9", "title": "Finish the grant application for the community kitchen", "hours": 4, "estimated": true, "due": "fri", "due_time": "17:00", "must": true },
+    { "id": "t10", "title": "Fix the leaking tap in the back (or get someone)", "hours": 1, "estimated": true, "due": null, "must": false },
+    { "id": "t11", "title": "Q3 receipts for the accountant", "hours": 1.5, "estimated": true, "due": null, "must": true }
+  ],
+  "blocks": [
+    { "day": "mon", "start": "09:00", "end": "12:00", "task": "t1" },
+    { "day": "mon", "start": "12:00", "end": "13:00", "task": "t6" },
+    { "day": "tue", "start": "09:00", "end": "10:00", "task": "t6" },
+    { "day": "tue", "start": "10:00", "end": "11:30", "task": "t4" },
+    { "day": "tue", "start": "11:30", "end": "12:00", "task": "t7" },
+    { "day": "tue", "start": "12:00", "end": "13:30", "task": "t7" },
+    { "day": "tue", "start": "13:30", "end": "14:00", "task": "t2" },
+    { "day": "wed", "start": "09:00", "end": "11:00", "task": "t9" },
+    { "day": "wed", "start": "12:00", "end": "13:30", "task": "t3" },
+    { "day": "wed", "start": "13:30", "end": "14:30", "task": "t10" },
+    { "day": "thu", "start": "09:00", "end": "11:00", "task": "t9" },
+    { "day": "thu", "start": "11:00", "end": "12:00", "task": "t11" },
+    { "day": "thu", "start": "12:00", "end": "12:30", "task": "t11" },
+    { "day": "thu", "start": "12:30", "end": "14:00", "task": "t5" },
+    { "day": "fri", "start": "09:00", "end": "12:00", "task": "t8" }
+  ],
+  "does_not_fit": []
+}

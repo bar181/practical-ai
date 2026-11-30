@@ -1,0 +1,58 @@
+{
+  "ok": false,
+  "errors": [
+    "task 't8' (Sketch ideas for the January workshop): 2 h estimated, but 0 h scheduled and 0 h listed as not fitting"
+  ],
+  "warnings": [],
+  "summary": {
+    "days": [
+      {
+        "day": "mon",
+        "working": 8.5,
+        "fixed": 1.5,
+        "free": 7.0,
+        "planned": 6.0,
+        "buffer": 1.0
+      },
+      {
+        "day": "tue",
+        "working": 8.5,
+        "fixed": 2.0,
+        "free": 6.5,
+        "planned": 5.5,
+        "buffer": 1.0
+      },
+      {
+        "day": "wed",
+        "working": 8.5,
+        "fixed": 1.0,
+        "free": 7.5,
+        "planned": 7.0,
+        "buffer": 0.5
+      },
+      {
+        "day": "thu",
+        "working": 8.5,
+        "fixed": 2.0,
+        "free": 6.5,
+        "planned": 5.0,
+        "buffer": 1.5
+      },
+      {
+        "day": "fri",
+        "working": 3.0,
+        "fixed": 0.0,
+        "free": 3.0,
+        "planned": 2.0,
+        "buffer": 1.0
+      }
+    ],
+    "week": {
+      "workload": 27.5,
+      "free": 30.5,
+      "planned": 25.5,
+      "buffer": 5.0,
+      "does_not_fit": 0.0
+    }
+  }
+}

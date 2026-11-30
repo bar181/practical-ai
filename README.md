@@ -40,7 +40,7 @@ repeat every week]
 
 ## The tools
 
-Sixteen tools, one job each. Open one to see what it makes and to try it.
+Seventeen tools, one job each. Open one to see what it makes and to try it. Plan my week is a draft, built and reviewed by AI and not yet tried by a person.
 
 **Writing and communication**
 
@@ -59,6 +59,7 @@ Sixteen tools, one job each. Open one to see what it makes and to try it.
   <a href="projects/web-sections/"><img src="assets/images/tiles/web-sections.svg" width="150" alt="Web Sections: the right sections for a website, in order"></a>
   <a href="projects/site-studio/"><img src="assets/images/tiles/site-studio.svg" width="150" alt="Site Studio: publish a website, from a shared page to your own domain"></a>
   <a href="projects/website-audit/"><img src="assets/images/tiles/website-audit.svg" width="150" alt="Website audit: a scorecard for your site, and what to fix first"></a>
+  <a href="projects/plan-my-week/"><img src="assets/images/tiles/plan-my-week.svg" width="150" alt="Plan my week, a draft: a week that fits, and what does not"></a>
   <a href="projects/rare-find/"><img src="assets/images/tiles/rare-find.svg" width="150" alt="Rare Find: a daily trivia game where rare answers win"></a>
 </p>
 
@@ -108,7 +109,7 @@ this repository with `/plugin marketplace add bar181/practical-ai`, then
 
 ### What is Practical AI?
 
-Practical AI is a set of sixteen free, open-source tools for jobs people repeat at work: meeting notes,
+Practical AI is a set of seventeen free, open-source tools for jobs people repeat at work: meeting notes,
 documents to act on, reports, websites, decisions and research. Each tool is a prompt you paste into
 Claude, ChatGPT or Gemini, with a worked example and its test results. Bradley Ross built them from
 the courses he teaches.
@@ -172,7 +173,7 @@ Agentics Foundation. These tools come out of that teaching.
 
 | Folder | What it holds |
 | --- | --- |
-| [`projects/`](projects/) | The sixteen tools. Each folder works when copied on its own |
+| [`projects/`](projects/) | The seventeen tools (one a draft). Each folder works when copied on its own |
 | [`docs/`](docs/) | What is ready, the priority list, and an explainer page for some tools |
 | [`assets/images/`](assets/images/) | Images shared across the repository |
 | [`workshop/`](workshop/) | How tools get built: plans, earlier drafts, skills and checking scripts. You do not need it to use a tool |

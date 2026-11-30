@@ -1,0 +1,183 @@
+{
+  "about": "Plan my week's three ways in, by who is using it. The README, the guides and the website follow this file. The standard is projects/agentic-process/base/LEVELS.md. Each level's link is the one file that starts it, chosen for its use case.",
+  "name": "Plan my week",
+  "levels": {
+    "1": {
+      "title": "Instant week plan",
+      "headline": "Turn your to-do list into a week that fits",
+      "line": "See your real hours, your week blocked out and what has to give.",
+      "audience": "Everyone",
+      "use_case": "Paste this week's to-do list and fixed commitments; get a time-blocked week, the hours of work against the hours free, and what does not fit with a message ready",
+      "interface": "The chat you already have open: Claude, ChatGPT, Gemini or Grok",
+      "configuration": "none",
+      "cta": "Plan this week now",
+      "how": "Open any chat, paste your to-do list where the prompt says, and send it.",
+      "prompt": "## Try it now",
+      "link": "base/INSTANT.md",
+      "guide": "guides/1-instant.md",
+      "demos": [],
+      "acceptance": [
+        "One message in a chat already open gives a real result. No install, no account, no file to download first.",
+        "The bold headline states the hours of tasks against the free hours, the spare kept, and how many hours do not fit.",
+        "Every task the person gave appears once: in a time block, or under Does not fit with a move.",
+        "No block overlaps a fixed commitment or falls after its task's due day; the arithmetic table adds up.",
+        "Nothing is invented and nothing is sent: assumptions are marked, messages are drafts."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "Run by fresh Claude sessions playing a chat app, three rounds on two invented inputs, 30 November 2026. No chat app has fetched the link yet (it resolves once merged to main), and no person has tried it.",
+        "function": "Round 3, on the current text: both replies kept every task, invented none, kept fixed commitments and given days in place; a separate session transcribed them into the plan format and the checker passed both (exit 0, also with --strict). Acceptance: 4 of 5 lines pass on each; the first (a real chat fetching the link) is not proven.",
+        "quality": "Reviewer agents that did not build it: 73/100 overall in round 1, 78 in round 2. Level 1 immediate value 70, then 81 of a 95 target: useful and honest, not yet striking; no run drew the calendar.",
+        "runs": [
+          "quality-results/runs/2026-11-30-instant-bakery",
+          "quality-results/runs/2026-11-30-instant-developer",
+          "quality-results/runs/2026-11-30-function-check",
+          "quality-results/review-round-2.md"
+        ]
+      }
+    },
+    "2": {
+      "title": "Weekly planning assistant",
+      "headline": "Give your assistant a standing Monday plan",
+      "line": "Plan on Monday, replan when something comes up, review on Friday.",
+      "audience": "Business users and their assistants: ChatGPT, Claude, Gemini, Grok, GrokBot, Muse",
+      "use_case": "Plan every week from a saved set-up, replan in the middle of the week, and carry what is left into a Friday review",
+      "interface": "A Claude or ChatGPT Project, a Gemini Gem, Grok, or a personal assistant such as GrokBot or Muse",
+      "configuration": "once: base/ASSISTANT.md as standing instructions, the skill as a file, and your set-up from templates/my-week.md",
+      "cta": "Set up your weekly planner",
+      "link": "base/ASSISTANT.md",
+      "guide": "guides/2-business.md",
+      "commands": [
+        {
+          "say": "Plan my week",
+          "do": "The full plan from the to-do list and the saved set-up"
+        },
+        {
+          "say": "Something came up: ...",
+          "do": "Keeps what is done and the fixed commitments, replans from now, and shows only what moved"
+        },
+        {
+          "say": "What should I do now?",
+          "do": "The current or next block, the one after, and today's buffer left"
+        },
+        {
+          "say": "Friday review",
+          "do": "Planned against done, the carry-over list, and one change to save for next week"
+        },
+        {
+          "say": "Remember: ...",
+          "do": "Updates the saved set-up and shows it"
+        }
+      ],
+      "platforms": [
+        {
+          "name": "Claude",
+          "kind": "chatbot",
+          "tested": "simulated",
+          "note": "An AI session (Claude) followed the test scripts outside the app, twice; not yet run in the Claude app"
+        },
+        {
+          "name": "ChatGPT",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "Gemini",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "Grok",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "GrokBot",
+          "kind": "personal assistant",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "Muse",
+          "kind": "personal assistant",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        }
+      ],
+      "acceptance": [
+        "Set up once where the person already works; after that a one-line request is enough.",
+        "Covers the weekly jobs: plan, replan when something comes up, what now, Friday review, each with a prompt and a test script.",
+        "Uses the saved set-up without being told again, and carries Friday's leftovers into next week.",
+        "A replan moves only what has to move and never moves a fixed commitment.",
+        "Never sends, books or changes a calendar; dropping work is the person's decision."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "Simulated twice by a Claude session outside any app, 30 November 2026. Not run on any platform or by any person; the last clarifications to the skill are not re-run.",
+        "function": "Round 2, judged by a separate session against level-2-tests.md: 6 pass, 1 partial (T1 over-applied the estimate correction, since fixed), 0 fail.",
+        "quality": "Reviewer agents: practical business value 78 then 77, assistant usability 66 then 66, of a 90 target. The saved set-up and the carry-over into a new chat are not yet shown working.",
+        "runs": [
+          "quality-results/runs/2026-11-30-level-2-simulated",
+          "quality-results/runs/2026-11-30-function-check/results.md"
+        ]
+      }
+    },
+    "3": {
+      "title": "Plan format and checker",
+      "headline": "Build checked week plans into your agents",
+      "line": "A plan format a program can read, a checker for the hours, and a calendar file export.",
+      "audience": "Agentic developers and coding agents",
+      "use_case": "Have an agent write a week plan as JSON, check its time arithmetic with a script before anyone sees it, and export the blocks as a calendar file",
+      "interface": "Claude Code, Codex or any agent that loads Agent Skills, and any program that runs Python 3",
+      "configuration": "as needed: the skill folder, or the plugin; the scripts need Python 3 and no packages",
+      "cta": "Explore the plan checker",
+      "link": "skills/plan-my-week/",
+      "guide": "guides/3-engineers.md",
+      "capabilities": [
+        {
+          "name": "Agent skill",
+          "path": "skills/plan-my-week/SKILL.md",
+          "what": "The planning procedure and its output, installable as a plugin"
+        },
+        {
+          "name": "Plan format",
+          "path": "skills/plan-my-week/references/plan-format.md",
+          "what": "plan-my-week/1: one JSON object per week, with every field's rule"
+        },
+        {
+          "name": "Plan checker",
+          "path": "skills/plan-my-week/scripts/check_plan.py",
+          "what": "Checks overlaps, working hours, due days and times, and that every task's hours are accounted for; with --baseline, that no task was dropped and no estimate cut; reports free, planned, buffer and does-not-fit hours; exit 1 on any error"
+        },
+        {
+          "name": "Calendar export",
+          "path": "skills/plan-my-week/scripts/plan_to_ics.py",
+          "what": "Turns the plan's blocks into an iCalendar file the person imports; sends nothing"
+        },
+        {
+          "name": "Tests",
+          "path": "skills/plan-my-week/scripts/test_scripts.py",
+          "what": "24 tests for both scripts, standard library only"
+        }
+      ],
+      "acceptance": [
+        "Installs as a plugin or a skill folder in an agent that reads Agent Skills.",
+        "Gives what Level 2 does not: a plan format, a checker with exact behaviour and a calendar export, each usable alone.",
+        "check_plan.py exits 1 on any overlap, block outside working hours, block after its due day or time, or task whose hours do not add up; with --baseline, on a dropped task or a cut estimate.",
+        "The scripts' tests pass with Python 3 and no packages."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "Run by a coding-agent session and two reviewer sessions, 30 November 2026. No person has run it; the plugin install and a calendar import were not tried.",
+        "function": "24 script tests pass. An agent followed the engineer guide: checker exit 0, calendar file valid, contract 8 of 8 (self-checked). It broke the checker 3 times in 5; the fixes catch all three, and a reviewer confirmed the new checks on broken plans of its own.",
+        "quality": "Reviewer agents: engineering utility 80 then 86, integration flexibility 76 then 79, of a 90 target.",
+        "runs": [
+          "quality-results/runs/2026-11-30-level-3"
+        ]
+      }
+    }
+  }
+}

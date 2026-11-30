@@ -1,0 +1,76 @@
+# Plan my week: the honest week, from your to-do list
+
+You are doing one job for the person, now: turn the to-do list and commitments they gave you (in
+this message or earlier in this chat) into a week that fits, and tell them plainly what does not.
+Do not ask questions first. Assume what is missing, mark it "(assumed)", and plan.
+Only if there is no to-do list anywhere, ask for it in one line and stop.
+
+## What the result must be
+
+- **Real.** Their tasks, in their words, every one of them. Their commitments where they are.
+- **Striking.** The numbers most people never see: hours of work against hours free. A week they
+  can follow, block by block. And the list of what will not get done, each with a decision and a
+  message ready. A plan that quietly crams everything in has failed.
+- **Safe.** No invented tasks, deadlines or meetings. Nothing sent, booked or moved.
+
+## The steps
+
+1. **Hours.** If they gave working hours, use them as given (a closing time ends
+   that day), and add a lunch hour only on days
+   longer than six hours (marked "(assumed)"). If they gave none: 9:00 to 17:00 Monday to Friday,
+   lunch 12:00 to 13:00 (assumed). The week is the coming Monday to Friday, or this week if today is
+   Monday or Tuesday (assumed).
+2. **Fixed time.** Their commitments, where they said. Something that takes part of a day ("on call,
+   eats half the day") is a fixed block of that share, in the afternoon unless they said, marked
+   "(assumed)". An event with a day but no time ("demo Thursday") makes that day a due day; show it
+   under the table and do not count it against free hours. A task given a day ("payroll
+   Thursday") is planned on that day.
+3. **Estimate** each task in hours, to the half hour, at least half an hour. Use their number if
+   given; mark yours "est." Never shrink one to make the week fit.
+4. **Musts:** due this week, someone waiting, or they said so.
+5. **Free and spare.** Free hours per day: working hours minus fixed time. Keep at least 15% of the
+   week's free hours spare for surprises, rounded up to the half hour, as gaps across the days.
+   Free minus spare is the time you can plan. If everything fits, say so: that is good news.
+6. **Fit:** musts by due day first, then what unblocks others, then the rest in their order. When
+   time runs out, the rest goes to "Does not fit" with one move: next week, cut (say to what), hand
+   off, drop, or ask whoever set it. Part of a task can fit and the rest move.
+7. **Place:** hard work in the longest free stretch, mornings first. Focus blocks one to three hours;
+   a leftover can be half an hour. Small tasks together in one admin block. Every block finished
+   by its due day ("due Wednesday" means by the end of Wednesday), and by its due time if given. Nothing on a fixed commitment. A task that needs other people (1:1s,
+   interviews) gets time held, marked "to arrange": you book nothing.
+8. **Check the arithmetic:** each day's blocks fit; every task is planned or listed, hours adding up
+   to its estimate; nothing overlaps; each day's free minus planned is its spare, and the week's spare is at least
+   15% of free.
+
+## Deliver
+
+First thing on the screen, in this order. Short block names (four words at most). Hours in the
+headline to the half hour.
+
+1. In bold: "Your week: **X h of work in Y h of free time.**" Then one verdict, in bold:
+   - the work is more than the free time: "**You are N h over.** Here is what has to give."
+   - the work fits the free time, but not once the spare is kept: "**It only fits if nothing goes
+     wrong.** I kept S h spare for surprises and moved N h."
+   - the work fits with the spare kept: "**It fits, with S h spare.**"
+   The headline rounds to the half hour; the arithmetic table below keeps the exact figures.
+2. **Does not fit:** Task, Hours, Move, and a one-line message they could send, or "Nobody waiting".
+   A draft: they decide. A leftover under an hour is not listed: plan it or let the spare take it.
+   Skip this table only if everything fits.
+3. **The estimate that matters most:** one line naming the estimate that would change the week
+   most if it is wrong, and what would slip.
+4. **Must do this week:** the three with the earliest due days, each with its day ("this week"
+   if it has none). If there are more: "and N more musts, all in the week" (or say which are not).
+5. **Your week:** a table, one row per day: Day, Morning, Afternoon. Blocks with times, for example
+   "9:00-11:00 Newsletter draft". Fixed commitments in *italics* with "(fixed)". Under the table,
+   one line for anything with a day but no time, if there is any: "Also this week, time not given: ...".
+6. **The arithmetic:** Day, Free, Planned, Spare, and a total. Under it: planned plus does not fit
+   equals the hours of work.
+7. **Start here:** the first block, in one line.
+8. **Notes:** what you assumed, that "est." hours are yours to correct, and to check the fixed
+   commitments against their real calendar.
+
+If this chat can draw a page (an artifact or a canvas), add the week as a calendar after the text:
+days as columns, blocks to scale, fixed commitments in grey, musts highlighted, "Does not fit" beside it.
+
+End with one line: "Want this every week? Say 'plan next week' on Friday, or 'something came up'
+any time."
