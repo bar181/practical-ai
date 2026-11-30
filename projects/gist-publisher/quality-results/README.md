@@ -52,19 +52,36 @@ fixes, then 88 again in a blind re-run: [round 1](release-review/review-round-1.
 repository files or folders, no model names, standing alone. The tested starter prompt was kept
 word for word.
 
-REVIEW_RECORD
+| Round | Rubric | Total | Gates | Review |
+| --- | --- | --- | --- | --- |
+| 1 | As written | **78/100**: below 85, not released | All 6 pass | [review-rewrite-1.md](release-review/review-rewrite-1.md) |
+| 2 | Adjusted (below), blind | **87/100**: passes | All 6 pass | [review-rewrite-2.md](release-review/review-rewrite-2.md) |
+| 3 | Adjusted, blind, on the final text | **86/100**: passes | All 6 pass | [review-rewrite-3.md](release-review/review-rewrite-3.md) |
+
+**Fixed after round 1:** the seven steps of the workflow picture, one line each; what the starter
+prompt does; each level marked tested, proposed or out of scope; four general steps for
+developers, with no file names; the review placeholder replaced. **After round 2:** the review
+scores stated in the gist.
+
+**The rubric was adjusted once,** after round 1, at Bradley's request: tests name the platform,
+not the model. The rubric records the change, so rounds 2 and 3 are not compared with round 1, and
+the reviews note that their scores are less independent.
+
+**Not changed, and why:** round 2 asked for a link to a full skill beside the starter prompt, and
+for longer business and developer sections. The guide has no separate skill by design, and Bradley
+asked for less detail, not more. Both passing scores are close to the threshold: 87 and 86.
 
 ## Release checklist
 
 | Check | Status |
 | --- | --- |
 | The starter prompt has been tested | Pass: three fresh-session runs, above; unchanged since |
-| Links and pictures work | LINKS_STATUS |
+| Links and pictures work | Pass before release: every repository link resolves (link checker, 0 broken); every outside link opens, apart from the LinkedIn and GitHub profiles, which refuse automated checks; the pictures are readable at phone width. After release: check them inside the published gist |
 | Evidence supports every material claim | Pass, as far as the review found |
 | Test results and examples are not misrepresented | Pass: every quoted output is word for word; replies are unedited |
 | No secrets or confidential information | Pass: no keys, tokens or private data; all examples invented |
 | The For agents section is present | Pass |
 | Limitations and development status are stated | Pass |
-| The independent review meets the threshold | REVIEW_STATUS |
+| The independent review meets the threshold | Pass: 87 and 86 in two blind reviews, against 85 |
 
-**Release status:** RELEASE_STATUS
+**Release status: ready to publish.** All 8 checks pass. The gist is published when its pull request is merged; a person approves that merge. After release: open the gist on a phone and record that the three pictures render inside it.
