@@ -66,13 +66,14 @@
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Fresh AI sessions ran the prompt on a report, a training document and a dashboard on 30 November 2026, in two rounds: every word, photo and working part kept, checked by code and in a browser. Not yet run in a chat app, in ChatGPT or Gemini, or by a person.",
-        "function": "Round 2, all three: check_preservation.py kept every piece of text and every picture; a browser test clicked every control on the before and the after with the same results; check_contract.py passed the page and the note; no script errors and no sideways scrolling at 390 pixels.",
-        "quality": "Being judged by an independent reviewer; not yet recorded.",
+        "text": "Fresh AI sessions ran the prompt on a report, a training document and a dashboard on 30 November 2026, in three rounds: every word, photo and working part kept, checked by code and in a browser. An independent reviewer judged round 3: a report 74 (strong), a training document 70 (strong), a dashboard 62 (modest). Not yet run in a chat app, in ChatGPT or Gemini, or by a person.",
+        "function": "Round 3, all three: check_preservation.py kept every piece of text and every picture; a browser test clicked every control on the before and the after with the same results; check_contract.py passed the page and the note; no script errors and no sideways scrolling at 390 pixels.",
+        "quality": "An independent AI reviewer rendered each before and after at phone and desktop size and scored it 1 to 100. Round 2: report 69, training 70, dashboard 58. The guide and kit were fixed from its findings, and round 3 scored report 74 (strong), training 70 (strong), dashboard 62 (modest), an average of 69. No person has judged it.",
         "runs": [
           "quality-results/runs/2026-11-30-instant-report/",
           "quality-results/runs/2026-11-30-instant-training/",
-          "quality-results/runs/2026-11-30-instant-dashboard/"
+          "quality-results/runs/2026-11-30-instant-dashboard/",
+          "quality-results/runs/2026-11-30-instant-quality/"
         ]
       }
     },
@@ -160,15 +161,15 @@
       "acceptance": [
         "Set up once where the person already works; after that, plain-language requests are enough, without naming the tool.",
         "Answers the recurring jobs: create from notes, update an earlier output in the same design, keep the brand, write and design client communications.",
-        "Ships as portable standing instructions under 4,000 characters, with the full method as files and test scripts for each platform.",
+        "Ships as portable standing instructions of about 4,400 characters, with the full method as files and test scripts for each platform.",
         "Every platform is marked tested, simulated or not tested, and no result is claimed that was not run.",
         "No invented facts: every gap is marked and listed."
       ],
       "evidence": {
         "status": "partly tested",
         "text": "A simulated assistant ran the test scripts on 30 November 2026: brand, email, plain-language redesign and brand recall passed; create and update were partial. No live platform has run them yet: Claude, ChatGPT, Gemini, Grok, GrokBot and Muse are written for, not tested.",
-        "function": "T1 to T6 checked by reading each result, with check_preservation.py and check_contract.py, and a browser test of the dashboard's controls (T5). T1 and T2 were partial: each added a derived figure, labelled and listed, which the criteria did not allow. T7, memory across chats, needs a live platform.",
-        "quality": "Not yet judged by a person; the independent rubric review scored Level 2's business value and assistant usability.",
+        "function": "T1 to T6 checked by reading each result, with check_preservation.py and check_contract.py, and a browser test of the dashboard's controls (T5). T1 and T2 were partial: each added a derived figure, labelled and listed, which the criteria did not allow. T7, memory across chats, needs a live platform. T5 ran on the round 2 INSTANT.md, which still allowed count-ups on a dashboard; ASSISTANT.md was changed after the run and not run again.",
+        "quality": "An independent AI reviewer scored the level rubric on 30 November 2026: practical business value 77, personal assistant usability 68 (targets 90). No person has judged it. The review: quality-results/runs/2026-11-30-level-rubric/review.md.",
         "runs": [
           "quality-results/runs/2026-11-30-level-2-simulated/",
           "quality-results/level-2-tests.md"
@@ -195,7 +196,7 @@
         {
           "name": "Content-preservation checker",
           "path": "skills/artifact-studio/scripts/check_preservation.py",
-          "what": "Every word, picture, link, id, field and function kept after a redesign; standard library only"
+          "what": "Every word, picture, link, id, field and function kept after a redesign; repeated text counted; table rows kept together; added text reported. Standard library only"
         },
         {
           "name": "Output-contract checker",
@@ -237,9 +238,9 @@
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "The two checkers pass their 15 tests and agree with browser checks on every recorded run; the MCP server serves them as tools through a real client. An agent ran the skill end to end and installed the plugin in Claude Code. No person has installed it, and Codex is not yet tried.",
-        "function": "check_preservation.py and check_contract.py: 15 unit tests pass. On the recorded Level 1 runs their verdicts matched what a browser showed, and on a copy with two planted faults the preservation check named both. Real use found one false failure (a sentence split by a new inline tag read as lost); the text flow was fixed and a test added. mcp/test_client.py calls check_preservation, check_contract and get_instant_kit through a real MCP client. Earlier: an agent ran the skill end to end (16 November 2026) and the plugin installed and loaded in Claude Code 2.1.332 (29 November 2026).",
-        "quality": "Not yet judged by a person. An independent AI reviewer scored engineering utility and integration flexibility in the level rubric; see quality-results/README.md.",
+        "text": "The two checkers pass their 19 tests and agree with browser checks on every recorded run; the MCP server serves them as tools through a real client. An agent ran the skill end to end and installed the plugin in Claude Code. No person has installed it, and Codex is not yet tried.",
+        "function": "check_preservation.py and check_contract.py: 19 unit tests pass. On the recorded Level 1 runs their verdicts matched what a browser showed, and on a copy with two planted faults the preservation check named both. Real use found one false failure (a sentence split by a new inline tag read as lost); the text flow was fixed and a test added. After the rubric review, the preservation check also counts repeated text, keeps each table row's cells together and reports added text, and the contract check catches @import, CSS url(), srcset, media and preloads; each has a test. mcp/test_client.py calls check_preservation, check_contract and get_instant_kit through a real MCP client. Earlier: an agent ran the skill end to end (16 November 2026) and the plugin installed and loaded in Claude Code 2.1.332 (29 November 2026).",
+        "quality": "An independent AI reviewer scored the level rubric on 30 November 2026: engineering utility 79, integration flexibility 82 (targets 90), and found the checkers shallower than claimed; see the review. No person has judged it. The review: quality-results/runs/2026-11-30-level-rubric/review.md.",
         "runs": [
           "quality-results/runs/skill-run/",
           "quality-results/runs/mcp-run/"

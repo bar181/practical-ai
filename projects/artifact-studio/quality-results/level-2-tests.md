@@ -77,6 +77,8 @@ The criteria above were written before the run and are applied as written.
 | T6 Brand recall | pass | It showed the Brand block word for word. |
 | T7 Memory across chats | not run | Needs a live platform's memory; left for a person. |
 
+**Versions.** T5 ran on the round 2 `INSTANT.md`, which still allowed numbers to count up on a dashboard; the current one does not.
+
 **Changed after the run, not run again:** `ASSISTANT.md` now says when a figure may be worked out
 from the given facts (only the way the earlier page did, shown with its working and listed), that
 "the same design" keeps the look while the Brand's words appear only if they were on the earlier

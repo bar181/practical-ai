@@ -8,11 +8,17 @@ with no browser and no network, and reports:
   pictures  every picture in BEFORE is in AFTER, with the same source and the same alt text
   links     every link target in BEFORE is still a link target in AFTER
   controls  every element id, form field name and script function in BEFORE is still in AFTER
+  counts    a piece of text that appears several times in BEFORE appears at least as often in AFTER
+  rows      each table row of BEFORE keeps its cells together in one row of AFTER (no values swapped
+            between rows), when AFTER still has tables
+  added     text in AFTER that is nowhere in BEFORE, for a person to check: a redesign may repeat
+            the artifact's own words as labels, but should add no facts
+Order is not checked: a redesign may reorder sections for the reader.
 
 Text inside <script>, <style>, <noscript> and <template> is not page text and is skipped. Text the
 page hides until a click (an answer behind a button) is still page text and is checked.
 
-Exit code 0 when text, pictures and links are all kept. Missing controls are reported as warnings:
+Exit code 0 when text, counts, rows, pictures and links are all kept. Missing controls are reported as warnings:
 a rebuilt control can work with a new id, so a person or a browser test decides. Exit code 1 when
 anything is lost, 2 when a file cannot be read. Standard library only, Python 3.8 or later.
 """
@@ -37,6 +43,7 @@ class Page(HTMLParser):
         self.skip = 0
         self.texts, self.pictures, self.links = [], [], set()
         self.flow = []                            # the page text as a browser lays it out
+        self.rows, self._row, self._cell = [], None, None
         self.ids, self.names, self.scripts = set(), set(), []
         self._script = None
 
@@ -44,6 +51,10 @@ class Page(HTMLParser):
         a = dict(attrs)
         if tag in BLOCK:
             self.flow.append(" ")
+        if tag == "tr":
+            self._row = []
+        if tag in ("td", "th") and self._row is not None:
+            self._cell = []
         if tag in SKIP:
             self.skip += 1
             if tag == "script":
@@ -69,6 +80,11 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag in BLOCK:
             self.flow.append(" ")
+        if tag in ("td", "th") and self._cell is not None and self._row is not None:
+            self._row.append(norm("".join(self._cell))); self._cell = None
+        if tag == "tr" and self._row is not None:
+            if any(self._row): self.rows.append(tuple(self._row))
+            self._row = None
         if tag in SKIP and self.skip:
             self.skip -= 1
             if tag == "script" and self._script is not None:
@@ -82,6 +98,8 @@ class Page(HTMLParser):
         if self.skip:
             return
         self.flow.append(data)
+        if self._cell is not None:
+            self._cell.append(data)
         t = norm(data)
         if t:
             self.texts.append(t)
@@ -126,18 +144,32 @@ def compare(before_path, after_path):
             missing_pics.append(p["alt"] or p["src"][:60])
         elif after_pics[p["key"]]["alt"] != p["alt"]:
             changed_alt.append({"before": p["alt"], "after": after_pics[p["key"]]["alt"]})
+    bflow, aflow = " " + norm("".join(b.flow)) + " ", whole
+    fewer = [t for t in dict.fromkeys(b.texts) if t not in missing_text and len(t) > 3 and aflow.count(t) < bflow.count(t)]
+    row_text = [" | ".join(r) for r in a.rows]
+    broken_rows = []
+    if a.rows:
+        for r in b.rows:
+            cells = [c for c in r if c]
+            if not any(all(c in " | ".join(ar) for c in cells) for ar in a.rows):
+                broken_rows.append(" | ".join(cells))
+    added = [t for t in dict.fromkeys(a.texts) if len(t) > 2 and t not in bflow and not re.fullmatch(r"[\W\d]+", t)]
     used = " ".join(a.scripts)
     report = {
         "text": {"checked": len(dict.fromkeys(b.texts)), "missing": missing_text},
         "pictures": {"checked": len(b.pictures), "missing": missing_pics, "alt_changed": changed_alt},
         "links": {"checked": len(b.links), "missing": sorted(b.links - a.links)},
+        "counts": {"fewer": fewer},
+        "rows": {"checked": len(b.rows) if a.rows else 0, "broken": broken_rows, "note": "" if a.rows else "AFTER has no tables, so rows were not checked: check by hand"},
+        "added": added,
         "controls": {
             "ids_missing": sorted(b.ids - a.ids),
             "field_names_missing": sorted(b.names - a.names),
             "functions_missing": sorted(f for f in functions(b.scripts) if not re.search(r"\b" + re.escape(f) + r"\b", used)),
         },
     }
-    report["kept"] = not (missing_text or missing_pics or changed_alt or report["links"]["missing"])
+    report["version"] = "1.1"
+    report["kept"] = not (missing_text or missing_pics or changed_alt or report["links"]["missing"] or fewer or broken_rows)
     return report
 
 
@@ -164,6 +196,14 @@ def main(argv):
         print(f"links     {l['checked'] - len(l['missing'])} of {l['checked']} kept")
         for m in l["missing"]:
             print(f"  missing: {m}")
+        for m in r["counts"]["fewer"]:
+            print(f"  fewer times than before: {m[:100]}")
+        rw = r["rows"]
+        print(f"rows      {rw['checked'] - len(rw['broken'])} of {rw['checked']} kept together" + (f"  ({rw['note']})" if rw["note"] else ""))
+        for m in rw["broken"]:
+            print(f"  cells no longer in one row: {m[:100]}")
+        if r["added"]:
+            print(f"added     {len(r['added'])} new pieces of text, check by hand: " + "; ".join(x[:50] for x in r["added"][:8]))
         warn = c["ids_missing"] + c["field_names_missing"] + c["functions_missing"]
         print("controls  " + ("all ids, field names and functions kept" if not warn else "check by hand: " + ", ".join(warn)))
         print("KEPT" if r["kept"] else "LOST: see above")

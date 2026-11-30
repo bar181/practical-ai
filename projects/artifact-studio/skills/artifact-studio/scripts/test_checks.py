@@ -44,6 +44,25 @@ class Preservation(unittest.TestCase):
         after = before.replace("Remove weeds (42 m&sup2;), haul", 'Remove weeds <span class="ak-nowrap">(24 m&sup2;)</span>, haul')
         self.assertFalse(cp.compare(page(before), page(after))["kept"])
 
+    def test_a_dropped_repeated_row_is_caught(self):
+        before = BEFORE.replace("<p>Revenue&nbsp;$84,200</p>", "<table><tr><td>Done</td><td>$480</td></tr><tr><td>Done</td><td>$640</td></tr></table>")
+        after = before.replace("<tr><td>Done</td><td>$640</td></tr>", "<tr><td>$640</td></tr>")
+        r = cp.compare(page(before), page(after))
+        self.assertFalse(r["kept"])
+        self.assertIn("Done", r["counts"]["fewer"])
+
+    def test_values_swapped_between_rows_are_caught(self):
+        before = BEFORE.replace("<p>Revenue&nbsp;$84,200</p>", "<table><tr><td>Client 01</td><td>$4,200</td></tr><tr><td>Client 02</td><td>$2,125</td></tr></table>")
+        after = before.replace("$4,200</td></tr><tr><td>Client 02</td><td>$2,125", "$2,125</td></tr><tr><td>Client 02</td><td>$4,200")
+        r = cp.compare(page(before), page(after))
+        self.assertFalse(r["kept"])
+        self.assertTrue(r["rows"]["broken"])
+
+    def test_added_text_is_reported(self):
+        after = BEFORE.replace("</h1>", "</h1><p>Our best month ever.</p>")
+        r = cp.compare(page(BEFORE), page(after))
+        self.assertIn("Our best month ever.", r["added"])
+
     def test_lost_text_is_caught(self):
         r = cp.compare(page(BEFORE), page(BEFORE.replace("Two working days.", "Two days.")))
         self.assertFalse(r["kept"])
@@ -84,6 +103,12 @@ class Contract(unittest.TestCase):
     def test_external_script_fails(self):
         r = cc.check_page(page(GOOD.replace("</head>", '<script src="https://cdn.example.com/x.js"></script></head>')))
         self.assertFalse(r["one_file"]["ok"])
+
+    def test_external_loads_in_css_and_srcset_fail(self):
+        for extra in ('<style>@import url("https://cdn.example.com/a.css");</style>', '<style>.x{background:url(https://cdn.example.com/b.png)}</style>',
+                      '<img srcset="https://cdn.example.com/c.png 2x" alt="">', '<link rel="preload" href="https://cdn.example.com/d.js">', '<audio src="https://cdn.example.com/e.mp3"></audio>'):
+            r = cc.check_page(page(GOOD.replace("</head>", extra + "</head>")))
+            self.assertFalse(r["one_file"]["ok"], extra)
 
     def test_motion_without_reduced_motion_fails(self):
         r = cc.check_page(page(GOOD.replace("@media (prefers-reduced-motion: reduce){.x{transition:none}}", "")))

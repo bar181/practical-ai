@@ -11,13 +11,7 @@ repository owner made or took.
 [`reply.md`](reply.md), the chat reply with its four-heading note. Its notes on where the guide was
 unclear are in [`friction.md`](friction.md).
 
-**Two rounds.** Round 1 ([`round-1/`](round-1/)) used the first `INSTANT.md`. Its results kept
-everything, but the three sessions and a look at the pages found faults in the guide and its kit:
-a reveal cancelled the cards' hover lift, big figures overflowed two-up cards, serif figures looked
-uneven, the opening fought the Editorial and Command directions (a cropped picture on the training
-page, the dashboard's figures pushed off the first screen), and moving a picture meant retyping the
-page. The guide and kit were fixed, and round 2 ran fresh on the fixed guide. This folder's
-top-level files are round 2.
+**Three rounds.** Round 1 ([`round-1/`](round-1/)) kept everything, but its sessions and a look at the pages found faults in the guide and its kit: a reveal cancelled the cards' hover lift, big figures overflowed two-up cards, serif figures looked uneven, the opening fought the Editorial and Command directions, and moving a picture meant retyping the page. Round 2 ([`round-2/`](round-2/)) fixed those; an independent reviewer scored it 69 (modest) and found openings too tall on a phone, figures too small, tables that scrolled sideways, a web font that never loaded and, on the dashboard, an empty opening and a count-up that briefly showed wrong figures. The guide and kit were fixed again, and round 3 ran fresh. This folder's top-level files are round 3.
 
 **Function, checked by the coding session that set up the test, in Chrome:**
 
@@ -28,8 +22,8 @@ top-level files are round 2.
 | Output contract (`skills/artifact-studio/scripts/check_contract.py`, page and note) | Met: one self-contained file, a viewport, a language, a reduced-motion rule, nothing hidden until a script runs, the note's four headings in order |
 | Script errors, sideways scrolling at 390 pixels | None |
 
-**Quality.** Judged by a separate reviewer: see [`../../README.md`](../../README.md#three-levels-30-november-2026).
+**Quality.** A separate AI reviewer rendered the before and the after at phone and desktop size: **74, strong**. Glad to share? yes: on a phone it reads as a designed monthly update, with a full-bleed garden picture, a confident serif title and the van decision set apart in its own dark band. The soft hero at desktop and the pill-shaped table header are the parts a careful owner would notice. The full review: [`../2026-11-30-instant-quality/round-3.md`](../2026-11-30-instant-quality/round-3.md).
 
-**Limits.** One run per artifact, by an AI session, with invented data. Not run in a chat app, in
+**Limits.** One run per artifact in each round, by an AI session, with invented data. Not run in a chat app, in
 ChatGPT or Gemini, or by a person. After round 2, the kit's table fade was limited to phone widths,
 where the table scrolls; round 2's dashboard had fixed that in its own page.

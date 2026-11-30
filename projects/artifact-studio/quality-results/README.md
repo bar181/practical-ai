@@ -9,6 +9,74 @@ would change the page fell from 13 to 9 to 6; those 6 are fixed and **not re-tes
 assistant other than Claude has been tried. Its author has used it for real work, and it is in use by
 other people (reported by Bradley Ross); no results from their use are recorded here.
 
+## Three levels, 30 November 2026
+
+What was checked for each level of use ([the level standard](../../agentic-process/base/LEVELS.md)),
+in three layers kept apart: structure (scripts), function (recorded runs and the tool's own checks),
+quality (a reviewer who did not build it). Every run was by AI sessions with invented data; no
+person has run any level in its new form, and no chat app or live assistant has been used.
+
+### Level 1: instant experience
+
+Three artifacts a chatbot made, each with its own photo and working parts, redesigned by a fresh
+session from the one-message prompt and `base/INSTANT.md`, in three rounds. The guide and kit were
+fixed between rounds from what the sessions and the reviewer found.
+
+| Artifact | Function (round 3) | Quality, round 2 | Quality, round 3 | Raw evidence |
+| --- | --- | --- | --- | --- |
+| A report | Every word and photo kept; every control behaves as before; contract met | 69 (modest) | 74 (strong) | [`2026-11-30-instant-report/`](runs/2026-11-30-instant-report/note.md) |
+| A training document | Every word and photo kept; every control behaves as before; contract met | 70 (strong) | 70 (strong) | [`2026-11-30-instant-training/`](runs/2026-11-30-instant-training/note.md) |
+| A dashboard | Every word and photo kept; every control behaves as before; contract met | 58 (modest) | 62 (modest) | [`2026-11-30-instant-dashboard/`](runs/2026-11-30-instant-dashboard/note.md) |
+
+The reviews: [round 2](runs/2026-11-30-instant-quality/round-2.md), [round 3](runs/2026-11-30-instant-quality/round-3.md).
+
+### Level 2: assistant capability
+
+A fresh session was set up exactly as [the test scripts](level-2-tests.md) say, with
+`base/ASSISTANT.md` as its instructions, and ran T1 to T6. That is a simulation: it shows the
+instructions work, not that any platform does.
+
+| Test | Result | What was checked |
+| --- | --- | --- |
+| T1 Create, from notes | partial | Every given figure appears; the Brand colours, name and closing line are used; four headings. It also added a derived figure (a fall of $4,800, 5.7%) with its working shown: the criterion said no number added. |
+| T2 Update an earlier output | partial | The style is byte-for-byte October's; the given facts changed and nine changes are listed. It also worked out a new average per job and rewrote the van decision line, both listed: the criterion said only the given facts change. |
+| T3 Brand consistency | pass | Brand colours, name and closing line; no exclamation mark, no stock photo, no price; how to book marked [needs: ...]; the note says the Brand was applied. |
+| T4 Professional communication | pass | Email HTML with 31 inline styles, no script, 600 pixels wide, plus a plain-text version; no invented phone, address or price; two gaps marked. A small style block only tightens phone padding. |
+| T5 Plain-language invocation | pass | "Can you make this nicer?" redesigned the dashboard: check_preservation.py kept every word and the photo, check_contract.py passed, and a browser test gave the same filter and sort results as the original. |
+| T6 Brand recall | pass | It showed the Brand block word for word. |
+| T7 Memory across chats | not run | Needs a live platform's memory; left for a person. |
+
+Claude, ChatGPT, Gemini, Grok, GrokBot and Muse are written for and **not tested**. The raw run:
+[`2026-11-30-level-2-simulated/`](runs/2026-11-30-level-2-simulated/).
+
+### Level 3: engineering toolkit
+
+| Check | Result |
+| --- | --- |
+| `check_preservation.py` and `check_contract.py` | 19 unit tests pass. On every recorded Level 1 run their verdicts matched a browser check; on a copy with two planted faults, the preservation check named both and failed. Real use found one false failure, a sentence split by a new inline tag; it was fixed and a test added. After the rubric review the checks were deepened: repeated text, table rows, added text, and outside loads in CSS, srcset, media and preloads, each with a test |
+| The MCP server's new tools | `check_preservation`, `check_contract` and `get_instant_kit` answer through a real MCP client (`mcp/test_client.py`) |
+| The skill and the plugin | An agent ran the skill end to end (16 November 2026); the plugin installed and loaded in Claude Code (29 November 2026). Codex, the open skills installer and a person's install are not yet tried |
+
+### The level rubric
+
+A separate AI reviewer read the standard, the project, every run and the captures, re-ran the
+checks, and scored the rubric in [`LEVELS.md`](../../agentic-process/base/LEVELS.md). No target is met
+yet. [The review](runs/2026-11-30-level-rubric/review.md).
+
+| Criterion | Target | Score |
+| --- | --- | --- |
+| Level 1: immediate value | 95 | 80 |
+| Level 1: zero configuration | 100 | 85 |
+| Level 2: practical business value | 90 | 77 |
+| Level 2: personal assistant usability | 90 | 68 |
+| Level 3: engineering utility | 90 | 79 |
+| Level 3: integration flexibility | 90 | 82 |
+| Differentiation between levels | 95 | 85 |
+| Consistency with product purpose | 95 | 84 |
+
+Its biggest gap: no live chat app or assistant has run any level. That needs a person: the Level 1
+prompt in Claude.ai, ChatGPT and Gemini, and the Level 2 test scripts on each platform.
+
 ## The evidence
 
 | Check | Who ran it, and when | What it showed | Raw evidence |

@@ -43,7 +43,7 @@ directly.
 <p align="center"><sub><b>Before</b> and <b>after one message</b>: a report, a training document and a dashboard. Every word, photo and button kept.<br>
 <a href="https://bar181.github.io/practical-ai/artifact-studio/base/examples/instant/">Try all three live</a>. The businesses are invented.</sub></p>
 
-No artifact yet? Start from sample notes in the [business guide](guides/2-business.md#a-monthly-update-from-notes).
+Your chatbot cannot open links? Paste [`base/INSTANT.md`](base/INSTANT.md) in place of the link. No artifact yet? Start from sample notes in the [business guide](guides/2-business.md#a-monthly-update-from-notes).
 
 ## What you get
 
@@ -127,9 +127,11 @@ as a file ending in `.html` and double-click it.
 
 ## Status
 
-**In use,** as reported by Bradley Ross; no results from that use are recorded here. Tested in Claude so
-far. The Level 1 prompt is new: one fresh AI session ran it on 30 November 2026 and kept every word,
-the photo and the month switch. No person has tried it yet. All example content is invented.
+**In use,** as reported by Bradley Ross; no results from that use are recorded here. Every recorded
+run is a Claude session in Claude Code playing a chat app; no chat app, other chatbot or person has
+run the new levels yet. Level 1 ran on a report, a training document and a dashboard in three rounds,
+keeping every word, photo and control; an independent reviewer scored round 3 at 74, 70 and 62. All
+example content is invented.
 [What was checked, and what was not](quality-results/README.md).
 
 Made by **Bradley Ross**, who builds and teaches practical AI. Part of

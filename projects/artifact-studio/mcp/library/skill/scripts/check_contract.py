@@ -6,7 +6,8 @@ readable with motion off and with scripts off, and a delivery note with four hea
 Chose, Assumed, Missing, Check before sharing.
 
 Checks on the page, with no browser and no network:
-  one file      no script, stylesheet, frame or picture loaded from elsewhere (web fonts are allowed)
+  one file      nothing loaded from elsewhere: scripts, stylesheets, @import, CSS url(), frames, pictures,
+                srcset, audio, video, sources, objects, preloads (web fonts are allowed)
   phone first   a viewport meta tag
   language      <html lang="...">
   motion off    any animation or transition has a prefers-reduced-motion rule
@@ -40,10 +41,16 @@ class Scan(HTMLParser):
             self.viewport = True
         if tag == "style":
             self._style = True
-        src = {"script": a.get("src"), "img": a.get("src"), "iframe": a.get("src"), "video": a.get("src"),
-               "source": a.get("src"), "link": a.get("href") if "stylesheet" in (a.get("rel") or "") else None}.get(tag)
-        if src and re.match(r"^(https?:)?//", src) and not any(h in src for h in FONT_HOSTS):
-            self.external.append(f"<{tag}> {src[:80]}")
+        rel = (a.get("rel") or "").lower()
+        srcs = [a.get("src"), a.get("data"), a.get("poster")] if tag in ("script", "img", "iframe", "video", "audio", "source", "embed", "object", "track", "input") else []
+        if tag == "link" and any(k in rel for k in ("stylesheet", "preload", "prefetch", "modulepreload", "icon")):
+            srcs.append(a.get("href"))
+        for attr in ("srcset", "imagesrcset"):
+            if a.get(attr):
+                srcs += [part.strip().split(" ")[0] for part in a[attr].split(",")]
+        for src in srcs:
+            if src and re.match(r"^(https?:)?//", src) and not any(h in src for h in FONT_HOSTS):
+                self.external.append(f"<{tag}> {src[:80]}")
         if a.get("style"):
             self.css.append(a["style"])
 
@@ -82,6 +89,9 @@ def check_page(path):
         text = f.read()
     s.feed(text)
     css = "\n".join(s.css)
+    for u in re.findall(r"@import\s+(?:url\()?\s*['\"]?([^'\")\s;]+)", css) + re.findall(r"url\(\s*['\"]?((?:https?:)?//[^'\")\s]+)", css):
+        if re.match(r"^(https?:)?//", u) and not any(h in u for h in FONT_HOSTS):
+            s.external.append(f"css {u[:80]}")
     moves = bool(re.search(r"@keyframes|animation\s*:|transition\s*:", css))
     return {
         "one_file": {"ok": not s.external, "external": s.external},
@@ -118,6 +128,7 @@ def main(argv):
         return 2
     ok = all(v["ok"] for v in r["page"].values()) and r.get("note", {"ok": True})["ok"]
     r["ok"] = ok
+    r["version"] = "1.1"
     if "--json" in argv:
         print(json.dumps(r, indent=2))
     else:

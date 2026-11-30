@@ -37,6 +37,12 @@ for more control.
 
 Anything you say in a request beats the saved brand for that request only.
 
+![Three results from a simulated assistant set up with the standing instructions and a brand: November's update in October's exact design, a spring clean-up one-pager in the brand's green and amber with how to book marked as a gap, and a client email with the dates and the 10 percent offer on cards](../_build/img/assistant-three.webp)
+
+Three results from [the simulated run](../quality-results/runs/2026-11-30-level-2-simulated/): an
+AI session set up exactly as above, then asked in plain words. The business is invented. A live
+assistant has not run these yet.
+
 ## Where it is tested
 
 Written for every assistant below. Tested means a person or a session ran the

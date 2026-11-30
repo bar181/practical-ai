@@ -16,8 +16,8 @@ More than the Level 2 instructions: parts that each work alone, so you take only
 | Part | Where | What it gives you |
 | --- | --- | --- |
 | Agent skill | [`skills/artifact-studio/SKILL.md`](../skills/artifact-studio/SKILL.md) | The whole procedure, portable to any agent that reads Agent Skills |
-| Content-preservation checker | [`scripts/check_preservation.py`](../skills/artifact-studio/scripts/check_preservation.py) | Did a redesign keep every word, picture, link, id, field and function? Standard library only, exit code 0 or 1 |
-| Output-contract checker | [`scripts/check_contract.py`](../skills/artifact-studio/scripts/check_contract.py) | One self-contained file, a viewport, a language, reduced motion, nothing hidden until a script runs, and the note's four headings in order |
+| Content-preservation checker | [`scripts/check_preservation.py`](../skills/artifact-studio/scripts/check_preservation.py) | Did a redesign keep every word, picture, link, id, field and function, every repeated piece of text, and each table row's cells together? It also lists added text for a person to check. Standard library only, exit code 0 or 1, versioned JSON |
+| Output-contract checker | [`scripts/check_contract.py`](../skills/artifact-studio/scripts/check_contract.py) | One self-contained file (no outside scripts, styles, `@import`, CSS `url()`, `srcset`, media or preloads), a viewport, a language, reduced motion, nothing hidden until a script runs, and the note's four headings in order |
 | Instant kit | [`assets/instant-kit.html`](../skills/artifact-studio/assets/instant-kit.html) | The style and script behind Level 1: a cinematic opening, a type scale, count-ups, growing bars, reveals and depth, safe with motion and scripts off |
 | Reference runs | [`quality-results/runs/`](../quality-results/runs/README.md) | Real before and after pairs, a report, a training document and a dashboard, each with its prompt, reply and friction notes |
 | Reference cards | [`references/`](../skills/artifact-studio/references/) | Recipes, voices, looks, components, effects, build rules and the pre-ship check, read when needed |

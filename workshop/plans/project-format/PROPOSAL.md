@@ -191,7 +191,7 @@ targets, with intended and tested compatibility kept apart; D18 the live builder
 template is on `main`. He also set the three offerings (instant experiences, an assistant
 capability library, an engineering toolkit), Level 1 as the wow from one message, Level 2 for
 chatbots and personal assistants, Level 3 for developers and coding agents, and validation in three
-layers. The review of this round will be in `levels-refinement.html` beside this file.
+layers. The review of this round, with captures, the three-layer evidence and an independent score against the rubric, is in [`levels-refinement.html`](levels-refinement.html).
 
 **D17: the decisions still open, including those left out of the last summary.**
 
@@ -213,4 +213,5 @@ layers. The review of this round will be in `levels-refinement.html` beside this
 | D21 | Set-up steps for GrokBot and Muse | New: the guide gives generic steps (wherever it keeps standing instructions) because no one here has used either. Give the exact steps, or have your team record them while running the tests |
 | D22 | Live Level 2 tests on Claude, ChatGPT, Gemini, Grok, GrokBot and Muse | New, needs your team: [the test scripts](../../../projects/artifact-studio/quality-results/level-2-tests.md) are ready; only a simulated assistant has run them |
 | D23 | Level 1 in a chat app | New, needs your team: run the prompt on your own artifact in Claude.ai, ChatGPT and Gemini; the three recorded runs are AI sessions outside any app |
+| D25 | The dashboard's look: the independent reviewer rated it "modest" (62) and proposes the shoreline photo as a graded header | New. The guide forbids moving an embedded picture in the file, because a chat app cannot retype it. Approve a CSS-only way to show a lower picture as the header, then run Level 1 again |
 | D24 | Repository organisation by offering | New. Recommend keeping each tool's three levels in its own folder (`base/INSTANT.md`, `base/ASSISTANT.md`, `skills/`), and presenting the three libraries on the website and in the root README, rather than moving files into three top-level libraries |
