@@ -22,6 +22,7 @@ work. Reuse first: use an existing capability, wrap it, or build only the missin
 | Score a piece of work out of 100 against a rubric, with evidence, or write the rubric first | [`projects/rubric-reviewer/AGENTS.md`](projects/rubric-reviewer/AGENTS.md) |
 | Log a lesson, find the rules before work, or keep a learnings log | [`projects/learnings-database/AGENTS.md`](projects/learnings-database/AGENTS.md) |
 | Answer questions about the tools or Bradley's work, or change the index for AI agents (`llms.txt`) | [`projects/practical-ai-guide/AGENTS.md`](projects/practical-ai-guide/AGENTS.md) |
+| Turn a project into a public gist, check a gist against the publishing standard, or publish one | [`projects/gist-publisher/AGENTS.md`](projects/gist-publisher/AGENTS.md) |
 | Play or change the Rare Find game | [`projects/rare-find/AGENTS.md`](projects/rare-find/AGENTS.md) |
 | Build a new tool, or improve one | [`projects/agentic-process/AGENTS.md`](projects/agentic-process/AGENTS.md): the builder skill, the one-page process and the template |
 | Understand what the repository holds | [`README.md`](README.md) |
