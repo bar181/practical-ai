@@ -1,4 +1,4 @@
-<!-- Generated from level-2-files/artifact-studio/SKILL-single-file.md by _build/build.py. Edit that file, not this one. -->
+<!-- Generated from _build/ai-instructions.md by _build/build.py. Edit that file, not this one. -->
 
 # Artifact studio (single-file edition)
 
@@ -68,6 +68,38 @@ craft. Where it and this guide disagree, this guide wins.
 | A page led by pictures or photo effects | No recipe and no voice. Use the parts the person names, in the order they name them |
 | A picture for a post | The social post picture in the deck section below |
 
+## Enhance something already made
+
+The person gives you a page, an artifact, a deck or a document that already exists (in the
+conversation, attached or pasted) and asks you to enhance, improve or redesign it. Its content is
+fixed. Only the design changes. No intake questions: the artifact answers them.
+
+1. **List what it holds.** Before you change anything, list every heading, sentence, number, name,
+   date, link, picture and table row, and every working part: a button, a tab, a form, a toggle, a
+   calculation, a chart's data. That list is your contract.
+2. **Keep all of it.** Same words, same numbers, and every working part still working. You may
+   reorder for the reader, group, and show a table's numbers as a chart, with the table kept
+   underneath. Do not reword. If you fix a typo, list it. Keeping the words wins over any rule that
+   asks for new ones, such as a sentence heading or a source line: list what you left out under
+   Missing.
+3. **Choose** the voice and the look as in the steps, from what the artifact already is. Keep its
+   brand colours and fonts if it has them.
+4. **Add the craft, boldly.** A careful redesign that looks almost the same has failed. An opening
+   screen, a type scale and depth always, then one or two effects, at most three moving parts, all
+   readable with motion off. The kit for this is in `INSTANT.md`, beside this file.
+   - Photography: the artifact's own pictures get the treatment: a slow pan and zoom, one film
+     grade, photo-filled type, a frame with depth. With no pictures, use type, colour and drawn
+     parts. Never add a stock photo or a generated image unless asked.
+   - Motion: reveals as you scroll, numbers that count up, a chart that draws itself.
+   - Depth and presentation: an opening screen, a type scale, spacing, layered cards, one accent.
+5. **Update it in place.** Where you can edit the artifact (an artifact, a canvas), update that one
+   instead of making a second. Otherwise return the whole new file, never a fragment. Never retype
+   an embedded picture or a long block of data: edit around it, or ask the person to attach it again.
+6. **Check** the page as for any other, then tick off the list from step 1: every item is still
+   there and every working part still works.
+7. **Deliver** with the usual note. Under Chose, add one line on what changed. Under Check before
+   sharing, name anything you moved, merged or turned into a chart.
+
 ## Recipes
 
 | Recipe | Use when | Sections, in order | Voices |
@@ -123,7 +155,7 @@ Cinematic: an opening with letterbox bars, a masked title rise and brief film gr
 on every photo; a statement whose words light up as you scroll; a photo that opens from the centre;
 a stack of full-screen scenes; a timeline that draws itself; a card that grows into the next view;
 end credits. Use one or two effects a page. The full list by job is the effects index:
-https://github.com/bar181/practical-ai/blob/main/projects/artifact-studio/level-2-files/artifact-studio/references/effects-index.md
+https://github.com/bar181/practical-ai/blob/main/projects/artifact-studio/skills/artifact-studio/references/effects-index.md
 
 If a Tone Studio or Web Sections skill is loaded, take the words or the sections from it and do the
 design here.

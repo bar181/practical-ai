@@ -22,6 +22,8 @@ Asked to name a bird, anyone can say "Eagle". Say "Shoebill" and you take the ro
   <img src="_build/img/store-4-settings.webp" width="170" alt="Play it your way: settings for the timer, prompts per game, the hosts and your name">
 </p>
 
+Rare Find is a free daily trivia game where the rarest right answer scores the most. Seven prompts a day, thirty seconds each: the most popular answer scores 25, and a rare right answer, a Gem, scores 100. Play in any browser or in your chatbot, with nothing to install and no account.
+
 ## About this game
 
 Each day brings seven prompts: short questions such as **"Name a bird"**. You get 30 seconds to
@@ -97,50 +99,9 @@ message gives them three ways in:
 Each way in sets the game up for your friend, so they play it rather than their chatbot answering
 for them. Pasted into **Got a challenge code from a friend?**, the whole message works too.
 
-## Questions
-
-<details>
-<summary><b>Does it cost anything?</b></summary>
-
-No. In a browser the game uses nothing outside the page. In a chatbot, the answer check and the hosts'
-fresh lines run on your own chatbot plan. The web copy runs no AI at all.
-</details>
-
-<details>
-<summary><b>Where do the questions come from?</b></summary>
-
-Claude drafted each prompt with a ranked top ten, five Gems and 20 or more other right answers. A
-script checks every one. A calendar fixes each day's seven prompts, up to 3 December 2026 so far.
-After that the game picks them from the whole bank by date, so a day is never empty.
-</details>
-
-<details>
-<summary><b>Can the AI change my score unfairly?</b></summary>
-
-Answers on the list are scored by the list alone. The AI only rules on an answer that scored 0, and
-only when you ask. It may fix your spelling but not swap in a different answer. Text that reads
-like an instruction is never sent to it.
-</details>
-
-<details>
-<summary><b>Is the chart real?</b></summary>
-
-No. It is an estimate of typical play, averaging about 275 of 700, with about 1 game in 100 reaching 600, and it says so on screen. There
-is no shared scoreboard. Friends compare by challenge link.
-</details>
-
-<details>
-<summary><b>Who are the hosts?</b></summary>
-
-Professor Pedant 🎓, Mo Mainstream 🍿, Madame Zara 🔮 and Unit 7 🤖. They take turns, or you pick
-one in settings, or turn them off.
-</details>
-
 ## What's new
 
-<details>
-<summary><b>Version 4.4, 18 November 2026: bigger celebrations, Good finds scored by rarity, seven prompts a day</b></summary>
-
+### Version 4.4, 18 November 2026: bigger celebrations, Good finds scored by rarity, seven prompts a day
 
 - A Good find is no longer a flat 80. Each of the 4,607 Good finds on our lists has its own
   rarity, 1 to 9, so it scores from 10 more than the prompt's 10th place up to 90. In "Name a
@@ -158,10 +119,7 @@ one in settings, or turn them off.
   makes the friend their own copy of the game, a request to paste into ChatGPT or another chatbot
   that hosts the same prompts in the chat, and a browser link.
 
-</details>
-
-<details>
-<summary><b>Earlier versions</b></summary>
+### Earlier versions
 
 **Version 4.2, 18 November 2026: celebrations**
 
@@ -196,7 +154,61 @@ one in settings, or turn them off.
 - Practice rounds, up to 100 prompts a day, with no repeats.
 - One link to challenge a friend, with nothing to sign in to.
 
-</details>
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`base/SKILL.md`](base/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
+## Questions
+
+### Who is Rare Find for?
+
+It is for anyone who wants a two-minute break with their AI, and a team that wants a little friendly competition.
+
+### Which AI tools does it work in?
+
+The chat version passed two test games in Claude; not yet tried in ChatGPT.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`base/SKILL.md`](base/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
+
+### What does it not do?
+
+- In a browser with no AI, an answer that is not on the list scores 0.
+- The rankings are an AI's estimate, not a survey.
+
+### Does it cost anything?
+
+No. In a browser the game uses nothing outside the page. In a chatbot, the answer check and the hosts'
+fresh lines run on your own chatbot plan. The web copy runs no AI at all.
+
+### Where do the questions come from?
+
+Claude drafted each prompt with a ranked top ten, five Gems and 20 or more other right answers. A
+script checks every one. A calendar fixes each day's seven prompts, up to 3 December 2026 so far.
+After that the game picks them from the whole bank by date, so a day is never empty.
+
+### Can the AI change my score unfairly?
+
+Answers on the list are scored by the list alone. The AI only rules on an answer that scored 0, and
+only when you ask. It may fix your spelling but not swap in a different answer. Text that reads
+like an instruction is never sent to it.
+
+### Is the chart real?
+
+No. It is an estimate of typical play, averaging about 275 of 700, with about 1 game in 100 reaching 600, and it says so on screen. There
+is no shared scoreboard. Friends compare by challenge link.
+
+### Who are the hosts?
+
+Professor Pedant 🎓, Mo Mainstream 🍿, Madame Zara 🔮 and Unit 7 🤖. They take turns, or you pick
+one in settings, or turn them off.
 
 ## Status
 

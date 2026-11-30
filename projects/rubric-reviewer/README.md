@@ -9,6 +9,8 @@ For managers, teachers and trainers who judge drafts every week, and teams who n
 
 <p align="center"><b>Free</b> &nbsp;·&nbsp; <b>No setup</b> &nbsp;·&nbsp; <b>Your own chatbot</b><br><b>Draft: built and reviewed by AI, not yet tried by a person</b></p>
 
+Rubric reviewer is a free prompt that scores any piece of work out of 100 against a rubric agreed before the work is read. Every score quotes the work's own words as evidence, and the review ends with the changes worth the most points. It suits managers, teachers and anyone checking AI output.
+
 **Are you an AI agent?** Read [AGENTS.md](AGENTS.md).
 
 "It looks good" is not a review. Ask a chatbot to judge a draft and it praises the parts it liked,
@@ -137,48 +139,86 @@ the Level 1 scores prove stable on real work.
 | **2. Saved** | A team that reviews AI output every week | As an agentic developer, I want every generated skill scored by a fresh session against the same rubric, so that "good enough" means the same thing each time |
 | **3. Connected** | Not built yet | As a team lead, I want each new draft scored automatically and the score posted for a person to read |
 
+## Works best with
+
+Each tool works alone. For more advanced use, pair it with:
+
+| Tool | Why |
+| --- | --- |
+| [Weekly status update](../weekly-status-update/) | Comes with a rubric this tool can score. |
+| [Decision support](../decision-support/) | Score a decision brief before an executive reads it. |
+| [Agentic Process](../agentic-process/) | Score what a tool you built produces. |
+
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`base/SKILL.md`](base/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
 ## Questions
 
-<details>
-<summary><b>Does it decide whether the work ships?</b></summary>
+### Who is Rubric reviewer for?
+
+It is for anyone who judges work against a standard: a manager reading proposals, a teacher marking against a scheme, a team checking what an AI produced.
+
+### How do I try it?
+
+Copy the prompt under [Try it now](#try-it-now) into Claude, ChatGPT or Gemini and send it. Before you act on a review, search for two of the quoted pieces of evidence in the work.
+
+### Which AI tools does it work in?
+
+Built and reviewed by AI. Not yet tried by a person, or in ChatGPT or Gemini. Chatbot cannot open links? Paste the skill file, [`base/SKILL.md`](base/SKILL.md), into a new chat in place of the link.
+
+### What does it cost?
+
+Nothing. It is free and open source under the Apache 2.0 licence, and it runs inside the chatbot you already use. There is no account to create and nothing to install.
+
+### Where does my information go?
+
+Nothing is hosted by this project. The tool is a set of instructions you give your own chatbot, so your material goes only where it goes today. Paste confidential material only into a chatbot your workplace allows for it.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`base/SKILL.md`](base/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
+
+### What does it not do?
+
+- Not the decider. It gives a score and the reasons; you decide.
+- Not a fact checker. A claim it cannot prove from the work is marked cannot check here.
+- Not an editor or a grader of people. It scores one piece of work against one rubric, and does not rewrite it.
+
+### Does it decide whether the work ships?
 
 No. It gives a score and the reasons; you decide.
-</details>
 
-<details>
-<summary><b>Does it check facts against the world?</b></summary>
+### Does it check facts against the world?
 
 No. A rubric line about accuracy is marked "cannot check here" unless you give it the sources.
-</details>
 
-<details>
-<summary><b>Why are the scores low?</b></summary>
+### Why are the scores low?
 
 On purpose. A line it cannot back with the work's own words scores at most 40 of 100, and when torn
 between two scores it gives the lower one. Each review includes a one-line key to the terms it used.
-</details>
 
-<details>
-<summary><b>Will two chats give the same score?</b></summary>
+### Will two chats give the same score?
 
 Not proven yet. Nobody has measured how far two fresh chats land apart on the same work. If the
 total is near your pass mark, run the review again in a new chat.
-</details>
 
-<details>
-<summary><b>What should I check before I act on a review?</b></summary>
+### What should I check before I act on a review?
 
 Search for two of the quoted pieces of evidence in the work: they must be there word for word. Read
 the lowest-scoring line yourself; you may disagree, and that is useful. If the rubric was written
 after the work was shared, the review says so at the top, so treat those scores with more caution.
-</details>
 
-<details>
-<summary><b>Does it rewrite the work or grade people?</b></summary>
+### Does it rewrite the work or grade people?
 
 Neither. Ask for a rewrite separately, after the review. It scores one piece of work against one
 rubric, never a person.
-</details>
 
 ## Status
 

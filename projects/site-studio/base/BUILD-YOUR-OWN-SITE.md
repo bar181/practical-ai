@@ -43,7 +43,10 @@ each build. Your copy does not have that repository around it, so do this before
    with your site), then put your own pictures in it, for example `public/media/photos/hero.jpg`.
 4. Create `app/content/generated/prompts.json` with one prompt called `starter` (the home page copy
    button) and one per product, named after the product's slug from step 5, for example
-   `{ "starter": "...", "bread-box": "...", "cake-orders": "..." }`.
+   `{ "starter": "...", "bread-box": "...", "cake-orders": "..." }`. Beside it, create
+   `app/content/generated/guides.json` holding only `{}`: the product page reads it, and an empty
+   one means no guide tabs. This second file was added on 29 November 2026 and has not been tried
+   by anyone following this guide.
 5. Delete the `.react-router/` folder if you copied it.
 
 ### 3. Set the address (2 minutes)

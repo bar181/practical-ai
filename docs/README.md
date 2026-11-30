@@ -11,7 +11,7 @@ not recorded here yet. Research brief with checked sources, Website audit and De
 lists. Artifact Studio, Agentic Process, the Learnings database and Rare Find each have an explainer
 page in [`reports/`](reports/) (download the HTML file and open it in a browser).
 
-### Artifact Studio: designer-quality reports you make yourself
+### Artifact Studio: professional design for your AI-generated content
 
 **What it does:** your AI can already make scrollytelling pages, photo effects, animated diagrams,
 a visionary keynote or a lesson to teach from, but most people do not know to ask. Artifact Studio

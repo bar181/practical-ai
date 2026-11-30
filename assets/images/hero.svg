@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<title id="t">Practical AI: expert work from the AI you already use</title>
+<desc id="d">A title card that opens like a film, played once. Black bars part, and the words Expert work from the AI you already use rise into place. Beside them three cards arrive in turn, each a job and what comes back: rough notes become a designed page with Artifact Studio; a 40-page contract becomes what to do and by when with Document to action brief; a meeting transcript becomes owners, dates and gaps with Meeting notes to actions. Underneath: free, open source, 16 tools.</desc>
+<style>
+.bar{animation:open 1.3s cubic-bezier(.7,0,.2,1) .1s both}.bt{transform-origin:50% 0}.bb{transform-origin:50% 100%}
+.rise{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}.r1{animation-delay:.55s}.r2{animation-delay:.8s}
+.fade{animation:fade .9s ease-out both}.f1{animation-delay:.3s}.f2{animation-delay:1.35s}.f3{animation-delay:1.8s}
+.card{animation:slide .9s cubic-bezier(.2,.8,.2,1) both}.c1{animation-delay:2.2s}.c2{animation-delay:2.8s}.c3{animation-delay:3.4s}
+.spark{transform-box:fill-box;transform-origin:50% 50%;animation:pop .7s cubic-bezier(.2,1.6,.4,1) 4.1s both}
+@keyframes open{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@keyframes rise{from{transform:translateY(78px)}to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes pop{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.bar{animation:none;transform:scaleY(0)}.rise,.fade,.card,.spark{animation:none;opacity:1;transform:none}}
+.h{font-size:56px;font-weight:800;fill:#fff;letter-spacing:-1.2px}.sub{font-size:22px;fill:#c7d2fe}.chip{font-size:16px;font-weight:700;fill:#dbeafe}
+.in{font-size:16px;fill:#a5b4d6}.out{font-size:23px;font-weight:800;fill:#fff}.tool{font-size:14px;font-weight:700;fill:#93c5fd}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b1c"/><stop offset="1" stop-color="#101c44"/></linearGradient>
+<radialGradient id="glow" cx="0.82" cy="0.5" r="0.44"><stop offset="0" stop-color="#3b82f6" stop-opacity=".5"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+<clipPath id="l1"><rect x="60" y="176" width="720" height="70"/></clipPath>
+<clipPath id="l2"><rect x="60" y="248" width="720" height="74"/></clipPath>
+</defs>
+<rect width="1280" height="540" rx="24" fill="url(#bg)"/>
+<rect width="1280" height="540" rx="24" fill="url(#glow)"/>
+
+<g class="fade f1"><rect x="72" y="96" width="36" height="36" rx="9" fill="#2563eb"/><path d="M90 102 l3.6 8 8 3.6 -8 3.6 -3.6 8 -3.6 -8 -8 -3.6 8 -3.6z" fill="#fde047"/><text x="122" y="122" style="font-size:22px;font-weight:700;fill:#c7d2fe">Practical AI</text></g>
+<g clip-path="url(#l1)"><text class="h rise r1" x="72" y="232">Expert work from the AI</text></g>
+<g clip-path="url(#l2)"><text class="h rise r2" x="72" y="304">you already use.</text></g>
+<g class="fade f2"><text class="sub" x="72" y="362">Free tools for the jobs you repeat. Each one is a prompt</text><text class="sub" x="72" y="394">you paste into Claude, ChatGPT or Gemini.</text></g>
+<g class="fade f3"><rect x="72" y="428" width="76" height="38" rx="19" fill="none" stroke="#3b82f6" stroke-width="2"/><text class="chip" x="110" y="453" text-anchor="middle">Free</text><rect x="160" y="428" width="132" height="38" rx="19" fill="none" stroke="#3b82f6" stroke-width="2"/><text class="chip" x="226" y="453" text-anchor="middle">Open source</text><rect x="304" y="428" width="104" height="38" rx="19" fill="none" stroke="#3b82f6" stroke-width="2"/><text class="chip" x="356" y="453" text-anchor="middle">16 tools</text></g>
+
+<g class="card c1"><rect x="820" y="86" width="388" height="108" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/><text class="in" x="844" y="122">Rough notes become</text><text class="out" x="844" y="154">A designed page</text><text class="tool" x="844" y="178">Artifact Studio</text></g>
+<g class="card c2"><rect x="820" y="216" width="388" height="108" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/><text class="in" x="844" y="252">A 40-page contract becomes</text><text class="out" x="844" y="284">What to do, and by when</text><text class="tool" x="844" y="308">Document to action brief</text></g>
+<g class="card c3"><rect x="820" y="346" width="388" height="108" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/><text class="in" x="844" y="382">A meeting transcript becomes</text><text class="out" x="844" y="414">Owners, dates and gaps</text><text class="tool" x="844" y="438">Meeting notes to actions</text></g>
+<path class="spark" d="M1212 62 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8z" fill="#fde047"/>
+
+<rect class="bar bt" width="1280" height="84" rx="24" fill="#000"/><rect class="bar bb" y="456" width="1280" height="84" rx="24" fill="#000"/>
+</svg>

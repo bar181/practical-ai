@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring clean-up - Greenline Landscaping</title>
+<!-- Greenline Landscaping is an invented business. Every date and offer on this page comes from the request given in the chat. The garden is drawn from shapes; it is not a picture of real work. -->
+<style>
+:root {
+  --paper: #f4efe6;   /* brand second: the page */
+  --card: #fffdf8;    /* cards */
+  --line: #d6ccb9;    /* borders */
+  --muted: #55605a;   /* secondary text: 5.7 to 1 on the page */
+  --ink: #14261b;     /* main text: 13.9 to 1 on the page, 7.2 to 1 on amber */
+  --green: #1f6f43;   /* brand main: the opening and the closing band */
+  --amber: #e0a526;   /* brand accent: the booking block and the offer tag */
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.55 var(--text); -webkit-font-smoothing: antialiased; }
+.wrap { width: min(100% - 32px, 64rem); margin-inline: auto; }
+.beat { margin: 0 0 12px; font: 700 .76rem/1.2 var(--text); letter-spacing: .16em; text-transform: uppercase; }
+.needs { display: inline-block; padding: 1px 8px; border: 1.5px dashed currentColor; border-radius: 8px; font-weight: 700; }
+
+/* Opening: the promise on the brand green, with a drawn garden */
+.hero { overflow: hidden; color: var(--paper); background: var(--green); background: linear-gradient(165deg, var(--green) 0%, color-mix(in srgb, var(--green) 72%, var(--ink)) 100%); }
+.hero-in { display: grid; gap: 8px; padding-top: 18px; }
+.name { margin: 0; font-weight: 750; font-size: 1.05rem; letter-spacing: -.01em; }
+.hero-copy { padding-top: clamp(28px, 8vw, 72px); }
+.hero .beat::before { content: ""; display: block; width: 44px; height: 4px; margin-bottom: 16px; border-radius: 4px; background: var(--amber); }
+h1 { margin: 0 0 16px; max-width: 11ch; font: 800 clamp(2.6rem, 11.5vw, 4.8rem)/.98 var(--text); letter-spacing: -.04em; text-wrap: balance; }
+.lede { margin: 0 0 26px; max-width: 32ch; font-size: clamp(1.1rem, 3vw, 1.3rem); line-height: 1.5; }
+.book { max-width: 25rem; padding: 18px 20px; border-radius: 20px; color: var(--ink); background: var(--amber); box-shadow: 0 20px 40px -20px rgb(0 0 0 / .55); }
+.book strong { display: block; font: 800 1.55rem/1.1 var(--text); letter-spacing: -.02em; }
+.book p { margin: 8px 0 0; font-size: 1rem; }
+.book .needs { background: rgb(255 253 248 / .6); }
+.art { margin: 18px -16px 0; overflow: hidden; }
+.art svg { display: block; width: 100%; height: auto; transform-origin: 60% 85%; }
+.hill-back { fill: color-mix(in srgb, var(--green) 70%, var(--paper)); }
+.hill-mid { fill: color-mix(in srgb, var(--green) 85%, var(--paper)); }
+.hill-front { fill: color-mix(in srgb, var(--green) 80%, var(--ink)); }
+.stripe { fill: var(--paper); opacity: .07; }
+.shrub { fill: color-mix(in srgb, var(--green) 60%, var(--ink)); }
+.shrub-light { fill: color-mix(in srgb, var(--green) 55%, var(--paper)); }
+.sun { fill: var(--amber); }
+.sprout { fill: none; stroke: var(--paper); stroke-width: 3; stroke-linecap: round; opacity: .75; }
+@media (min-width: 1000px) {
+  .hero-in { grid-template-columns: 1.05fr 1fr; align-items: end; column-gap: 40px; }
+  .name { grid-column: 1 / -1; }
+  .hero-copy { padding-bottom: 72px; }
+  .art { margin: 0; }
+}
+
+/* Sections */
+.section { padding: clamp(44px, 9vw, 88px) 0; }
+.section .beat { color: var(--green); }
+h2 { margin: 0 0 26px; font: 780 clamp(1.7rem, 6vw, 2.6rem)/1.05 var(--text); letter-spacing: -.03em; text-wrap: balance; }
+
+/* The plan: three dates on a line that draws itself */
+.steps { position: relative; display: grid; gap: 26px; margin: 0; padding: 0; list-style: none; view-timeline: --steps block; }
+.steps::before { content: ""; position: absolute; left: 10px; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--green); transform-origin: top; }
+.steps li { position: relative; padding-left: 46px; }
+.steps li::before { content: ""; position: absolute; left: 0; top: 4px; width: 23px; height: 23px; border-radius: 50%; border: 3px solid var(--green); background: var(--paper); }
+.steps li:last-child::before { border-color: var(--ink); background: var(--amber); }
+.date { display: block; font: 800 clamp(2rem, 8vw, 2.8rem)/1 var(--text); letter-spacing: -.035em; font-variant-numeric: lining-nums; }
+.what { display: block; margin-top: 6px; font-size: 1.1rem; font-weight: 650; color: var(--muted); }
+@media (min-width: 1000px) {
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .steps::before { left: 12px; right: 12px; top: 10px; bottom: auto; width: auto; height: 3px; transform-origin: left; }
+  .steps li { padding-left: 0; padding-top: 48px; }
+  .steps li::before { top: 0; }
+}
+
+/* The offer: a drawn tag */
+.offer-band { padding-top: 0; }
+.offer { display: grid; gap: 22px; align-items: center; padding: clamp(22px, 5vw, 36px); border: 1px solid var(--line); border-radius: 24px; background: var(--card); box-shadow: 0 1px 2px rgb(20 38 27 / .06), 0 22px 44px -26px rgb(20 38 27 / .4); }
+.tag { position: relative; display: inline-flex; align-items: baseline; gap: 10px; justify-self: start; padding: 22px 64px 22px 28px; color: var(--ink); background: var(--amber); clip-path: polygon(0 0, 84% 0, 100% 50%, 84% 100%, 0 100%); }
+.tag::after { content: ""; position: absolute; right: 9%; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--card); }
+.tag b { font: 850 clamp(3.2rem, 15vw, 4.8rem)/.9 var(--text); letter-spacing: -.05em; }
+.tag span { font: 800 1.05rem/1 var(--text); letter-spacing: .14em; text-transform: uppercase; }
+.offer h2 { margin: 0; }
+@media (min-width: 720px) { .offer { grid-template-columns: auto 1fr; gap: 36px; } }
+
+/* The ask, and an ending that returns to the opening */
+.ask { color: var(--paper); background: var(--green); background: linear-gradient(165deg, color-mix(in srgb, var(--green) 72%, var(--ink)) 0%, var(--green) 100%); }
+.ask .beat { color: var(--paper); }
+.ask h2 { margin-bottom: 14px; }
+.how { margin: 0; font-size: 1.1rem; }
+.end { margin: 40px 0 0; padding-top: 22px; border-top: 1px solid rgb(244 239 230 / .28); font-size: clamp(1.2rem, 3.6vw, 1.5rem); font-weight: 700; }
+footer { padding: 0 0 40px; color: var(--paper); background: color-mix(in srgb, var(--green) 72%, var(--ink)); }
+footer p { margin: 0; padding-top: 4px; font-size: .92rem; }
+
+/* Motion: gentle, optional. Everything reads without it. */
+@media (prefers-reduced-motion: no-preference) {
+  .art svg { animation: push 16s var(--ease) both; }
+  .js:not(.css-scroll) .steps::before { transform: scaleY(0); transition: transform 1.4s var(--ease) .1s; }
+  .js:not(.css-scroll) .steps.in::before { transform: none; }
+}
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .steps::before { animation: draw-y linear both; animation-timeline: --steps; animation-range: entry 15% cover 50%; }
+    @media (min-width: 1000px) { .steps::before { animation-name: draw-x; } }
+  }
+}
+@media (min-width: 1000px) { .js:not(.css-scroll) .steps::before { transform: scaleX(0); } .js:not(.css-scroll) .steps.in::before { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .js .steps::before { transform: none !important; } }
+@keyframes push { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media print {
+  @page { margin: 12mm; }
+  .section { padding: 24px 0; }
+  .hero-copy { padding-top: 20px; }
+  .art { max-height: 160px; }
+  .offer, .book { box-shadow: none; }
+  .art svg, .steps::before { animation: none !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-in">
+    <p class="name">Greenline Landscaping</p>
+    <div class="hero-copy">
+      <p class="beat">Spring clean-up</p>
+      <h1>Our crews start on 1 April.</h1>
+      <p class="lede">You want your garden ready for spring. Here are the dates to know.</p>
+      <div class="book">
+        <strong>Book by 15 March</strong>
+        <p>How to book: <span class="needs">[needs: a phone number, email or booking link]</span></p>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 250" focusable="false">
+        <circle class="sun" cx="300" cy="72" r="34"/>
+        <path class="hill-back" d="M0 150 C 80 104, 170 112, 240 132 S 360 118, 400 104 V250 H0 Z"/>
+        <path class="hill-mid" d="M0 182 C 90 148, 200 150, 290 170 S 380 166, 400 160 V250 H0 Z"/>
+        <ellipse class="shrub-light" cx="62" cy="160" rx="30" ry="20"/>
+        <ellipse class="shrub" cx="92" cy="168" rx="22" ry="15"/>
+        <ellipse class="shrub-light" cx="338" cy="158" rx="26" ry="17"/>
+        <path class="hill-front" d="M0 208 C 110 186, 240 190, 400 204 V250 H0 Z"/>
+        <path class="stripe" d="M60 250 L110 194 L150 192 L120 250 Z"/>
+        <path class="stripe" d="M180 250 L190 191 L230 192 L240 250 Z"/>
+        <path class="stripe" d="M300 250 L272 194 L312 197 L360 250 Z"/>
+        <path class="sprout" d="M206 186 C 206 176, 204 170, 200 164 M206 178 C 212 172, 218 170, 224 170"/>
+        <path class="sprout" d="M150 190 C 150 182, 148 177, 145 172 M150 184 C 155 179, 160 178, 165 178"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" aria-labelledby="plan">
+    <div class="wrap">
+      <p class="beat">The plan</p>
+      <h2 id="plan">Three dates to know</h2>
+      <ol class="steps">
+        <li><span class="date">1 March</span><span class="what">Bookings open</span></li>
+        <li><span class="date">15 March</span><span class="what">Book by</span></li>
+        <li><span class="date">1 April</span><span class="what">Crews start</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section offer-band" aria-labelledby="offer">
+    <div class="wrap">
+      <p class="beat">The offer</p>
+      <div class="offer">
+        <p class="tag"><b>10%</b><span>off</span></p>
+        <h2 id="offer">For returning clients.</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ask" aria-labelledby="ask">
+    <div class="wrap">
+      <p class="beat">Your next step</p>
+      <h2 id="ask">Book your spring clean-up by 15 March.</h2>
+      <p class="how">How to book: <span class="needs">[needs: a phone number, email or booking link]</span></p>
+      <p class="end">Our crews start on 1 April.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Greenline Landscaping, two crews</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var root = document.documentElement;
+  root.classList.add("js");
+  if (window.CSS && CSS.supports && CSS.supports("(animation-timeline: view()) and (animation-range: entry)")) { root.classList.add("css-scroll"); return; }
+  // Browsers without scroll timelines: draw the line once it comes into view.
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } });
+  }, { threshold: 0.3 });
+  document.querySelectorAll(".steps").forEach(function (el) { seen.observe(el); });
+})();
+</script>
+</body>
+</html>

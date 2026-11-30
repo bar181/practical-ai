@@ -1,0 +1,19 @@
+{
+  "name": "agentic-process",
+  "description": "Turns a job someone repeats into a tool they can use: a usable-result spec, one portable SKILL.md, a worked example and checks run in a fresh session.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Bradley Ross",
+    "url": "https://www.linkedin.com/in/bradaross/"
+  },
+  "homepage": "https://github.com/bar181/practical-ai/tree/main/projects/agentic-process",
+  "repository": "https://github.com/bar181/practical-ai",
+  "license": "Apache-2.0",
+  "keywords": [
+    "skills",
+    "builder",
+    "agentic",
+    "template",
+    "workflow"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "artifact-studio",
+  "description": "Turns notes, documents and data into one designed page, slide deck or social picture, from the person's own facts.",
+  "version": "1.0.0",
+  "author": { "name": "Bradley Ross", "url": "https://www.linkedin.com/in/bradaross/" },
+  "homepage": "https://github.com/bar181/practical-ai/tree/main/projects/artifact-studio",
+  "repository": "https://github.com/bar181/practical-ai",
+  "license": "Apache-2.0",
+  "keywords": ["design", "report", "slides", "html", "artifact"]
+}

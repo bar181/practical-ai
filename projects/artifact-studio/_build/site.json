@@ -1,0 +1,251 @@
+{
+  "about": "Artifact Studio's three ways in, by who is using it. The README, the guides and the website follow this file: the website reads it at build time, and workshop/tools/check_project.py checks the README and the guides against it. The standard is projects/agentic-process/base/LEVELS.md.",
+  "name": "Artifact Studio",
+  "levels": {
+    "1": {
+      "title": "Instant artifact transformation",
+      "headline": "Enhance something you've already created",
+      "line": "See professional design effects in seconds.",
+      "audience": "Everyone",
+      "use_case": "Redesign a page, report, training document or dashboard already in your chat",
+      "interface": "The chat you already have open: Claude, ChatGPT or Gemini",
+      "configuration": "none",
+      "cta": "Try the instant transformation",
+      "how": "Open the chat where your page, report or dashboard already is, and send this.",
+      "prompt": "## Try it now",
+      "link": "base/INSTANT.md",
+      "guide": "guides/1-instant.md",
+      "demos": [
+        {
+          "name": "A report",
+          "before": {
+            "src": "_build/img/instant-report-before.webp",
+            "alt": "Before: an animated phone capture of a plain monthly update a chatbot made for an invented landscaping company: a green header, a garden picture, four number boxes, a table and two bars"
+          },
+          "after": {
+            "src": "_build/img/instant-report-after.webp",
+            "alt": "After: an animated phone capture of the same update after one message: the garden picture fills the opening behind a large title, the figures sit on dark cards and count up, and the bars grow"
+          },
+          "href": "/artifact-studio/base/examples/instant/report-after.html",
+          "caption": "A page a chatbot made, before and after one message. Invented business and data."
+        },
+        {
+          "name": "A training document",
+          "before": {
+            "src": "_build/img/instant-training-before.webp",
+            "alt": "Before: an animated phone capture of a plain training document on writing quotes: a blue title, an illustration of an estimator on a video call, headings, a list, a table, quiz buttons and a checklist"
+          },
+          "after": {
+            "src": "_build/img/instant-training-after.webp",
+            "alt": "After: an animated phone capture of the same training document after one message: a large serif title on warm paper, the illustration framed with depth, giant step numbers and the quiz as cards"
+          },
+          "href": "/artifact-studio/base/examples/instant/training-after.html",
+          "caption": "A page a chatbot made, before and after one message. Invented business and data."
+        },
+        {
+          "name": "A dashboard",
+          "before": {
+            "src": "_build/img/instant-dashboard-before.webp",
+            "alt": "Before: an animated phone capture of a plain crew operations dashboard: a slate header, crew filter buttons, four figures, a bar chart, a sortable jobs table and a lakeshore photo"
+          },
+          "after": {
+            "src": "_build/img/instant-dashboard-after.webp",
+            "alt": "After: an animated phone capture of the same dashboard after one message: a compact photo opening, figures on dark glass cards, bars that grow and the jobs table restyled, with the filter and sort still working"
+          },
+          "href": "/artifact-studio/base/examples/instant/dashboard-after.html",
+          "caption": "A page a chatbot made, before and after one message. Invented business and data."
+        }
+      ],
+      "demo_page": "/artifact-studio/base/examples/instant/",
+      "acceptance": [
+        "One message in the chat the person already has open. No setup, no extra instructions, no questions first.",
+        "Every heading, sentence, number, name, date, link and picture of the original is still there, word for word.",
+        "Every working part still works: switches, filters, sorts, quizzes, checklists, calculations.",
+        "The change is obvious at first sight: an opening screen, a type scale, depth, photography treatment and motion that reads with motion off.",
+        "It works on different kinds of artifact: a report, a training document and a dashboard, each with its own direction."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "Fresh AI sessions ran the prompt on a report, a training document and a dashboard on 30 November 2026, in three rounds: every word, photo and working part kept, checked by code and in a browser. An independent reviewer judged round 3: a report 74 (strong), a training document 70 (strong), a dashboard 62 (modest). Not yet run in a chat app, in ChatGPT or Gemini, or by a person.",
+        "function": "Round 3, all three: check_preservation.py kept every piece of text and every picture; a browser test clicked every control on the before and the after with the same results; check_contract.py passed the page and the note; no script errors and no sideways scrolling at 390 pixels.",
+        "quality": "An independent AI reviewer rendered each before and after at phone and desktop size and scored it 1 to 100. Round 2: report 69, training 70, dashboard 58. The guide and kit were fixed from its findings, and round 3 scored report 74 (strong), training 70 (strong), dashboard 62 (modest), an average of 69. No person has judged it.",
+        "runs": [
+          "quality-results/runs/2026-11-30-instant-report/",
+          "quality-results/runs/2026-11-30-instant-training/",
+          "quality-results/runs/2026-11-30-instant-dashboard/",
+          "quality-results/runs/2026-11-30-instant-quality/"
+        ]
+      }
+    },
+    "2": {
+      "title": "Business design assistant",
+      "headline": "Give your AI assistant professional design skills",
+      "line": "Create better business reports, presentations and communications every day.",
+      "audience": "Business users and their assistants: ChatGPT, Claude, Gemini, Grok, GrokBot, Muse and others",
+      "use_case": "Recurring reports, updates, branded one-pagers and client communications, asked for in plain words",
+      "interface": "A Claude or ChatGPT Project, a Gemini Gem, Grok, or a personal assistant such as GrokBot or Muse",
+      "configuration": "once: paste the standing instructions, add the two files, save the brand",
+      "cta": "Explore business use cases",
+      "link": "base/ASSISTANT.md",
+      "guide": "guides/2-business.md",
+      "commands": [
+        {
+          "say": "Make this look professional",
+          "do": "Redesign what is in front of it, keeping everything"
+        },
+        {
+          "say": "Make a one-pager from these notes",
+          "do": "Build a designed page from the notes only"
+        },
+        {
+          "say": "Do this month's update with these numbers",
+          "do": "Reuse the earlier design exactly and change only the facts, listing each change"
+        },
+        {
+          "say": "Use our brand",
+          "do": "Apply the saved Brand block, or ask once for it"
+        },
+        {
+          "say": "Write and design an email to our clients about...",
+          "do": "Write it from their facts, as email-safe HTML and plain text"
+        },
+        {
+          "say": "Turn this into a deck",
+          "do": "The same facts as slides, in the same brand"
+        }
+      ],
+      "platforms": [
+        {
+          "name": "Simulated assistant (Claude, outside any app)",
+          "kind": "simulation",
+          "tested": "simulated",
+          "note": "30 November 2026: T3 to T6 passed, T1 and T2 partial, T7 needs a live platform"
+        },
+        {
+          "name": "Claude",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; the test scripts are ready; needs a person to run them"
+        },
+        {
+          "name": "ChatGPT",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; the test scripts are ready; needs a person to run them"
+        },
+        {
+          "name": "Gemini",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; the test scripts are ready; needs a person to run them"
+        },
+        {
+          "name": "Grok",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; the test scripts are ready; needs a person to run them"
+        },
+        {
+          "name": "GrokBot",
+          "kind": "personal assistant",
+          "tested": "not tested",
+          "note": "Written for it; the test scripts are ready; needs a person to run them"
+        },
+        {
+          "name": "Muse",
+          "kind": "personal assistant",
+          "tested": "not tested",
+          "note": "Written for it; the test scripts are ready; needs a person to run them"
+        }
+      ],
+      "acceptance": [
+        "Set up once where the person already works; after that, plain-language requests are enough, without naming the tool.",
+        "Answers the recurring jobs: create from notes, update an earlier output in the same design, keep the brand, write and design client communications.",
+        "Ships as portable standing instructions of about 4,400 characters, with the full method as files and test scripts for each platform.",
+        "Every platform is marked tested, simulated or not tested, and no result is claimed that was not run.",
+        "No invented facts: every gap is marked and listed."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "A simulated assistant ran the test scripts on 30 November 2026: brand, email, plain-language redesign and brand recall passed; create and update were partial. No live platform has run them yet: Claude, ChatGPT, Gemini, Grok, GrokBot and Muse are written for, not tested.",
+        "function": "T1 to T6 checked by reading each result, with check_preservation.py and check_contract.py, and a browser test of the dashboard's controls (T5). T1 and T2 were partial: each added a derived figure, labelled and listed, which the criteria did not allow. T7, memory across chats, needs a live platform. T5 ran on the round 2 INSTANT.md, which still allowed count-ups on a dashboard; ASSISTANT.md was changed after the run and not run again.",
+        "quality": "An independent AI reviewer scored the level rubric on 30 November 2026: practical business value 77, personal assistant usability 68 (targets 90). No person has judged it. The review: quality-results/runs/2026-11-30-level-rubric/review.md.",
+        "runs": [
+          "quality-results/runs/2026-11-30-level-2-simulated/",
+          "quality-results/level-2-tests.md"
+        ]
+      }
+    },
+    "3": {
+      "title": "Agentic design capabilities",
+      "headline": "Build professional design into your agents",
+      "line": "Integrate design capabilities into your agentic systems.",
+      "audience": "Agentic developers and coding agents",
+      "use_case": "Pages, decks and social pictures made and checked inside an agent, a pipeline or an application",
+      "interface": "Claude Code, Codex, any agent that loads Agent Skills, any CI job; optionally an MCP client",
+      "configuration": "as needed: a skill folder and two scripts; a plugin or the MCP server if you want them",
+      "cta": "Explore developer capabilities",
+      "link": "skills/artifact-studio/",
+      "guide": "guides/3-engineers.md",
+      "capabilities": [
+        {
+          "name": "Agent skill",
+          "path": "skills/artifact-studio/SKILL.md",
+          "what": "The whole procedure, portable to any agent that reads Agent Skills"
+        },
+        {
+          "name": "Content-preservation checker",
+          "path": "skills/artifact-studio/scripts/check_preservation.py",
+          "what": "Every word, picture, link, id, field and function kept after a redesign; repeated text counted; table rows kept together; added text reported. Standard library only"
+        },
+        {
+          "name": "Output-contract checker",
+          "path": "skills/artifact-studio/scripts/check_contract.py",
+          "what": "One self-contained file, phone first, reduced motion, nothing hidden until a script runs, the note's four headings"
+        },
+        {
+          "name": "Instant kit",
+          "path": "skills/artifact-studio/assets/instant-kit.html",
+          "what": "The style and script behind Level 1, reusable in any page"
+        },
+        {
+          "name": "Reference cards and starters",
+          "path": "skills/artifact-studio/references/",
+          "what": "Recipes, voices, looks, components, effects and build rules, and starters for decks and social pictures"
+        },
+        {
+          "name": "Reference runs",
+          "path": "quality-results/runs/",
+          "what": "Real before and after pairs with their prompts, replies and friction notes"
+        },
+        {
+          "name": "A scored library",
+          "path": "mcp/library/index.json",
+          "what": "Every template with fit scores for six goals and five readers"
+        },
+        {
+          "name": "MCP server, optional",
+          "path": "mcp/server.py",
+          "what": "The library and both checkers as tools, on your own computer"
+        }
+      ],
+      "acceptance": [
+        "Each part works alone: the skill without the server, the checkers without either.",
+        "Gives what Level 2 does not: scripts with exact behaviour, a reusable kit, reference runs and a scored library.",
+        "The output contract and content preservation are checked by code, with tests, and run in any pipeline.",
+        "Plugins and the MCP server are optional ways to install or connect the parts.",
+        "The library rebuilds from source with one command, and every generated file says so."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "The two checkers pass their 19 tests and agree with browser checks on every recorded run; the MCP server serves them as tools through a real client. An agent ran the skill end to end and installed the plugin in Claude Code. No person has installed it, and Codex is not yet tried.",
+        "function": "check_preservation.py and check_contract.py: 19 unit tests pass. On the recorded Level 1 runs their verdicts matched what a browser showed, and on a copy with two planted faults the preservation check named both. Real use found one false failure (a sentence split by a new inline tag read as lost); the text flow was fixed and a test added. After the rubric review, the preservation check also counts repeated text, keeps each table row's cells together and reports added text, and the contract check catches @import, CSS url(), srcset, media and preloads; each has a test. mcp/test_client.py calls check_preservation, check_contract and get_instant_kit through a real MCP client. Earlier: an agent ran the skill end to end (16 November 2026) and the plugin installed and loaded in Claude Code 2.1.332 (29 November 2026).",
+        "quality": "An independent AI reviewer scored the level rubric on 30 November 2026: engineering utility 79, integration flexibility 82 (targets 90), and found the checkers shallower than claimed; see the review. No person has judged it. The review: quality-results/runs/2026-11-30-level-rubric/review.md.",
+        "runs": [
+          "quality-results/runs/skill-run/",
+          "quality-results/runs/mcp-run/"
+        ]
+      }
+    }
+  }
+}

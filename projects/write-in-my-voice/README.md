@@ -9,6 +9,8 @@ For anyone whose emails and posts come out stiff or generic.</p>
 
 <p align="center"><b>Free</b> &nbsp;·&nbsp; <b>No setup</b> &nbsp;·&nbsp; <b>Your own chatbot</b><br><b>Tested in Claude</b> &nbsp;·&nbsp; <b>In use by other people</b></p>
 
+Write and edit in my voice is a free prompt that revises an email or post so it sounds like you, without changing a fact. Give it three things you wrote and your draft. It returns a short voice guide, the revised draft, and a table that checks every date, price, name and promise.
+
 Ask a chatbot to "make this sound like me" and two things go wrong. It sounds like a chatbot, and
 it quietly changes things: "may" becomes "will", a date moves, an offer appears that you never made.
 
@@ -91,6 +93,52 @@ corrections update the guide after you approve them. Nothing is sent without you
 - **Not a writer from nothing.** It revises a draft you have. It adds no facts, offers or apologies.
 - **Not a sender.** You check the facts table and send it.
 - **Not a brand style guide** for a team of writers. It learns one person.
+
+## Works best with
+
+Each tool works alone. For more advanced use, pair it with:
+
+| Tool | Why |
+| --- | --- |
+| [Tone Studio](../tone-studio/) | Choose the tone a reader needs, then keep it in your voice. |
+| [Meeting notes to actions](../meeting-notes-to-actions/) | Its follow-up email, in your voice. |
+| [Weekly status update](../weekly-status-update/) | Its weekly update, in your voice. |
+
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`base/SKILL.md`](base/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
+## Questions
+
+### Who is Write and edit in my voice for?
+
+It is for anyone whose emails and posts come out stiff or generic: a café owner writing a newsletter, a plumber replying to customers, a consultant writing for several clients.
+
+### How do I try it?
+
+Copy the prompt under [Try it now](#try-it-now) into Claude, ChatGPT or Gemini and send it. Read the voice guide first, check the facts table, then send it yourself.
+
+### Which AI tools does it work in?
+
+Tested in Claude; not yet in ChatGPT or Gemini. Chatbot cannot open links? Paste the skill file, [`base/SKILL.md`](base/SKILL.md), into a new chat in place of the link.
+
+### What does it cost?
+
+Nothing. It is free and open source under the Apache 2.0 licence, and it runs inside the chatbot you already use. There is no account to create and nothing to install.
+
+### Where does my information go?
+
+Nothing is hosted by this project. The tool is a set of instructions you give your own chatbot, so your material goes only where it goes today. Paste confidential material only into a chatbot your workplace allows for it.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`base/SKILL.md`](base/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
 
 ## Status
 

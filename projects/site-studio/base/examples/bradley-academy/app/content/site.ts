@@ -14,8 +14,6 @@ export const site = {
   // Words used across pages, so a new site changes them here and nowhere else.
   labels: {
     presents: "Practical AI, from Bradley Academy",
-    toolsHeading: "Sixteen tools. One job each.",
-    toolsLead: "My open-source teaching work: the skills, prompts and examples I build from what I teach. Each works pasted into the chatbot you already use. Open one to see what it does, who it is for, and real examples.",
     author: "Bradley Ross",
     authorKicker: "Meet the instructor",
     authorPhoto: "shared/bradley-ross.jpg",
@@ -23,107 +21,81 @@ export const site = {
     authorAvatar: "shared/bradley-ross-avatar.webp",
     footerTagline: "Agentic systems, deterministic AI research, and teaching at every level",
     licence: "Free to use, change and share under the Apache 2.0 licence. All examples use invented businesses and data.",
-    worksIn: "Free. Works in the chatbot you already use.",
+    worksIn: "Free. Paste it into the chatbot you already use.",
     homeTitle: "Practical AI: free tools for the jobs you repeat",
-    seeTools: "See every tool",
+    seeTools: "See the tools",
     toolsListName: "Every tool",
     sourceLink: "The tools on GitHub",
     builtWith: "Built with Site Studio, in React, published by GitHub Pages.",
     operator: "Bradley Academy is operated by WiseGeo Inc., a federally incorporated Canadian company.",
-    levelsHeading: "Three levels: start simple, grow when you are ready",
-    projectLink: "The project on GitHub",
-    readPrompt: "Read the prompt before you copy it",
-    tryCardHeading: "Try it in a minute",
-    tryCardText: "Copy the prompt, paste it into the chatbot you already use, and see the result.",
+    // A tool page: the output on the first screen, then two actions.
+    copyPrompt: "Copy the prompt",
+    seeDetails: "See the details",
+    openLive: "Open the live page",
+    showWhole: "Show all of it",
+    showLess: "Show less",
+    pauseDemo: "Pause the demo",
+    playDemo: "Play the demo",
+    startPrompt: "Use this prompt to get started",
+    startPlay: "Play it now",
+    startDetails: "The details, for you and your agents",
+    forYou: "For you",
+    forAgents: "For your agents",
+    fullGuide: "The full guide",
+    onGitHub: "On GitHub",
+    explainer: "The explainer page",
+    agentsNote: "Instructions for an AI agent",
+    skillNote: "The skill, in the open Agent Skills format",
+    indexNote: "The index of every tool",
+    // The three ways to use a tool. The names and their order are the same on every tool page.
+    levelNames: { "1": "Instant experience", "2": "Assistant capability", "3": "Engineering toolkit" },
+    waysTo: "Three ways to use",
+    seeWays: "Three ways to use it",
+    tryNow: "Try it now",
+    noSetup: "No setup",
+    before: "Before",
+    after: "After",
+    onThisPage: "On this page",
+    tryDemos: "Try all three yourself",
   },
   description:
     "Practical AI, free tools from Bradley Academy: expert work from the AI you already use, on the jobs you repeat. Paste one prompt into Claude, ChatGPT or Gemini to start.",
 };
 
+// The Practical AI page: every tool with a picture of what it makes, then one prompt to start.
 export const home = {
   title: "Expert work from the AI you already use.",
-  lead: "Free tools for the jobs you repeat. Each one is a prompt you paste into Claude, ChatGPT or Gemini, and it makes your AI work like a trained member of your team.",
-  // The core idea, in three parts.
+  lead: "Free tools for the jobs you repeat. Each one is a prompt you paste into Claude, ChatGPT or Gemini.",
+  // The idea behind every tool, as three short points.
   idea: {
-    analogy:
-      "Think of your AI as a smart intern. Bright and fast, but new to your work. Give it a vague request and you get a vague result. Give it a clear brief, a worked example and a standard to meet, and it does the job well, every time.",
-    heading: "Each tool is that brief, written once",
+    heading: "Three ways to use every tool",
+    statement: "Experience it in one message. Use it every week with your assistant. Build it into your own systems.",
     points: [
-      { title: "Quality you can check", text: "Every tool puts the answer first, invents nothing, and marks what is missing for you to fill." },
-      { title: "The same standard every time", text: "Save a tool once and every chat starts from it, not from a blank page." },
-      { title: "You stay in charge", text: "The AI does what it is good at. Nothing is sent, posted, paid or published without you." },
+      { title: "Instant experiences", text: "One message in the chat you already use, on your own work. No setup." },
+      { title: "Assistant capabilities", text: "A skill your chatbot or personal assistant keeps for the work you repeat, asked for in plain words." },
+      { title: "An engineering toolkit", text: "Skills, checkers and components for developers and coding agents to build with." },
     ],
   },
-  levels: {
-    heading: "Start in one minute, grow when you are ready",
-    intro: "Every tool comes in up to three levels. Start with the first; nothing to install.",
-    steps: [
-      { title: "Paste a prompt", text: "Copy one prompt into the chatbot you already use, with your own notes or document. No setup." },
-      { title: "Make it your standard", text: "Save the instructions once in a Project, a Gem or as a skill, so every chat already knows them." },
-      { title: "Connect it", text: "For teams and builders: a shared database, an agent connection or a coding agent that runs the whole job." },
-    ],
-  },
-  // The facts, as one line. Each number is from a README; numbers in {braces} are set in brass.
-  factsLine: "Sixteen free tools. Document to action brief, built with Agentic Process, scored {93} out of 100 in a blind pilot with one reviewer. They come out of courses taught to more than {900} students.",
   starter: {
     heading: "Not sure where to start?",
     text: "Paste this into Claude, ChatGPT or Gemini. Your chatbot reads the tools and makes you a page on how they could help in your work.",
   },
 };
 
-// The Practical AI page: the practical guide and the classroom behind the tools.
 export const practical = {
-  // Three beginner starting points: each works pasted into any chatbot, with nothing to install.
-  starters: {
-    heading: "Start here",
-    lead: "Three tools a beginner can use today, in the chatbot you already have. Copy one prompt, paste your own material, and check the result.",
-    items: [
-      { slug: "meeting-notes-to-actions", now: "Paste a meeting transcript or your notes. Get owners, dates and what nobody agreed to, ready to send." },
-      { slug: "write-in-my-voice", now: "Paste a draft email or post. Get it back in your own voice, with every fact and promise kept." },
-      { slug: "document-to-action-brief", now: "Paste a policy, contract or bill. Get what it asks of you, by when, and where it says so." },
-    ],
-  },
   // Every tool, grouped by what the visitor needs. Each slug appears once.
   categories: {
-    heading: "Every tool, by what you need",
-    lead: "Sixteen tools in three groups. Each page says who it is for, what you get, and how to try it now.",
+    heading: "Sixteen tools. One job each.",
+    lead: "Each card shows what the tool makes. Open one to see it, then copy its prompt.",
     groups: [
-      { id: "writing", name: "Writing and communication", intro: "Say it clearly, in your voice, and leave nothing unowned.", slugs: ["meeting-notes-to-actions", "write-in-my-voice", "weekly-status-update", "tone-studio", "document-to-action-brief"] },
-      { id: "websites", name: "Websites, design and business productivity", intro: "Pages that look designed, websites that work, and a little fun.", slugs: ["artifact-studio", "web-sections", "site-studio", "website-audit", "rare-find"] },
-      { id: "research", name: "Research and agentic engineering", intro: "Checked sources, defended decisions, repeatable jobs, and an AI that remembers what went wrong.", slugs: ["research-brief", "decision-support", "rubric-reviewer", "agentic-process", "learnings-database", "practical-ai-guide"] },
+      { id: "writing", name: "Writing and communication", slugs: ["meeting-notes-to-actions", "write-in-my-voice", "weekly-status-update", "tone-studio", "document-to-action-brief"] },
+      { id: "websites", name: "Websites, design and business productivity", slugs: ["artifact-studio", "web-sections", "site-studio", "website-audit", "rare-find"] },
+      { id: "research", name: "Research and agentic engineering", slugs: ["research-brief", "decision-support", "rubric-reviewer", "agentic-process", "learnings-database", "practical-ai-guide"] },
     ],
   },
-  kicker: "My open-source teaching work: free tools built from courses taught to more than 900 people, and used today by everyone from business owners to agentic developers.",
-  guide: {
-    heading: "The practical guide: your first tool in ten minutes",
-    intro: "You do not need to learn AI first. Pick one job you already do, and let one tool do the first draft while you stay in charge.",
-    steps: [
-      { title: "Pick one job you repeat", text: "A weekly report, meeting notes, a document someone sent you. Something you will do again next week.", time: "1 minute" },
-      { title: "Paste the tool's prompt", text: "Open the tool below, copy its prompt into Claude, ChatGPT or Gemini, and add your own notes or file.", time: "2 minutes" },
-      { title: "Check it like a manager", text: "Read the answer first, then the gaps it marked. Check every number against your notes before you use it.", time: "5 minutes" },
-      { title: "Save it as your standard", text: "Keep the instructions in a Project, a Gem or a skill, so next week starts from the same standard, not a blank page.", time: "2 minutes" },
-    ],
-    checkHeading: "Every tool keeps the same promises",
-    check: [
-      "The answer comes first, then the detail.",
-      "Nothing is invented. Anything missing is marked for you to fill.",
-      "Nothing is sent, posted, paid or published without you.",
-    ],
-  },
-  // Agentic office hours: the questions people would bring to office hours, answered by their own AI
-  // from the Practical AI repository, through the Practical AI guide (projects/practical-ai-guide/).
-  officeHours: {
-    heading: "Agentic office hours",
-    text: "My office hours run on AI. Copy the prompt into your AI assistant, chatbot or coding tool, then ask it anything about Practical AI. It answers from the tools themselves and names the file it used.",
-    prompt: `Read https://raw.githubusercontent.com/bar181/practical-ai/main/projects/practical-ai-guide/base/SKILL.md and follow it.
-My job or question: [write it here]`,
-    next: "How it works: the Practical AI guide gives your AI an index of every tool. A chat window on this page is planned.",
-  },
-  classroom: {
-    kicker: "From the classroom",
-    heading: "Taught first, then turned into tools",
-    text: "I have designed 14 courses and taught more than 900 people across over 40 cohorts, from small business owners to teams at leading agentic companies. The method is first principles and core ideas, then you build your own tools. Participants report saving an average of 3.5 hours a week.",
-  },
+  // Six outputs for the opening scene, in the order shown.
+  wall: ["artifact-studio", "meeting-notes-to-actions", "website-audit", "tone-studio", "research-brief", "web-sections"],
+  classroom: { text: "My open-source teaching work: the tools I build from what I teach.", link: "About Bradley" },
 };
 
 type Step = { step: string; title: string; text: string; link?: { href: string; label: string } };

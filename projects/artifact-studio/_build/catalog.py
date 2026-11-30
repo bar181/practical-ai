@@ -1,7 +1,7 @@
 """The studio's catalogue: every template, what it is for, and the rules that pick between them.
 
-One source for three readers: build.py (which writes level-3-files/mcp/library/index.json),
-the Pick tab of components.html, and the MCP server in level-3-files/mcp. No dependencies.
+One source for three readers: build.py (which writes mcp/library/index.json),
+the Pick tab of components.html, and the MCP server in mcp. No dependencies.
 """
 FACETS={
  'goal':[('report','Say how something went'),('decide','Get a decision'),('sell','Win a customer'),('teach','Explain how something works'),('inspire','Make people feel a change'),('announce','Tell people something new')],

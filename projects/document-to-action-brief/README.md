@@ -17,6 +17,8 @@ For the notice, contract, tender, policy or bill you have to act on.</p>
   <img src="_build/img/example-brief.webp" width="420" alt="The first screen of a brief a fresh Claude session wrote from the try-it prompt: the title Action brief: Kestrel Fold change of terms; the answer first, 3 things to do, earliest date 20 November 2026, and every cost and penalty; then a What changes table of old and new terms, each with the exact words and the clause">
 </p>
 
+Document to action brief is a free prompt that turns a contract, notice, tender, policy or bill into what you must do, by when, and what it costs. Every action, date and penalty carries the exact words it came from, so you can check each line before you act.
+
 - **The answer first.** How many things you must do, the earliest date, and every penalty or cost,
   including the one buried in a friendly paragraph.
 - **Every line you can check.** Each action, date and fact carries the exact words it came from
@@ -163,38 +165,61 @@ Say what kind of document it is, or let the AI work it out. Each kind adds one s
   open-source Legal plugin. This brief is for the business person who has to act.
 - **Not a sender.** It never replies, signs, accepts or pays. You do.
 
+## Works best with
+
+Each tool works alone. For more advanced use, pair it with:
+
+| Tool | Why |
+| --- | --- |
+| [Decision support](../decision-support/) | When the document forces a choice, work the decision through. |
+| [Weekly status update](../weekly-status-update/) | Carry the actions and dates into this week's update. |
+| [Agentic Process](../agentic-process/) | The method that built it. Build a tool for your own documents. |
+
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`base/SKILL.md`](base/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
 ## Questions
 
-<details><summary><b>Which chatbots does it work in?</b></summary>
+### Who is Document to action brief for?
+
+It is for a business person who has to act on a document they did not write: a café owner with a supplier notice, a manager before signing, a team lead with a tender.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`base/SKILL.md`](base/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
+
+### Which chatbots does it work in?
 
 Tested so far in Claude only. It is plain instructions, so it should work in ChatGPT, Gemini and
 others, but that has not been tried yet.
-</details>
 
-<details><summary><b>How do I know the brief is right?</b></summary>
+### How do I know the brief is right?
 
 You check it. Every row has the exact words from the document, so you can find each one with
 Ctrl+F in seconds. A row you cannot find gets a cross and is not acted on.
-</details>
 
-<details><summary><b>What if the document leaves something out?</b></summary>
+### What if the document leaves something out?
 
 The brief says so at the top, marks any date it cannot work out, and puts the gap under open
 questions with who could answer. It never fills a gap with a guess.
-</details>
 
-<details><summary><b>Does it cost anything?</b></summary>
+### Does it cost anything?
 
 No. It is free under the Apache 2.0 licence and runs in the chatbot you already pay for or use free.
-</details>
 
-<details><summary><b>Where does my document go?</b></summary>
+### Where does my document go?
 
 Nothing is hosted. The brief is instructions you give your own chatbot, so your document goes only
 where it goes today. Paste real documents only into a chatbot your workplace allows for them.
-</details>
 
-<details><summary><b>Is there a one-line version?</b></summary>
+### Is there a one-line version?
 
 If your chatbot can open links, try:
 
@@ -204,13 +229,11 @@ Hey chatbot, follow https://raw.githubusercontent.com/bar181/practical-ai/main/p
 
 Not yet proven. In our test the chatbot could not open the link and wrote its own kind of brief.
 If yours says it cannot open the link, use the prompt in [Try it now](#try-it-now).
-</details>
 
-<details><summary><b>Who has used it?</b></summary>
+### Who has used it?
 
 Only its author has results so far. The author ran nine tests in which a fresh Claude session played
 the chatbot. As of 18 November 2026, users are testing it; their results are not in yet.
-</details>
 
 ## Status
 
