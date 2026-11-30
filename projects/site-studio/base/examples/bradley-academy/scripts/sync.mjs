@@ -12,7 +12,7 @@ const projects = [
   "artifact-studio", "agentic-process", "document-to-action-brief", "learnings-database", "rare-find",
   "tone-studio", "web-sections", "meeting-notes-to-actions", "write-in-my-voice", "site-studio",
   "practical-ai-guide", "research-brief", "website-audit", "decision-support",
-  "rubric-reviewer", "weekly-status-update",
+  "rubric-reviewer", "weekly-status-update", "gist-publisher",
 ];
 
 // 1. Pictures: each project's _build/img, and the shared images
@@ -27,13 +27,6 @@ cpSync(join(repo, "assets", "images"), join(media, "shared"), { recursive: true 
 // The owner's photographs, and their light WebP copies (made by scripts/make_webp.py).
 cpSync(join(repo, "projects", "artifact-studio", "_build", "photos"), join(media, "photos"), { recursive: true });
 cpSync(join(site, "..", "..", "..", "_build", "photos-webp"), join(media, "photos-webp"), { recursive: true });
-// Each tool's square icon is the top of its tile (the same square in every tile), with the words cropped away.
-mkdirSync(join(media, "icons"), { recursive: true });
-for (const p of projects) {
-  const tile = readFileSync(join(repo, "assets", "images", "tiles", `${p}.svg`), "utf8");
-  const icon = tile.replace(/viewBox="[^"]*"/, 'viewBox="110 34 120 120"').replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"');
-  writeFileSync(join(media, "icons", `${p}.svg`), icon);
-}
 
 // The width and height of a WebP or SVG picture, read from its first bytes. Other kinds get no size.
 function pictureSize(file) {
@@ -80,9 +73,10 @@ const headings = {
   "research-brief": /^## Try it now/m,
   "decision-support": /^## Try it now/m,
   "rubric-reviewer": /^## Try it now/m,
+  "gist-publisher": /^## Try it now/m,
   "weekly-status-update": /^## Try it now/m,
   "website-audit": /^## Get started: try it now/m,
-  starter: /^## Start here/m,
+  starter: /^## Not sure where to start\?/m,
 };
 const prompts = {};
 for (const [key, heading] of Object.entries(headings)) {
@@ -201,7 +195,7 @@ function readQuestions(slug) {
   const home = slug ? `projects/${slug}` : ".";
   const link = (href) => {
     if (/^[a-z]+:/.test(href)) return href;
-    if (href.startsWith("#")) return /try-it-now|play-in-chatgpt|start-here/.test(href) ? (slug ? "#try-it" : "#start") : `${GITHUB}/tree/main/${home}${href}`;
+    if (href.startsWith("#")) return /try-it-now|play-in-chatgpt|not-sure-where-to-start/.test(href) ? (slug ? "#try-it" : "#start") : `${GITHUB}/tree/main/${home}${href}`;
     const [path, hash = ""] = href.split("#");
     const target = posix.normalize(posix.join(home, path)).replace(/\/$/, "");
     if (target === "llms.txt") return "/llms.txt";

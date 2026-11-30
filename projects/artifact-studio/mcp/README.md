@@ -28,6 +28,9 @@ one-click connector yet.
 | `make_palette` | Seven colours from one brand colour, with the contrast of every text and background pair | No |
 | `list_inspiration` | The person's saved finds, in their own words, so their taste shapes the choice | No |
 | `add_inspiration` | Files a short note about a design you like in `mcp/inspiration/inbox/` | One small text file |
+| `get_instant_kit` | The instant kit: the style and script that give an existing page a cinematic opening, a type scale, numbers that count up, bars that grow and reveals, readable with motion and scripts off | No |
+| `check_preservation` | After a redesign, whether every word, picture, link and working part of the original was kept, with what was lost or added | No |
+| `check_contract` | Whether a finished page meets the output contract (one file, viewport, language, reduced motion, nothing hidden until a script runs) and the delivery note has its four headings in order | No |
 
 Start the server with `--read-only` to leave the last tool out.
 

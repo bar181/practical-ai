@@ -85,12 +85,12 @@ export const home = {
 export const practical = {
   // Every tool, grouped by what the visitor needs. Each slug appears once.
   categories: {
-    heading: "Sixteen tools. One job each.",
+    heading: "Seventeen tools. One job each.",
     lead: "Each card shows what the tool makes. Open one to see it, then copy its prompt.",
     groups: [
       { id: "writing", name: "Writing and communication", slugs: ["meeting-notes-to-actions", "write-in-my-voice", "weekly-status-update", "tone-studio", "document-to-action-brief"] },
       { id: "websites", name: "Websites, design and business productivity", slugs: ["artifact-studio", "web-sections", "site-studio", "website-audit", "rare-find"] },
-      { id: "research", name: "Research and agentic engineering", slugs: ["research-brief", "decision-support", "rubric-reviewer", "agentic-process", "learnings-database", "practical-ai-guide"] },
+      { id: "research", name: "Research and agentic engineering", slugs: ["research-brief", "decision-support", "rubric-reviewer", "gist-publisher", "agentic-process", "learnings-database", "practical-ai-guide"] },
     ],
   },
   // Six outputs for the opening scene, in the order shown.
