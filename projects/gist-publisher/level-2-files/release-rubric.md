@@ -9,6 +9,7 @@ and its pictures, and nothing about how it was built or any earlier score. Writt
 ```
 Rubric: a public gist for one Practical AI project
 Written: 30 November 2026, before any gist was read
+Adjusted: 30 November 2026, after the work was shared, at the owner's request: tests name the platform, not the model
 For: a newcomer and an AI agent who receive only the gist link. Both should understand the concept, decide if it fits, try it, judge whether to trust it, and set it up without other help.
 Pass mark: 85 (the release threshold)
 
@@ -18,7 +19,7 @@ Pass mark: 85 (the release threshold)
 | Usable in 60 seconds | 20 | One self-contained starter prompt near the top works with no links, says what to paste and what comes back, and links the full skill | "Get started" |
 | Understood in 3 minutes | 15 | The concept, one analogy, how it works and how it differs from an ordinary chatbot are clear to a newcomer; pictures explain rather than decorate | "Overview", "How it works", the pictures |
 | Implementable in 10 minutes | 20 | Business and developer steps are complete; levels are marked built, tested, proposed or out of scope; "For agents" has trigger, inputs, links, steps, output, checks, safety and failure handling | "For business users", "For developers", "For agents" |
-| Evidence honest and bounded | 20 | Tests name date, model, sample and limits; actual outputs are shown or linked; outside research is linked with why it is relevant and is not treated as proof | "Worked example", "Evidence", "Limitations" |
+| Evidence honest and bounded | 20 | Tests name the date, the platform, the sample and the limits; actual outputs are shown or linked; outside research is linked with why it is relevant and is not treated as proof | "Worked example", "Evidence", "Limitations" |
 | Plain and mobile-friendly | 10 | Canadian English, short paragraphs, terms explained, tables of two columns at most, no marketing words | Any section |
 
 Gates (pass or fail, no points):
