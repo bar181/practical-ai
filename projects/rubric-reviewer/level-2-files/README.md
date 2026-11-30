@@ -9,7 +9,8 @@ file they can paste into a chatbot or hand to an agent.
 | --- | --- |
 | [`gist/rubric-review.md`](gist/rubric-review.md) | An idea file in the style of the [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) idea file: the pattern, a worked example in two rounds, a standard rubric for social media posts, and set-up steps for business users and for agentic developers. Its picture is [`../_build/img/review-loop.svg`](../_build/img/review-loop.svg) |
 
-The idea file is published as a public gist on Bradley's account when it is merged to `main`, by
+The idea file is published as a public gist, [gist.github.com/bar181/373e1311af16b49dbed2eb1668070a7b](https://gist.github.com/bar181/373e1311af16b49dbed2eb1668070a7b).
+It is updated whenever a change to it is merged to `main`, by
 [the publish workflow](../../../.github/workflows/publish-gists.yml). Merging is the approval. Its
 last line says whether it is published yet; the published copy leaves that line out.
 

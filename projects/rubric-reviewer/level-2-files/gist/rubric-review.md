@@ -319,4 +319,4 @@ The pattern is simple on purpose; the detail above is there so you can set it up
 
 The skill in the repository is a draft. It was built and reviewed by AI, and the social media rubric has been run on one invented post. It has not yet been measured with people. Every business, person and figure in the examples is invented. Licence: [Apache 2.0](../../LICENSE). Part of [Practical AI](https://github.com/bar181/practical-ai).
 
-Gist: not yet published.
+Gist: https://gist.github.com/bar181/373e1311af16b49dbed2eb1668070a7b
