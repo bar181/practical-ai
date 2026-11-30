@@ -205,7 +205,7 @@ Pictures shown from your repository are live: changing the files changes every g
 - **The starter prompt:** two runs on the invented notes, both of which kept "designed for" apart from "tested on", left the unsourced claim out and said "Not ready"; one run with too little input, which asked three questions and waited.
 - **The baseline:** two runs of the plain request "write a public GitHub Gist for my tool". One stated both unsupported claims as facts; neither had a quick reference, a "tested on" line, a section for agents or a verdict. Two runs is a small sample.
 - **The pictures:** a wide picture in a published gist appeared about 5 pixels tall on a phone, so the pictures here are narrow with large text, and were checked at phone width, in light and dark mode, and with motion turned off.
-- **The independent review:** separate fresh sessions scored this guide against a checklist written before the review, with a pass mark of 85. The scores are in the [test records](../../quality-results/README.md).
+- **The independent review:** separate fresh sessions scored this guide against a checklist written before the review, with a pass mark of 85: 78 the first time, then 87 after fixes, on 30 November 2026. The reviews are in the [test records](../../quality-results/README.md).
 
 **Outside research.** These describe how people read and how agents find instructions. They shaped this guide; they do not prove it works.
 
