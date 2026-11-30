@@ -2,6 +2,21 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 
 export type TabItem = { id: string; label: string; content: ReactNode };
 
+/** Puts the top of a newly opened panel just under the tab row. With `ifPast`, only when the reader had scrolled past it. */
+function toPanelTop(id: string, ifPast: boolean) {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    // Scroll effects measured the page with this panel hidden; ask them to measure again.
+    window.dispatchEvent(new Event("resize"));
+    const strip = document.querySelector<HTMLElement>(".tab-strip");
+    const panel = document.getElementById(`panel-${id}`);
+    if (!strip || !panel) return;
+    // Where the tab row's lower edge sits once it has stuck under the header.
+    const stuck = parseFloat(getComputedStyle(strip).top) + strip.offsetHeight;
+    const top = panel.getBoundingClientRect().top;
+    if (!ifPast || top < strip.getBoundingClientRect().bottom) window.scrollTo({ top: window.scrollY + top - stuck });
+  }));
+}
+
 /**
  * Tabs that keep their place in the address (#tab-id), so a tab can be linked to.
  * Before the page's script runs, every panel shows one after another, so nothing is hidden
@@ -14,9 +29,10 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
 
   useEffect(() => {
     // An address like #try-it may point inside a panel: open that panel, then scroll to the place.
+    // An address that names a tab, like #business, opens that tab at its top.
     const goTo = (id: string) => {
       if (!id) return false;
-      if (items.some((t) => t.id === id)) { setActive(id); return true; }
+      if (items.some((t) => t.id === id)) { setActive(id); if (id !== items[0].id) toPanelTop(id, false); return true; }
       const target = document.getElementById(id);
       const panel = target?.closest<HTMLElement>("[role=tabpanel]");
       if (!target || !panel) return false;
@@ -60,22 +76,20 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
     setActive(id);
     const url = id === items[0].id ? window.location.pathname : `#${id}`;
     window.history.replaceState(null, "", url);
-    requestAnimationFrame(() => {
-      // Scroll effects measured the page with this panel hidden; ask them to measure again.
-      window.dispatchEvent(new Event("resize"));
-      // If the reader was deep in the last panel, start the new one at its top, just under the tab row.
-      const strip = document.querySelector<HTMLElement>(".tab-strip");
-      const panel = document.getElementById(`panel-${id}`);
-      if (!strip || !panel) return;
-      const below = strip.getBoundingClientRect().bottom;
-      if (panel.getBoundingClientRect().top < below) window.scrollTo({ top: window.scrollY + panel.getBoundingClientRect().top - below });
-    });
+    // If the reader was deep in the last panel, start the new one at its top, just under the tab row.
+    toPanelTop(id, true);
   }
 
   useEffect(() => {
     const el = buttons.current[items.findIndex((t) => t.id === active)];
-    // Keep the selected tab visible in a scrolled tab row, without scrolling the page.
-    el?.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" } as ScrollIntoViewOptions);
+    const row = list.current;
+    // Keep the selected tab visible in a scrolled tab row by moving the row itself. scrollIntoView
+    // would also scroll the page, and a tool page would open past its own headline.
+    if (el && row && row.scrollWidth > row.clientWidth) {
+      const left = el.offsetLeft - row.offsetLeft, right = left + el.offsetWidth;
+      if (left < row.scrollLeft) row.scrollLeft = left - 8;
+      else if (right > row.scrollLeft + row.clientWidth) row.scrollLeft = right - row.clientWidth + 8;
+    }
   }, [active, items]);
 
   function onKey(e: KeyboardEvent<HTMLDivElement>) {

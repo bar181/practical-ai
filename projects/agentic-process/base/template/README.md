@@ -1,56 +1,96 @@
-# [Tool name]
+<!-- The product page for people, in the order of the website's tool page. Follow
+     projects/agentic-process/base/LEVELS.md. Every level's words come from _build/site.json: change
+     them there first. At most 450 words above ## Questions, outside the prompt. Replace "Tool name"
+     and every [bracket], then delete these comments. -->
 
-[What you give it and what you get back, in one or two sentences.]
+<p align="center"><img src="_build/img/hero.svg" width="100%" alt="[The tool's result, as a picture, in one sentence: what a person sees]"></p>
 
-**Status, [date].** [Who has run it, where, and on what. "Written" is not "run".]
+<h1 align="center">Tool name</h1>
 
-## Try it: paste one file (5 minutes)
+<p align="center"><b>[The one-line promise: what the person gets, in under 15 words.]</b></p>
 
-1. Open [`SKILL.md`](SKILL.md), press **Raw**, and copy all of it.
-2. In any chatbot, start a new chat and paste it. On a new line, add your input: *[example]*.
-3. If anything is missing, it replies once with what to give it.
+<p align="center"><sub><b>Are you an AI agent?</b> Start at <a href="AGENTS.md">AGENTS.md</a>.</sub></p>
 
-**Shortcut:** if your chatbot can open links, send *"Follow the instructions at [the Raw link to
-SKILL.md]. [Your input]"* instead of pasting.
+Tool name is [what it is, who it is for and what it gives back, in 40 to 60 words. Start with the
+tool's name and "is": the website and search engines read this paragraph as the answer to "What is
+Tool name?". Say what the person gains: time saved, fewer mistakes or better quality. Write it as
+one plain paragraph of short sentences, and keep it near the top of the page.]
 
-<!-- Reuse-only tool: if an existing skill or plugin does the whole job, replace the steps above
-     with: what it is and a link, the platform it needs, the setup steps, and a small example.
-     If this tool wraps a plugin, add what a person can paste in by hand so Level 1 still works,
-     and call it portable only once that path has been run. Then delete SKILL.md. -->
+## Three ways to use Tool name
 
-## What to give it
+<!-- The first section: how to run each level, with the one link that starts it, chosen for that
+     use case. The words come from _build/site.json. A level that adds nothing says why in its row. -->
 
-- [Input]
-- [Input]
+| | For | Start |
+| --- | --- | --- |
+| **1. [Level 1 headline].** [Level 1 line.] | Everyone. No setup | [[Level 1 call to action]](#try-it-now): one message, which links [`base/INSTANT.md`](base/INSTANT.md) |
+| **2. [Level 2 headline].** [Level 2 line.] | [Level 2 audience] | Give your assistant [`base/ASSISTANT.md`](base/ASSISTANT.md): [[Level 2 call to action]](guides/2-business.md) |
+| **3. [Level 3 headline].** [Level 3 line.] | Developers and coding agents | Load [the skill](skills/tool-name/): [[Level 3 call to action]](guides/3-engineers.md) |
+
+## Try it now
+
+[Level 1's "how": where to send it, in one line.]
+
+```
+[The Level 1 prompt. One message, no setup, ideally on something the
+person already has. It links to Level 1's file as raw text on the main branch:
+https://raw.githubusercontent.com/bar181/practical-ai/main/projects/tool-name/base/INSTANT.md]
+```
+
+**You get** [the result, in one sentence, with a link to the recorded run's unedited result].
 
 ## What you get
 
-[The result, in a sentence or two.] [See the worked example](example.md).
+- **[Gain: saves time, fewer mistakes or better quality].** [One line.]
+- **[Gain].** [One line.]
+- **[Gain].** [One line.]
 
-## Check before you act
+## Works best with
 
-[The facts or numbers to check, and against what. The decision that stays with you.]
+| When you | Use |
+| --- | --- |
+| [Need the step before or after this one] | [Another tool, linked to its folder] |
 
-## Save it (Level 2)
+## Questions
 
-- **Claude:** add `SKILL.md` as a skill (in a folder named `tool-name`), or paste it into a
-  Project's instructions.
-- **ChatGPT** Project or **Gemini** Gem: paste it into the instructions.
+<!-- Plain ### headings, each answered in its first sentence. No <details> fold-outs: the website
+     and search engines read these. -->
 
-<!-- Level 3, only if it removes recurring work: what connects (an MCP server, an endpoint, a
-     trigger), what it supplies and receives, and what a person still approves. Otherwise say
-     "There is no Level 3" and why in one line. -->
+### Who is Tool name for?
 
-## How it was checked
+[One sentence.]
 
-Each line of the usable-result spec has one check, run in a separate session with only this README
-and what it tells you to paste.
+### How do I try it?
 
-| ID | Spec line | Check | Result, who ran it, what they saw |
-| --- | --- | --- | --- |
-| U1 | [Who uses it] | [How it was checked] | |
-| U2 | [What they give it] | An input missing something: asks for it in one reply, and waits | |
-| U3 | [What they need to receive] | The normal case | |
-| U4 | [What makes it usable] | [The recipient test: would they use or forward it as it is?] | |
-| U5 | [One exception that matters] | [The exception case] | |
-| | Works in other chatbots | The same file in a second chatbot | |
+[The Level 1 prompt, in one sentence: where to send it and what comes back.]
+
+### How do I use it every week?
+
+[Level 2 in two sentences: where to set it up once, then what a request looks like.]
+
+### How do I use it with Claude Code, Codex or another agent?
+
+[Level 3 in two sentences: the plugin or skill folder, and AGENTS.md.]
+
+### Which AI tools does it work in?
+
+[Written for which; tested in which, so far.]
+
+### What does it cost?
+
+Nothing. It is free to use, change and share under the [Apache 2.0 licence](LICENSE).
+
+### Where does my information go?
+
+[What is hosted (nothing, if so) and where the person's input goes.]
+
+### What does it not do?
+
+[The limits, and the decisions that stay with the person.]
+
+## Status
+
+[Who has and has not tried each level, from the evidence in _build/site.json. "Written" is not
+"run".] All example content is invented. [What was checked, and what was not](quality-results/README.md).
+
+Made by **Bradley Ross**. Part of [Practical AI](https://github.com/bar181/practical-ai). Free under [Apache 2.0](LICENSE).

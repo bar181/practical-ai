@@ -9,6 +9,8 @@ For anyone who has found Practical AI and wants an answer now, without reading e
 
 <p align="center"><b>Free</b> &nbsp;·&nbsp; <b>One link</b> &nbsp;·&nbsp; <b>Your own chatbot or coding tool</b><br><b>Tested in Claude</b> &nbsp;·&nbsp; <b>New: no one else has followed it yet</b></p>
 
+The Practical AI guide is agentic office hours: give your own AI one link, then ask which tool fits your job. It answers from the tools themselves, names the file each answer came from, and says so when the material does not cover your question. It works in a chatbot or a coding agent.
+
 **Are you an AI agent?** Read [AGENTS.md](AGENTS.md).
 
 **The core idea:** give your AI one link, the repository's index, and it can answer any question
@@ -82,6 +84,51 @@ that a knowledge base under about 200,000 tokens needs no retrieval system.
 
 [`base/examples/office-hours-session.md`](base/examples/office-hours-session.md): three questions
 answered by following the skill, including one it declines and one that hides an instruction.
+
+## Works best with
+
+Each tool works alone. For more advanced use, pair it with:
+
+| Tool | Why |
+| --- | --- |
+| [Meeting notes to actions](../meeting-notes-to-actions/) | A first tool most people can use today. |
+| [Agentic Process](../agentic-process/) | When no tool fits the job, build one. |
+
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`base/SKILL.md`](base/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
+## Questions
+
+### Who is the Practical AI guide for?
+
+It is for anyone who has found Practical AI: a business owner choosing a first tool, a student on a course, a developer whose agent needs the map.
+
+### How do I try it?
+
+Copy the prompt under [Get started: try it now](#get-started-try-it-now) into Claude, ChatGPT or Gemini and send it. It answers first, then names the file.
+
+### Which AI tools does it work in?
+
+Claude passed three test questions. Not yet followed by anyone else. Chatbot cannot open links? Paste the skill file, [`base/SKILL.md`](base/SKILL.md), into a new chat in place of the link.
+
+### What does it cost?
+
+Nothing. It is free and open source under the Apache 2.0 licence, and it runs inside the chatbot you already use. There is no account to create and nothing to install.
+
+### Where does my information go?
+
+Nothing is hosted by this project. The tool is a set of instructions you give your own chatbot, so your material goes only where it goes today. Paste confidential material only into a chatbot your workplace allows for it.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`base/SKILL.md`](base/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
 
 ## Status
 

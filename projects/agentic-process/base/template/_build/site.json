@@ -1,0 +1,132 @@
+{
+  "about": "Tool name's three ways in, by who is using it. The README, the guides and the website follow this file. The standard is projects/agentic-process/base/LEVELS.md. Each level's link is the one file that starts it, chosen for its use case. A level that adds nothing: replace its fields with \"applies\": false and a \"reason\".",
+  "name": "Tool name",
+  "levels": {
+    "1": {
+      "title": "[Level 1 title]",
+      "headline": "[Level 1 headline]",
+      "line": "[Level 1 line.]",
+      "audience": "Everyone",
+      "use_case": "[Level 1 use case: the one job it does on something the person already has]",
+      "interface": "[Where: the chat already open]",
+      "configuration": "none",
+      "cta": "[Level 1 call to action]",
+      "how": "[Level 1's how: where to send it, in one line.]",
+      "prompt": "## Try it now",
+      "link": "base/INSTANT.md",
+      "guide": "guides/1-instant.md",
+      "demos": [],
+      "acceptance": [
+        "One message in a chat already open gives a real result. No install, no account, no file to download first.",
+        "[What the result must contain]",
+        "[What it must never do]"
+      ],
+      "evidence": {
+        "status": "not yet tested",
+        "text": "Not yet run.",
+        "function": "",
+        "quality": "",
+        "runs": []
+      }
+    },
+    "2": {
+      "title": "[Level 2 title]",
+      "headline": "[Level 2 headline]",
+      "line": "[Level 2 line.]",
+      "audience": "[Level 2 audience]",
+      "use_case": "[Level 2 use case]",
+      "interface": "A Claude or ChatGPT Project, a Gemini Gem, Grok, or a personal assistant such as GrokBot or Muse",
+      "configuration": "once: [what is saved, and where]",
+      "cta": "[Level 2 call to action]",
+      "link": "base/ASSISTANT.md",
+      "guide": "guides/2-business.md",
+      "commands": [
+        {
+          "say": "[A plain-language request]",
+          "do": "[What the assistant does]"
+        }
+      ],
+      "platforms": [
+        {
+          "name": "Claude",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "ChatGPT",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "Gemini",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "Grok",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "GrokBot",
+          "kind": "personal assistant",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "Muse",
+          "kind": "personal assistant",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        }
+      ],
+      "acceptance": [
+        "Set up once where the person already works; after that a one-line request is enough.",
+        "[The recurring jobs it covers, each with a prompt and a worked example]",
+        "[What it must never do]"
+      ],
+      "evidence": {
+        "status": "not yet tested",
+        "text": "Not yet run.",
+        "function": "",
+        "quality": "",
+        "runs": []
+      }
+    },
+    "3": {
+      "title": "[Level 3 title]",
+      "headline": "[Level 3 headline]",
+      "line": "[Level 3 line.]",
+      "audience": "Agentic developers and coding agents",
+      "use_case": "[Level 3 use case]",
+      "interface": "Claude Code, Codex or any agent that loads Agent Skills",
+      "configuration": "as needed: a skill folder, a script, or optionally a plugin or a server",
+      "cta": "[Level 3 call to action]",
+      "link": "skills/tool-name/",
+      "guide": "guides/3-engineers.md",
+      "capabilities": [
+        {
+          "name": "Agent skill",
+          "path": "skills/tool-name/SKILL.md",
+          "what": "[The procedure, installable as a plugin]"
+        }
+      ],
+      "acceptance": [
+        "Installs as a plugin or a skill folder in an agent that reads Agent Skills.",
+        "[What it gives beyond the Level 2 instructions]",
+        "[The output contract a program can check]"
+      ],
+      "evidence": {
+        "status": "not yet tested",
+        "text": "Not yet run.",
+        "function": "",
+        "quality": "",
+        "runs": []
+      }
+    }
+  }
+}

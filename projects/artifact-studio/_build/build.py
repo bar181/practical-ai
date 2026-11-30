@@ -1,14 +1,15 @@
 """build.py: rebuild everything the artifact studio generates, from one catalogue and a folder of views.
 
 Reads   catalog.py (templates, fit scores, social styles, the palette rule), shell.html, base.css, assets.json,
-        views/*.html, svg/*.svg, forms/*.md and the skill's Markdown files in ../level-2-files/artifact-studio/
+        views/*.html, svg/*.svg, ../templates/*.md and the skill's Markdown files in ../skills/artifact-studio/
 Writes  ../showcase.html                                     master 1: photo effects, scroll effects, layouts, posts, seven voices
         ../components.html                                   master 2: pages, decks, parts, design ideas, the picker, the reference sheets
         ../base/examples/                                    the worked examples
-        ../base/AI-INSTRUCTIONS.md                           a copy of the skill's single-file edition
-        ../level-2-files/artifact-studio/assets/starters/    each deck and social picture as one small file
-        ../level-2-files/artifact-studio/references/         components.md and design-ideas.md
-        ../level-3-files/mcp/catalog.py and library/         what the MCP server reads: the index, the template sources, the SVG parts
+        ../base/AI-INSTRUCTIONS.md                           the one-file edition for chatbots, from ai-instructions.md
+        ../base/INSTANT.md                                   the Level 1 file the try-it link opens, from instant.md and the instant kit
+        ../skills/artifact-studio/assets/starters/    each deck and social picture as one small file
+        ../skills/artifact-studio/references/         components.md and design-ideas.md
+        ../mcp/catalog.py and library/         what the MCP server reads: the index, the template sources, the SVG parts
         sentences.md                                         every ask, in one list (shown as a tab)
         the counts line in ../README.md
 
@@ -46,7 +47,7 @@ def levels_macro(m):
 import markdown, base64
 import catalog as C
 ROOT=os.path.normpath(os.path.join(HERE,'..'))                 # the project folder
-SKILL=os.path.join(ROOT,'level-2-files','artifact-studio'); LIBRARY=os.path.join(ROOT,'level-3-files','mcp','library')
+SKILL=os.path.join(ROOT,'skills','artifact-studio'); LIBRARY=os.path.join(ROOT,'mcp','library')
 def md_html(path,drop_h1=False):
     src=open(path).read()
     if src.startswith('---'):
@@ -114,18 +115,22 @@ for f in sorted(glob.glob(os.path.join(HERE,'views','*.html'))):
     if m and lvm: LV[m.group(1)]=[x.strip() for x in lvm.group(1).split('||')]
     if not m: LIB+=sc; continue
     VFILE[m.group(1)]=os.path.basename(f); VIEW[m.group(1)]=t; VJS[m.group(1)]=sc; VCSS[m.group(1)]='\n'.join(own)
-# level 1's instructions for the assistant are the single-file skill without its header, written first so the tab below can show them
-_one=open(os.path.join(SKILL,'SKILL-single-file.md')).read().split('---',2)[2].strip()
-open(os.path.join(ROOT,'base','AI-INSTRUCTIONS.md'),'w').write('<!-- Generated from level-2-files/artifact-studio/SKILL-single-file.md by _build/build.py. Edit that file, not this one. -->\n\n'+_one+'\n')
+# the instructions a chatbot reads from a link are the single-file skill without its header, written first so the tab below can show them
+_one=open(os.path.join(HERE,'ai-instructions.md')).read().split('---',2)[2].strip()
+open(os.path.join(ROOT,'base','AI-INSTRUCTIONS.md'),'w').write('<!-- Generated from _build/ai-instructions.md by _build/build.py. Edit that file, not this one. -->\n\n'+_one+'\n')
+# The Level 1 file a chatbot reads from the try-it link: _build/instant.md with the kit from the skill's assets.
+_kit=open(os.path.join(ROOT,'skills','artifact-studio','assets','instant-kit.html')).read().strip()
+_inst=open(os.path.join(HERE,'instant.md')).read().replace('{{KIT}}','```html\n'+_kit+'\n```')
+open(os.path.join(ROOT,'base','INSTANT.md'),'w').write('<!-- Generated from _build/instant.md and skills/artifact-studio/assets/instant-kit.html by _build/build.py. Edit those, not this. -->\n\n'+_inst.rstrip()+'\n')
 MD={ # name: (title, path, note shown above a copy-ready block or None to render the Markdown)
  'c-recipes':('Recipe cards',SKILL+'/references/recipes.md',None),
  'c-voices':('Voice cards',SKILL+'/references/voices.md',None),
  'c-parts':('Parts list',SKILL+'/references/components.md',None),
- 'c-spec':('Design spec',HERE+'/forms/design-spec.md','Your colours and type on one page. Fill it in once and attach it to a request, or paste it into your preferences file at level 2. Copy it, then replace the parts in brackets.'),
- 'c-brief':('Content brief',HERE+'/forms/content-brief.md','Fill this in for each page. Five lines that tell the assistant who the page is for and what it must do. Copy it, then replace the parts in brackets.'),
+ 'c-spec':('Design spec',ROOT+'/templates/design-spec.md','Your colours and type on one page. Fill it in once and attach it to a request, or paste it into your preferences file. Copy it, then replace the parts in brackets.'),
+ 'c-brief':('Content brief',ROOT+'/templates/content-brief.md','Fill this in for each page. Five lines that tell the assistant who the page is for and what it must do. Copy it, then replace the parts in brackets.'),
  'c-sentences':('All sentences',HERE+'/sentences.md',None),
  's-skill':('The skill',SKILL+'/SKILL.md',None),
- 's-single':('AI instructions',ROOT+'/base/AI-INSTRUCTIONS.md','Level 1 needs only this. It is the whole skill in one file. Copy it and paste it into the instructions of a Project, or into the first message of a chat.'),
+ 's-single':('AI instructions',ROOT+'/base/AI-INSTRUCTIONS.md','A chatbot needs only this. It is the whole skill in one file. Copy it and paste it into the instructions of a Project, or into the first message of a chat.'),
  's-skel':('Page skeleton',SKILL+'/assets/page-skeleton.html','The starting file the skill builds from. One self-contained page with the tokens, the type scale and the motion rules already in place.'),
  's-rules':('Build rules',SKILL+'/references/build-rules.md',None),
  's-check':('Checklist',SKILL+'/references/pre-ship-checklist.md',None)}
@@ -157,7 +162,7 @@ FTITLE.update({t['id']:t['title'] for t in C.TEMPLATES})
 TAB={t['id']:(t['id'] if t['kind']!='social' else 'social') for t in C.TEMPLATES}
 # a short "about" strip at the top of every voice and recipe tab, taken from the voice cards and from the page's own closing note
 _v=open(SKILL+'/references/voices.md').read()
-_use={n.strip():u.strip() for u,n in re.findall(r'^\| ([^|]+) \| ([^|]+) \|$',_v[_v.index('## Choosing'):_v.index('## Keynote')],re.M) if n.strip() not in ('Use','---')}
+_use={n.strip():u.strip() for u,n in re.findall(r'^\| ([^|]+) \| ([^|]+) \|(?: [^|]+ \|)?$',_v[_v.index('## Choosing'):_v.index('## Keynote')],re.M) if n.strip() not in ('Use','---')}   # the chooser table, with or without its example column
 _by=dict(re.findall(r'^## ([^\n]+)\n\n\| Field \| \|\n\| --- \| --- \|\n\| Inspired by \| ([^|]+) \|',_v,re.M))
 VNAME={'voice-keynote':'Keynote','voice-story':'Storyteller','voice-emotional':'Personal story','voice-teacher':'Teacher','voice-practical':'Practical instructor','voice-analyst':'Analyst','voice-brief':'Executive brief'}
 def about(n,t,key='all'):
@@ -245,8 +250,8 @@ EXAMPLES=[ # file, view, what it shows, notes, the ask (None: the view's own sho
  ('voice-brief','voice-brief','the executive brief voice','',None),
  ('photo-effects','photo','photo effects from one picture','','Open with my picture as a slow pan and zoom, like a documentary shot. Then set one word in huge letters filled with the picture, and finish with the picture as a postcard I can tap to turn over.')]
 EX_OF={view:f'base/examples/{name}.html' for name,view,_,_,_ in EXAMPLES}
-# Each worked example is the unedited page an AI assistant made from its prompt in a fresh session. The runs are kept in examples/runs/.
-RUNS=os.path.join(HERE,'examples','runs'); TAB_OF={name:view for name,view,_,_,_ in EXAMPLES}; TAB_OF['report']='recipe-report'
+# Each worked example is the unedited page an AI assistant made from its prompt in a fresh session. The runs are kept in quality-results/runs/.
+RUNS=os.path.join(ROOT,'quality-results','runs'); TAB_OF={name:view for name,view,_,_,_ in EXAMPLES}; TAB_OF['report']='recipe-report'
 WHAT={name:what for name,_,what,_,_ in EXAMPLES}; WHAT['report']='a one-page report'
 def write_examples():
     box='max-width:880px;margin:0 auto;padding:0 20px'
@@ -267,6 +272,96 @@ def write_examples():
         open(os.path.join(ROOT,'base','examples',name+'.html'),'w').write(page)
     print('examples:',len([n for n in os.listdir(RUNS) if os.path.exists(os.path.join(RUNS,n,'out.html'))]),'-> base/examples/')
 write_examples()
+
+# ---- Level 1: the instant runs, published live, and one page to try them side by side
+INSTANT = [("report", "A report"), ("training", "A training document"), ("dashboard", "A dashboard")]
+def write_instant():
+    out = os.path.join(ROOT, 'base', 'examples', 'instant'); os.makedirs(out, exist_ok=True)
+    done = []
+    for kind, label in INSTANT:
+        d = os.path.join(RUNS, f'2026-11-30-instant-{kind}')
+        if not os.path.exists(os.path.join(d, 'after.html')): continue
+        for side in ('before', 'after'):
+            page = open(os.path.join(d, side + '.html')).read()
+            note = (f'<!-- Generated by _build/build.py from quality-results/runs/2026-11-30-instant-{kind}/{side}.html. '
+                    + ('The unedited page a fresh AI session made from the Level 1 prompt.' if side == 'after' else 'The artifact as it stood before the Level 1 prompt.')
+                    + ' Invented business and data. -->')
+            m = re.match(r'(?is)\s*<!doctype[^>]*>', page)
+            page = page[:m.end()] + '\n' + note + page[m.end():] if m else note + '\n' + page
+            open(os.path.join(out, f'{kind}-{side}.html'), 'w').write(page)
+        done.append((kind, label))
+    prompt = open(os.path.join(RUNS, '2026-11-30-instant-report', 'message.txt')).read().strip()
+    tabs = ''.join(f'<button type="button" data-kind="{k}" aria-pressed="{str(i == 0).lower()}">{html.escape(l)}</button>' for i, (k, l) in enumerate(done))
+    links = ''.join(f'<li>{html.escape(l)}: <a href="{k}-before.html">before</a> · <a href="{k}-after.html">after</a></li>' for k, l in done)
+    first = done[0][0] if done else 'report'
+    page = f"""<!doctype html>
+<!-- Generated by _build/build.py. Level 1 of Artifact Studio: three recorded runs, before and after, live. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artifact Studio: instant transformation, three recorded runs</title>
+<meta name="description" content="Three artifacts a chatbot made, before and after one message to Artifact Studio. Live pages you can click: every word, picture and button kept.">
+<style>
+:root {{ --ink:#0f1218; --panel:#171b23; --line:#2a303b; --text:#eef1f6; --muted:#a3adbd; --accent:#f2b45a; }}
+* {{ box-sizing: border-box }} body {{ margin:0; background:var(--ink); color:var(--text); font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif }}
+.wrap {{ width:min(100% - 2rem, 72rem); margin:0 auto; padding:2.5rem 0 3rem }}
+.kicker {{ color:var(--accent); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; margin:0 }}
+h1 {{ font:700 clamp(2rem,6vw,3.6rem)/1.02 system-ui,sans-serif; letter-spacing:-.03em; margin:.4rem 0 .6rem }}
+.lede {{ color:var(--muted); max-width:46rem; margin:0 0 1.6rem }}
+.grid {{ display:grid; gap:2rem; align-items:start }} @media (min-width:900px) {{ .grid {{ grid-template-columns: 420px 1fr }} }}
+.pills {{ display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .8rem }}
+.pills button, .toggle button {{ min-height:44px; padding:0 1rem; border-radius:999px; border:1px solid var(--line); background:none; color:var(--muted); font:700 .95rem/1 system-ui,sans-serif; cursor:pointer }}
+.pills button[aria-pressed=true] {{ border-color:var(--accent); color:var(--text); background:rgb(242 180 90 / .12) }}
+.toggle {{ display:inline-flex; gap:.25rem; padding:.25rem; border:1px solid var(--line); border-radius:999px; margin:.9rem 0 0 }}
+.toggle button {{ border:0 }} .toggle button[aria-pressed=true] {{ background:var(--text); color:var(--ink) }}
+.phone {{ width:min(100%, 420px); aspect-ratio: 390 / 760; border:10px solid #000; border-radius:36px; overflow:hidden; background:#fff; box-shadow:0 40px 80px -30px rgb(0 0 0 / .9), 0 0 0 1px var(--line) }}
+.phone iframe {{ width:100%; height:100%; border:0; display:block }}
+.panel {{ background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:1.2rem 1.3rem }}
+pre {{ white-space:pre-wrap; overflow-wrap:anywhere; background:var(--ink); border:1px solid var(--line); border-radius:12px; padding:.9rem 1rem; font:500 .9rem/1.5 ui-monospace,Menlo,Consolas,monospace; color:var(--text) }}
+.copy {{ min-height:44px; padding:0 1.1rem; border-radius:999px; border:0; background:var(--accent); color:var(--ink); font:700 .95rem/1 system-ui,sans-serif; cursor:pointer }}
+a {{ color:var(--text) }} .muted {{ color:var(--muted); font-size:.92rem }}
+.nojs {{ display:none }} html:not(.js) .nojs {{ display:block }} html:not(.js) .js-only {{ display:none }}
+:focus-visible {{ outline:3px solid var(--accent); outline-offset:3px }}
+</style></head><body>
+<main class="wrap">
+<p class="kicker">Artifact Studio · Level 1, instant experience</p>
+<h1>One message. Three artifacts, redesigned.</h1>
+<p class="lede">Each artifact below is a page a chatbot made first. Each "after" is the unedited page a fresh AI session made from the one message on the right. Every word, picture and button is still there: try the switches inside the pages. The businesses and numbers are invented.</p>
+<div class="grid">
+  <div>
+    <div class="pills js-only" role="group" aria-label="Choose the artifact">{tabs}</div>
+    <div class="phone js-only"><iframe id="view" title="The artifact" src="{first}-after.html" loading="lazy"></iframe></div>
+    <div class="toggle js-only" role="group" aria-label="Before or after"><button type="button" data-side="before" aria-pressed="false">Before</button><button type="button" data-side="after" aria-pressed="true">After</button></div>
+    <p class="muted js-only"><a id="open" href="{first}-after.html">Open this page full size</a></p>
+    <ul class="nojs">{links}</ul>
+  </div>
+  <div class="panel">
+    <p class="kicker">The message</p>
+    <p>Open the chat where your page, report or dashboard already is, and send this.</p>
+    <pre id="prompt">{html.escape(prompt)}</pre>
+    <button class="copy js-only" type="button" id="copy">Copy the prompt</button>
+    <p class="muted">Each run was checked: every piece of text and every picture kept, every control clicked and working, and the output contract met. One AI session made each page; no person has run this prompt in a chat app yet. The records are in <a href="https://github.com/bar181/practical-ai/tree/main/projects/artifact-studio/quality-results/runs">quality-results/runs</a>.</p>
+  </div>
+</div>
+</main>
+<script>
+document.documentElement.classList.add("js");
+var kind = "{first}", side = "after", view = document.getElementById("view"), open = document.getElementById("open");
+function show() {{
+  var src = kind + "-" + side + ".html"; view.src = src; open.href = src;
+  document.querySelectorAll(".pills button").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.kind === kind); }});
+  document.querySelectorAll(".toggle button").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.side === side); }});
+}}
+document.querySelectorAll(".pills button").forEach(function (b) {{ b.addEventListener("click", function () {{ kind = b.dataset.kind; side = "after"; show(); }}); }});
+document.querySelectorAll(".toggle button").forEach(function (b) {{ b.addEventListener("click", function () {{ side = b.dataset.side; show(); }}); }});
+document.getElementById("copy").addEventListener("click", function () {{
+  var t = document.getElementById("prompt").textContent, me = this;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {{ me.textContent = "Copied"; setTimeout(function () {{ me.textContent = "Copy the prompt"; }}, 1600); }}, function () {{}});
+}});
+</script>
+</body></html>
+"""
+    open(os.path.join(out, 'index.html'), 'w').write(page)
+    print('instant:', len(done), 'runs -> base/examples/instant/')
+write_instant()
 # ---- starters: a deck as one small file with system fonts and no photograph, for an agent to copy and fill
 def write_starters():
     lib=open(os.path.join(HERE,'views','01-lib.html')).read()
@@ -361,7 +456,7 @@ PHOTO_AT={}
 def write_index(parts,photo):
     import datetime
     slug=lambda x: re.sub(r'[^a-z0-9]+','-',x.lower()).strip('-')
-    SRC='level-3-files/mcp/library/sources/'; SVG='level-3-files/mcp/library/svg/'; ST='level-2-files/artifact-studio/assets/starters/'; looks=re.findall(r'^## (.+)$',open(SKILL+'/references/looks.md').read(),re.M)
+    SRC='mcp/library/sources/'; SVG='mcp/library/svg/'; ST='skills/artifact-studio/assets/starters/'; looks=re.findall(r'^## (.+)$',open(SKILL+'/references/looks.md').read(),re.M)
     looks=[l for l in looks if l in ('Clean','Cinematic','Scrollytelling','Dashboard','Editorial','Keynote black','Paper memo','Field guide','Faded film')]
     tpl=[]
     for t in C.TEMPLATES:
@@ -392,19 +487,27 @@ def write_index(parts,photo):
     idx=dict(name='artifact-studio',generated=datetime.date.today().isoformat(),
              read_me='Paths are relative to the project folder. "preview" is the master page (showcase.html or components.html) and the tab that shows it. "example", where present, is a worked example: one file with the prompt, the sample input and the finished page. "starter", where present, is a small complete file to copy and fill. "source" is reference code: one style block, the markup and one script, not a complete file. Post previews moved to the Web Sections project. "fit" scores run 0 to 3. To choose, score = 3 x goal fit + 2 x audience fit, highest first.',
              counts=counts,social_styles=C.SOCIAL_STYLES,facets={f:[dict(id=k,label=v) for k,v in v2] for f,v2 in C.FACETS.items()},rules=C.RULES,templates=tpl,components=comp,
-             looks=[dict(name=l,preview=pv('looks'),card='level-2-files/artifact-studio/references/looks.md') for l in looks])
+             looks=[dict(name=l,preview=pv('looks'),card='skills/artifact-studio/references/looks.md') for l in looks])
     os.makedirs(os.path.join(LIBRARY,'sources'),exist_ok=True); os.makedirs(os.path.join(LIBRARY,'svg'),exist_ok=True)
     json.dump(idx,open(os.path.join(LIBRARY,'index.json'),'w'),indent=1)
     # a copy of the skill inside the library, so the server's folder works when it is moved by itself
     sk=os.path.join(LIBRARY,'skill'); shutil.rmtree(sk,ignore_errors=True)
-    shutil.copytree(SKILL,sk,ignore=shutil.ignore_patterns('evals','SKILL-single-file.md'))
+    shutil.copytree(SKILL,sk,ignore=shutil.ignore_patterns('evals','.claude-plugin','__pycache__','test_*.py'))
+    for _f in glob.glob(os.path.join(sk,'references','*.md')):   # each copied card says it is a copy
+        _t=open(_f).read()
+        open(_f,'w').write('<!-- Generated by _build/build.py: a copy of skills/artifact-studio/references/'+os.path.basename(_f)+' for the MCP server. Edit that file, not this one. -->\n\n'+_t)
+    # The copy is not a second skill: its SKILL.md becomes method.md, without the skill header, so skill
+    # installers find one artifact-studio skill, in skills/.
+    _m=open(os.path.join(sk,'SKILL.md')).read().split('---',2)[2].lstrip()
+    open(os.path.join(sk,'method.md'),'w').write('<!-- Generated by _build/build.py: a copy of skills/artifact-studio/SKILL.md for the MCP server. Edit that file, not this one. -->\n\n'+_m)
+    os.remove(os.path.join(sk,'SKILL.md'))
     keep={os.path.basename(x['source']) for x in tpl+comp if x['source'].startswith(SRC)}
     for f in os.listdir(os.path.join(LIBRARY,'sources')):   # a view removed from views/ leaves the library too
         if f.endswith('.html') and f!='shell.html' and f not in keep: os.remove(os.path.join(LIBRARY,'sources',f))
     for f in sorted(keep): shutil.copy(os.path.join(HERE,'views',f),os.path.join(LIBRARY,'sources',f))
     for f in sorted(glob.glob(os.path.join(SVGDIR,'*.svg'))): shutil.copy(f,os.path.join(LIBRARY,'svg'))
     shutil.copy(os.path.join(HERE,'shell.html'),os.path.join(LIBRARY,'sources','shell.html'))
-    open(os.path.join(ROOT,'level-3-files','mcp','catalog.py'),'w').write('# Generated: a copy of _build/catalog.py, made by _build/build.py so the server needs nothing outside this folder and the skill. Edit that file, not this one.\n'+open(os.path.join(HERE,'catalog.py')).read())
+    open(os.path.join(ROOT,'mcp','catalog.py'),'w').write('# Generated: a copy of _build/catalog.py, made by _build/build.py so the server needs nothing outside this folder and the skill. Edit that file, not this one.\n'+open(os.path.join(HERE,'catalog.py')).read())
     line=f"{counts['templates']} templates ({counts['pages']} pages, {counts['voices']} voices, {counts['decks']} decks, {counts['social_formats']} social formats), {counts['components']} components ({counts['page_parts']} page parts, {counts['photo_parts']} photo parts, {counts['animated_svg']} animated SVG files, {counts['design_ideas']} design ideas for cards, layouts and colour, {counts['post_previews']} post previews) and {counts['looks']} looks"
     for readme in (os.path.join(ROOT,'README.md'),):
         t=open(readme).read(); t2=re.sub(r'<!-- counts -->.*?<!-- /counts -->',f'<!-- counts -->{line}<!-- /counts -->',t,flags=re.S)

@@ -1,0 +1,181 @@
+{
+  "about": "Agentic Process's three ways in, by who is using it. The README, the guides and the website follow this file. The standard is base/LEVELS.md.",
+  "name": "Agentic Process",
+  "levels": {
+    "1": {
+      "title": "Your first tool in one conversation",
+      "headline": "Turn a job you repeat into a tool",
+      "line": "One message in your chatbot: a tool, an example and a test.",
+      "audience": "Everyone",
+      "use_case": "Turn a job you keep re-explaining to your AI into saved instructions, an example and a short test",
+      "interface": "The chatbot you already use",
+      "configuration": "none",
+      "cta": "Build your first tool",
+      "how": "Copy this into the chatbot you already use, with your own job.",
+      "prompt": "## Try it now",
+      "link": "base/PROCESS.md",
+      "guide": "guides/1-instant.md",
+      "demos": [],
+      "acceptance": [
+        "One message in the chatbot the person already uses, with no setup.",
+        "The reply is a tool the person can paste into a new chat: instructions, an example and a short test.",
+        "The tool asks for missing input once and names the one mistake it must catch.",
+        "Nothing is invented; anything assumed is listed."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "A fresh Claude session given only this prompt and the method built a usable tool without asking a question (17 November 2026). Not yet run in a chat app, in ChatGPT or Gemini, or by a person.",
+        "function": "The 17 November 2026 run produced the three pieces the prompt asks for from the prompt and the method alone; its notes list three places the method was unclear.",
+        "quality": "No reviewer has judged the try-it prompt's own result. The builder method's pilot tool scored 93 of 100 against 73 for a direct build, from one blind AI reviewer (16 November 2026).",
+        "runs": [
+          "quality-results/2026-11-17-chatbot-prompt/",
+          "quality-results/2026-11-16-builder-pilot/"
+        ]
+      }
+    },
+    "2": {
+      "title": "A builder in your assistant",
+      "headline": "Make every new job start the proper way",
+      "line": "Your assistant keeps the method and builds each new tool with you.",
+      "audience": "Business users and their assistants: ChatGPT, Claude, Gemini, Grok, GrokBot, Muse",
+      "use_case": "Turn each new recurring job into a saved tool, the same way every time",
+      "interface": "A Claude or ChatGPT Project, a Gemini Gem, Grok, or a personal assistant's standing instructions",
+      "configuration": "once: add the method to the assistant's instructions or files",
+      "cta": "Set up your builder",
+      "link": "base/PROCESS.md",
+      "guide": "guides/2-business.md",
+      "commands": [
+        {
+          "say": "Turn this job into a tool",
+          "do": "Write the five-line spec, the instructions, an example and a short test"
+        },
+        {
+          "say": "Test my tool",
+          "do": "Give the test messages to run in a new chat, and what a pass looks like"
+        },
+        {
+          "say": "It got this wrong: fix the tool",
+          "do": "Change the instructions and add the case to the test"
+        }
+      ],
+      "platforms": [
+        {
+          "name": "Claude",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; the builder has not been set up there"
+        },
+        {
+          "name": "ChatGPT",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; the builder has not been set up there"
+        },
+        {
+          "name": "Gemini",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; the builder has not been set up there"
+        },
+        {
+          "name": "Grok",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; the builder has not been set up there"
+        },
+        {
+          "name": "GrokBot",
+          "kind": "personal assistant",
+          "tested": "not tested",
+          "note": "Written for it; the builder has not been set up there"
+        },
+        {
+          "name": "Muse",
+          "kind": "personal assistant",
+          "tested": "not tested",
+          "note": "Written for it; the builder has not been set up there"
+        }
+      ],
+      "acceptance": [
+        "Set up once where the person already works; after that, \"turn this job into a tool\" is enough.",
+        "Every tool it builds has the same parts: a spec, instructions that work pasted on their own, an example and a test.",
+        "Every platform is marked tested, simulated or not tested."
+      ],
+      "evidence": {
+        "status": "not yet tested",
+        "text": "Written for Claude, ChatGPT, Gemini, Grok and personal assistants such as GrokBot and Muse. No one has set the builder up in an assistant and recorded it.",
+        "function": "",
+        "quality": "",
+        "runs": []
+      }
+    },
+    "3": {
+      "title": "A project factory for agentic developers",
+      "headline": "Build projects like these, with your coding agent",
+      "line": "The builder skill, a project template, a checker, and templates for gists and visuals.",
+      "audience": "Agentic developers and coding agents",
+      "use_case": "Scaffold, build, check and publish a project in this repository's format, with a paper as a gist",
+      "interface": "Claude Code, Codex or any agent that loads Agent Skills",
+      "configuration": "as needed: the skill folder, and a clone of the repository for the template and the checker",
+      "cta": "Explore the project factory",
+      "link": "skills/agentic-process/",
+      "guide": "guides/3-engineers.md",
+      "capabilities": [
+        {
+          "name": "The builder skill",
+          "path": "skills/agentic-process/SKILL.md",
+          "what": "From a job to a checked tool: spec, reuse check, build, fresh-session tests, hand-back"
+        },
+        {
+          "name": "The project template",
+          "path": "base/template/",
+          "what": "A complete project folder with its three levels, guides, skill, evidence page and metadata"
+        },
+        {
+          "name": "The level standard",
+          "path": "base/LEVELS.md",
+          "what": "The three levels, the metadata, the acceptance criteria and the rubric"
+        },
+        {
+          "name": "The project checker",
+          "path": "../../workshop/tools/check_project.py",
+          "what": "Checks a project against the layout and its levels"
+        },
+        {
+          "name": "The gist templates",
+          "path": "templates/gist-paper.md",
+          "what": "The technical paper and an animated picture, ready to publish as a gist"
+        },
+        {
+          "name": "The visuals guide",
+          "path": "guides/visuals.md",
+          "what": "What renders in a README and in a gist, with working examples"
+        },
+        {
+          "name": "The landscape review skill",
+          "path": "../../workshop/skills/landscape-review/",
+          "what": "Checks what already exists before you build"
+        },
+        {
+          "name": "The plan writer skill",
+          "path": "../../workshop/skills/plan-writer/",
+          "what": "Writes a plan in this repository's format"
+        }
+      ],
+      "acceptance": [
+        "A project made from the template passes the checker, and the checker catches planted faults.",
+        "The builder skill runs end to end in a coding agent and hands back checks run in fresh sessions.",
+        "The gist template and guide take a paper from draft to a public gist, with a secret preview first."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "The builder skill ran end to end in a fresh Claude session in the pilot (16 November 2026). A project made from the template passes the checker, which caught every planted fault (30 November 2026). The gist and visuals guides are written from GitHub's documentation and not yet followed by a person.",
+        "function": "Builder pilot: one build, one unseen input, checked in fresh sessions. Template: a project copied from it passes check_project.py; copies with planted faults fail on each one.",
+        "quality": "The pilot tool scored 93 of 100 from one blind AI reviewer. No reviewer has judged the template, the gist template or the visuals guide.",
+        "runs": [
+          "quality-results/2026-11-16-builder-pilot/"
+        ]
+      }
+    }
+  }
+}

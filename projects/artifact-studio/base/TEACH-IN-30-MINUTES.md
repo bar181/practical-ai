@@ -14,7 +14,7 @@ their own.
 | Do this | Time |
 | --- | --- |
 | Open [the showcase page](https://bar181.github.io/practical-ai/artifact-studio/showcase.html) in a browser on the screen you will present from. Offline? Download [`showcase.html`](../showcase.html) | 1 minute |
-| Download [`examples/voice-explainer.html`](examples/voice-explainer.html) too. It is a lesson on this tool, made by an AI from a prompt | 1 minute |
+| Download [`voice-explainer.html`](examples/voice-explainer.html) too. It is a lesson on this tool, made by an AI from a prompt | 1 minute |
 | Have the "Try it" prompt from the [README](../README.md#try-it-now) ready to share | 1 minute |
 | Ask each learner to bring notes they do not mind showing: nothing private | The day before |
 

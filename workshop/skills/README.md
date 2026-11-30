@@ -13,7 +13,7 @@ writing it down once saves doing it from memory each time.
 | --- | --- | --- |
 | [`agentic-process`](../../projects/agentic-process/level-2-files/agentic-process/) | The builder: turns a repeated job into a tool (a README, one portable `SKILL.md` and a worked example), reusing what exists, and records a short check. It lives with Agentic Process version 2, not in this folder | Agentic Process |
 | [`plan-writer`](plan-writer/) | Researches a tool and writes its plan from the template, then updates the indexes | Every plan in [`../plans/`](../plans/) |
-| [`artifact-studio`](../../projects/artifact-studio/level-2-files/artifact-studio/) | Turns any content into one polished HTML page by choosing a recipe, a voice and a look, then building and checking it. Holds the canonical recipe, voice and look cards | [Artifact studio](../../projects/artifact-studio/) |
+| [`artifact-studio`](../../projects/artifact-studio/skills/artifact-studio/) | Turns any content into one polished HTML page by choosing a recipe, a voice and a look, then building and checking it. Holds the canonical recipe, voice and look cards | [Artifact studio](../../projects/artifact-studio/) |
 | [`voice-drafter`](voice-drafter/) | Drafts a post in one person's voice from their voice file, and turns feedback into a rule | [Voice post drafter](../drafts/voice-post-drafter/) |
 | [`quote-drafter`](quote-drafter/) | Builds a first-draft estimate from a price list and written rules, showing its arithmetic | [Estimator](../drafts/estimator/) |
 | [`script-and-beat-sheet`](script-and-beat-sheet/) | Turns a brief into a beat sheet and a timed script, and recommends the production route | [Short video guide](../drafts/short-video/), [training explainer](../drafts/training-explainer/) |

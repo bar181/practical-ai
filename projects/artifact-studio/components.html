@@ -2096,39 +2096,49 @@ Never write as if a person said it, and never put a person's name on a page.</p>
 <tr>
 <th>If the reader should</th>
 <th>Use</th>
+<th>Worked example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Feel that something new is possible</td>
 <td>Keynote</td>
+<td><code>base/examples/voice-visionary.html</code></td>
 </tr>
 <tr>
 <td>See themselves in the problem and act</td>
 <td>Storyteller</td>
+<td><code>base/examples/voice-storyteller.html</code></td>
 </tr>
 <tr>
 <td>Feel something first and remember it</td>
 <td>Personal story</td>
+<td><code>base/examples/voice-emotional.html</code></td>
 </tr>
 <tr>
 <td>Understand how something works</td>
 <td>Teacher</td>
+<td><code>base/examples/voice-explainer.html</code></td>
 </tr>
 <tr>
 <td>Do the thing today</td>
 <td>Practical instructor</td>
+<td><code>base/examples/voice-practical.html</code></td>
 </tr>
 <tr>
 <td>Be convinced by evidence</td>
 <td>Analyst</td>
+<td><code>base/examples/voice-analyst.html</code></td>
 </tr>
 <tr>
 <td>Make a decision in three minutes</td>
 <td>Executive brief</td>
+<td><code>base/examples/voice-brief.html</code></td>
 </tr>
 </tbody>
 </table></div>
+<p>The file names use Tone Studio's names for the same voices (visionary, emotional, explainer); the
+cards use the names above.</p>
 <h2>Keynote</h2>
 <div class="tblw" tabindex="0" role="region" aria-label="Table"><table>
 <thead>
@@ -2590,7 +2600,7 @@ full example page to the demo before listing it here.</p></div></article><nav cl
 </tr>
 </tbody>
 </table></div></div></article><nav class="pager" aria-label="Previous and next tab"><div><label for="t-c-voices">← Voice cards</label><label for="t-c-spec">Design spec →</label></div></nav></div>
-<div class="view" id="v-c-spec" data-title="Design spec"><article class="md"><div class="wrap"><h1>Design spec</h1><p>Your colours and type on one page. Fill it in once and attach it to a request, or paste it into your preferences file at level 2. Copy it, then replace the parts in brackets.</p><div class="codeb"><pre># Design spec
+<div class="view" id="v-c-spec" data-title="Design spec"><article class="md"><div class="wrap"><h1>Design spec</h1><p>Your colours and type on one page. Fill it in once and attach it to a request, or paste it into your preferences file. Copy it, then replace the parts in brackets.</p><div class="codeb"><pre># Design spec
 
 Fill this in once. Attach it to every request for a page or a tool.
 
@@ -2932,7 +2942,7 @@ Paste notes, figures and any customer words below this line. Say where each numb
 <li><strong>Blueprint:</strong> Turn my photo into a two-colour blueprint in navy and pale blue. Voice: a practical instructor. Core concept first, one analogy, then steps I can follow today.</li>
 </ul></div></article><nav class="pager" aria-label="Previous and next tab"><div><label for="t-c-brief">← Content brief</label><label for="t-s-skill">The skill →</label></div></nav></div>
 <div class="view" id="v-s-skill" data-title="The skill"><article class="md"><div class="wrap"><div class="codeb"><pre><code>name: artifact-studio
-description: The design step. Turns content (notes, documents, data, images, finished words) into one polished, self-contained HTML page, slide deck or social picture by choosing a template, a look and the effects, then building and checking it. Use when asked to &quot;make a page&quot;, &quot;build an artifact&quot;, &quot;turn this into a report&quot;, &quot;make a proposal page&quot;, &quot;make this look good&quot;, &quot;make it look designed&quot;, &quot;add effects&quot;, &quot;make it cinematic&quot;, &quot;build a deck&quot;, or &quot;use the artifact studio&quot;. For words in a tone only, Tone Studio fits better; for laying out the sections of a site, Web Sections.
+description: The design step. Turns content (notes, documents, data, images, finished words) into one polished, self-contained HTML page, slide deck or social picture by choosing a template, a look and the effects, then building and checking it. Use when asked to &quot;make a page&quot;, &quot;build an artifact&quot;, &quot;turn this into a report&quot;, &quot;make a proposal page&quot;, &quot;make this look good&quot;, &quot;make it look designed&quot;, &quot;enhance my existing artifact&quot;, &quot;improve this page&quot;, &quot;add effects&quot;, &quot;make it cinematic&quot;, &quot;build a deck&quot;, or &quot;use the artifact studio&quot;. For words in a tone only, Tone Studio fits better; for laying out the sections of a site, Web Sections.
 </code></pre><button class="copy" type="button">Copy</button></div>
 <h1>Artifact studio</h1>
 <p>You turn a person's content into one finished piece worth sharing: a page, a slide deck or a social
@@ -2992,6 +3002,18 @@ craft. Where it and this skill disagree, this skill wins. This
 <td>As the starting file for every page</td>
 </tr>
 <tr>
+<td><code>assets/instant-kit.html</code></td>
+<td>When you redesign something that already exists: the opening, type scale, count-ups, bars, reveals and depth</td>
+</tr>
+<tr>
+<td><code>scripts/check_contract.py</code></td>
+<td>After you build, if you can run code: checks the page and the note against the output contract</td>
+</tr>
+<tr>
+<td><code>scripts/check_preservation.py</code></td>
+<td>After you redesign something, if you can run code: checks every word, picture, link and control was kept</td>
+</tr>
+<tr>
 <td><code>evals/evals.json</code></td>
 <td>Only to test this skill, never while doing a person's work: six requests, each with what a good result must contain</td>
 </tr>
@@ -3046,8 +3068,13 @@ craft. Where it and this skill disagree, this skill wins. This
    it once at phone width and fix what you see.</li>
 <li><strong>Deliver.</strong> Give the page, then a short note with four things: what you chose (recipe, voice,
    look), what you assumed, what is missing, and what the person should check before sharing. Show the page as a rendered page if you can:
-   an artifact, a canvas or a preview. A bare HTML file opens as code on many phones.</li>
+   an artifact, a canvas or a preview. A bare HTML file opens as code on many phones. The note uses
+   these four headings, in this order:</li>
 </ol>
+<p><code>Chose: &lt;template&gt;, &lt;voice&gt;, &lt;look&gt;. &lt;one line on why, if you chose&gt;
+   Assumed: &lt;each assumption, one per line, or "nothing"&gt;
+   Missing: &lt;every gap, one per line, or "nothing". Say which are marked [needs: ...] on the page&gt;
+   Check before sharing: &lt;the numbers, names and claims a person must verify&gt;</code></p>
 <h2>Working with Tone Studio and Web Sections</h2>
 <p>Artifact Studio is the design step. Two sister projects own the other two steps, and this skill
 works without them.</p>
@@ -3082,6 +3109,39 @@ works without them.</p>
 </tr>
 </tbody>
 </table></div>
+<h2>Enhance something already made</h2>
+<p>The person gives you a page, an artifact, a deck or a document that already exists (in the
+conversation, attached or pasted) and asks you to enhance, improve or redesign it. Its content is
+fixed. Only the design changes. No intake questions: the artifact answers them.</p>
+<ol>
+<li><strong>List what it holds.</strong> Before you change anything, list every heading, sentence, number, name,
+   date, link, picture and table row, and every working part: a button, a tab, a form, a toggle, a
+   calculation, a chart's data. That list is your contract.</li>
+<li><strong>Keep all of it.</strong> Same words, same numbers, and every working part still working. You may
+   reorder for the reader, group, and show a table's numbers as a chart, with the table kept
+   underneath. Do not reword. If you fix a typo, list it. Keeping the words wins over any rule that
+   asks for new ones, such as a sentence heading or a source line: list what you left out under
+   Missing.</li>
+<li><strong>Choose</strong> the voice and the look as in the steps, from what the artifact already is. Keep its
+   brand colours and fonts if it has them.</li>
+<li><strong>Add the craft, boldly.</strong> A careful redesign that looks almost the same has failed. Use the
+   instant kit in <code>assets/instant-kit.html</code>: an opening screen, a type scale and depth always, then
+   count-ups, growing bars and reveals as the content allows, all readable with motion off. For more
+   effects, <code>references/effects-index.md</code>.
+   - Photography: the artifact's own pictures get the treatment: a slow pan and zoom, one film
+     grade, photo-filled type, a frame with depth. With no pictures, use type, colour and drawn
+     parts. Never add a stock photo or a generated image unless asked.
+   - Motion: reveals as you scroll, numbers that count up, a chart that draws itself.
+   - Depth and presentation: an opening screen, a type scale, spacing, layered cards, one accent.</li>
+<li><strong>Update it in place.</strong> Where you can edit the artifact (an artifact, a canvas), update that one
+   instead of making a second. Otherwise return the whole new file, never a fragment. Never retype
+   an embedded picture or a long block of data: edit around it, or ask the person to attach it again.</li>
+<li><strong>Check</strong> with <code>references/pre-ship-checklist.md</code>, then tick off the list from step 1: every item is still
+   there and every working part still works. If you can run code, run
+   <code>scripts/check_preservation.py before.html after.html</code> and <code>scripts/check_contract.py after.html</code>.</li>
+<li><strong>Deliver</strong> with the usual note. Under Chose, add one line on what changed. Under Check before
+   sharing, name anything you moved, merged or turned into a chart.</li>
+</ol>
 <h2>Media</h2>
 <ul>
 <li><strong>Images.</strong> Use the person's images. Look at each one before placing it: say what it shows in
@@ -3097,7 +3157,7 @@ works without them.</p>
 </ul>
 <h2>Choosing for the person</h2>
 <p>When the person says what they need and not which template, choose for them. If you can read the
-library's index, <code>level-3-files/mcp/library/index.json</code> in the project this skill came from, use
+library's index, <code>mcp/library/index.json</code> in the project this skill came from, use
 its scores. If you cannot, choose by the tables above and say so. Each template has a fit score from 0 to 3
 for six goals (report, decide, sell, teach, inspire, announce) and five readers (customer,
 executive, team, public, learner). Score each as three times the goal fit plus twice the reader
@@ -3149,9 +3209,9 @@ social picture here.</p>
 about it (structure, order, rhythm, how a number is shown), the closest template in the library,
 and whether it should stay a note, change an existing template or become a new part. Do not copy
 its text, pictures, logo, characters or code. The process is in
-<code>level-3-files/mcp/inspiration/README.md</code> in the project. With the MCP server connected, file the card
+<code>mcp/inspiration/README.md</code> in the project. With the MCP server connected, file the card
 with <code>artifact-studio:add_inspiration</code>. Before you choose a voice, a look and parts, read the person's
-saved finds with <code>artifact-studio:list_inspiration</code>, or in <code>level-3-files/mcp/inspiration/</code>.</p>
+saved finds with <code>artifact-studio:list_inspiration</code>, or in <code>mcp/inspiration/</code>.</p>
 <h2>Rules that never bend</h2>
 <ul>
 <li><strong>No invented facts.</strong> No made-up numbers, names, dates, customers or quotations. A gap is
@@ -3178,7 +3238,7 @@ saved finds with <code>artifact-studio:list_inspiration</code>, or in <code>leve
 <li>The page needs a library (a large chart set, a map, complex timelines): say so, name the library
   from <code>references/components.md</code>, and ask before adding a network dependency.</li>
 </ul></div></article><nav class="pager" aria-label="Previous and next tab"><div><label for="t-c-sentences">← All sentences</label><label for="t-s-single">AI instructions →</label></div></nav></div>
-<div class="view" id="v-s-single" data-title="AI instructions"><article class="md"><div class="wrap"><h1>AI instructions</h1><p>Level 1 needs only this. It is the whole skill in one file. Copy it and paste it into the instructions of a Project, or into the first message of a chat.</p><div class="codeb"><pre># Artifact studio (single-file edition)
+<div class="view" id="v-s-single" data-title="AI instructions"><article class="md"><div class="wrap"><h1>AI instructions</h1><p>A chatbot needs only this. It is the whole skill in one file. Copy it and paste it into the instructions of a Project, or into the first message of a chat.</p><div class="codeb"><pre># Artifact studio (single-file edition)
 
 You turn a person&#x27;s content into one page worth sharing. Agree what kind of page it is, how it
 should speak and what it should look like, then build it and check it. The person&#x27;s content is the
@@ -3246,6 +3306,38 @@ craft. Where it and this guide disagree, this guide wins.
 | A page led by pictures or photo effects | No recipe and no voice. Use the parts the person names, in the order they name them |
 | A picture for a post | The social post picture in the deck section below |
 
+## Enhance something already made
+
+The person gives you a page, an artifact, a deck or a document that already exists (in the
+conversation, attached or pasted) and asks you to enhance, improve or redesign it. Its content is
+fixed. Only the design changes. No intake questions: the artifact answers them.
+
+1. **List what it holds.** Before you change anything, list every heading, sentence, number, name,
+   date, link, picture and table row, and every working part: a button, a tab, a form, a toggle, a
+   calculation, a chart&#x27;s data. That list is your contract.
+2. **Keep all of it.** Same words, same numbers, and every working part still working. You may
+   reorder for the reader, group, and show a table&#x27;s numbers as a chart, with the table kept
+   underneath. Do not reword. If you fix a typo, list it. Keeping the words wins over any rule that
+   asks for new ones, such as a sentence heading or a source line: list what you left out under
+   Missing.
+3. **Choose** the voice and the look as in the steps, from what the artifact already is. Keep its
+   brand colours and fonts if it has them.
+4. **Add the craft, boldly.** A careful redesign that looks almost the same has failed. An opening
+   screen, a type scale and depth always, then one or two effects, at most three moving parts, all
+   readable with motion off. The kit for this is in `INSTANT.md`, beside this file.
+   - Photography: the artifact&#x27;s own pictures get the treatment: a slow pan and zoom, one film
+     grade, photo-filled type, a frame with depth. With no pictures, use type, colour and drawn
+     parts. Never add a stock photo or a generated image unless asked.
+   - Motion: reveals as you scroll, numbers that count up, a chart that draws itself.
+   - Depth and presentation: an opening screen, a type scale, spacing, layered cards, one accent.
+5. **Update it in place.** Where you can edit the artifact (an artifact, a canvas), update that one
+   instead of making a second. Otherwise return the whole new file, never a fragment. Never retype
+   an embedded picture or a long block of data: edit around it, or ask the person to attach it again.
+6. **Check** the page as for any other, then tick off the list from step 1: every item is still
+   there and every working part still works.
+7. **Deliver** with the usual note. Under Chose, add one line on what changed. Under Check before
+   sharing, name anything you moved, merged or turned into a chart.
+
 ## Recipes
 
 | Recipe | Use when | Sections, in order | Voices |
@@ -3301,7 +3393,7 @@ Cinematic: an opening with letterbox bars, a masked title rise and brief film gr
 on every photo; a statement whose words light up as you scroll; a photo that opens from the centre;
 a stack of full-screen scenes; a timeline that draws itself; a card that grows into the next view;
 end credits. Use one or two effects a page. The full list by job is the effects index:
-https://github.com/bar181/practical-ai/blob/main/projects/artifact-studio/level-2-files/artifact-studio/references/effects-index.md
+https://github.com/bar181/practical-ai/blob/main/projects/artifact-studio/skills/artifact-studio/references/effects-index.md
 
 If a Tone Studio or Web Sections skill is loaded, take the words or the sections from it and do the
 design here.
@@ -3686,12 +3778,12 @@ result. A person then looks at the page on a phone and checks the facts.</p>
 </ul></div></article><nav class="pager" aria-label="Previous and next tab"><div><label for="t-s-rules">← Build rules</label><label for="t-use">How to use →</label></div></nav></div>
 <div class="view" id="v-use" data-tab="use" data-title="How to use">
   <div class="wrap shelf-head"><h2>How to use the studio</h2>
-    <p class="measure">The studio is a menu. You point at what you want and the assistant builds it from your own content. Everything you need is in the base: this page, the template library with every template as a file of its own, the cards, the forms and the skill. A level only adds to the base.</p></div>
-  <section class="us-s"><h3>Three levels, by what you add</h3>
+    <p class="measure">The studio is a menu. You point at what you want and the assistant builds it from your own content. Everything is in the project folder: this page, the template library with every template as a file of its own, the cards, the forms and the skill. There are three ways to use it, one for each kind of user, and each has its own guide.</p></div>
+  <section class="us-s"><h3>Three ways to use it, by who you are</h3>
     <div class="us-lv">
-      <div><b>Level 1</b><span>Nothing to install.</span><dl><dt>You add</dt><dd>Two instruction files: one for the assistant, one for you</dd><dt>You get</dt><dd>Any example here, rebuilt from your own notes</dd><dt>Depends on</dt><dd>Any chat assistant that can make a web page</dd></dl></div>
-      <div><b>Level 2</b><span>Your preferences on file.</span><dl><dt>You add</dt><dd>One preferences file, and the skill installed</dd><dt>You get</dt><dd>Pages in your colours, voice and layout without saying so each time</dd><dt>Depends on</dt><dd>An assistant that keeps files for you, such as a Project, or one that loads skills</dd></dl></div>
-      <div><b>Level 3</b><span>Connected. One connection built.</span><dl><dt>You add</dt><dd>An MCP server, so your assistant can browse this library and pick from it by itself</dd><dt>You get</dt><dd>No pasting of instructions or files. You say what you need</dd><dt>Depends on</dt><dd>An assistant that runs MCP servers. Tested with a client only, not yet in a desktop assistant</dd></dl></div>
+      <div><b>Level 1 · Instant experience</b><span>Enhance something you've already created. Nothing to install.</span><dl><dt>You add</dt><dd>One message, in the chat where your page, report or deck already is</dd><dt>You get</dt><dd>The same artifact, redesigned, with every word, number and button kept</dd><dt>Works in</dt><dd>Any chat assistant that can make a web page</dd></dl></div>
+      <div><b>Level 2 · Assistant capability</b><span>Give your AI assistant professional design skills, saved once.</span><dl><dt>You add</dt><dd>The instructions in a Project, a Gem or your assistant's standing instructions, and one preferences file</dd><dt>You get</dt><dd>Reports, decks and pages in your colours, voice and layout, every week, without saying so each time</dd><dt>Works in</dt><dd>An assistant that keeps files for you, or one that loads skills</dd></dl></div>
+      <div><b>Level 3 · Engineering toolkit</b><span>Build professional design into your agents.</span><dl><dt>You add</dt><dd>The skill as a plugin, and the MCP server so your agent can browse this library and pick from it by itself</dd><dt>You get</dt><dd>Design inside your own agents and pipelines, with an output contract a program can check</dd><dt>Works in</dt><dd>An agent that loads skills or runs MCP servers. The server is tested with a client only, not yet in a desktop assistant</dd></dl></div>
     </div></section>
   <section class="us-s"><h3>For people: six steps</h3>
     <ol class="us-steps"><li>Once: open the Skill tab, copy "AI instructions" and paste it into your assistant's Project instructions.</li><li>Open a template you like and copy the sentence under it. Not sure which? The Pick tab suggests one. It covers pages, slide decks and social posts.</li><li>Paste it into the assistant and attach your notes. Add a photo if the page should use one.</li><li>Read what comes back on your phone first. Most people will see it there.</li><li>Ask for changes by naming parts: "make the big numbers a ring", "use the teacher voice for the opening".</li><li>Check every number and name against your notes before you share it.</li></ol></section>
@@ -3704,9 +3796,9 @@ result. A person then looks at the page on a phone and checks the facts.</p>
       <tr><td>A worked example for each voice, with its prompt and sample input</td><td><code>base/examples/</code></td></tr>
       <tr><td>Instructions to paste into your assistant</td><td><code>base/AI-INSTRUCTIONS.md</code></td></tr>
       <tr><td>One finished report to open</td><td><code>base/examples/report.html</code></td></tr>
-      <tr><td>The preferences file to fill in</td><td><code>level-2-files/preferences.md</code></td></tr>
-      <tr><td>The skill, with its cards and starter files</td><td><code>level-2-files/artifact-studio/</code></td></tr>
-      <tr><td>The MCP server</td><td><code>level-3-files/mcp/</code></td></tr>
+      <tr><td>The preferences file to fill in</td><td><code>templates/preferences.md</code></td></tr>
+      <tr><td>The skill, with its cards and starter files</td><td><code>skills/artifact-studio/</code></td></tr>
+      <tr><td>The MCP server</td><td><code>mcp/</code></td></tr>
       <tr><td>Instructions for agents</td><td><code>AGENTS.md</code></td></tr>
       <tr><td>The source this page is built from</td><td><code>_build/</code></td></tr>
     </tbody></table></div></section>

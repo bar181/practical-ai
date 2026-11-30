@@ -1,6 +1,6 @@
 # The process: one page
 
-How a tool gets built in this repository. The [builder skill](../level-2-files/agentic-process/SKILL.md)
+How a tool gets built in this repository. The [builder skill](../skills/agentic-process/SKILL.md)
 follows it.
 
 **Think of each tool as** a recipe card: one card that works in any kitchen. You do not print a
@@ -9,7 +9,7 @@ card for each brand of oven.
 **The user's path:** open the explainer, give it your input, get a result.
 
 **The builder's path:** specify the usable result, choose the simplest implementation, build,
-verify in a separate session, fix, hand back. The [builder skill](../level-2-files/agentic-process/SKILL.md)
+verify in a separate session, fix, hand back. The [builder skill](../skills/agentic-process/SKILL.md)
 runs it in a coding agent such as Claude Code or Codex.
 
 ## What a tool is
@@ -41,7 +41,7 @@ source) and take the first row that fits:
 | Something existing does the whole job | A quick-start README only: the link, the platform it needs, setup, a small example |
 | The job is repeatable instructions and local rules | A thin `SKILL.md` (the default) |
 | A step needs exact behaviour | That step as a formula or a short script, called from the `SKILL.md` |
-| A connection removes recurring manual work | Level 3: the connection, with a person approving consequential steps |
+| A connection removes recurring manual work | The connection (part of Level 3, or of Level 2 where it serves a business user), with a person approving consequential steps |
 
 External skills and packages are research material: read every file as text, note scripts,
 permissions and network calls, record source, version and licence, and rewrite what is useful.
@@ -49,11 +49,16 @@ Never install or run them.
 
 ## Levels
 
-| Level | What it is | It earns its place when |
+Every tool offers up to three ways in, by **who is using it and what for**, not by how much set-up
+it takes. The standard, its metadata file and its rubric are in [`LEVELS.md`](LEVELS.md).
+
+| Level | For | It earns its place when |
 | --- | --- | --- |
-| 1 (required) | Standalone in any chatbot: paste the file or share the link, add your context, get the result | Always |
-| 2 | Saved as a skill or project, started whenever needed | It removes repeated setup |
-| 3 | Connected through MCP, endpoints or a trigger that supply inputs and take outputs. A person approves exceptions | It removes recurring work |
+| 1. Instant experience | Everyone, with no setup | Always: one message in a chat already open gives a real result |
+| 2. Assistant capability | Business users and their AI assistants | It saves time on a job they repeat, once it is set up where they work |
+| 3. Engineering toolkit | Agentic developers and coding agents | It gives engineering value beyond the Level 2 instructions: a skill, components, scripts, a server, a contract a program can check |
+
+A level that adds nothing is left out, with the reason. Do not invent one.
 
 ## The nine steps, as a checklist
 
@@ -66,7 +71,7 @@ line each.
 | 2 | Reuse check | U1 to U5 are written; you know what exists, with links and dates, and which row of the table above applies |
 | 3 | Outside help | You know what, if anything, to buy or connect |
 | 4 | Cost | It costs nothing beyond the chatbot, or an amount the owner accepts |
-| 5 | Simplest design | The fewest files that do the job; levels only where they earn their place |
+| 5 | Simplest design | The fewest files that do the job; each level's use case written in `_build/site.json`, and levels only where they earn their place |
 | 6 | Plan | The README's first lines and the SKILL.md's steps are written |
 | 7 | Review | Someone other than the author can say what it does from the README |
 | 8 | Build and verify | Every U line has a check, and the verification below has been run and recorded |

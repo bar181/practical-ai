@@ -3,7 +3,7 @@ import { media, pageHref } from "../lib/paths";
 import { SmartLink } from "./SmartLink";
 
 function Pic({ p }: { p: Picture }) {
-  const img = <img src={media(p.src)} alt={p.alt} loading="lazy" decoding="async" />;
+  const img = <img src={media(p.src)} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />;
   // A picture of a live page opens that page: the picture and its caption are one tap target.
   if (p.href) {
     return (

@@ -9,6 +9,8 @@ For project leads, freelancers and anyone who reports on work every week.</p>
 
 <p align="center"><b>Free</b> &nbsp;·&nbsp; <b>No setup</b> &nbsp;·&nbsp; <b>Your own chatbot</b><br><b>Draft: built and reviewed by AI, not yet tried by a person</b></p>
 
+Weekly status update is a free prompt that turns a week of rough notes and last week's update into a short update your reader can act on in two minutes. It states on track, at risk or off track, names the decision needed, and carries over anything last week's update raised.
+
 **Are you an AI agent?** Read [AGENTS.md](AGENTS.md).
 
 Friday's update is written from memory and scraps. The good news goes first, the slipped date goes
@@ -110,34 +112,76 @@ sends it. It earns its place only once the Level 1 version is used weekly.
 | **2. Saved** | Anyone who writes the same update every week | As a project lead, I want last week's update kept beside this week's notes, so that no risk I raised disappears without a word |
 | **3. Connected** | Not built yet | As a team lead, I want the week's notes gathered from our tracker and the draft ready on Friday for me to check |
 
+## Works best with
+
+Each tool works alone. For more advanced use, pair it with:
+
+| Tool | Why |
+| --- | --- |
+| [Meeting notes to actions](../meeting-notes-to-actions/) | A week of meetings becomes the notes this starts from. |
+| [Rubric reviewer](../rubric-reviewer/) | Score an update against its own rubric before you send. |
+| [Write and edit in my voice](../write-in-my-voice/) | Send the update in your own voice. |
+
+## For your agents
+
+Everything an AI agent needs is in this folder, written for it, not for you.
+
+| File | What it holds |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Start here: the path from a request to the result, the rules, and where every file is |
+| [`base/SKILL.md`](base/SKILL.md) | The skill, in the open Agent Skills format: works pasted into a chatbot, or loaded by Claude Code, Codex or another agent |
+| [`llms.txt`](../../llms.txt) | The index of every tool, for an agent that is handed one link |
+
 ## Questions
 
-<details>
-<summary><b>Does it send the update?</b></summary>
+### Who is Weekly status update for?
+
+It is for anyone who reports on work every week: a project lead writing to a director, a freelancer updating a client, a developer summarising a sprint for someone who does not read the tickets.
+
+### How do I try it?
+
+Copy the prompt under [Try it now](#try-it-now) into Claude, ChatGPT or Gemini and send it. Before you send, check every date and number against your notes.
+
+### Which AI tools does it work in?
+
+Built and reviewed by AI. Not yet tried by a person, or in ChatGPT or Gemini. Chatbot cannot open links? Paste the skill file, [`base/SKILL.md`](base/SKILL.md), into a new chat in place of the link.
+
+### What does it cost?
+
+Nothing. It is free and open source under the Apache 2.0 licence, and it runs inside the chatbot you already use. There is no account to create and nothing to install.
+
+### Where does my information go?
+
+Nothing is hosted by this project. The tool is a set of instructions you give your own chatbot, so your material goes only where it goes today. Paste confidential material only into a chatbot your workplace allows for it.
+
+### How do I use it with Claude Code, Codex or another agent?
+
+Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to load, [`base/SKILL.md`](base/SKILL.md), and where the examples and tests are. An agent handed a single link can start from [`llms.txt`](../../llms.txt), the index of every tool.
+
+### What does it not do?
+
+- Not a sender. You check the update and send it yourself.
+- Not a fact finder. If the notes are thin, the update is thin, and the checks say what is missing.
+- Not connected to your tools yet. At Level 1 you paste what matters.
+
+### Does it send the update?
 
 No. You check the update and send it yourself.
-</details>
 
-<details>
-<summary><b>Will it fill in what my notes leave out?</b></summary>
+### Will it fill in what my notes leave out?
 
 No. If the notes are thin, the update is thin, and the checks say what is missing. It never invents
 a decision: if a problem may need the reader to decide, it asks you.
-</details>
 
-<details>
-<summary><b>Does it read my tracker, email or calendar?</b></summary>
+### Does it read my tracker, email or calendar?
 
 Not at Level 1. You paste what matters. Connecting your tools is the planned Level 3.
-</details>
 
-<details>
-<summary><b>What should I check before I send?</b></summary>
+### What should I check before I send?
 
 Every date and number against your notes. The status: would your reader agree, given the risks
 listed under it? And every item under "Carried over, no news this week": settle it, or keep it
 there on purpose.
-</details>
 
 ## Status
 

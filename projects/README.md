@@ -18,7 +18,7 @@ missing for one practical job. Each project page opens with a prompt you can pas
 
 ## Artifact Studio
 
-**Designer-quality reports, made by you.** Your notes in; a report, deck, post or page out.
+**Professional design for your AI-generated content.** One message turns what your chatbot made into a page, report or deck that looks designed.
 
 <p align="center"><b><i>"Better than I could do, as good as my designer, and I made it myself."</i></b></p>
 
@@ -27,7 +27,7 @@ missing for one practical job. Each project page opens with a prompt you can pas
 </p>
 <p align="center"><sub>The page a fresh Claude session made from the try-it prompt, in one try, unedited.</sub></p>
 
-<p align="center"><a href="artifact-studio/"><b>Make your first designer-quality report</b></a></p>
+<p align="center"><a href="artifact-studio/"><b>Make your first professionally designed page</b></a></p>
 
 ## Agentic Process
 
@@ -83,9 +83,13 @@ a-project/
   AGENTS.md          instructions for AI agents
   CLAUDE.md          points Claude Code at AGENTS.md
   LICENSE
-  base/              the few files you need to try it, and examples/
-  level-2-files/     Advanced: what you add to make it yours
-  level-3-files/     Expert: connections for agents
+  base/              the one file a chatbot reads from a link, and examples/
+  guides/            how to use it, by who you are: quick start, business, engineers
+  skills/<name>/     the skill, in the Agent Skills layout
+  templates/         files you copy and fill in
+  mcp/               an MCP server, where there is one
+  level-2-files/     the earlier home of skills and templates. Artifact Studio has moved to the
+  level-3-files/     folders above; the other projects follow, one at a time
   quality-results/   the evidence: what was checked, by whom, with the raw results
   _build/            what the project is built from. Not needed to use it
 ```

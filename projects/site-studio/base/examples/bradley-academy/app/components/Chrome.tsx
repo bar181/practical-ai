@@ -8,7 +8,7 @@ const Brand = () => <>{brandFirst} <em>{brandRest.join(" ")}</em></>;
 
 const navLinks = [
   { to: "/research", label: "Research" },
-  { to: "/tools", label: "Practical AI" },
+  { to: "/tools", label: "Tools" },
   { to: "/about", label: "About" },
 ];
 
@@ -42,8 +42,9 @@ export function Header() {
   return (
     <header className="site-header" data-solid={solid || undefined}>
       <div className="wrap header-row">
-        <Link to="/" className="wordmark" viewTransition aria-label={`${site.brand}, home`}>
-          <span className="wordmark-name"><Brand /></span>
+        {/* Named by its own words, so what is seen is what a voice command or a screen reader uses. */}
+        <Link to="/" className="wordmark" viewTransition>
+          <span className="wordmark-name"><Brand /><span className="sr-only">, home</span></span>
           {pathname === "/" ? null : <span className="wordmark-sub">{site.product}</span>}
         </Link>
         <nav aria-label="Main" className="main-nav">
@@ -78,7 +79,7 @@ export function Footer() {
           {onTools ? <p>{site.labels.licence}</p> : <p>Based in Toronto, working on US Eastern time.</p>}
           <ul className="footer-links">
             <li><Link to="/research" viewTransition>Research</Link></li>
-            <li><Link to="/tools" viewTransition>Practical AI</Link></li>
+            <li><Link to="/tools" viewTransition>Tools</Link></li>
             <li><Link to="/about" viewTransition>About</Link></li>
             <li><Link to="/privacy" viewTransition>Privacy</Link></li>
             <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>

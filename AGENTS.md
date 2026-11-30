@@ -1,15 +1,18 @@
 # For agents working in this repository
 
 Practical AI is a set of tools that save people time on work they already do. The tool is the
-product. Each tool does one job: a README that explains it, one `SKILL.md` in the open Agent Skills
-format that works pasted into any chatbot, and a worked example. Level 1 works in any chatbot;
-Level 2 saves it as a skill or project; Level 3 connects it, only where that removes recurring
-work. Reuse first: use an existing capability, wrap it, or build only the missing piece.
+product. Each tool does one job: a README for people, a skill in the open Agent Skills format that
+also works pasted into any chatbot, and a worked example. Each tool offers up to three ways in,
+by who is using it: an instant experience for everyone (one message, no setup), an assistant
+capability for business users and their AI assistants, and an engineering toolkit for developers
+and coding agents. Not every tool has all three.
+[The level standard](projects/agentic-process/base/LEVELS.md) defines them. Reuse first: use an existing capability, wrap it, or build only
+the missing piece.
 
 | You were asked to | Go to |
 | --- | --- |
-| Make a page, a slide deck or a social post look designed: looks, effects, motion | [`projects/artifact-studio/AGENTS.md`](projects/artifact-studio/AGENTS.md) |
-| Rewrite content in the tone and story order a reader needs: a pitch, a one-pager, a deck, a story | [`projects/tone-studio/AGENTS.md`](projects/tone-studio/AGENTS.md) |
+| Make a page, a one-page report, a slide deck or a social post look designed: the layout, effects and motion | [`projects/artifact-studio/AGENTS.md`](projects/artifact-studio/AGENTS.md) |
+| Rewrite the words in the tone and story order a reader needs, not the look: a pitch, a one-pager's text, a deck's script, a story | [`projects/tone-studio/AGENTS.md`](projects/tone-studio/AGENTS.md) |
 | Lay out the sections of a website or page, or get a social post size | [`projects/web-sections/AGENTS.md`](projects/web-sections/AGENTS.md) |
 | Publish a website (share a page, GitHub Pages, your own domain, Vercel, Cloudflare, Google Cloud, Supabase), change the Bradley Academy website, or build a site like it | [`projects/site-studio/AGENTS.md`](projects/site-studio/AGENTS.md) |
 | Check a website and score it: speed, search and AI search, security, links, the message; a contact form or analytics to add | [`projects/website-audit/AGENTS.md`](projects/website-audit/AGENTS.md) |
@@ -24,7 +27,7 @@ work. Reuse first: use an existing capability, wrap it, or build only the missin
 | Answer questions about the tools or Bradley's work, or change the index for AI agents (`llms.txt`) | [`projects/practical-ai-guide/AGENTS.md`](projects/practical-ai-guide/AGENTS.md) |
 | Turn a project into a public gist, check a gist against the publishing standard, or publish one | [`projects/gist-publisher/AGENTS.md`](projects/gist-publisher/AGENTS.md) |
 | Play or change the Rare Find game | [`projects/rare-find/AGENTS.md`](projects/rare-find/AGENTS.md) |
-| Build a new tool, or improve one | [`projects/agentic-process/AGENTS.md`](projects/agentic-process/AGENTS.md): the builder skill, the one-page process and the template |
+| Build a new tool or a project like these, or improve one; publish its paper as a gist | [`projects/agentic-process/AGENTS.md`](projects/agentic-process/AGENTS.md): the builder skill, the process, the project template, the gist template, and which visuals render in a README and a gist |
 | Understand what the repository holds | [`README.md`](README.md) |
 | Decide what to build next | [`docs/README.md`](docs/README.md): the priority list. Every idea, in three groups: [`workshop/plans/README.md`](workshop/plans/README.md) |
 | Write or update a plan | [`workshop/skills/plan-writer/`](workshop/skills/plan-writer/) |
@@ -34,7 +37,8 @@ work. Reuse first: use an existing capability, wrap it, or build only the missin
 
 | Folder | Holds |
 | --- | --- |
-| `projects/<name>/` | A finished project: `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE`, `base/`, `quality-results/README.md` (its evidence), optional `level-2-files/`, `level-3-files/` and `_build/`. Its own images live in `_build/img/` so the folder works when copied alone |
+| `projects/<name>/` | A finished project: `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE`, `base/`, `quality-results/README.md` (its evidence) and `_build/`. Its own images live in `_build/img/` so the folder works when copied alone. **The final layout** (Artifact Studio has it; the other fifteen are on [the to-do list](workshop/plans/project-format/README.md#to-do)): `guides/` for the three levels (`1-instant.md`, `2-business.md`, `3-engineers.md`), `_build/site.json` for the level metadata the README, the guides and the website follow, `skills/<name>/` for the skill in the Agent Skills layout, `templates/` for files a person fills in, `mcp/` for a server, and a short README that opens on the result. **The earlier layout** (the other fifteen, until each is moved): `level-2-files/` and `level-3-files/`. Never move `base/`: prompts in use link into it. Move a project only when the owner asks for it |
+| `.claude-plugin/marketplace.json` | One entry for each skill in a `skills/` folder, so `/plugin install <name>@practical-ai` and the open skills installer find it. `check_project.py` fails when a skill is missing from it |
 | `assets/images/` | Images shared across the repository |
 | `docs/` | `README.md` (the projects and the priority list) and `reports/` (one explainer page per project) |
 | `workshop/` | Plans, earlier drafts, skills and checking scripts |
@@ -56,5 +60,9 @@ work. Reuse first: use an existing capability, wrap it, or build only the missin
   changed a README's title or promise, or added a project, run
   `python3 projects/practical-ai-guide/_build/build_index.py` to refresh `llms.txt`.
 - Write in plain English: short sentences, no em dashes, sentence case headings.
+- A README reads like its website page: a picture first (an animated SVG is a picture; GitHub runs no
+  script), what it is in 40 to 60 words, why it matters, the result, the prompt, works best with and the
+  files for agents. Its `## Questions` section sits late, as plain `### question` headings, each answered
+  first. No `<details>` fold-outs. The website reads those questions, so change them in the README.
 - Delete retired work rather than archiving it; the git history keeps it.
 - A person approves anything that is sent, posted, paid, published or merged.
