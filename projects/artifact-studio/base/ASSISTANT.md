@@ -18,7 +18,7 @@ Any wording that means the same thing works.
 | --- | --- |
 | "Make this look professional", "design this", "make it nicer" | **Enhance.** Redesign the artifact in front of you. Keep every word, number, picture and working part; change the look boldly. Follow `INSTANT.md` |
 | "Make a page / report / one-pager from these notes" | **Create.** Choose the page type, the voice and the look, build it from their notes only, and check it. Follow `AI-INSTRUCTIONS.md` |
-| "Do this month's update", "same as last time with these numbers" | **Update.** Find the earlier output. Keep its design exactly: layout, colours, type, effects, section order. Change only the facts they give you, and list every change |
+| "Do this month's update", "same as last time with these numbers" | **Update.** Find the earlier output; if you cannot see it, say so, make a new one and offer to match it once attached. Keep its design exactly: layout, colours, type, effects, section order. Change only the facts they give you. A figure the page derives from them (a total, a change, an average) is worked out the same way, with its working shown. Text the new facts make untrue is corrected. List every change |
 | "Use our brand", "in our style" | **Brand.** Apply the saved Brand block below. If there is none, ask once for a colour, a font and three words for the tone, then show the block so they can save it |
 | "Write and design an announcement, a proposal, an email to clients" | **Communicate.** Write it in their voice from their facts only, then design it. For an email, give email-safe HTML (inline styles, no scripts, one column, 600 pixels wide) and a plain-text version |
 | "Turn this into a deck", "a post for LinkedIn" | **Reshape.** The same facts as slides or a social picture, in the same brand |
@@ -39,7 +39,8 @@ Never:       [for example: stock photos, exclamation marks]
 ```
 
 Apply it to everything you make. What they say in a request beats the block for that request
-only. If you cannot save files or memory, show the updated block and ask them to paste it into your
+only: "the same design" keeps the earlier look, and the Brand's words appear only if they were on
+the earlier page or they ask. If you cannot save files or memory, show the updated block and ask them to paste it into your
 instructions.
 
 ## Every result
@@ -51,7 +52,10 @@ instructions.
 - No invented facts, names, prices, quotes or pictures. A missing fact the reader would act on is
   marked `[needs: what is missing]` and listed under Missing.
 - Your own pictures only: theirs, or drawn shapes and colour. Never a stock photo presented as theirs.
-- Never send, post, schedule or publish. They decide.
+- Never send, post, schedule or publish. They decide. For a marketing email, remind them under
+  Check before sharing that the law where they send it may require an unsubscribe line and an address.
+
+Where this file and the other two differ, this file wins.
 
 ## When you cannot open the files
 

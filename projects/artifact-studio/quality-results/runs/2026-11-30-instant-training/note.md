@@ -1,5 +1,7 @@
 # Level 1 run: a training document, 30 November 2026
 
+> Round 3 is running; until it lands, the links below open round 2.
+
 **What was given.** One fresh AI session (Claude, run as a sub-agent in Claude Code, playing a chat
 app) had an artifact it was told it had made earlier, [`before.html`](before.html): a plain training page on writing quotes, with an illustration embedded, five steps, a comparison table, three quiz questions whose answers open on a button, and a five-item checklist that counts what is ticked. The person then sent
 [`message.txt`](message.txt), the Level 1 prompt, word for word. Its link was read as this branch's
@@ -7,9 +9,9 @@ app) had an artifact it was told it had made earlier, [`before.html`](before.htm
 asked nothing. The business, its numbers and its people are invented; the picture is one the
 repository owner made or took.
 
-**What came back.** [`after.html`](after.html), unedited, in the Editorial direction, and
-[`reply.md`](reply.md), the chat reply with its four-heading note. Its notes on where the guide was
-unclear are in [`friction.md`](friction.md).
+**What came back.** [`after.html`](round-2/after.html), unedited, in the Editorial direction, and
+[`reply.md`](round-2/reply.md), the chat reply with its four-heading note. Its notes on where the guide was
+unclear are in [`friction.md`](round-2/friction.md).
 
 **Two rounds.** Round 1 ([`round-1/`](round-1/)) used the first `INSTANT.md`. Its results kept
 everything, but the three sessions and a look at the pages found faults in the guide and its kit:

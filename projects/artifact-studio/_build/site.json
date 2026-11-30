@@ -117,8 +117,8 @@
         {
           "name": "Simulated assistant (Claude, outside any app)",
           "kind": "simulation",
-          "tested": "not tested",
-          "note": "Run in progress, 30 November 2026"
+          "tested": "simulated",
+          "note": "30 November 2026: T3 to T6 passed, T1 and T2 partial, T7 needs a live platform"
         },
         {
           "name": "Claude",
@@ -165,11 +165,14 @@
         "No invented facts: every gap is marked and listed."
       ],
       "evidence": {
-        "status": "not yet tested",
-        "text": "The test scripts are ready. A simulated assistant is running them; no live platform has run them yet.",
-        "function": "",
-        "quality": "",
-        "runs": []
+        "status": "partly tested",
+        "text": "A simulated assistant ran the test scripts on 30 November 2026: brand, email, plain-language redesign and brand recall passed; create and update were partial. No live platform has run them yet: Claude, ChatGPT, Gemini, Grok, GrokBot and Muse are written for, not tested.",
+        "function": "T1 to T6 checked by reading each result, with check_preservation.py and check_contract.py, and a browser test of the dashboard's controls (T5). T1 and T2 were partial: each added a derived figure, labelled and listed, which the criteria did not allow. T7, memory across chats, needs a live platform.",
+        "quality": "Not yet judged by a person; the independent rubric review scored Level 2's business value and assistant usability.",
+        "runs": [
+          "quality-results/runs/2026-11-30-level-2-simulated/",
+          "quality-results/level-2-tests.md"
+        ]
       }
     },
     "3": {

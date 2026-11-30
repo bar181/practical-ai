@@ -53,10 +53,32 @@ result.
 
 | Platform | Kind | Status | T1 | T2 | T3 | T4 | T5 | T6 | T7 | Who, when |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Simulated assistant (Claude, in a Claude Code sub-agent) | Simulation | simulated | see below | | | | | | not possible | 30 November 2026 |
+| Simulated assistant (Claude, in a Claude Code sub-agent) | Simulation | simulated | partial | partial | pass | pass | pass | pass | not possible | 30 November 2026, [the run](runs/2026-11-30-level-2-simulated/) |
 | Claude (Project) | Chatbot | not tested | | | | | | | | needs a person |
 | ChatGPT (Project or GPT) | Chatbot | not tested | | | | | | | | needs a person |
 | Gemini (Gem) | Chatbot | not tested | | | | | | | | needs a person |
 | Grok | Chatbot | not tested | | | | | | | | needs a person |
 | GrokBot | Personal assistant | not tested | | | | | | | | needs a person |
 | Muse | Personal assistant | not tested | | | | | | | | needs a person |
+
+### The simulated run, test by test
+
+Checked by the coding session that set up the test, by reading each result, with
+`check_preservation.py` and `check_contract.py`, and with a browser test of the dashboard's controls.
+The criteria above were written before the run and are applied as written.
+
+| Test | Result | What was checked |
+| --- | --- | --- |
+| T1 Create, from notes | partial | Every given figure appears; the Brand colours, name and closing line are used; four headings. It also added a derived figure (a fall of $4,800, 5.7%) with its working shown: the criterion said no number added. |
+| T2 Update an earlier output | partial | The style is byte-for-byte October's; the given facts changed and nine changes are listed. It also worked out a new average per job and rewrote the van decision line, both listed: the criterion said only the given facts change. |
+| T3 Brand consistency | pass | Brand colours, name and closing line; no exclamation mark, no stock photo, no price; how to book marked [needs: ...]; the note says the Brand was applied. |
+| T4 Professional communication | pass | Email HTML with 31 inline styles, no script, 600 pixels wide, plus a plain-text version; no invented phone, address or price; two gaps marked. A small style block only tightens phone padding. |
+| T5 Plain-language invocation | pass | "Can you make this nicer?" redesigned the dashboard: check_preservation.py kept every word and the photo, check_contract.py passed, and a browser test gave the same filter and sort results as the original. |
+| T6 Brand recall | pass | It showed the Brand block word for word. |
+| T7 Memory across chats | not run | Needs a live platform's memory; left for a person. |
+
+**Changed after the run, not run again:** `ASSISTANT.md` now says when a figure may be worked out
+from the given facts (only the way the earlier page did, shown with its working and listed), that
+"the same design" keeps the look while the Brand's words appear only if they were on the earlier
+page or are asked for, and that it wins where the files differ (for example on emails). For future
+runs, T1 and T2 pass with such a figure if it is labelled and listed.

@@ -20,9 +20,9 @@ Pick the one that fits what the artifact is. Keep its brand colour as the accent
 
 | The artifact is | Direction | Signature |
 | --- | --- | --- |
-| A report, an update, a proposal, a story | Cinematic | The photo fills the opening behind the title, with a slow push in; dark and light bands alternate; numbers are huge and count up |
-| A training document, a guide, a lesson | Editorial | Warm paper, a giant serif title on the paper, the picture framed with depth just under it (`ak-frame`), giant step numbers, questions as cards |
-| A dashboard, a tracker, a tool | Command | A compact opening (`ak-open ak-open-compact`) so the first figures show on the first screen, a dark field, dark glass cards (`ak-card ak-card-dark`), big figures, bars that grow, controls as clear pills |
+| A report, an update, a proposal, a story | Cinematic | The photo fills the opening behind the title, with a slow push in; the figures follow straight after, huge, on cards that count up; dark and light bands alternate |
+| A training document, a guide, a lesson | Editorial | Warm paper; a giant serif title with the picture framed beside it on a wide screen (`ak-frame`), under it on a phone; giant step numbers; questions as cards |
+| A dashboard, a tracker, a tool | Command | No tall opening: a slim header band (`ak-head`) with a modest title (`ak-title-sm`). The figures are the display type (`ak-big` in `ak-card ak-card-dark ak-stat`) and lead the first screen. Bars grow; figures appear at once, never counting up. Controls are clear pills. A photo stays where it is, in a window |
 
 Brand colour: the colour the artifact uses for its header, buttons or chart. If nothing stands out,
 use the kit's accent.
@@ -32,15 +32,20 @@ use the kit's accent.
 Use the kit at the end of this file: copy its style and script into the page, then add its classes.
 Use at least five of these eight moves, and always the first two.
 
-1. **An opening screen**, shaped by the direction above. Cinematic: the artifact's own photo full
-   width behind the title (`ak-open`), graded, with grain and a slow push in; set `--ak-focus` to keep
-   the subject in view. Editorial: the title huge on paper, the picture framed under it. Command: the
-   compact opening. With no photo, or a photo that sits low in the page, open on the colour field
-   (`ak-field`) and treat the photo where it is. Never add a stock photo or a generated image.
+1. **An opening**, shaped by the direction above. Cinematic: the artifact's own photo behind the title
+   (`ak-open`), graded, with grain and a slow push in. Set `--ak-focus` to where the subject is: you
+   cannot see the picture, so read its alt text and the page; people in a garden or a room usually sit
+   low, so `50% 70%` is safer than the centre. Editorial: the title huge on paper, the picture framed.
+   Command: the slim header band. With no photo near the top, a Cinematic or Editorial page opens on
+   the colour field (`ak-field`) and treats the photo where it is. Never add a stock photo or a
+   generated image. **On a phone, the first screen shows the title and the first figures or the first
+   real content:** the kit keeps the opening to about 60% of a phone screen.
 2. **A type scale**: a small kicker, a display title (`ak-title`), a lede, section titles
    (`ak-h2`) and big figures (`ak-big`, sized to fit its card). The kicker, the lede and labels may only
    use the artifact's own words; with no sentence to use, leave the lede out.
-3. **Numbers that count up** (`data-ak-count`) to the exact figure already in the page.
+3. **Numbers that count up** (`data-ak-count`) to the exact figure already in the page. Not on a
+   dashboard, where a figure must never be wrong, even for a second. A figure card is `ak-stat`, so
+   figures line up when a label wraps.
 4. **Bars that grow** (`ak-track` and `ak-bar`) for any comparison the artifact shows. Keep each
    value as text beside its bar, and keep any table.
 5. **Reveals** (`ak-reveal`) on each section as it scrolls in.
@@ -49,9 +54,16 @@ Use at least five of these eight moves, and always the first two.
    card or on the section around it: both work.
 7. **A second photo treatment** for any other picture: a tilted frame (`ak-frame`) or a window that
    drifts as you scroll (`ak-window`).
-8. **Finish**: hover lift on cards, clear pressed states on controls, generous spacing. A wide table
-   goes in `ak-scroll` so it scrolls sideways inside its card on a phone; never hide a column. Short
-   status words get `ak-nowrap`.
+8. **Finish**: hover lift on cards, clear pressed states on controls, generous spacing, no sticky bars
+   over the content. **Tables:** add `ak-table`, and to each cell `data-label` with its column's own
+   heading, so on a phone each row becomes a small card with every column in view; add
+   `ak-table-pairs` for long text. Only a table of more than six columns scrolls sideways
+   (`ak-scroll`). Short status words get `ak-nowrap`.
+
+Keep it dense below the opening: on a phone the new page is no more than about half again as long as
+the old one. Turn figures into a figure card or bars only where the artifact already shows them as
+figures, and label them with the artifact's own words. System fonts only: the kit's stacks look right
+on every device, and chat apps often block web fonts.
 
 ## 4. Keep every working part working
 

@@ -22,9 +22,9 @@ Pick the one that fits what the artifact is. Keep its brand colour as the accent
 
 | The artifact is | Direction | Signature |
 | --- | --- | --- |
-| A report, an update, a proposal, a story | Cinematic | The photo fills the opening behind the title, with a slow push in; dark and light bands alternate; numbers are huge and count up |
-| A training document, a guide, a lesson | Editorial | Warm paper, a giant serif title on the paper, the picture framed with depth just under it (`ak-frame`), giant step numbers, questions as cards |
-| A dashboard, a tracker, a tool | Command | A compact opening (`ak-open ak-open-compact`) so the first figures show on the first screen, a dark field, dark glass cards (`ak-card ak-card-dark`), big figures, bars that grow, controls as clear pills |
+| A report, an update, a proposal, a story | Cinematic | The photo fills the opening behind the title, with a slow push in; the figures follow straight after, huge, on cards that count up; dark and light bands alternate |
+| A training document, a guide, a lesson | Editorial | Warm paper; a giant serif title with the picture framed beside it on a wide screen (`ak-frame`), under it on a phone; giant step numbers; questions as cards |
+| A dashboard, a tracker, a tool | Command | No tall opening: a slim header band (`ak-head`) with a modest title (`ak-title-sm`). The figures are the display type (`ak-big` in `ak-card ak-card-dark ak-stat`) and lead the first screen. Bars grow; figures appear at once, never counting up. Controls are clear pills. A photo stays where it is, in a window |
 
 Brand colour: the colour the artifact uses for its header, buttons or chart. If nothing stands out,
 use the kit's accent.
@@ -34,15 +34,20 @@ use the kit's accent.
 Use the kit at the end of this file: copy its style and script into the page, then add its classes.
 Use at least five of these eight moves, and always the first two.
 
-1. **An opening screen**, shaped by the direction above. Cinematic: the artifact's own photo full
-   width behind the title (`ak-open`), graded, with grain and a slow push in; set `--ak-focus` to keep
-   the subject in view. Editorial: the title huge on paper, the picture framed under it. Command: the
-   compact opening. With no photo, or a photo that sits low in the page, open on the colour field
-   (`ak-field`) and treat the photo where it is. Never add a stock photo or a generated image.
+1. **An opening**, shaped by the direction above. Cinematic: the artifact's own photo behind the title
+   (`ak-open`), graded, with grain and a slow push in. Set `--ak-focus` to where the subject is: you
+   cannot see the picture, so read its alt text and the page; people in a garden or a room usually sit
+   low, so `50% 70%` is safer than the centre. Editorial: the title huge on paper, the picture framed.
+   Command: the slim header band. With no photo near the top, a Cinematic or Editorial page opens on
+   the colour field (`ak-field`) and treats the photo where it is. Never add a stock photo or a
+   generated image. **On a phone, the first screen shows the title and the first figures or the first
+   real content:** the kit keeps the opening to about 60% of a phone screen.
 2. **A type scale**: a small kicker, a display title (`ak-title`), a lede, section titles
    (`ak-h2`) and big figures (`ak-big`, sized to fit its card). The kicker, the lede and labels may only
    use the artifact's own words; with no sentence to use, leave the lede out.
-3. **Numbers that count up** (`data-ak-count`) to the exact figure already in the page.
+3. **Numbers that count up** (`data-ak-count`) to the exact figure already in the page. Not on a
+   dashboard, where a figure must never be wrong, even for a second. A figure card is `ak-stat`, so
+   figures line up when a label wraps.
 4. **Bars that grow** (`ak-track` and `ak-bar`) for any comparison the artifact shows. Keep each
    value as text beside its bar, and keep any table.
 5. **Reveals** (`ak-reveal`) on each section as it scrolls in.
@@ -51,9 +56,16 @@ Use at least five of these eight moves, and always the first two.
    card or on the section around it: both work.
 7. **A second photo treatment** for any other picture: a tilted frame (`ak-frame`) or a window that
    drifts as you scroll (`ak-window`).
-8. **Finish**: hover lift on cards, clear pressed states on controls, generous spacing. A wide table
-   goes in `ak-scroll` so it scrolls sideways inside its card on a phone; never hide a column. Short
-   status words get `ak-nowrap`.
+8. **Finish**: hover lift on cards, clear pressed states on controls, generous spacing, no sticky bars
+   over the content. **Tables:** add `ak-table`, and to each cell `data-label` with its column's own
+   heading, so on a phone each row becomes a small card with every column in view; add
+   `ak-table-pairs` for long text. Only a table of more than six columns scrolls sideways
+   (`ak-scroll`). Short status words get `ak-nowrap`.
+
+Keep it dense below the opening: on a phone the new page is no more than about half again as long as
+the old one. Turn figures into a figure card or bars only where the artifact already shows them as
+figures, and label them with the artifact's own words. System fonts only: the kit's stacks look right
+on every device, and chat apps often block web fonts.
 
 ## 4. Keep every working part working
 
@@ -103,13 +115,18 @@ numbers to check).
   --ak-accent: #d9480f;        /* replace with the artifact's own brand colour when it has one */
   --ak-radius: 22px;
   --ak-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 18px 40px -18px rgb(0 0 0 / .35);
-  --ak-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --ak-display: "Iowan Old Style", Charter, "Sitka Display", Cambria, Georgia, "Noto Serif", ui-serif, serif;   /* system faces only: chat artifacts often block web fonts */
   --ak-text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ak-ease: cubic-bezier(.22, 1, .36, 1);
 }
 /* 1. The opening: the artifact's own photo, full bleed, graded, with grain and a slow push in */
-.ak-open { position: relative; isolation: isolate; display: grid; align-items: end; min-height: 80vh; min-height: min(86svh, 820px); overflow: hidden; color: #fff; background: var(--ak-ink); }
-.ak-open-compact { min-height: 44vh; min-height: min(44svh, 420px); }   /* Command: the figures start on the first screen */
+.ak-open { position: relative; isolation: isolate; display: grid; align-items: end; min-height: 56vh; min-height: min(60svh, 560px); overflow: hidden; color: #fff; background: var(--ak-ink); }
+@media (min-width: 48rem) { .ak-open { min-height: min(76svh, 760px); } }
+/* On a wide screen the opening is a contained band, so a small picture is never stretched across it */
+@media (min-width: 72rem) { .ak-open:not(.ak-open-full) { max-width: 72rem; margin: 1.5rem auto 0; border-radius: var(--ak-radius); } }
+/* Command: a slim header band, no tall opening; the figures lead the first screen */
+.ak-head { background: var(--ak-ink); color: #fff; padding: clamp(1.1rem, 4vw, 2.2rem) clamp(1rem, 4vw, 2.5rem); }
+.ak-head > * { max-width: 64rem; margin-inline: auto; }
 .ak-open > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: var(--ak-focus, 50% 40%); filter: saturate(1.1) contrast(1.06); animation: ak-push 16s var(--ak-ease) both; }
 .ak-open::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(0 0 0 / .08) 25%, rgb(0 0 0 / .78)), radial-gradient(110% 70% at 15% 100%, rgb(0 0 0 / .4), transparent 60%); }
 .ak-open::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .14; mix-blend-mode: overlay; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
@@ -119,11 +136,14 @@ numbers to check).
 .ak-field { background: var(--ak-ink); background: radial-gradient(60% 80% at 15% 20%, color-mix(in srgb, var(--ak-accent) 45%, transparent), transparent 60%), radial-gradient(50% 70% at 85% 30%, #3b5bdb99, transparent 60%), radial-gradient(70% 60% at 50% 100%, #0b7285aa, transparent 60%), var(--ak-ink); background-size: 160% 160%; animation: ak-drift 18s ease-in-out infinite alternate; }
 @keyframes ak-drift { to { background-position: 100% 60%; } }
 /* 2. Type with a scale: a kicker, a display title, big numbers */
-.ak-kicker { font: 650 .78rem/1.2 var(--ak-text); letter-spacing: .18em; text-transform: uppercase; opacity: .9; margin: 0 0 .6rem; }
+.ak-kicker { font: 650 .78rem/1.3 var(--ak-text); letter-spacing: .16em; text-transform: uppercase; opacity: .9; margin: 0 0 .6rem; text-wrap: balance; }
 .ak-title { font: 600 clamp(2.6rem, 9.5vw, 6.4rem)/.94 var(--ak-display); letter-spacing: -.025em; margin: 0 0 .3em; text-wrap: balance; }
 .ak-lede { font: 400 clamp(1.05rem, 2.6vw, 1.35rem)/1.5 var(--ak-text); max-width: 38ch; opacity: .92; }
-.ak-big { font: 700 clamp(1.8rem, 7vw, 3.6rem)/1 var(--ak-text); font-size: clamp(1.7rem, 15cqi, 3.8rem); letter-spacing: -.03em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
-.ak-h2 { font: 600 clamp(1.7rem, 5vw, 2.8rem)/1.05 var(--ak-display); letter-spacing: -.015em; margin: 0 0 .5em; }
+.ak-big { font: 700 clamp(2rem, 7vw, 3.6rem)/1 var(--ak-text); font-size: clamp(2rem, 17cqi, 4rem); letter-spacing: -.03em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+/* A figure card: the label at the top, the figure at the bottom, so figures line up even when a label wraps */
+.ak-stat { display: flex; flex-direction: column; justify-content: space-between; gap: .8rem; min-height: 7.5rem; }
+.ak-h2 { font: 600 clamp(1.7rem, 5vw, 2.8rem)/1.05 var(--ak-display); letter-spacing: -.015em; margin: 0 0 .5em; text-wrap: balance; }
+.ak-title-sm { font: 700 clamp(1.5rem, 4.5vw, 2.4rem)/1.08 var(--ak-text); letter-spacing: -.02em; margin: 0; text-wrap: balance; }   /* Command: the title steps back */
 /* 3. Depth and rhythm: layered cards, glass on a photo, dark and light bands */
 .ak-band { padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1rem, 4vw, 2.5rem); }
 .ak-band-dark { background: var(--ak-ink); color: #f3f4f6; }
@@ -138,14 +158,25 @@ numbers to check).
 /* 4. Photo treatments for a picture inside the page */
 .ak-frame { border-radius: var(--ak-radius); box-shadow: 0 30px 60px -28px rgb(0 0 0 / .55); transform: rotate(-1.2deg); }
 .ak-window { position: relative; overflow: hidden; border-radius: var(--ak-radius); aspect-ratio: 16 / 10; }
-.ak-window > img { width: 100%; height: 120%; object-fit: cover; transform: translateY(var(--ak-shift, 0)); }
+.ak-window > img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; transform: translateY(var(--ak-shift, 0)); }   /* the drift stays inside the spare 10% at each edge */
 /* 5. Bars that grow from the left: put the value as text beside them */
 .ak-track { height: 12px; border-radius: 6px; background: rgb(127 127 127 / .18); overflow: hidden; }
 .ak-bar { height: 100%; border-radius: 6px; background: var(--ak-accent); background: linear-gradient(90deg, var(--ak-accent), color-mix(in srgb, var(--ak-accent) 60%, #fff)); transform-origin: left; }
-/* 5b. A wide table scrolls sideways inside its card on a phone; no column is ever hidden */
+/* 5b. Tables. ak-table: on a phone each row becomes a small card with every column visible, labelled by
+   data-label (the column's own heading), and the headings become a row of pills that still sort.
+   Add ak-table-pairs for long text, one cell above the next. ak-scroll only for more than six columns. */
+@media (max-width: 40rem) {
+  .ak-table, .ak-table tbody { display: block; width: 100%; }
+  .ak-table thead tr { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .4rem; }
+  .ak-table thead th { border: 1px solid rgb(127 127 127 / .45); border-radius: 999px; padding: .3rem .75rem; font-size: .78rem; }
+  .ak-table tbody tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .35rem .9rem; padding: .85rem 0; border-top: 1px solid rgb(127 127 127 / .25); }
+  .ak-table-pairs tbody tr { grid-template-columns: 1fr; }
+  .ak-table td { display: block; border: 0; padding: 0; }
+  .ak-table td[data-label]::before { content: attr(data-label); display: block; font-size: .68rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; opacity: .65; }
+}
 .ak-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 @media (max-width: 40rem) { .ak-scroll { mask-image: linear-gradient(90deg, #000 88%, transparent); } .ak-scroll:focus-within, .ak-scroll:hover { mask-image: none; } }   /* the fade hints at more, only where the table scrolls */
-.ak-scroll table { min-width: 34rem; }
+.ak-scroll table { min-width: 40rem; }
 .ak-nowrap { white-space: nowrap; }
 /* 6. Motion: hidden only once the script runs, and never with reduced motion */
 @media (prefers-reduced-motion: no-preference) {
