@@ -1,18 +1,24 @@
-"""publish_gist.py PAPER [PAPER ...] [--dry-run] [--root DIR]: publish a tool's technical paper as a public gist.
+"""publish_gist.py FILE [FILE ...] [--dry-run] [--skip-unmarked] [--root DIR]: publish a paper or an idea file as a public gist.
 
-Run by .github/workflows/publish-gists.yml when a paper is merged to main. Merging is the approval;
-this script never decides what to publish, it only copies what main already holds.
+Run by .github/workflows/publish-gists.yml when one of these is merged to main. Merging is the
+approval; this script never decides what to publish, it only copies what main already holds.
 
-A paper is docs/<slug>/paper.md or projects/<slug>/quality-results/paper.md, and its last line is
-"Gist: not yet published." or "Gist: <link>". Anything else is refused.
+Two kinds of file, and nothing else:
+  - a technical paper: docs/<slug>/paper.md or projects/<slug>/quality-results/paper.md.
+    Gist file practical-ai-<slug>.md, described "Practical AI: <tool name>".
+  - an idea file: projects/<slug>/level-2-files/gist/<name>.md.
+    Gist file <name>.md, described "<title>: <the line under the title>".
+Its last line is "Gist: not yet published." or "Gist: <link>". Without it the file is refused, or
+skipped with --skip-unmarked (the workflow uses this on merge, so files not meant for a gist pass).
 
 What goes into the gist:
-  - the paper without its last "Gist:" line, which only means something inside the repository;
+  - the file without its last "Gist:" line, which only means something inside the repository;
   - relative links made absolute on main (pictures to raw.githubusercontent.com, other files to github.com);
   - a hidden comment at the top naming the source file.
-The gist is named practical-ai-<slug>.md and described "Practical AI: <tool name>". Running again
-updates the same gist: the one the "Gist:" line links to, or else the owner's gist with that file name.
-It never makes a second gist for the same paper.
+Running again updates the same gist: the one the "Gist:" line links to, or else the owner's gist
+that holds the same file name and that hidden comment. A gist with the same file name but without
+the comment was not published from here, so it is never touched: the script stops and says so.
+It never makes a second gist for the same file.
 
 Needs GIST_TOKEN: a token that can write gists for the account that will own them. --dry-run needs
 no token and publishes nothing; it prints what would be sent. Python 3 standard library only.
@@ -23,6 +29,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "bar181/practical-ai")
 BRANCH = "main"
 API = os.environ.get("GITHUB_API_URL", "https://api.github.com").rstrip("/")
 PAPER = re.compile(r"^(?:docs/(?P<a>[a-z0-9-]+)/paper\.md|projects/(?P<b>[a-z0-9-]+)/quality-results/paper\.md)$")
+IDEA = re.compile(r"^projects/[a-z0-9-]+/level-2-files/gist/(?P<name>[a-z0-9-]+)\.md$")
 GIST_LINE = re.compile(r"^Gist:\s*(.*?)\s*$")
 GIST_ID = re.compile(r"gist\.github\.com/(?:[\w-]+/)?([0-9a-f]{20,})")
 LINK = re.compile(r"(\]\()([^)\s]+)(\))|(\bsrc=\")([^\"]+)(\")")
@@ -31,6 +38,16 @@ PICTURE = (".svg", ".png", ".webp", ".jpg", ".jpeg", ".gif")
 
 class Refused(Exception):
     pass
+
+
+class Unmarked(Refused):
+    pass
+
+
+def plain(md):
+    """Markdown link text and emphasis as plain text, for a gist description."""
+    md = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", md)
+    return re.sub(r"[*_`]", "", md).strip()
 
 
 def absolute(target, folder, root):
@@ -53,15 +70,16 @@ def absolute(target, folder, root):
 
 
 def prepare(rel, root):
-    """Read one paper and return what the gist should hold. Raises Refused if it is not a paper."""
-    m = PAPER.match(rel)
-    if not m:
-        raise Refused("not a paper: expected docs/<slug>/paper.md or projects/<slug>/quality-results/paper.md")
-    slug = m.group("a") or m.group("b")
+    """Read one paper or idea file and return what the gist should hold. Raises Refused if it is neither."""
+    m, idea = PAPER.match(rel), IDEA.match(rel)
+    if not (m or idea):
+        raise Refused("not a paper or an idea file: expected docs/<slug>/paper.md, "
+                      "projects/<slug>/quality-results/paper.md or projects/<slug>/level-2-files/gist/<name>.md")
+    slug = (m.group("a") or m.group("b")) if m else None
     lines = open(os.path.join(root, rel), encoding="utf-8").read().rstrip().splitlines()
     last = GIST_LINE.match(lines[-1]) if lines else None
     if not last:
-        raise Refused('the last line must be "Gist: not yet published." or "Gist: <link>"')
+        raise Unmarked('the last line must be "Gist: not yet published." or "Gist: <link>"')
     known = GIST_ID.search(last.group(1))
     body = "\n".join(lines[:-1]).rstrip() + "\n"
 
@@ -72,11 +90,25 @@ def prepare(rel, root):
     source = f"https://github.com/{REPO}/blob/{BRANCH}/{rel}"
     content = f"<!-- Published from {source} on merge. Edit the source there; the next merge updates this gist. -->\n\n" + "".join(parts)
 
-    title = next((l[2:].strip() for l in lines if l.startswith("# ")), slug.replace("-", " ").capitalize())
+    at = next((i for i, l in enumerate(lines) if l.startswith("# ")), None)
+    if at is None:
+        raise Refused("no title: the file needs a '# ' heading")
+    title = lines[at][2:].strip()
+    if idea:
+        under = []
+        for l in lines[at + 1:]:
+            if not l.strip() and under:
+                break
+            if l.strip() and not l.startswith(("!", "<", "#")):
+                under.append(l.strip())
+        filename, description = f"{idea.group('name')}.md", f"{plain(title)}: {plain(' '.join(under)).split('. ')[0].rstrip('.')}"
+    else:
+        filename, description = f"practical-ai-{slug}.md", f"Practical AI: {title.split(':')[0].strip()}"
     return {
         "path": rel,
-        "filename": f"practical-ai-{slug}.md",
-        "description": f"Practical AI: {title.split(':')[0].strip()}",
+        "source": source,
+        "filename": filename,
+        "description": description[:300],
         "content": content,
         "known_id": known.group(1) if known else None,
     }
@@ -98,22 +130,27 @@ def call(method, path, token, body=None):
         raise Refused(f"GitHub said {e.code} to {method} {path}: {detail}") from None
 
 
-def find_existing(filename, token):
-    """The owner's gist that already holds this file name, if any."""
-    page = 1
+def find_existing(paper, token):
+    """The owner's gist that this repository published from the same file, if any."""
+    marker, page = f"Published from {paper['source']} ", 1
     while True:
         gists = call("GET", f"/gists?per_page=100&page={page}", token)
         if not gists:
             return None
         for g in gists:
-            if filename in (g.get("files") or {}):
-                return g["id"]
+            if paper["filename"] in (g.get("files") or {}):
+                held = call("GET", f"/gists/{g['id']}", token)["files"][paper["filename"]].get("content") or ""
+                if marker in held:
+                    return g["id"]
+                raise Refused(f"a gist with the file name {paper['filename']} already exists and was not published "
+                              f"from here: {g.get('html_url', g['id'])}. Nothing was changed. Put its link on the "
+                              f"file's last line (Gist: <link>) to replace it, or rename the file.")
         page += 1
 
 
 def publish(paper, token):
     files = {paper["filename"]: {"content": paper["content"]}}
-    gist_id = paper["known_id"] or find_existing(paper["filename"], token)
+    gist_id = paper["known_id"] or find_existing(paper, token)
     if gist_id:
         g = call("PATCH", f"/gists/{gist_id}", token, {"description": paper["description"], "files": files})
         return "updated", g["html_url"]
@@ -132,6 +169,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("papers", nargs="+")
     ap.add_argument("--dry-run", action="store_true", help="print what would be sent; publish nothing")
+    ap.add_argument("--skip-unmarked", action="store_true", help='skip a file without a last "Gist:" line instead of refusing it')
     ap.add_argument("--root", default=".", help="the repository root (default: the current folder)")
     args = ap.parse_args()
     token = os.environ.get("GIST_TOKEN", "")
@@ -157,6 +195,14 @@ def main():
             report(f"{action.upper()} {rel} -> {url}", f"- {action} `{rel}`: {url}")
             if in_actions:
                 print(f"::notice title=Gist {action}::{rel} {url}")
+        except Unmarked as e:
+            if not args.skip_unmarked:
+                failed += 1
+                report(f"REFUSED {rel}: {e}", f"- refused `{rel}`: {e}")
+                if in_actions:
+                    print(f"::error title=Gist not published::{rel}: {e}")
+            else:
+                report(f"SKIPPED {rel}: no last \"Gist:\" line, so not meant for a gist", f"- skipped `{rel}`: no last `Gist:` line")
         except (Refused, OSError) as e:
             failed += 1
             report(f"REFUSED {rel}: {e}", f"- refused `{rel}`: {e}")
