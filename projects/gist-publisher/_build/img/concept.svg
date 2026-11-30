@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 572" width="480" height="572" role="img" aria-labelledby="gc-t gc-d"><title id="gc-t">From project to public gist</title><desc id="gc-d">Played once. What you have: your prompt, your notes, a worked example and your test results. These go through a fixed structure: 15 sections in order, 8 checks before publishing, and any gap stays marked as missing instead of being filled with a guess. Out comes one gist with two kinds of reader: people, who can try it within 60 seconds, and agents, who can run it from the For agents section. One link, two kinds of reader.</desc><style>
+svg{--bg:#ffffff;--card:#f6f7f9;--line:#d9dee6;--ink:#0f1720;--muted:#4b5563;--acc:#6d28d9;--accbg:#f1ecff;--pass:#067647;--passbg:#ecfdf3;--onacc:#ffffff}
+@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--muted:#9da7b3;--acc:#a78bfa;--accbg:#231a3d;--pass:#47cd89;--passbg:#0f2a1c;--onacc:#0d1117}}
+.bg{fill:var(--bg);stroke:var(--line)}.card{fill:var(--card);stroke:var(--line);stroke-width:1.5}.accard{fill:var(--accbg);stroke:var(--acc);stroke-width:2.5}.passcard{fill:var(--passbg);stroke:var(--pass);stroke-width:2.5}
+.t{font:18px system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.h{font-weight:700;font-size:20px}.big{font-weight:800;font-size:23px}.m{fill:var(--muted)}.c{text-anchor:middle}.r{text-anchor:end}
+.acc{fill:var(--acc);font-weight:700}.pass{fill:var(--pass);font-weight:700}.onacc{fill:var(--onacc);font-weight:800}
+.chip{fill:var(--bg);stroke:var(--line);stroke-width:1.5}.dot{fill:var(--acc)}.chev{fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bar{fill:var(--acc);transform-box:fill-box;transform-origin:left center}.tick{fill:none;stroke:var(--pass);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.tag{fill:none;stroke:var(--acc);stroke-width:1.5;stroke-dasharray:4 3}
+.a{opacity:0;animation:in .5s ease-out forwards}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grow{animation:grow .8s ease-out both}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.a,.grow{animation:none;opacity:1}}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="479" height="571" rx="16"/>
+<text class="t big" x="24" y="42">From project to public gist</text>
+
+<g class="a" style="animation-delay:.2s">
+<rect class="card" x="24" y="62" width="432" height="128" rx="12"/>
+<text class="t h" x="42" y="94">What you have</text>
+</g>
+<g class="a" style="animation-delay:.45s"><rect class="chip" x="42" y="108" width="190" height="32" rx="16"/><text class="t c" x="137" y="130">Your prompt</text></g>
+<g class="a" style="animation-delay:.6s"><rect class="chip" x="248" y="108" width="190" height="32" rx="16"/><text class="t c" x="343" y="130">Your notes</text></g>
+<g class="a" style="animation-delay:.75s"><rect class="chip" x="42" y="148" width="190" height="32" rx="16"/><text class="t c" x="137" y="170">Worked example</text></g>
+<g class="a" style="animation-delay:.9s"><rect class="chip" x="248" y="148" width="190" height="32" rx="16"/><text class="t c" x="343" y="170">Test results</text></g>
+<path class="chev a" style="animation-delay:1.15s" d="M230 200l10 10 10-10"/>
+
+<g class="a" style="animation-delay:1.35s">
+<rect class="accard" x="24" y="222" width="432" height="142" rx="12"/>
+<text class="t h acc" x="42" y="254">The structure</text>
+</g>
+<g class="a" style="animation-delay:1.65s"><circle class="dot" cx="48" cy="282" r="4"/><text class="t" x="62" y="288">15 sections, always in this order</text></g>
+<g class="a" style="animation-delay:1.95s"><circle class="dot" cx="48" cy="312" r="4"/><text class="t" x="62" y="318">8 checks before publishing</text></g>
+<g class="a" style="animation-delay:2.25s"><circle class="dot" cx="48" cy="342" r="4"/><text class="t" x="62" y="348">Gaps stay marked [MISSING]</text></g>
+<g class="a" style="animation-delay:2.6s"><path class="chev" d="M125 374l10 10 10-10"/><path class="chev" d="M335 374l10 10 10-10"/></g>
+
+<g class="a" style="animation-delay:2.85s">
+<rect class="card" x="24" y="396" width="210" height="116" rx="12"/>
+<text class="t h" x="42" y="428">People</text>
+<text class="t" x="42" y="460">Try it within</text>
+<text class="t" x="42" y="486">60 seconds</text>
+</g>
+<g class="a" style="animation-delay:3.15s">
+<rect class="card" x="246" y="396" width="210" height="116" rx="12"/>
+<text class="t h" x="264" y="428">Agents</text>
+<text class="t" x="264" y="460">Run it from</text>
+<text class="t" x="264" y="486">"For agents"</text>
+</g>
+<text class="t m c a" style="animation-delay:3.5s" x="240" y="548">One link, two kinds of reader.</text>
+</svg>

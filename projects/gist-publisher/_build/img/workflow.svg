@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 640" width="480" height="640" role="img" aria-labelledby="gw-t gw-d"><title id="gw-t">From draft to public gist: seven roles</title><desc id="gw-d">Played once, one step at a time. 1 Research: the problem, the readers, the sources. 2 Build: the starter prompt and a worked example. 3 Visuals: animated SVGs, phone first. 4 Write: 15 sections and the author block. 5 Validate: run the prompt fresh and check every link. 6 Independent review: a separate fresh session, marked with a dashed border, scores it with a fixed rubric. 7 Publish: only when every check passes. Each step gets a tick. Any failed check stops the release.</desc><style>
+svg{--bg:#ffffff;--card:#f6f7f9;--line:#d9dee6;--ink:#0f1720;--muted:#4b5563;--acc:#6d28d9;--accbg:#f1ecff;--pass:#067647;--passbg:#ecfdf3;--onacc:#ffffff}
+@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--muted:#9da7b3;--acc:#a78bfa;--accbg:#231a3d;--pass:#47cd89;--passbg:#0f2a1c;--onacc:#0d1117}}
+.bg{fill:var(--bg);stroke:var(--line)}.card{fill:var(--card);stroke:var(--line);stroke-width:1.5}.accard{fill:var(--accbg);stroke:var(--acc);stroke-width:2.5}.passcard{fill:var(--passbg);stroke:var(--pass);stroke-width:2.5}
+.t{font:18px system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.h{font-weight:700;font-size:20px}.big{font-weight:800;font-size:23px}.m{fill:var(--muted)}.c{text-anchor:middle}.r{text-anchor:end}
+.acc{fill:var(--acc);font-weight:700}.pass{fill:var(--pass);font-weight:700}.onacc{fill:var(--onacc);font-weight:800}
+.chip{fill:var(--bg);stroke:var(--line);stroke-width:1.5}.dot{fill:var(--acc)}.chev{fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bar{fill:var(--acc);transform-box:fill-box;transform-origin:left center}.tick{fill:none;stroke:var(--pass);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.tag{fill:none;stroke:var(--acc);stroke-width:1.5;stroke-dasharray:4 3}
+.a{opacity:0;animation:in .5s ease-out forwards}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grow{animation:grow .8s ease-out both}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.a,.grow{animation:none;opacity:1}}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="479" height="639" rx="16"/>
+<text class="t big" x="24" y="42">From draft to public gist</text>
+<g class="a" style="animation-delay:0.3s"><rect class="card" x="24" y="60" width="432" height="66" rx="12"/><circle cx="56" cy="93" r="17" fill="var(--acc)"/><text class="t onacc c" x="56" y="99">1</text><text class="t h" x="88" y="88">Research</text><text class="t m" x="88" y="113">The problem, readers, sources</text></g>
+<path class="tick a" style="animation-delay:3.7s" d="M420 93l7 7 13-14"/>
+<g class="a" style="animation-delay:0.75s"><rect class="card" x="24" y="136" width="432" height="66" rx="12"/><circle cx="56" cy="169" r="17" fill="var(--acc)"/><text class="t onacc c" x="56" y="175">2</text><text class="t h" x="88" y="164">Build</text><text class="t m" x="88" y="189">Starter prompt, worked example</text></g>
+<path class="tick a" style="animation-delay:3.92s" d="M420 169l7 7 13-14"/>
+<g class="a" style="animation-delay:1.2s"><rect class="card" x="24" y="212" width="432" height="66" rx="12"/><circle cx="56" cy="245" r="17" fill="var(--acc)"/><text class="t onacc c" x="56" y="251">3</text><text class="t h" x="88" y="240">Visuals</text><text class="t m" x="88" y="265">Animated SVGs, phone first</text></g>
+<path class="tick a" style="animation-delay:4.14s" d="M420 245l7 7 13-14"/>
+<g class="a" style="animation-delay:1.65s"><rect class="card" x="24" y="288" width="432" height="66" rx="12"/><circle cx="56" cy="321" r="17" fill="var(--acc)"/><text class="t onacc c" x="56" y="327">4</text><text class="t h" x="88" y="316">Write</text><text class="t m" x="88" y="341">15 sections, author block</text></g>
+<path class="tick a" style="animation-delay:4.36s" d="M420 321l7 7 13-14"/>
+<g class="a" style="animation-delay:2.1s"><rect class="card" x="24" y="364" width="432" height="66" rx="12"/><circle cx="56" cy="397" r="17" fill="var(--acc)"/><text class="t onacc c" x="56" y="403">5</text><text class="t h" x="88" y="392">Validate</text><text class="t m" x="88" y="417">Run the prompt fresh, check links</text></g>
+<path class="tick a" style="animation-delay:4.58s" d="M420 397l7 7 13-14"/>
+<g class="a" style="animation-delay:2.55s"><rect class="card" x="24" y="440" width="432" height="66" rx="12" style="stroke:var(--acc);stroke-width:2;stroke-dasharray:6 4"/><circle cx="56" cy="473" r="17" fill="var(--acc)"/><text class="t onacc c" x="56" y="479">6</text><text class="t h" x="88" y="468">Independent review</text><text class="t m" x="88" y="493">Separate session, fixed rubric</text></g>
+<path class="tick a" style="animation-delay:4.8s" d="M420 473l7 7 13-14"/>
+<g class="a" style="animation-delay:3.0s"><rect class="passcard" x="24" y="516" width="432" height="66" rx="12"/><circle cx="56" cy="549" r="17" fill="var(--acc)"/><text class="t onacc c" x="56" y="555">7</text><text class="t h" x="88" y="544">Publish</text><text class="t m" x="88" y="569">Only when every check passes</text></g>
+<path class="tick a" style="animation-delay:5.02s" d="M420 549l7 7 13-14"/>
+<text class="t m c a" style="animation-delay:5.4s" x="240" y="612">Any failed check stops the release.</text>
+</svg>

@@ -4,10 +4,10 @@ A one-page summary for anyone deciding where to start. Updated 24 November 2026.
 
 ## What is ready
 
-Sixteen projects are built. Eleven are in use by people other than the author, from business owners
+Seventeen projects are built. Eleven are in use by people other than the author, from business owners
 to agentic developers (reported by Bradley, 22 November 2026). Artifact Studio, Agentic Process,
 Document to action brief and Rare Find have been in user testing since 18 November 2026. Results are
-not recorded here yet. Research brief with checked sources, Website audit and Decision support are new, tested by their author only. Rubric reviewer and Weekly status update are drafts built and reviewed by AI, not yet tried by a person. Three are described below; the rest follow in the
+not recorded here yet. Research brief with checked sources, Website audit and Decision support are new, tested by their author only. Rubric reviewer, Weekly status update and Gist publisher are drafts built and reviewed by AI, not yet tried by a person. Three are described below; the rest follow in the
 lists. Artifact Studio, Agentic Process, the Learnings database and Rare Find each have an explainer
 page in [`reports/`](reports/) (download the HTML file and open it in a browser).
 
@@ -105,7 +105,7 @@ Support tools that make every other tool better. Each starts with a version a pe
 | 4 | **Estimate to proposal** | Combine a request, notes and past jobs into a draft estimate and proposal | Early draft |
 | 5 | **Recurring research brief** | Compare this week's evidence with last week's and surface what changed | Early draft |
 | 6 | **Source and link checker** | Check that every cited link still says what the document claims | Plan |
-| 7 | **Rubric reviewer** | Score a piece of work against a rubric written in advance, with evidence for each line | **Draft, built and reviewed by AI, not yet tried by a person:** [project](../projects/rubric-reviewer/) · [idea file](../projects/rubric-reviewer/level-2-files/gist/rubric-review.md) |
+| 7 | **Rubric reviewer** | Score a piece of work against a rubric written in advance, with evidence for each line | **Draft, built and reviewed by AI, not yet tried by a person:** [project](../projects/rubric-reviewer/) · [idea file](../projects/rubric-reviewer/level-2-files/gist/rubric-review.md) · [gist](https://gist.github.com/bar181/373e1311af16b49dbed2eb1668070a7b) |
 | 8 | **Core memory** | Keep policies, facts and pointers you ask to be kept, and find them with their source | Plan |
 | 9 | **Connections hub** | Read a meeting or an email thread and propose what is worth keeping, for you to accept | Plan |
 | 10 | **Daily builder** | Take one approved item from this list through Agentic Process and hand back a reviewable change | Plan |
@@ -125,6 +125,7 @@ Support tools that make every other tool better. Each starts with a version a pe
 | **Site Studio** | Publish a website, from a shared page to your own domain: share an artifact (Level 1), GitHub Pages, your own domain or Vercel (Level 2), Cloudflare, Google Cloud and Supabase (Level 3). Worked example: Bradley Academy, with every tool on this list | **In use:** the cinematic site was built by Claude, 20 Nov 2026 (six review rounds: UX 86, art direction 73). The publish lesson for Levels 1 to 3 was written 22 Nov 2026 from provider documentation; not yet followed by anyone. [Project](../projects/site-studio/) · [plan](../workshop/plans/site-studio/README.md) |
 | **Practical AI guide** | Agentic office hours: ask your AI about any tool or Bradley's work, and get the answer with the file it came from. An index for AI agents (`llms.txt`) and a skill; a chat window on the site is planned | **In use:** three test questions passed, 22 Nov 2026. [Project](../projects/practical-ai-guide/) · [plan](../workshop/plans/practical-ai-guide/README.md) |
 | **Website audit** | A score out of 100 for any website, from a chatbot page to a company site: the message, search and AI search, speed, phones, trust, security, links and measurement, with five fixes and a core context card | **New, tested by its author only:** run on this repository's site, 71 of 100, 22 Nov 2026. [Project](../projects/website-audit/) · [plan](../workshop/plans/website-audit/README.md) |
+| **Gist publisher** | A public guide to making a gist people can try within a minute and AI agents can follow: one order for every gist, a starter prompt that works with no links, a section for agents, and eight checks before publishing | **Written and reviewed with AI, not yet tried by other people:** [project](../projects/gist-publisher/) · [the gist](../projects/gist-publisher/level-2-files/gist/gist-best-practices.md) |
 
 The full list of ideas, sorted into everyday tasks, agent tools and hybrid projects, is in
 [the plans](../workshop/plans/README.md).

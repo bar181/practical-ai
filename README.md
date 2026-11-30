@@ -40,7 +40,7 @@ repeat every week]
 
 ## The tools
 
-Sixteen tools, one job each. Open one to see what it makes and to try it.
+Seventeen tools, one job each. Open one to see what it makes and to try it.
 
 **Writing and communication**
 
@@ -68,6 +68,7 @@ Sixteen tools, one job each. Open one to see what it makes and to try it.
   <a href="projects/research-brief/"><img src="assets/images/tiles/research-brief.svg" width="150" alt="Research brief with checked sources: compare options, every claim with its words"></a>
   <a href="projects/decision-support/"><img src="assets/images/tiles/decision-support.svg" width="150" alt="Decision support: from a loose question to a one-page brief, every source checked"></a>
   <a href="projects/rubric-reviewer/"><img src="assets/images/tiles/rubric-reviewer.svg" width="150" alt="Rubric reviewer: score any work out of 100, with proof"></a>
+  <a href="projects/gist-publisher/"><img src="assets/images/tiles/gist-publisher.svg" width="150" alt="Gist publisher: how to make a gist people and AI agents can use"></a>
   <a href="projects/agentic-process/"><img src="assets/images/tiles/agentic-process.svg" width="150" alt="Agentic Process: a job you repeat, set up properly once"></a>
   <a href="projects/learnings-database/"><img src="assets/images/tiles/learnings-database.svg" width="150" alt="Learnings database: stop making the same mistake twice"></a>
   <a href="projects/practical-ai-guide/"><img src="assets/images/tiles/practical-ai-guide.svg" width="150" alt="Practical AI guide: agentic office hours, ask your AI about any tool"></a>
@@ -108,7 +109,7 @@ this repository with `/plugin marketplace add bar181/practical-ai`, then
 
 ### What is Practical AI?
 
-Practical AI is a set of sixteen free, open-source tools for jobs people repeat at work: meeting notes,
+Practical AI is a set of seventeen free, open-source tools for jobs people repeat at work: meeting notes,
 documents to act on, reports, websites, decisions and research. Each tool is a prompt you paste into
 Claude, ChatGPT or Gemini, with a worked example and its test results. Bradley Ross built them from
 the courses he teaches.
@@ -172,7 +173,7 @@ Agentics Foundation. These tools come out of that teaching.
 
 | Folder | What it holds |
 | --- | --- |
-| [`projects/`](projects/) | The sixteen tools. Each folder works when copied on its own |
+| [`projects/`](projects/) | The seventeen tools. Each folder works when copied on its own |
 | [`docs/`](docs/) | What is ready, the priority list, and an explainer page for some tools |
 | [`assets/images/`](assets/images/) | Images shared across the repository |
 | [`workshop/`](workshop/) | How tools get built: plans, earlier drafts, skills and checking scripts. You do not need it to use a tool |

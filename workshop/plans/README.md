@@ -41,6 +41,7 @@ tools faster to build, safer to run or easier to trust.
 | Tone Studio | Content rewritten in the tone and story order a reader needs, with every fact kept | **Ready, in use:** [project](../../projects/tone-studio/) · [plan](tone-studio/) |
 | Web Sections | The sections of a website or page, chosen by intent and built from a responsive library | **Ready, in use:** [project](../../projects/web-sections/) · [plan](web-sections/) |
 | Agentic Process | Turns a repeated job into a tested tool: a README, one `SKILL.md`, a worked example | **Ready:** [project](../../projects/agentic-process/) |
+| Gist publisher | A public guide to making gists people and AI agents can use, with a starter prompt and checklist; published on merge | **Written and reviewed with AI:** [project](../../projects/gist-publisher/) |
 | Learnings database | One row per lesson learned, filed by type of learning and topic, read before similar work starts. A spreadsheet at level 1, smart filing at level 2, a real database at level 3 | **Built, 19 Nov 2026:** [project](../../projects/learnings-database/) · [plan](learning-system/) · first example: [learning log](../../projects/agentic-process/base/examples/learning-log/) |
 | Task and dependency graph | A goal becomes tasks, with what is ready and what is blocked | [Plan](task-graph/) |
 | Core memory | Policies, facts and pointers kept as records in a store you own | [Plan](core-memory/) |
