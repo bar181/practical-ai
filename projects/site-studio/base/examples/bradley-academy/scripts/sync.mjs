@@ -82,7 +82,7 @@ const headings = {
   "rubric-reviewer": /^## Try it now/m,
   "weekly-status-update": /^## Try it now/m,
   "website-audit": /^## Get started: try it now/m,
-  starter: /^## Start here/m,
+  starter: /^## Not sure where to start\?/m,
 };
 const prompts = {};
 for (const [key, heading] of Object.entries(headings)) {
@@ -201,7 +201,7 @@ function readQuestions(slug) {
   const home = slug ? `projects/${slug}` : ".";
   const link = (href) => {
     if (/^[a-z]+:/.test(href)) return href;
-    if (href.startsWith("#")) return /try-it-now|play-in-chatgpt|start-here/.test(href) ? (slug ? "#try-it" : "#start") : `${GITHUB}/tree/main/${home}${href}`;
+    if (href.startsWith("#")) return /try-it-now|play-in-chatgpt|not-sure-where-to-start/.test(href) ? (slug ? "#try-it" : "#start") : `${GITHUB}/tree/main/${home}${href}`;
     const [path, hash = ""] = href.split("#");
     const target = posix.normalize(posix.join(home, path)).replace(/\/$/, "");
     if (target === "llms.txt") return "/llms.txt";
