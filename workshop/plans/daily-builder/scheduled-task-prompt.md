@@ -40,7 +40,7 @@ For each daily/ pull request that Bradley has merged (closed with merged_at set)
 
 Check it against the research rule in step 5. If anything fails, comment on the merged pull request and leave it out.
 Read the merged pull request's comments for a gist link from Bradley (https://gist.github.com/...). If there is one, open a small pull request on branch daily-gist/<slug> that replaces the last line of paper.md with Gist: <link> and adds the link to the tool's README.
-If there is none, list it in the report under "Ready to publish" with the exact command Bradley runs on his own computer: gh gist create --public --desc "Practical AI: <tool name>" projects/<slug>/quality-results/paper.md, and ask him to paste the resulting link as a comment on the merged pull request.
+If there is none, list it in the report under "Ready to publish" with the exact command Bradley runs on his own computer: gh gist create --public --desc "Practical AI: <tool name>" projects/<slug>/quality-results/paper.md projects/<slug>/_build/img/gist-visual.svg, and ask him to paste the resulting link as a comment on the merged pull request. The steps, with a secret preview first, are in projects/agentic-process/guides/gists.md.
 Merging the original pull request is Bradley's approval to publish; never treat a pull request that is open or was closed without merging as approval.
 
 2. Choose today's tool
@@ -92,7 +92,7 @@ Then run python3 workshop/tools/check_links.py ., python3 workshop/tools/check_p
 
 5. Write the technical paper
 
-projects/<slug>/quality-results/paper.md, 900 to 1,500 words:
+projects/<slug>/quality-results/paper.md, 900 to 1,500 words, from the template projects/agentic-process/templates/gist-paper.md:
 
 Title and one-line summary.
 North Star: the one outcome the tool exists for, as a measurable sentence.
@@ -119,7 +119,7 @@ End with: the tool (or why none), its three levels in one line each, the pull re
 
 8. Visual design for the report
 
-Include at least one animated SVG that can be embedded directly into the gist and the report, suited to the day's tool: a process flow, an outline of the output, the three ways to use it, or a before and after.
+Include at least one animated SVG that can be embedded directly into the gist and the report, suited to the day's tool: a process flow, an outline of the output, the three ways to use it, or a before and after. Start from projects/agentic-process/templates/gist-visual.svg, save it as projects/<slug>/_build/img/gist-visual.svg, and use only visuals projects/agentic-process/guides/visuals.md lists as documented, or preview the rest in a secret gist.
 
 ---
 

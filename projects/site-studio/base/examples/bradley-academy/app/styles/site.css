@@ -1122,3 +1122,16 @@ td { color: var(--ivory-dim); }
 .ba-pick button { min-height: 44px; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ivory-dim); font: 700 .95rem/1.1 var(--body); cursor: pointer; }
 .ba-pick button:hover { color: var(--ivory); border-color: var(--ivory-dim); }
 .ba-pick button[aria-pressed="true"] { border-color: var(--brass); color: var(--ivory); background: rgb(217 173 85 / .12); }
+
+/* A statement of normal height whose words light up as it passes (data-cine="words" data-short):
+   the cinematic effect without holding the reader on a tall sticky section. */
+.statement-short { padding-block: clamp(3rem, 2rem + 4vw, 5.5rem); }
+.cine .statement-short { height: auto; }
+.cine .statement-short .statement-inner { position: static; height: auto; padding-block: 0; }
+.statement-short .statement-text { max-width: 28ch; }
+.works-lead.statement-short { padding-block: 0.5rem 1.5rem; background: none; }
+.statement-lead { font-size: clamp(1.45rem, 1rem + 2vw, 2.4rem); max-width: 34ch; }
+/* The line that joins the three offerings, drawn left to right as the section arrives */
+.offer-line { display: block; height: 2px; margin: 0.25rem 0 1.5rem; background: linear-gradient(90deg, var(--brass), var(--crimson-hi) 70%, transparent); transform-origin: left; }
+/* The Tools page opening gets the same letterbox bars as the other openings */
+.tools-hero { position: relative; }

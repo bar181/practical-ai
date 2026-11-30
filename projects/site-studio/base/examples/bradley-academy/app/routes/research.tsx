@@ -58,9 +58,9 @@ export default function Research() {
       </section>
 
       <section className="proof" aria-label={research.background.label}>
-        <ul className="wrap proof-list">
+        <ul className="wrap proof-list" data-cine="reveal">
           {research.background.items.map((p) => (
-            <li key={p.strong}><strong>{p.strong}</strong><span>{p.rest}</span></li>
+            <li key={p.strong} data-cine-item><strong>{p.strong}</strong><span>{p.rest}</span></li>
           ))}
         </ul>
       </section>

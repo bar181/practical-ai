@@ -72,7 +72,7 @@ function Overview({ t, prompt, guides, questions, levels }: { t: Tool; prompt: s
         <section aria-labelledby="try-h" className="tool-try" id="try-it">
           <h2 id="try-h">{site.labels.tryNow}</h2>
           <p className="section-lead">{first.how ?? first.line}</p>
-          <div className={first.demos.length ? "try-grid" : "try-grid try-solo"}>
+          <div className={first.demos.length ? "try-grid" : "try-grid try-solo"} data-cine="reveal">
             {first.demos.length ? <BeforeAfter demos={first.demos} tool={t.name} page={first.demoPage} /> : null}
             <div className="try-prompt">
               <PromptCard prompt={prompt} label={site.labels.copyPrompt} />
@@ -94,11 +94,11 @@ function Overview({ t, prompt, guides, questions, levels }: { t: Tool; prompt: s
         <h2 id="why-h">Why it matters</h2>
         <p className="why-lead">{t.analogy}</p>
         <p className="why-who"><strong>For:</strong> {t.who}</p>
-        <ul className={pictured ? "gets gets-pictured" : "gets"}>
+        <ul className={pictured ? "gets gets-pictured" : "gets"} data-cine="reveal">
           {t.gets.map((g) => {
             const size = g.picture ? pictureInfo(g.picture.src) : {};
             return (
-              <li key={g.title}>
+              <li key={g.title} data-cine-item>
                 {g.picture ? <img src={media(g.picture.src)} alt={g.picture.alt} width={size.width} height={size.height} loading="lazy" decoding="async" /> : null}
                 <p className="gain">{g.gain}</p>
                 <h3>{g.title}</h3>
@@ -111,7 +111,7 @@ function Overview({ t, prompt, guides, questions, levels }: { t: Tool; prompt: s
 
       <section aria-labelledby="how-h" id="how">
         <h2 id="how-h">How it works</h2>
-        <figure className={how.width && how.height && how.height > how.width ? "pic tool-how tool-how-tall" : "pic tool-how"}>
+        <figure className={how.width && how.height && how.height > how.width ? "pic tool-how tool-how-tall" : "pic tool-how"} data-cine="reveal">
           <img src={media(t.how.src)} alt={t.how.alt} width={how.width} height={how.height} loading="lazy" decoding="async" />
         </figure>
       </section>
@@ -119,12 +119,12 @@ function Overview({ t, prompt, guides, questions, levels }: { t: Tool; prompt: s
       {t.pairs.length ? (
         <section aria-labelledby="pairs-h" id="pairs">
           <h2 id="pairs-h">Works best with</h2>
-          <ul className="pairs">
+          <ul className="pairs" data-cine="reveal">
             {t.pairs.map((p) => {
               const other = getTool(p.slug);
               if (!other) return null;
               return (
-                <li key={p.slug}>
+                <li key={p.slug} data-cine-item>
                   <Link to={`/tools/${other.slug}`} viewTransition>
                     <Glyph slug={other.slug} className="glyph glyph-sm" />
                     <span><strong>{other.name}</strong><span>{p.text}</span></span>

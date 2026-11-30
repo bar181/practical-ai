@@ -7,9 +7,10 @@
 //   parallax   an image moves slower than the page (data-speed, default 0.15)
 //   reveal     rises and sharpens into view; children with data-cine-item follow in turn
 //   words      a statement whose words light up one by one while its sticky text holds still
+//              (with data-short, a statement of normal height whose words light up as it passes)
 //   clip       an image wipes open from the centre
 //   stack      a deck of full-screen scenes: each recedes as the next slides over it
-//   draw       a line grows with scroll progress (data-cine-line inside)
+//   draw       a line grows with scroll progress (data-cine-line inside; data-axis="x" grows it sideways)
 //   count      a number counts up from zero when it arrives (data-to)
 
 type Cleanup = () => void;
@@ -87,9 +88,10 @@ export async function startCinema(root: HTMLElement): Promise<Cleanup> {
       // The section is tall and its text is sticky (CSS), so the words light up while it holds still.
       // No GSAP pin: pinning wraps React's elements in extra markup and breaks page changes.
       const words = wordsIn(el);
+      const tall = wide && !el.hasAttribute("data-short");
       gsap.fromTo(words, { opacity: 0.38 }, {
         opacity: 1, ease: "none", stagger: 0.08,
-        scrollTrigger: { trigger: el, start: wide ? "top top" : "top 70%", end: wide ? "bottom bottom" : "bottom 40%", scrub: 0.8 },
+        scrollTrigger: { trigger: el, start: tall ? "top top" : "top 80%", end: tall ? "bottom bottom" : "bottom 45%", scrub: 0.8 },
       });
     }
     for (const el of all("clip")) {
@@ -130,9 +132,10 @@ export async function startCinema(root: HTMLElement): Promise<Cleanup> {
     for (const el of all("draw")) {
       const line = el.querySelector<HTMLElement>("[data-cine-line]");
       if (!line) continue;
-      gsap.fromTo(line, { scaleY: 0 }, {
-        scaleY: 1, ease: "none", transformOrigin: "top",
-        scrollTrigger: { trigger: el, start: "top 70%", end: "bottom 60%", scrub: 0.6 },
+      const sideways = line.dataset.axis === "x";
+      gsap.fromTo(line, sideways ? { scaleX: 0 } : { scaleY: 0 }, {
+        ...(sideways ? { scaleX: 1, transformOrigin: "left" } : { scaleY: 1, transformOrigin: "top" }), ease: "none",
+        scrollTrigger: { trigger: el, start: "top 75%", end: sideways ? "top 30%" : "bottom 60%", scrub: 0.6 },
       });
     }
   }, root);

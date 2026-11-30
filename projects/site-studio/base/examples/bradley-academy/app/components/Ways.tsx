@@ -27,9 +27,9 @@ export function Ways({ name, levels, agents }: { name: string; levels: Level[]; 
   return (
     <section aria-labelledby="ways-h" className="ways" id="ways">
       <h2 id="ways-h">{site.labels.waysTo} {name}</h2>
-      <ol className="way-cards">
+      <ol className="way-cards" data-cine="reveal">
         {levels.map((lv) => (
-          <li key={lv.n} className={lv.applies ? `way way-${lv.n}` : `way way-${lv.n} way-off`}>
+          <li key={lv.n} className={lv.applies ? `way way-${lv.n}` : `way way-${lv.n} way-off`} data-cine-item>
             <p className="way-level"><LevelIcon n={lv.n} /><span>Level {lv.n} · {site.labels.levelNames[lv.n]}</span></p>
             {lv.applies ? (
               <>

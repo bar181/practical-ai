@@ -105,7 +105,10 @@ Write `HANDBACK.md` beside the tool's folder, and record the check results in th
 The note holds: the U1 to U5 lines, each with its check and result, and who ran it; the three
 levels with their runs, and the level rubric from `base/LEVELS.md` if a separate reviewer scored it; the
 implementation choice and why; external sources reviewed (source, version, licence); assumptions;
-and what a person decides next. Do not merge, publish or send anything.
+and what a person decides next. If the tool gets a technical paper, write it from
+`templates/gist-paper.md` in the Agentic Process project, with its picture from
+`templates/gist-visual.svg`; a person publishes it as a gist (`guides/gists.md`). Do not merge,
+publish or send anything.
 
 ## Rules
 

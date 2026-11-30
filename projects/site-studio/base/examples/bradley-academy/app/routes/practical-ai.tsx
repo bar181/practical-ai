@@ -36,6 +36,8 @@ export default function PracticalAI() {
     <>
       {/* Opening scene: the promise, beside six things the tools made */}
       <section className="tools-hero" aria-labelledby="hero-h">
+        <div className="letterbox top" data-letterbox aria-hidden="true" />
+        <div className="letterbox bottom" data-letterbox aria-hidden="true" />
         <div className="wrap tools-hero-grid">
           <div>
             <p className="hero-kicker" data-cine-after="0">{site.labels.presents}</p>
@@ -46,11 +48,11 @@ export default function PracticalAI() {
               <a className="btn btn-ghost" href="#start">Get the starter prompt</a>
             </div>
           </div>
-          <ul className="wall" aria-label="What the tools make">
+          <ul className="wall" aria-label="What the tools make" data-cine="reveal">
             {practical.wall.map((slug) => {
               const t = bySlug(slug);
               return (
-                <li key={slug}>
+                <li key={slug} data-cine-item>
                   <Link to={`/tools/${t.slug}`} viewTransition>
                     <img src={cardPicture(slug)} alt="" width={640} height={480} decoding="async" />
                     <span>{t.name}</span>
@@ -72,11 +74,11 @@ export default function PracticalAI() {
           {practical.categories.groups.map((g) => (
             <section key={g.id} className="tool-group" id={`group-${g.id}`} aria-labelledby={`group-${g.id}-h`}>
               <h3 id={`group-${g.id}-h`}>{g.name}</h3>
-              <ul className="tool-cards">
+              <ul className="tool-cards" data-cine="reveal">
                 {g.slugs.map((slug) => {
                   const t = bySlug(slug);
                   return (
-                    <li key={slug}>
+                    <li key={slug} data-cine-item>
                       <Link to={`/tools/${t.slug}`} viewTransition>
                         {/* The picture is a glimpse of what the tool makes; the words beside it name it. */}
                         <img src={cardPicture(slug)} alt="" width={640} height={480} loading="lazy" decoding="async" />
@@ -89,6 +91,14 @@ export default function PracticalAI() {
               </ul>
             </section>
           ))}
+        </div>
+      </section>
+
+      {/* The three offerings in one line, its words lighting up as it passes */}
+      <section className="statement statement-short" data-cine="words" data-short aria-labelledby="offer-h">
+        <div className="wrap statement-inner">
+          <h2 id="offer-h" className="sr-only">{home.idea.heading}</h2>
+          <SplitText className="statement-text" text={home.idea.statement} />
         </div>
       </section>
 
@@ -105,6 +115,7 @@ export default function PracticalAI() {
       <section className="idea" aria-labelledby="idea-h">
         <div className="wrap" data-cine="reveal">
           <h2 id="idea-h" className="results-h" data-cine-item>{home.idea.heading}</h2>
+          <div data-cine="draw" aria-hidden="true"><span className="offer-line" data-cine-line data-axis="x" /></div>
           <ul className="gets">
             {home.idea.points.map((p) => <li key={p.title} data-cine-item><h3>{p.title}</h3><p>{p.text}</p></li>)}
           </ul>

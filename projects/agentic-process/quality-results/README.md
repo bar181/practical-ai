@@ -11,6 +11,20 @@ reviewer.
 The pilot packages are kept exactly as their builders handed them over, so their own status lines
 still say "not yet run": the runs and the review below came afterwards.
 
+## The final layout and the three levels, 30 November 2026
+
+An AI coding session moved Agentic Process to the final layout, as the template project for making
+projects like the ones in this repository. What it checked, and what it did not:
+
+| Layer | What was checked | Result |
+| --- | --- | --- |
+| Structure | `workshop/tools/check_project.py`: the layout, the levels in `_build/site.json`, the README's three ways first, the guides' titles, the Level 1 guide repeating the try-it prompt, and the skill's copy at its earlier address | Passes |
+| Function | A project copied from `base/template/` passes the checker; copies with planted faults fail on each one. The builder skill and the try-it prompt keep the runs recorded above | Passes. No new run of the builder |
+| Quality | Nobody has followed the new guides: the gist guide and the visuals guide are written from GitHub's documentation, with each source linked, and "not documented" where GitHub does not say | Not yet judged |
+
+Not changed: the try-it prompt (word for word), the coding-agent prompt and the address it links,
+`level-2-files/agentic-process/SKILL.md`, now an exact copy of `skills/agentic-process/SKILL.md`.
+
 ## 1. Builder pilot: Document to action brief, 16 November 2026
 
 **The task.** Two fresh Claude sessions got the same build brief: turn the

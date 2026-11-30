@@ -2134,19 +2134,19 @@ const agenticProcess: Tool = {
   ],
   tryIt: {
     check: "You get instructions you can paste into any new chat, an example, and a short test.",
-    tested: "Tested in Claude; not yet in other chatbots or coding agents.",
+    tested: "Run so far by fresh Claude sessions; not yet in other chatbots, a chat app or coding agents.",
   },
   notDo: [
     "It does not replace your chatbot or its skills. It adds the structure they are missing.",
     "One blind pilot is a strong signal, not a study.",
   ],
   status: {
-    date: "18 November 2026",
+    date: "30 November 2026",
     label: "In user testing",
-    text: "Built by its author with Claude. All testing so far was in Claude, including the blind reviews and the try-it prompt. Users are testing it; their results are not in yet. Not yet tried in other chatbots or coding agents.",
+    text: "Built by its author with Claude. The try-it prompt and the builder pilot ran in fresh Claude sessions. Users are testing it; their results are not in yet. The project template passes the checker; the gist and visuals guides are not yet followed by a person.",
   },
   readme: "https://github.com/bar181/practical-ai/tree/main/projects/agentic-process",
-  skill: "level-2-files/agentic-process/SKILL.md",
+  skill: "skills/agentic-process/SKILL.md",
   explainer: "/reports/agentic-process.html",
   tabs: [
     {

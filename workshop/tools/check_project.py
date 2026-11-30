@@ -14,7 +14,8 @@ The showcase layout, used by everything in projects/. base/ is enough to try the
                    Each is listed in the repository's .claude-plugin/marketplace.json, so standard installers find it
   templates/       optional. Files a person copies and fills in
   mcp/             optional. An MCP server, with a README.md
-  level-2-files/   the earlier home of skills and templates, with a README.md. Not beside guides/
+  level-2-files/   the earlier home of skills and templates, with a README.md. Beside guides/ it may keep only a
+                   README.md and exact copies of skills/<name>/SKILL.md, because prompts in use link there
   level-3-files/   the earlier home of connections for agents, with a README.md. Not beside guides/
   _build/          optional. What the project is built from
   quality-results/ the evidence: README.md says what was checked, by whom, with links to the raw results
@@ -171,7 +172,13 @@ else:                                                                # the showc
         odd = [f for f in found if not f.endswith(".md") or (re.match(r"\d", f) and f not in GUIDES)]
         if odd: problems.append("guides/ holds Markdown guides, and the numbered ones are " + ", ".join(GUIDES) + ". Found: " + ", ".join(odd))
         for lv in ("level-2-files", "level-3-files"):
-            if exists(lv): problems.append(f"{lv}/ sits beside guides/. Sort its files by what they are: skills/, templates/, mcp/")
+            if not exists(lv):
+                continue
+            # A project moved to the final layout may keep an earlier folder only as public addresses: a
+            # README.md, and exact copies of skills that now live in skills/ (prompts in use link there).
+            kept = [os.path.relpath(os.path.join(d, f), os.path.join(root, lv)) for d, _, fs in os.walk(os.path.join(root, lv)) for f in fs]
+            odd = [k for k in kept if k != "README.md" and not (k.endswith("/SKILL.md") and exists("skills", k) and open(os.path.join(root, lv, k), encoding="utf-8").read() == open(os.path.join(root, "skills", k), encoding="utf-8").read())]
+            if odd: problems.append(f"{lv}/ sits beside guides/. It may keep only a README.md and exact copies of skills/<name>/SKILL.md, for addresses in use. Sort the rest by what they are: skills/, templates/, mcp/. Found: " + ", ".join(odd))
         top = re.split(r"^## ", text, maxsplit=1, flags=re.M)[0]
         pictures = [m for m in re.findall(r"<img[^>]*?src=\"([^\"]+)\"|!\[[^\]]*\]\(([^)\s]+)", top) if not re.search(r"icon|btn-|avatar", m[0] or m[1])]
         if not pictures: problems.append("README.md shows no picture of the tool or its result before the first heading")

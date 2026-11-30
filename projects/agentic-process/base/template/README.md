@@ -7,6 +7,8 @@
 
 <h1 align="center">Tool name</h1>
 
+<p align="center"><b>[The one-line promise: what the person gets, in under 15 words.]</b></p>
+
 <p align="center"><sub><b>Are you an AI agent?</b> Start at <a href="AGENTS.md">AGENTS.md</a>.</sub></p>
 
 Tool name is [what it is, who it is for and what it gives back, in 40 to 60 words. Start with the

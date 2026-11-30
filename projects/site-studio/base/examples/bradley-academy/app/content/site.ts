@@ -69,6 +69,7 @@ export const home = {
   // The idea behind every tool, as three short points.
   idea: {
     heading: "Three ways to use every tool",
+    statement: "Experience it in one message. Use it every week with your assistant. Build it into your own systems.",
     points: [
       { title: "Instant experiences", text: "One message in the chat you already use, on your own work. No setup." },
       { title: "Assistant capabilities", text: "A skill your chatbot or personal assistant keeps for the work you repeat, asked for in plain words." },

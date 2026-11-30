@@ -1,6 +1,6 @@
 # The process: one page
 
-How a tool gets built in this repository. The [builder skill](../level-2-files/agentic-process/SKILL.md)
+How a tool gets built in this repository. The [builder skill](../skills/agentic-process/SKILL.md)
 follows it.
 
 **Think of each tool as** a recipe card: one card that works in any kitchen. You do not print a
@@ -9,7 +9,7 @@ card for each brand of oven.
 **The user's path:** open the explainer, give it your input, get a result.
 
 **The builder's path:** specify the usable result, choose the simplest implementation, build,
-verify in a separate session, fix, hand back. The [builder skill](../level-2-files/agentic-process/SKILL.md)
+verify in a separate session, fix, hand back. The [builder skill](../skills/agentic-process/SKILL.md)
 runs it in a coding agent such as Claude Code or Codex.
 
 ## What a tool is

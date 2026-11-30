@@ -78,9 +78,9 @@ export default function Home() {
 
       {/* The record, one line */}
       <section className="proof" aria-label="The record">
-        <ul className="wrap proof-list">
+        <ul className="wrap proof-list" data-cine="reveal">
           {brand.proof.map((p) => (
-            <li key={p.strong}><strong>{p.strong}</strong><span>{p.rest}</span></li>
+            <li key={p.strong} data-cine-item><strong>{p.strong}</strong><span>{p.rest}</span></li>
           ))}
         </ul>
       </section>
@@ -108,7 +108,7 @@ export default function Home() {
       <section className="works-section" aria-labelledby="works-h">
         <div className="wrap">
           <h2 id="works-h" className="results-h" data-cine="reveal">{brand.research.heading}</h2>
-          <p className="works-lead" data-cine="reveal">{brand.statement}</p>
+          <div className="works-lead statement-short" data-cine="words" data-short><SplitText className="statement-text statement-lead" text={brand.statement} /></div>
           <Works compact />
         </div>
       </section>

@@ -26,7 +26,7 @@ the missing piece.
 | Log a lesson, find the rules before work, or keep a learnings log | [`projects/learnings-database/AGENTS.md`](projects/learnings-database/AGENTS.md) |
 | Answer questions about the tools or Bradley's work, or change the index for AI agents (`llms.txt`) | [`projects/practical-ai-guide/AGENTS.md`](projects/practical-ai-guide/AGENTS.md) |
 | Play or change the Rare Find game | [`projects/rare-find/AGENTS.md`](projects/rare-find/AGENTS.md) |
-| Build a new tool, or improve one | [`projects/agentic-process/AGENTS.md`](projects/agentic-process/AGENTS.md): the builder skill, the one-page process and the template |
+| Build a new tool or a project like these, or improve one; publish its paper as a gist | [`projects/agentic-process/AGENTS.md`](projects/agentic-process/AGENTS.md): the builder skill, the process, the project template, the gist template, and which visuals render in a README and a gist |
 | Understand what the repository holds | [`README.md`](README.md) |
 | Decide what to build next | [`docs/README.md`](docs/README.md): the priority list. Every idea, in three groups: [`workshop/plans/README.md`](workshop/plans/README.md) |
 | Write or update a plan | [`workshop/skills/plan-writer/`](workshop/skills/plan-writer/) |

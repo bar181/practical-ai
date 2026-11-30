@@ -12,7 +12,27 @@
       "description": "Turns notes, documents and data into one designed page, slide deck or social picture, from the person's own facts.",
       "homepage": "https://github.com/bar181/practical-ai/tree/main/projects/artifact-studio",
       "license": "Apache-2.0",
-      "keywords": ["design", "report", "slides", "html", "artifact"]
+      "keywords": [
+        "design",
+        "report",
+        "slides",
+        "html",
+        "artifact"
+      ]
+    },
+    {
+      "name": "agentic-process",
+      "source": "./projects/agentic-process/skills/agentic-process",
+      "description": "Turns a job someone repeats into a tool they can use: a usable-result spec, one portable SKILL.md, a worked example and checks run in a fresh session.",
+      "homepage": "https://github.com/bar181/practical-ai/tree/main/projects/agentic-process",
+      "license": "Apache-2.0",
+      "keywords": [
+        "skills",
+        "builder",
+        "agentic",
+        "template",
+        "workflow"
+      ]
     }
   ]
 }
