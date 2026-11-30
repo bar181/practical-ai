@@ -2,7 +2,9 @@
 
 The prompt for the daily builder. Paste everything between the two lines into a Claude scheduled
 task (Claude Code on the web, Scheduled, New task). Attach the repository `bar181/practical-ai`, allow GitHub access that can push
-a branch, open a pull request and create gists for `bar181`, and set it to run daily.
+a branch and open a pull request, and set it to run daily. Gists are published by the repository's
+`Publish papers as gists` workflow when a pull request is merged, not by the task: set that up
+once, from the steps at the top of `.github/workflows/publish-gists.yml`.
 
 ---
 
@@ -21,18 +23,27 @@ List open pull requests whose branch starts with `daily/`. If two or more are op
 build nothing new: improve the oldest from its review comments, comment on it saying what you
 changed, and stop.
 
-## 1. Publish approved papers
+## 1. Record published papers
 
-For each `daily/` pull request that Bradley has merged since the last run, find
-`quality-results/paper.md` in its project folder. If it still ends with `Gist: not yet published`:
+Merging a pull request publishes its paper: the workflow `.github/workflows/publish-gists.yml`
+copies it to a public gist on Bradley's account (https://gist.github.com/bar181). Merging is
+Bradley's approval. This session cannot reach gists, so never run `gh gist create` or work around
+it.
 
-1. Check it against the research rule in step 5. If anything fails, comment on the merged pull
-   request and do not publish.
-2. Publish it as a public gist on Bradley's account (https://gist.github.com/bar181):
-   `gh gist create --public --desc "Practical AI: <tool name>" paper.md`.
-3. Open a small pull request that replaces the last line with `Gist: <link>` and adds the link to
-   the tool's README. Merging the original pull request is Bradley's approval to publish; never
-   publish a paper from a pull request that is open or was closed without merging.
+For each `daily/` pull request that Bradley has merged since the last run, find its `paper.md`
+(`docs/<slug>/paper.md` or `projects/<slug>/quality-results/paper.md`). If it still ends with
+`Gist: not yet published`:
+
+1. Find the gist link. Take the pull request's `merge_commit_sha`, list that commit's check runs
+   (`gh api repos/bar181/practical-ai/commits/<sha>/check-runs`), and read the annotations of the
+   check named `publish` (`gh api repos/bar181/practical-ai/check-runs/<id>/annotations`). The
+   notice "Gist published" holds the link.
+2. If there is a link, open a small pull request that replaces the last line with `Gist: <link>`
+   and adds the link to the tool's README.
+3. If the check failed or is missing, publish nothing another way. Put its message in the report
+   so Bradley can fix the setup and run the workflow by hand.
+4. If the published paper breaks the research rule in step 5, say so first in the report. Only
+   Bradley can take a gist down.
 
 ## 2. Choose today's tool
 
@@ -150,24 +161,28 @@ partners."
 **Writing.** Invent no facts, numbers, customers or quotes. Plain English, short sentences, no em
 dashes, sentence case headings.
 
+Check the paper against the research rule before you open the pull request, and say so in its
+description: merging publishes it as a public gist, and a gist cannot be taken back once copied.
+
 ## 6. Open the pull request
 
 Commit with the repository's trailers, push `daily/<slug>`, and open a pull request to `main` titled
 `Daily draft: <tool name>`. The description: what it does and for whom, the scored candidate list,
-the review scores, the checks, what was not tested, and "Merging approves publishing paper.md as a
-public gist on the next run." Do not merge.
+the review scores, the checks, what was not tested, and "Merging publishes paper.md as a public
+gist; the next run writes the link back." Do not merge.
 
 ## 7. Report
 
-End with: the tool (or why none), the pull request link, the review score, any gist published today,
-and anything that needs Bradley.
+End with: the tool (or why none), the pull request link, the review score, any gist links written
+back today, any publish that failed, and anything that needs Bradley.
 
 ---
 
 ## Setting it up
 
 1. Go to claude.ai/code/scheduled (Claude Code on the web) and create a new scheduled task.
-2. Attach `bar181/practical-ai`. Give it GitHub access that can push branches, open pull requests
-   and create gists on `bar181`; without gist access it still builds and opens the pull request,
-   and says it could not publish.
+2. Attach `bar181/practical-ai`. Give it GitHub access that can push branches and open pull
+   requests. It needs no gist access: set up the `Publish papers as gists` workflow once, from the
+   steps at the top of `.github/workflows/publish-gists.yml`. Until then, merged papers are not
+   published and the report says so.
 3. Paste the prompt. Choose daily, at a time when you can review the pull request.

@@ -115,12 +115,17 @@ of it into a new chat, then paste the rest of the box above.
 **Level 1: paste it.** No setup. Use the box above, or paste [`base/SKILL.md`](base/SKILL.md) into a
 new chat in Claude, ChatGPT or Gemini and add your rubric and the work underneath. No rubric yet?
 Paste [`base/rubric-writer.md`](base/rubric-writer.md) first, or take one from
-[`base/template/`](base/template/README.md): proposal or report, recommendation, AI skill, or a blank.
+[`base/template/`](base/template/README.md): proposal or report, recommendation, AI skill, social
+media post, or a blank. The social media post rubric is a standard one, with score guidance for
+every line, so posts can be compared week to week.
 
 **Level 2: save it.** In Claude, add both files as skills, in folders named `rubric-reviewer` and
 `rubric-writer`, each saved as `SKILL.md`. Or paste them into a Project's instructions with your
 rubrics as project files. In ChatGPT or Gemini, use a Project or a Gem. In a coding agent, run the
 review in a separate session or sub-agent that has only the skill, the rubric and the work.
+Want the idea in one file to share or hand to an agent? Read
+[the idea file](level-2-files/gist/rubric-reviewer.md): the pattern, a worked example in two
+rounds, and set-up steps for business users and for agentic developers.
 
 **Level 3: not built.** A later step would run the review on each pull request or each new draft,
 in a separate agent session, and post the score for a person to read. It earns its place only once
@@ -181,8 +186,11 @@ rubric, never a person.
 November 2026. Three review rounds by separate Claude sessions that had not seen it being built
 scored its output 87, 89 and 90 out of 100 on invented inputs with planted traps.
 [The evidence](quality-results/README.md) and [a short technical paper](quality-results/paper.md).
+**30 November 2026:** a standard social media post rubric was added and run on one invented post in
+two rounds by fresh sessions on two different Claude models ([the trial](quality-results/social-rubric-trial/README.md)),
+and [an idea file](level-2-files/gist/rubric-reviewer.md) was written for a public gist.
 **Not yet tried:** by a person, in ChatGPT or Gemini, on real work, or for consistency between two
-fresh chats. The worked example was made before the latest revision. Every firm, person and figure
+fresh chats beyond that one trial. The worked example was made before the latest revision. Every firm, person and figure
 in the examples is invented.
 
 ## About Bradley Ross

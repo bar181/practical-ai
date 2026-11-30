@@ -105,7 +105,7 @@ Support tools that make every other tool better. Each starts with a version a pe
 | 4 | **Estimate to proposal** | Combine a request, notes and past jobs into a draft estimate and proposal | Early draft |
 | 5 | **Recurring research brief** | Compare this week's evidence with last week's and surface what changed | Early draft |
 | 6 | **Source and link checker** | Check that every cited link still says what the document claims | Plan |
-| 7 | **Rubric reviewer** | Score a piece of work against a rubric written in advance, with evidence for each line | **Draft, built and reviewed by AI, not yet tried by a person:** [project](../projects/rubric-reviewer/) |
+| 7 | **Rubric reviewer** | Score a piece of work against a rubric written in advance, with evidence for each line | **Draft, built and reviewed by AI, not yet tried by a person:** [project](../projects/rubric-reviewer/) · [idea file](../projects/rubric-reviewer/level-2-files/gist/rubric-reviewer.md) |
 | 8 | **Core memory** | Keep policies, facts and pointers you ask to be kept, and find them with their source | Plan |
 | 9 | **Connections hub** | Read a meeting or an email thread and propose what is worth keeping, for you to accept | Plan |
 | 10 | **Daily builder** | Take one approved item from this list through Agentic Process and hand back a reviewable change | Plan |
