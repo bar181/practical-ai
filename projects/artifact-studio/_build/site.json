@@ -237,8 +237,8 @@
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "The two checkers pass their 13 tests and agree with browser checks on four real runs; the MCP server serves them as tools through a real client. An agent ran the skill end to end and installed the plugin in Claude Code. No person has installed it, and Codex is not yet tried.",
-        "function": "check_preservation.py and check_contract.py: 13 unit tests pass, and on the four recorded Level 1 runs their verdicts matched what a browser showed. mcp/test_client.py calls check_preservation, check_contract and get_instant_kit through a real MCP client. Earlier: an agent ran the skill end to end (16 November 2026) and the plugin installed and loaded in Claude Code 2.1.332 (29 November 2026).",
+        "text": "The two checkers pass their 15 tests and agree with browser checks on every recorded run; the MCP server serves them as tools through a real client. An agent ran the skill end to end and installed the plugin in Claude Code. No person has installed it, and Codex is not yet tried.",
+        "function": "check_preservation.py and check_contract.py: 15 unit tests pass. On the recorded Level 1 runs their verdicts matched what a browser showed, and on a copy with two planted faults the preservation check named both. Real use found one false failure (a sentence split by a new inline tag read as lost); the text flow was fixed and a test added. mcp/test_client.py calls check_preservation, check_contract and get_instant_kit through a real MCP client. Earlier: an agent ran the skill end to end (16 November 2026) and the plugin installed and loaded in Claude Code 2.1.332 (29 November 2026).",
         "quality": "Not yet judged by a person. An independent AI reviewer scored engineering utility and integration flexibility in the level rubric; see quality-results/README.md.",
         "runs": [
           "quality-results/runs/skill-run/",

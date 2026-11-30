@@ -34,6 +34,16 @@ class Preservation(unittest.TestCase):
         self.assertTrue(r["kept"], r)
         self.assertEqual(r["controls"]["ids_missing"], [])
 
+    def test_text_split_by_a_new_inline_tag_is_kept(self):
+        before = BEFORE.replace("<p>Revenue&nbsp;$84,200</p>", "<td>Remove weeds (42 m&sup2;), haul away waste &ndash; $640</td>")
+        after = before.replace("Remove weeds (42 m&sup2;), haul", 'Remove weeds <span class="ak-nowrap">(42 m&sup2;)</span>, haul')
+        self.assertTrue(cp.compare(page(before), page(after))["kept"])
+
+    def test_a_number_changed_inside_a_new_inline_tag_is_caught(self):
+        before = BEFORE.replace("<p>Revenue&nbsp;$84,200</p>", "<td>Remove weeds (42 m&sup2;), haul away waste &ndash; $640</td>")
+        after = before.replace("Remove weeds (42 m&sup2;), haul", 'Remove weeds <span class="ak-nowrap">(24 m&sup2;)</span>, haul')
+        self.assertFalse(cp.compare(page(before), page(after))["kept"])
+
     def test_lost_text_is_caught(self):
         r = cp.compare(page(BEFORE), page(BEFORE.replace("Two working days.", "Two days.")))
         self.assertFalse(r["kept"])

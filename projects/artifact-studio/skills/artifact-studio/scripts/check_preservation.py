@@ -23,6 +23,11 @@ import sys
 from html.parser import HTMLParser
 
 SKIP = {"script", "style", "noscript", "template"}
+# Tags that start a new line of text in a browser. Inline tags (span, b, a, em...) add no space, so a
+# sentence split by a new <span> still reads as one sentence.
+BLOCK = {"p", "div", "li", "td", "th", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "section", "article", "header", "footer",
+         "br", "ul", "ol", "table", "thead", "tbody", "figure", "figcaption", "label", "button", "main", "nav", "aside",
+         "blockquote", "pre", "dt", "dd", "dl", "option", "select", "summary", "details", "caption", "hr", "img", "input", "textarea"}
 FIELDS = {"input", "select", "textarea", "button"}
 
 
@@ -31,11 +36,14 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.skip = 0
         self.texts, self.pictures, self.links = [], [], set()
+        self.flow = []                            # the page text as a browser lays it out
         self.ids, self.names, self.scripts = set(), set(), []
         self._script = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag in BLOCK:
+            self.flow.append(" ")
         if tag in SKIP:
             self.skip += 1
             if tag == "script":
@@ -59,6 +67,8 @@ class Page(HTMLParser):
             self.handle_endtag(tag)
 
     def handle_endtag(self, tag):
+        if tag in BLOCK:
+            self.flow.append(" ")
         if tag in SKIP and self.skip:
             self.skip -= 1
             if tag == "script" and self._script is not None:
@@ -71,6 +81,7 @@ class Page(HTMLParser):
             return
         if self.skip:
             return
+        self.flow.append(data)
         t = norm(data)
         if t:
             self.texts.append(t)
@@ -103,7 +114,7 @@ def read(path):
 
 def compare(before_path, after_path):
     b, a = read(before_path), read(after_path)
-    whole = " " + " ".join(a.texts) + " "
+    whole = " " + norm("".join(a.flow)) + " "
     missing_text = []
     for t in dict.fromkeys(b.texts):            # each distinct piece once, in page order
         if t not in whole:
