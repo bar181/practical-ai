@@ -16,14 +16,14 @@ one plain paragraph of short sentences, and keep it near the top of the page.]
 
 ## Three ways to use Tool name
 
+<!-- The first section: how to run each level, with the one link that starts it, chosen for that
+     use case. The words come from _build/site.json. A level that adds nothing says why in its row. -->
+
 | | For | Start |
 | --- | --- | --- |
-| **1. [Level 1 headline].** [Level 1 line.] | Everyone. No setup | [[Level 1 call to action]](#try-it-now) |
-| **2. [Level 2 headline].** [Level 2 line.] | [Level 2 audience] | [[Level 2 call to action]](guides/2-business.md) |
-| **3. [Level 3 headline].** [Level 3 line.] | [Level 3 audience] | [[Level 3 call to action]](guides/3-engineers.md) |
-
-<!-- A level that adds nothing: "applies": false in _build/site.json, its row says why in one line,
-     and its guide is deleted. Do not invent a level. -->
+| **1. [Level 1 headline].** [Level 1 line.] | Everyone. No setup | [[Level 1 call to action]](#try-it-now): one message, which links [`base/INSTANT.md`](base/INSTANT.md) |
+| **2. [Level 2 headline].** [Level 2 line.] | [Level 2 audience] | Give your assistant [`base/ASSISTANT.md`](base/ASSISTANT.md): [[Level 2 call to action]](guides/2-business.md) |
+| **3. [Level 3 headline].** [Level 3 line.] | Developers and coding agents | Load [the skill](skills/tool-name/): [[Level 3 call to action]](guides/3-engineers.md) |
 
 ## Try it now
 
@@ -31,8 +31,8 @@ one plain paragraph of short sentences, and keep it near the top of the page.]
 
 ```
 [The Level 1 prompt. One message, no setup, ideally on something the
-person already has. It links to the skill as raw text on the main branch:
-https://raw.githubusercontent.com/bar181/practical-ai/main/projects/tool-name/skills/tool-name/SKILL.md]
+person already has. It links to Level 1's file as raw text on the main branch:
+https://raw.githubusercontent.com/bar181/practical-ai/main/projects/tool-name/base/INSTANT.md]
 ```
 
 **You get** [the result, in one sentence, with a link to the recorded run's unedited result].

@@ -3,8 +3,9 @@
 Practical AI is a set of tools that save people time on work they already do. The tool is the
 product. Each tool does one job: a README for people, a skill in the open Agent Skills format that
 also works pasted into any chatbot, and a worked example. Each tool offers up to three ways in,
-by who is using it: an instant experience for everyone (one message, no setup), everyday
-productivity for business users and their AI assistants, and agentic engineering for developers.
+by who is using it: an instant experience for everyone (one message, no setup), an assistant
+capability for business users and their AI assistants, and an engineering toolkit for developers
+and coding agents. Not every tool has all three.
 [The level standard](projects/agentic-process/base/LEVELS.md) defines them. Reuse first: use an existing capability, wrap it, or build only
 the missing piece.
 

@@ -1,8 +1,8 @@
 # Artifact Studio: agentic design capabilities
 
-> Build professional design into your agents: a skill, reference cards, starters, a scored library, an MCP server and an output contract a program can check.
+> Build professional design into your agents: a portable skill, two checkers you can run in a pipeline, a reusable effects kit, reference runs, a scored library and an output contract a program can check.
 
-- **For:** agentic developers who use Claude Code, Codex or another agent that loads Agent Skills or calls MCP tools, or who build pages, decks and social pictures inside a pipeline or an app.
+- **For:** agentic developers and coding agents: Claude Code, Codex or any agent that loads Agent Skills, and anyone building pages, decks and social pictures inside a pipeline or an app.
 - **You need:** Claude Code for the plugin route, which needs no clone. A clone of this repository for the other routes. For the MCP server, Python 3.10 or later.
 - **Tested:** an agent ran the skill end to end, and an agent built a page from the MCP tools alone. An agent installed the plugin from a local copy of the repository on 29 November 2026 and it loaded in Claude Code 2.1.332; [what was checked](../quality-results/README.md) has the detail. No person has installed it yet. The server is not yet tried inside a desktop assistant.
 
@@ -11,23 +11,58 @@ point, and [`SKILL.md`](../skills/artifact-studio/SKILL.md) is the whole procedu
 
 ## What you get
 
-More than the Level 2 instructions: the parts a system can build on.
+More than the Level 2 instructions: parts that each work alone, so you take only what you need.
 
 | Part | Where | What it gives you |
 | --- | --- | --- |
-| Agent skill and plugin | [`skills/artifact-studio/SKILL.md`](../skills/artifact-studio/SKILL.md) | The whole procedure, installable with two commands in Claude Code |
+| Agent skill | [`skills/artifact-studio/SKILL.md`](../skills/artifact-studio/SKILL.md) | The whole procedure, portable to any agent that reads Agent Skills |
+| Content-preservation checker | [`scripts/check_preservation.py`](../skills/artifact-studio/scripts/check_preservation.py) | Did a redesign keep every word, picture, link, id, field and function? Standard library only, exit code 0 or 1 |
+| Output-contract checker | [`scripts/check_contract.py`](../skills/artifact-studio/scripts/check_contract.py) | One self-contained file, a viewport, a language, reduced motion, nothing hidden until a script runs, and the note's four headings in order |
+| Instant kit | [`assets/instant-kit.html`](../skills/artifact-studio/assets/instant-kit.html) | The style and script behind Level 1: a cinematic opening, a type scale, count-ups, growing bars, reveals and depth, safe with motion and scripts off |
+| Reference runs | [`quality-results/runs/`](../quality-results/runs/README.md) | Real before and after pairs, a report, a training document and a dashboard, each with its prompt, reply and friction notes |
 | Reference cards | [`references/`](../skills/artifact-studio/references/) | Recipes, voices, looks, components, effects, build rules and the pre-ship check, read when needed |
 | Starters and a page skeleton | [`assets/`](../skills/artifact-studio/assets/) | Complete small files for four decks and seven social pictures, and the skeleton every page starts from |
 | A scored library | [`mcp/library/index.json`](../mcp/library/index.json) | Every template with fit scores for six goals and five readers, and reference code for each |
-| MCP server | [`mcp/`](../mcp/README.md) | Browse the library, get a scored recommendation and pull starter code, on your own computer |
+| MCP server, optional | [`mcp/`](../mcp/README.md) | Browse the library, get a recommendation, pull starter code, and run both checkers as tools, on your own computer |
 | Evals | [`evals.json`](../skills/artifact-studio/evals/evals.json) | Requests with what a good result must contain |
 | Output contract | [`AGENTS.md`](../AGENTS.md#output-contract) | One self-contained HTML file and a four-heading delivery note, every time |
 
-Each part works alone: the skill without the server, the server without the skill. The skill also
-takes an existing HTML file and redesigns it with every item and every working part kept, so a
-pipeline can pass its own plain output through it.
+Each part works alone: the skill without the server, the checkers without either. A plugin and the
+MCP server are optional ways to install or connect the parts, not requirements.
+
+## Check every output in code
+
+Both checkers are plain Python 3.8 or later with no packages, so they run in any pipeline or CI job.
+
+```sh
+cd practical-ai/projects/artifact-studio/skills/artifact-studio/scripts
+python3 check_preservation.py before.html after.html          # exit 0: every word, picture and link kept
+python3 check_contract.py after.html note.md                   # exit 0: the output contract is met
+python3 check_preservation.py before.html after.html --json    # the full report, for a program
+python3 test_checks.py                                          # their own tests
+```
+
+In your own code:
+
+```python
+from check_preservation import compare
+report = compare("before.html", "after.html")
+if not report["kept"]:
+    raise SystemExit(report["text"]["missing"] + report["pictures"]["missing"])
+```
+
+A pipeline that redesigns pages runs: the agent with the skill or the instant kit, then
+`check_contract.py`, then `check_preservation.py` against the input, then a person approves. A
+missing control (a rebuilt button with a new id) is a warning, not a failure: confirm it in a
+browser test. In GitHub Actions, one step is enough:
+
+```yaml
+- run: python3 projects/artifact-studio/skills/artifact-studio/scripts/check_contract.py out/page.html out/note.md
+```
 
 ## Pick your route
+
+How your agent reaches the method. The plugin and the server are conveniences; the skill folder alone is enough.
 
 | Your agent can | Use | Entry point |
 | --- | --- | --- |
@@ -120,6 +155,8 @@ committed pages differ from their source.
 | Every recorded run, with its prompt, reply, page and friction notes | [`quality-results/runs/`](../quality-results/runs/README.md) |
 | What was checked, by whom, and what was not | [`quality-results/README.md`](../quality-results/README.md) |
 | The skill's evals | [`evals.json`](../skills/artifact-studio/evals/evals.json) |
+| The checkers' tests | [`test_checks.py`](../skills/artifact-studio/scripts/test_checks.py): `python3 test_checks.py` |
+| Three Level 1 runs, with both checkers' verdicts and a browser test of every control | [`2026-11-30-instant-report/`](../quality-results/runs/2026-11-30-instant-report/note.md), [`-training/`](../quality-results/runs/2026-11-30-instant-training/note.md), [`-dashboard/`](../quality-results/runs/2026-11-30-instant-dashboard/note.md) |
 
 Read `friction.md` in a run folder before you trust a rule that looks odd.
 

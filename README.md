@@ -86,14 +86,16 @@ Sixteen tools, one job each. Open one to see what it makes and to try it.
 
 ## Three ways to use a tool
 
-Experience it, use it, build with it. The levels are about who is using a tool and what for, not
-how much set-up it takes.
+Each tool offers up to three ways in, by who is using it. Not every tool has all three.
 
-| Level | For | What you do | Where |
+| Level | What it is | For | Where |
 | --- | --- | --- | --- |
-| **1. Instant experience** | Everyone | Send one message and see the tool work on your own material. No setup | The chat you already have open |
-| **2. Everyday productivity** | Business users and their AI assistants | Set it up once, then use it every week | A Project, a Gem or a personal AI assistant |
-| **3. Agentic engineering** | Agentic developers | Build it into an agent, a pipeline or an app | Claude Code, Codex and other agents |
+| **1. Instant experience** | A result worth keeping from one message, on your own material. No setup | Everyone | The chat you already have open |
+| **2. Assistant capability** | A skill your AI assistant keeps for the work you repeat | Business users and their assistants: ChatGPT, Claude, Gemini, Grok, GrokBot, Muse | A Project, a Gem or a personal assistant |
+| **3. Engineering toolkit** | Skills, checkers and components to build into agents and pipelines | Agentic developers and coding agents | Claude Code, Codex and other coding agents |
+
+Together they are a library of instant AI experiences, a capability library for AI assistants, and an
+engineering toolkit for agentic systems.
 
 [Artifact Studio](projects/artifact-studio/) is the first tool built this way:
 [enhance something you've already created](projects/artifact-studio/README.md#try-it-now), a

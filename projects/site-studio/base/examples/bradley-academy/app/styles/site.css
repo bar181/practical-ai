@@ -1116,3 +1116,9 @@ td { color: var(--ivory-dim); }
 .tool-foot { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .tool-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ivory-dim); }
 .tool-foot a:hover { color: var(--ivory); }
+
+/* Level 1 with more than one artifact: a switch picks which, above the frame */
+.ba-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 0 auto 1rem; }
+.ba-pick button { min-height: 44px; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ivory-dim); font: 700 .95rem/1.1 var(--body); cursor: pointer; }
+.ba-pick button:hover { color: var(--ivory); border-color: var(--ivory-dim); }
+.ba-pick button[aria-pressed="true"] { border-color: var(--brass); color: var(--ivory); background: rgb(217 173 85 / .12); }

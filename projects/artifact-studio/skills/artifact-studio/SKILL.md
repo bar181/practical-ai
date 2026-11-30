@@ -30,6 +30,9 @@ craft. Where it and this skill disagree, this skill wins. This
 | `references/build-rules.md` | Before writing any HTML |
 | `references/pre-ship-checklist.md` | Before showing the page to the person |
 | `assets/page-skeleton.html` | As the starting file for every page |
+| `assets/instant-kit.html` | When you redesign something that already exists: the opening, type scale, count-ups, bars, reveals and depth |
+| `scripts/check_contract.py` | After you build, if you can run code: checks the page and the note against the output contract |
+| `scripts/check_preservation.py` | After you redesign something, if you can run code: checks every word, picture, link and control was kept |
 | `evals/evals.json` | Only to test this skill, never while doing a person's work: six requests, each with what a good result must contain |
 
 ## Steps
@@ -127,8 +130,10 @@ fixed. Only the design changes. No intake questions: the artifact answers them.
    Missing.
 3. **Choose** the voice and the look as in the steps, from what the artifact already is. Keep its
    brand colours and fonts if it has them.
-4. **Add the craft.** One or two effects, at most three moving parts, all readable with motion off.
-   Pick them from `references/effects-index.md`.
+4. **Add the craft, boldly.** A careful redesign that looks almost the same has failed. Use the
+   instant kit in `assets/instant-kit.html`: an opening screen, a type scale and depth always, then
+   count-ups, growing bars and reveals as the content allows, all readable with motion off. For more
+   effects, `references/effects-index.md`.
    - Photography: the artifact's own pictures get the treatment: a slow pan and zoom, one film
      grade, photo-filled type, a frame with depth. With no pictures, use type, colour and drawn
      parts. Never add a stock photo or a generated image unless asked.
@@ -138,7 +143,8 @@ fixed. Only the design changes. No intake questions: the artifact answers them.
    instead of making a second. Otherwise return the whole new file, never a fragment. Never retype
    an embedded picture or a long block of data: edit around it, or ask the person to attach it again.
 6. **Check** with `references/pre-ship-checklist.md`, then tick off the list from step 1: every item is still
-   there and every working part still works.
+   there and every working part still works. If you can run code, run
+   `scripts/check_preservation.py before.html after.html` and `scripts/check_contract.py after.html`.
 7. **Deliver** with the usual note. Under Chose, add one line on what changed. Under Check before
    sharing, name anything you moved, merged or turned into a chart.
 

@@ -72,8 +72,8 @@ function Overview({ t, prompt, guides, questions, levels }: { t: Tool; prompt: s
         <section aria-labelledby="try-h" className="tool-try" id="try-it">
           <h2 id="try-h">{site.labels.tryNow}</h2>
           <p className="section-lead">{first.how ?? first.line}</p>
-          <div className={first.demo ? "try-grid" : "try-grid try-solo"}>
-            {first.demo ? <BeforeAfter before={first.demo.before} after={first.demo.after} caption={first.demo.caption} tool={t.name} /> : null}
+          <div className={first.demos.length ? "try-grid" : "try-grid try-solo"}>
+            {first.demos.length ? <BeforeAfter demos={first.demos} tool={t.name} page={first.demoPage} /> : null}
             <div className="try-prompt">
               <PromptCard prompt={prompt} label={site.labels.copyPrompt} />
               <p className="start-note">{t.tryIt.check}</p>

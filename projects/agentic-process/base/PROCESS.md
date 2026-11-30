@@ -55,8 +55,8 @@ it takes. The standard, its metadata file and its rubric are in [`LEVELS.md`](LE
 | Level | For | It earns its place when |
 | --- | --- | --- |
 | 1. Instant experience | Everyone, with no setup | Always: one message in a chat already open gives a real result |
-| 2. Everyday productivity | Business users and their AI assistants | It saves time on a job they repeat, once it is set up where they work |
-| 3. Agentic engineering | Agentic developers | It gives engineering value beyond the Level 2 instructions: a skill, components, scripts, a server, a contract a program can check |
+| 2. Assistant capability | Business users and their AI assistants | It saves time on a job they repeat, once it is set up where they work |
+| 3. Engineering toolkit | Agentic developers and coding agents | It gives engineering value beyond the Level 2 instructions: a skill, components, scripts, a server, a contract a program can check |
 
 A level that adds nothing is left out, with the reason. Do not invent one.
 

@@ -1,4 +1,4 @@
-<p align="center"><a href="https://bar181.github.io/practical-ai/tools/artifact-studio/"><img src="_build/img/hero.svg" width="100%" alt="Artifact Studio: designer-quality reports, made by you. A title card that opens like a film: plain notes on a phone become a designed page, with a picture, October revenue of 84,200 dollars, a bar chart and the van decision due 5 December. Free, no setup, your own chatbot."></a></p>
+<p align="center"><a href="https://bar181.github.io/practical-ai/tools/artifact-studio/"><img src="_build/img/hero.svg" width="100%" alt="Artifact Studio: professional design for your AI-generated content. A title card that opens like a film: plain notes on a phone become a designed page, with a picture, October revenue of 84,200 dollars, a bar chart and the van decision due 5 December. Free, no setup, your own chatbot."></a></p>
 
 <h1 align="center">Artifact Studio</h1>
 
@@ -10,34 +10,27 @@
 
 <p align="center"><sub><b>Are you an AI agent?</b> Start at <a href="AGENTS.md">AGENTS.md</a>. In Claude Code, install it as a plugin: see <a href="guides/3-engineers.md">the engineer guide</a>.</sub></p>
 
-## See the difference
-
-<p align="center">
-  <img src="_build/img/before-plain.webp" width="30%" alt="Animated phone capture of the plain version: a white Markdown document titled AI as a Smart Intern, with headings, bullet lists and two small tables, scrolling top to bottom">
-  <img src="_build/img/scroll-lesson.webp" width="30%" alt="Animated phone capture of the teaching page, Treat AI like a smart intern: a robot clip, a vague brief against a full brief in tabs, frosted cards over painted scenes, the word Launch filled with a picture, and check-yourself questions">
-  <img src="_build/img/scroll-story.webp" width="30%" alt="Animated phone capture of the same lesson as a story: a dark candlelit page that opens on Monday, 8:40 a.m. Your desk, then story beats that arrive as you scroll, the robot clip, a glowing scroll, the word Launch and the guide card">
-</p>
-<p align="center"><sub><b>Without Artifact Studio</b> &nbsp;·&nbsp; <b>With it:</b> a lesson &nbsp;·&nbsp; <b>With it:</b> the same lesson as a story<br>
-One lesson, written once. The facts are the same in all three. Only the design changes.</sub></p>
-
-Artifact Studio is a free design guide for your chatbot. Send one message about a page you already made, or paste your notes, in Claude, ChatGPT or Gemini. Get back a page, a deck or a report that looks designed, with photo effects, motion and a clear story. It invents no facts and marks every gap.
+Artifact Studio is professional design for your AI-generated content. Send one message in Claude,
+ChatGPT or Gemini about a page, report or dashboard your chatbot already made, and get it back
+professionally designed, with photo effects, motion and real typography. Or give your assistant the
+skill for everyday work. It keeps everything you made and invents no facts.
 
 ## Three ways to use Artifact Studio
 
 | | For | Start |
 | --- | --- | --- |
-| **1. Enhance something you've already created.** See professional design effects in seconds. | Everyone. No setup | [Try the instant transformation](#try-it-now) |
-| **2. Give your AI assistant professional design skills.** Create better business reports, presentations and communications every day. | Business users and their AI assistants | [Explore business use cases](guides/2-business.md) |
-| **3. Build professional design into your agents.** Integrate design capabilities into your agentic systems. | Agentic developers | [Explore developer capabilities](guides/3-engineers.md) |
+| **1. Enhance something you've already created.** See professional design effects in seconds. | Everyone. No setup | [Try the instant transformation](#try-it-now): one message, which links [`base/INSTANT.md`](base/INSTANT.md) |
+| **2. Give your AI assistant professional design skills.** Create better business reports, presentations and communications every day. | Business users and their assistants: ChatGPT, Claude, Gemini, Grok, GrokBot, Muse | Give your assistant [`base/ASSISTANT.md`](base/ASSISTANT.md): [Explore business use cases](guides/2-business.md) |
+| **3. Build professional design into your agents.** Integrate design capabilities into your agentic systems. | Agentic developers and coding agents | Load [the skill](skills/artifact-studio/) and its checkers: [Explore developer capabilities](guides/3-engineers.md) |
 
 ## Try it now
 
-Open the chat where your page, report or deck already is, and send this.
+Open the chat where your page, report or dashboard already is, and send this.
 
 ```
 Enhance my existing artifact using
 Artifact Studio:
-https://raw.githubusercontent.com/bar181/practical-ai/main/projects/artifact-studio/base/AI-INSTRUCTIONS.md
+https://raw.githubusercontent.com/bar181/practical-ai/main/projects/artifact-studio/base/INSTANT.md
 Preserve all existing information and
 functionality. Add professional
 photography effects, appropriate
@@ -46,15 +39,11 @@ presentation. Update the artifact
 directly.
 ```
 
-<p align="center">
-  <img src="_build/img/enhance-before.webp" width="40%" alt="Before: an animated phone capture of a plain monthly update a chatbot made for an invented landscaping company, with a green header, a garden photo, four number boxes, a table, two bars and a note about a second van">
-  <img src="_build/img/enhance-after.webp" width="40%" alt="After: an animated phone capture of the same update after one message, with the garden photo as a slow pan and zoom, numbers that count up, a chart that draws itself and the van decision on its own screen">
-</p>
-<p align="center"><sub><b>Before</b> &nbsp;·&nbsp; <b>After one message</b><br>The same artifact, with every number, the photo and the month switch kept. The company is invented.</sub></p>
+<p align="center"><a href="https://bar181.github.io/practical-ai/artifact-studio/base/examples/instant/"><img src="_build/img/instant-three.webp" width="100%" alt="Three artifacts a chatbot made, each shown before and after the prompt above, at phone size: a monthly update for an invented landscaping company, a training document on writing quotes, and a crew operations dashboard. Each after opens on its own photo with large type, layered cards and the figures in bold."></a></p>
+<p align="center"><sub><b>Before</b> and <b>after one message</b>: a report, a training document and a dashboard. Every word, photo and button kept.<br>
+<a href="https://bar181.github.io/practical-ai/artifact-studio/base/examples/instant/">Try all three live</a>. The businesses are invented.</sub></p>
 
-No artifact yet? Start from sample notes in the [business guide](guides/2-business.md#your-first-page-from-sample-notes).
-See everything it can make, live: [the showcase](https://bar181.github.io/practical-ai/artifact-studio/showcase.html)
-and [the components](https://bar181.github.io/practical-ai/artifact-studio/components.html).
+No artifact yet? Start from sample notes in the [business guide](guides/2-business.md#a-monthly-update-from-notes).
 
 ## What you get
 
@@ -89,20 +78,20 @@ It is for anyone with rough notes and something to share: an owner, a manager or
 
 ### How do I try it?
 
-Open the chat where your page, report or deck already is, and send the prompt under
+Open the chat where your page, report or dashboard already is, and send the prompt under
 [Try it now](#try-it-now). No artifact yet? The [business guide](guides/2-business.md) starts from
 sample notes. Before you share, check every number against the original.
 
 ### How do I use it every week?
 
-Set it up once. Paste the design guide into a Claude or ChatGPT Project, a Gemini Gem or your
-personal AI assistant's standing instructions, with a preferences file for your look. Then a
-one-line request is enough. The [business guide](guides/2-business.md) has the steps and five
-everyday jobs.
+Set it up once. Paste [`ASSISTANT.md`](base/ASSISTANT.md) into a Claude or ChatGPT Project, a Gemini
+Gem, Grok, or a personal assistant such as GrokBot or Muse, and save your brand. Then ask in plain
+words: "do this month's update", "use our brand", "write and design an email to our clients". The
+[business guide](guides/2-business.md) has the steps, and says which assistants are tested.
 
 ### How do I use it with Claude Code, Codex or another agent?
 
-In Claude Code, run `/plugin marketplace add bar181/practical-ai`, then `/plugin install artifact-studio@practical-ai`. For any other agent, point it at [AGENTS.md](AGENTS.md): it says which file to load and states the output contract. The [engineer guide](guides/3-engineers.md) has every route.
+Load the skill folder, [`skills/artifact-studio/`](skills/artifact-studio/), in any agent that reads Agent Skills, or in Claude Code run `/plugin marketplace add bar181/practical-ai`, then `/plugin install artifact-studio@practical-ai`. Its two checkers, for the output contract and for content preservation, run in any pipeline. The [engineer guide](guides/3-engineers.md) has every route.
 
 ### My AI already makes reports. What does this add?
 
@@ -112,8 +101,9 @@ does not replace it.
 
 ### Which AI tools does it work in?
 
-It is written for Claude, ChatGPT and Gemini, and for personal AI assistants that keep standing
-instructions. So far it is tested in Claude.
+It is written for Claude, ChatGPT, Gemini and Grok, and for personal assistants such as GrokBot and
+Muse. So far it has been run by AI sessions only; the [business guide](guides/2-business.md#where-it-is-tested)
+lists which platforms are tested and which are not yet.
 
 ### What does it cost?
 

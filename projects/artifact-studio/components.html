@@ -3002,6 +3002,18 @@ craft. Where it and this skill disagree, this skill wins. This
 <td>As the starting file for every page</td>
 </tr>
 <tr>
+<td><code>assets/instant-kit.html</code></td>
+<td>When you redesign something that already exists: the opening, type scale, count-ups, bars, reveals and depth</td>
+</tr>
+<tr>
+<td><code>scripts/check_contract.py</code></td>
+<td>After you build, if you can run code: checks the page and the note against the output contract</td>
+</tr>
+<tr>
+<td><code>scripts/check_preservation.py</code></td>
+<td>After you redesign something, if you can run code: checks every word, picture, link and control was kept</td>
+</tr>
+<tr>
 <td><code>evals/evals.json</code></td>
 <td>Only to test this skill, never while doing a person's work: six requests, each with what a good result must contain</td>
 </tr>
@@ -3112,8 +3124,10 @@ fixed. Only the design changes. No intake questions: the artifact answers them.<
    Missing.</li>
 <li><strong>Choose</strong> the voice and the look as in the steps, from what the artifact already is. Keep its
    brand colours and fonts if it has them.</li>
-<li><strong>Add the craft.</strong> One or two effects, at most three moving parts, all readable with motion off.
-   Pick them from <code>references/effects-index.md</code>.
+<li><strong>Add the craft, boldly.</strong> A careful redesign that looks almost the same has failed. Use the
+   instant kit in <code>assets/instant-kit.html</code>: an opening screen, a type scale and depth always, then
+   count-ups, growing bars and reveals as the content allows, all readable with motion off. For more
+   effects, <code>references/effects-index.md</code>.
    - Photography: the artifact's own pictures get the treatment: a slow pan and zoom, one film
      grade, photo-filled type, a frame with depth. With no pictures, use type, colour and drawn
      parts. Never add a stock photo or a generated image unless asked.
@@ -3123,7 +3137,8 @@ fixed. Only the design changes. No intake questions: the artifact answers them.<
    instead of making a second. Otherwise return the whole new file, never a fragment. Never retype
    an embedded picture or a long block of data: edit around it, or ask the person to attach it again.</li>
 <li><strong>Check</strong> with <code>references/pre-ship-checklist.md</code>, then tick off the list from step 1: every item is still
-   there and every working part still works.</li>
+   there and every working part still works. If you can run code, run
+   <code>scripts/check_preservation.py before.html after.html</code> and <code>scripts/check_contract.py after.html</code>.</li>
 <li><strong>Deliver</strong> with the usual note. Under Chose, add one line on what changed. Under Check before
    sharing, name anything you moved, merged or turned into a chart.</li>
 </ol>
@@ -3307,7 +3322,9 @@ fixed. Only the design changes. No intake questions: the artifact answers them.
    Missing.
 3. **Choose** the voice and the look as in the steps, from what the artifact already is. Keep its
    brand colours and fonts if it has them.
-4. **Add the craft.** One or two effects, at most three moving parts, all readable with motion off.
+4. **Add the craft, boldly.** A careful redesign that looks almost the same has failed. An opening
+   screen, a type scale and depth always, then one or two effects, at most three moving parts, all
+   readable with motion off. The kit for this is in `INSTANT.md`, beside this file.
    - Photography: the artifact&#x27;s own pictures get the treatment: a slow pan and zoom, one film
      grade, photo-filled type, a frame with depth. With no pictures, use type, colour and drawn
      parts. Never add a stock photo or a generated image unless asked.
@@ -3765,8 +3782,8 @@ result. A person then looks at the page on a phone and checks the facts.</p>
   <section class="us-s"><h3>Three ways to use it, by who you are</h3>
     <div class="us-lv">
       <div><b>Level 1 · Instant experience</b><span>Enhance something you've already created. Nothing to install.</span><dl><dt>You add</dt><dd>One message, in the chat where your page, report or deck already is</dd><dt>You get</dt><dd>The same artifact, redesigned, with every word, number and button kept</dd><dt>Works in</dt><dd>Any chat assistant that can make a web page</dd></dl></div>
-      <div><b>Level 2 · Everyday productivity</b><span>Give your AI assistant professional design skills, saved once.</span><dl><dt>You add</dt><dd>The instructions in a Project, a Gem or your assistant's standing instructions, and one preferences file</dd><dt>You get</dt><dd>Reports, decks and pages in your colours, voice and layout, every week, without saying so each time</dd><dt>Works in</dt><dd>An assistant that keeps files for you, or one that loads skills</dd></dl></div>
-      <div><b>Level 3 · Agentic engineering</b><span>Build professional design into your agents.</span><dl><dt>You add</dt><dd>The skill as a plugin, and the MCP server so your agent can browse this library and pick from it by itself</dd><dt>You get</dt><dd>Design inside your own agents and pipelines, with an output contract a program can check</dd><dt>Works in</dt><dd>An agent that loads skills or runs MCP servers. The server is tested with a client only, not yet in a desktop assistant</dd></dl></div>
+      <div><b>Level 2 · Assistant capability</b><span>Give your AI assistant professional design skills, saved once.</span><dl><dt>You add</dt><dd>The instructions in a Project, a Gem or your assistant's standing instructions, and one preferences file</dd><dt>You get</dt><dd>Reports, decks and pages in your colours, voice and layout, every week, without saying so each time</dd><dt>Works in</dt><dd>An assistant that keeps files for you, or one that loads skills</dd></dl></div>
+      <div><b>Level 3 · Engineering toolkit</b><span>Build professional design into your agents.</span><dl><dt>You add</dt><dd>The skill as a plugin, and the MCP server so your agent can browse this library and pick from it by itself</dd><dt>You get</dt><dd>Design inside your own agents and pipelines, with an output contract a program can check</dd><dt>Works in</dt><dd>An agent that loads skills or runs MCP servers. The server is tested with a client only, not yet in a desktop assistant</dd></dl></div>
     </div></section>
   <section class="us-s"><h3>For people: six steps</h3>
     <ol class="us-steps"><li>Once: open the Skill tab, copy "AI instructions" and paste it into your assistant's Project instructions.</li><li>Open a template you like and copy the sentence under it. Not sure which? The Pick tab suggests one. It covers pages, slide decks and social posts.</li><li>Paste it into the assistant and attach your notes. Add a photo if the page should use one.</li><li>Read what comes back on your phone first. Most people will see it there.</li><li>Ask for changes by naming parts: "make the big numbers a ring", "use the teacher voice for the opening".</li><li>Check every number and name against your notes before you share it.</li></ol></section>

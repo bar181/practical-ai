@@ -13,8 +13,8 @@
 
 ```
 [The Level 1 prompt. One message, no setup, ideally on something the
-person already has. It links to the skill as raw text on the main branch:
-https://raw.githubusercontent.com/bar181/practical-ai/main/projects/tool-name/skills/tool-name/SKILL.md]
+person already has. It links to Level 1's file as raw text on the main branch:
+https://raw.githubusercontent.com/bar181/practical-ai/main/projects/tool-name/base/INSTANT.md]
 ```
 
 ## What comes back
@@ -29,7 +29,7 @@ https://raw.githubusercontent.com/bar181/practical-ai/main/projects/tool-name/sk
 
 | You see | Do this |
 | --- | --- |
-| "I cannot open links" | Open [`SKILL.md`](../skills/tool-name/SKILL.md), copy all of it, and paste it in place of the link |
+| "I cannot open links" | Open [`INSTANT.md`](../base/INSTANT.md), copy all of it, and paste it in place of the link |
 
 ---
 

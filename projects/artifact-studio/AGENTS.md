@@ -11,11 +11,11 @@ The levels are about who is using it, not how much set-up it takes. Their defini
 words and the evidence for each are in [`_build/site.json`](_build/site.json); the standard is
 [the level standard](../agentic-process/base/LEVELS.md).
 
-| Level | Who | The request looks like | Guide |
+| Level | Who | The request looks like | Start from |
 | --- | --- | --- | --- |
-| 1. Instant artifact transformation | Everyone | "Enhance my existing artifact": a page, report or deck already in the chat | [`guides/1-instant.md`](guides/1-instant.md). Follow "Enhance something already made" in the skill |
-| 2. Business design assistant | Business users and their AI assistants | A recurring job: a report, a brief, a keynote, a story, in the house style | [`guides/2-business.md`](guides/2-business.md) |
-| 3. Agentic design capabilities | Agentic developers | The skill, the server, the starters or the contract inside their own system | [`guides/3-engineers.md`](guides/3-engineers.md) |
+| 1. Instant experience | Everyone | "Enhance my existing artifact", "make this look professional": a page, report, training document or dashboard already in the chat | [`base/INSTANT.md`](base/INSTANT.md) and its kit. The guide is [`guides/1-instant.md`](guides/1-instant.md) |
+| 2. Assistant capability | Business users and their assistants: ChatGPT, Claude, Gemini, Grok, GrokBot, Muse | A recurring job in plain words: create, update last month's, use our brand, write and design an email | [`base/ASSISTANT.md`](base/ASSISTANT.md), with [`base/AI-INSTRUCTIONS.md`](base/AI-INSTRUCTIONS.md) as its file. The guide is [`guides/2-business.md`](guides/2-business.md) |
+| 3. Engineering toolkit | Agentic developers and coding agents | The skill, the checkers, the kit or the library inside their own system | [`skills/artifact-studio/`](skills/artifact-studio/), with `scripts/check_contract.py` and `scripts/check_preservation.py`. The guide is [`guides/3-engineers.md`](guides/3-engineers.md) |
 
 ## Hand off to another project when
 
@@ -39,6 +39,7 @@ Take the first of these that you can do.
 | Load skills | Load [`skills/artifact-studio/SKILL.md`](skills/artifact-studio/SKILL.md) and follow it. It is the whole procedure, with reference cards it reads when needed |
 | Call MCP tools, and the `artifact-studio` server is connected | Call `studio_overview`, then `recommend`. [`mcp/README.md`](mcp/README.md) lists every tool |
 | Neither | Read [`base/AI-INSTRUCTIONS.md`](base/AI-INSTRUCTIONS.md). It is the same procedure in one file |
+| Redesign something that already exists, in any of the above | Follow [`base/INSTANT.md`](base/INSTANT.md): keep every word, picture and working part, and make the change obvious with the kit. If you can run code, check the result with `skills/artifact-studio/scripts/check_preservation.py` and `check_contract.py` |
 
 Whichever you use, the steps are the same: find out the job, the reader and the shape; choose a
 template, a voice and a look and say why in one line; build one self-contained file from the
@@ -100,8 +101,8 @@ Check before sharing: <the numbers, names and claims a person must verify>
 | Folder | Holds |
 | --- | --- |
 | [`guides/`](guides/) | For people, one guide per level: `1-instant.md`, `2-business.md`, `3-engineers.md` |
-| [`base/`](base/) | The one file a chatbot reads from a link, `AI-INSTRUCTIONS.md`, the worked examples and the lesson plan, `TEACH-IN-30-MINUTES.md`. Prompts in use link here: never move it |
-| [`skills/artifact-studio/`](skills/artifact-studio/) | The skill, in the Agent Skills layout: `SKILL.md`, `references/`, `assets/`, `evals/` |
+| [`base/`](base/) | The files a chatbot reads from a link: `INSTANT.md` (Level 1), `ASSISTANT.md` (Level 2) and `AI-INSTRUCTIONS.md` (the whole method); the worked examples, with the Level 1 runs live in `examples/instant/`; and the lesson plan. Prompts in use link here: never move it |
+| [`skills/artifact-studio/`](skills/artifact-studio/) | The skill, in the Agent Skills layout: `SKILL.md`, `references/`, `assets/` (with the instant kit), `scripts/` (the two checkers and their tests), `evals/` |
 | [`templates/`](templates/) | Files a person copies and fills in: `preferences.md`, `design-spec.md` (colours and type) and `content-brief.md` (who one page is for) |
 | [`mcp/`](mcp/) | The MCP server and the library it serves |
 | [`quality-results/`](quality-results/), [`_build/`](_build/) | The evidence, and what everything is built from |

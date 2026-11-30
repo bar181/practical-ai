@@ -7,7 +7,7 @@ generated from scratch: every page on the site is a file already checked in.
   /artifact-studio/                   index for the two master pages and the worked examples
   /artifact-studio/showcase.html      master 1: photo, scroll and cinematic effects, layouts, social picture sizes, voices
   /artifact-studio/components.html    master 2: pages, decks, parts, design ideas, the picker, the skill
-  /artifact-studio/base/examples/     the worked examples (same path as the repository, so their links work)
+  /artifact-studio/base/examples/     the worked examples (same path as the repository, so their links work); instant/ holds the Level 1 runs
   /artifact-studio/try-it-keynote.html  the page the README's try-it prompt made
   /tone-studio/                       the seven tone landing pages and the examples page that shows them all
   /web-sections/                      the section library, the post previews and the four sample sites (same paths as the repository's base/)
@@ -87,6 +87,8 @@ for dirpath, _, files in os.walk(os.path.join(STUDIO, "base", "examples")):
             note = ("the " + stem[6:] + " voice" if stem.startswith("voice-") else
                     {"photo-effects": "photo effects", "report": "a one-page report",
                      "2-teacher": "the teacher version", "3-story": "the story version"}.get(stem, ""))
+            if "/instant/" in rel:
+                continue                                  # the Level 1 runs: one page, instant/index.html, presents them
             (lesson if "before-after" in rel else examples).append((rel, title(os.path.join("projects", "artifact-studio", rel)), note))
 
 # Web Sections: the section library, its photos, the post previews and the worked example, at the same relative paths
@@ -120,10 +122,11 @@ for f in sorted(os.listdir(os.path.join(ROOT, "docs", "reports"))):
         copy(os.path.join("docs", "reports", f), os.path.join("reports", f))
 
 page("artifact-studio/index.html", "Artifact Studio: every example",
-     "Designer-quality pages, decks and posts, made in the chatbot you already use. Open any page below in your browser.",
+     "Professional design for your AI-generated content: pages, decks and posts, made in the chatbot you already use. Open any page below in your browser.",
      [("The two master pages", [
          ("showcase.html", "1. The showcase", "photo, scroll and cinematic effects, layouts, social picture sizes and seven voices"),
          ("components.html", "2. The components", "four pages, four decks, every part, the design ideas, the picker and the skill")]),
+      ("Level 1: one message on a page you already have", [("base/examples/instant/index.html", "Three artifacts, before and after", "a report, a training document and a dashboard, live")]),
       ("Made by an AI from one prompt, unedited", [("try-it-keynote.html", "The page the try-it prompt made", "a scrolling keynote")] + sorted(examples)),
       ("One client lesson, made by the author from one source", lesson),
       ("Make your own", [(f"{REPO}/tree/main/projects/artifact-studio#try-it-now", "Copy the try-it prompt into your chatbot", "")])])

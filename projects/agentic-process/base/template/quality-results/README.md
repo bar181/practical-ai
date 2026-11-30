@@ -4,13 +4,32 @@ What has been checked for each level, who ran it, and where the raw evidence is.
 edited after the run that made it. Each level's summary is also in `_build/site.json` under
 `evidence`, which the README's status and the website show.
 
-## Each level
+## Each level, in three layers
 
-| Level | Acceptance line (from `_build/site.json`) | Check | Who ran it, when | Result | Raw evidence |
-| --- | --- | --- | --- | --- | --- |
-| 1 | [Line] | [A fresh session given only the prompt and an input] | | not yet run | |
-| 2 | [Line] | [One recurring job, set up once, in a fresh session] | | not yet run | |
-| 3 | [Line] | [The skill installed or the script run by an agent] | | not yet run | |
+Keep the layers apart: a structural pass is not a functional pass, and a functional pass is not a
+quality pass (`projects/agentic-process/base/LEVELS.md`).
+
+| Level | Structure (`check_project.py`) | Function: what ran, who ran it, what the tool's checks found | Quality: who judged it, and the verdict | Raw evidence |
+| --- | --- | --- | --- | --- |
+| 1 | | not yet run | not yet judged | |
+| 2 | | not yet run | not yet judged | |
+| 3 | | not yet run | not yet judged | |
+
+## Level 2 on each platform
+
+Written for every platform below. "Tested" means a person or a session ran the test scripts on that
+platform; "simulated" means an AI session followed the same instructions outside it.
+
+| Platform | Kind | Tested | Who, when, which scripts |
+| --- | --- | --- | --- |
+| Claude | Chatbot | not tested | |
+| ChatGPT | Chatbot | not tested | |
+| Gemini | Chatbot | not tested | |
+| Grok | Chatbot | not tested | |
+| GrokBot | Personal assistant | not tested | |
+| Muse | Personal assistant | not tested | |
+
+The test scripts: [`level-2-tests.md`](level-2-tests.md).
 
 ## The rubric
 

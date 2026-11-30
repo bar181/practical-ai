@@ -18,7 +18,7 @@ missing for one practical job. Each project page opens with a prompt you can pas
 
 ## Artifact Studio
 
-**Designer-quality reports, made by you.** Your notes in; a report, deck, post or page out.
+**Professional design for your AI-generated content.** One message turns what your chatbot made into a page, report or deck that looks designed.
 
 <p align="center"><b><i>"Better than I could do, as good as my designer, and I made it myself."</i></b></p>
 
@@ -27,7 +27,7 @@ missing for one practical job. Each project page opens with a prompt you can pas
 </p>
 <p align="center"><sub>The page a fresh Claude session made from the try-it prompt, in one try, unedited.</sub></p>
 
-<p align="center"><a href="artifact-studio/"><b>Make your first designer-quality report</b></a></p>
+<p align="center"><a href="artifact-studio/"><b>Make your first professionally designed page</b></a></p>
 
 ## Agentic Process
 

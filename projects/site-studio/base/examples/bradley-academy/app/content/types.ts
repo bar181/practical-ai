@@ -58,10 +58,13 @@ export type Level =
       cta: string;
       how?: string;
       tab: string | null;
-      demo?: { before: Shot; after: Shot; caption: string };
+      demos: Demo[];
+      demoPage?: string;
       evidence: { status: string; text: string };
     };
 export type Levels = { name: string; levels: Level[] };
+/** One Level 1 demonstration: the same artifact before and after, from a recorded run, and its live page. */
+export type Demo = { name: string; before: Shot; after: Shot; href?: string; caption?: string };
 
 /** One capture of what a tool makes: a real reply or a real page. `name` labels it on the page. */
 export type Shot = { name: string; src: string; alt: string; href?: string };

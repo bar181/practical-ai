@@ -6,15 +6,17 @@
 - **You need:** [the agent, the runtime, any key].
 - **Tested:** [what was installed or run, by whom, and what was not].
 
-<!-- Level 3 must give engineering value beyond the Level 2 instructions: a skill, components,
-     templates, scripts, an API or a server, and an output contract a program can check. Add a
-     server or a plugin only where it removes recurring work. Delete this comment. -->
+<!-- Level 3 is for developers and coding agents. It gives modular parts that work alone, beyond the
+     Level 2 instructions: a portable skill, scripts with exact behaviour, components, reference
+     implementations and a contract a program can check. A plugin or a server is an optional way to
+     distribute or connect them. Delete this comment. -->
 
 ## What you get
 
 | Part | Where | What it gives you |
 | --- | --- | --- |
-| Agent skill | [`skills/tool-name/SKILL.md`](../skills/tool-name/SKILL.md) | [The procedure, installable as a plugin] |
+| Agent skill | [`skills/tool-name/SKILL.md`](../skills/tool-name/SKILL.md) | [The procedure, portable to any agent that reads skills] |
+| [A script with exact behaviour] | [`skills/tool-name/scripts/`](../skills/tool-name/) | [What it checks or converts, and how to call it] |
 
 ## Install the skill
 

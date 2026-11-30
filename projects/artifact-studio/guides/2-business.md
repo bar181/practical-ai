@@ -3,12 +3,81 @@
 > Give your AI assistant professional design skills once. Then use them for the reports, briefs, decks and stories you make every week.
 
 - **For:** owners, managers, teachers and anyone who shares reports, and the AI assistant that works for them.
-- **You need:** a chatbot that can show a web page, or a personal AI assistant such as GrokBot or Muse that keeps standing instructions. Your notes, and a photo if you have one.
-- **Tested in:** Claude. Not yet tried in ChatGPT, Gemini, Grok or a personal AI assistant.
+- **You need:** a chatbot or personal assistant that keeps standing instructions, and shows web pages or lets you download them.
+- **Tested in:** the jobs below were made by fresh Claude sessions. The set-up and the commands were run by a simulated assistant only; no live platform yet. [Where it is tested](#where-it-is-tested).
 
-## Your first page, from sample notes
+## Set it up once
 
-Copy this into your chatbot and send it. Keep the sample notes for a first try, or paste your own.
+Give your assistant the standing instructions once. After that you ask in plain words, and it
+designs, updates and writes in your brand without being told about this guide.
+
+| Your assistant | Paste [`ASSISTANT.md`](../base/ASSISTANT.md) into | Add [`AI-INSTRUCTIONS.md`](../base/AI-INSTRUCTIONS.md) and [`INSTANT.md`](../base/INSTANT.md) as |
+| --- | --- | --- |
+| Claude | A Project's instructions | The Project's files |
+| ChatGPT | A Project's or a GPT's instructions | Its files or knowledge |
+| Gemini | A Gem's instructions | The Gem's knowledge |
+| Grok | Its custom instructions, or a project where it offers one | Files, where it takes them |
+| GrokBot, Muse or another personal assistant | Wherever it keeps standing instructions | Files or links, where it takes them. With neither, it works from `ASSISTANT.md` alone |
+
+Then save your brand. Ask "use our brand" once: it asks for a colour, a font and three words for
+your tone, and shows a **Brand** block. Keep that block in the same instructions, or fill in
+[`preferences.md`](../templates/preferences.md) and [`design-spec.md`](../templates/design-spec.md)
+for more control.
+
+## What you can say
+
+| You say, for example | It does |
+| --- | --- |
+| "Make this look professional" | Redesigns what is in front of it, keeping every word, number, picture and button |
+| "Make a one-pager from these notes" | Builds a designed page from your notes only |
+| "Do this month's update with these numbers" | Reuses last month's design exactly and changes only the facts, listing each change |
+| "Use our brand" | Applies your saved Brand block, or asks once for it |
+| "Write and design an email to our clients about..." | Writes it in your voice from your facts, as email-safe HTML and plain text |
+| "Turn this into a deck", "a LinkedIn post" | The same facts, reshaped, in your brand |
+
+Anything you say in a request beats the saved brand for that request only.
+
+## Where it is tested
+
+Written for every assistant below. Tested means a person or a session ran the
+[test scripts](../quality-results/level-2-tests.md) on that platform. Simulated means an AI session
+followed the same instructions outside the platform.
+
+| Assistant | Written for it | Tested |
+| --- | --- | --- |
+| Simulated assistant (Claude, outside any app) | Yes | Simulated, 30 November 2026: [results](../quality-results/level-2-tests.md#results) |
+| Claude | Yes | Not yet |
+| ChatGPT | Yes | Not yet |
+| Gemini | Yes | Not yet |
+| Grok | Yes | Not yet |
+| GrokBot | Yes | Not yet |
+| Muse | Yes | Not yet |
+
+## Pick your job
+
+| You want | Go to |
+| --- | --- |
+| A monthly update from your notes, tested in one try | [A monthly update from notes](#a-monthly-update-from-notes) |
+| A monthly update your partner reads on a phone | [A one-page report](#a-one-page-report) |
+| A decision from a busy reader | [A decision brief](#a-decision-brief) |
+| One idea per screen, for a talk | [A keynote page](#a-keynote-page) |
+| A result people remember | [A customer story](#a-customer-story) |
+| One photo doing the work | [Photo and cinematic effects](#photo-and-cinematic-effects) |
+
+## How every job works
+
+1. Copy the prompt for your job. It holds the link to the design guide and the request. Set it up once, and you can drop the first three lines.
+2. Replace `[your notes]` with your notes, and send it.
+3. Read the note under the page. It lists what was assumed, what is missing and what to check.
+4. Check the numbers against your notes. Then share.
+
+Each request is the one a fresh Claude session ran to make the worked example beside it, after the
+same first line. Open the example to see the sample notes and the finished page. The companies and
+numbers are invented.
+
+## A monthly update from notes
+
+Keep the sample notes for a first try, or put in your own. Set up, you can drop the first three lines.
 
 ```
 Make my information look stunning. Use
@@ -41,50 +110,6 @@ on her phone.
 A fresh Claude session made [this page](https://bar181.github.io/practical-ai/artifact-studio/try-it-keynote.html)
 from the prompt and one photo, in one try, unedited. The landscaping company and its numbers are
 invented.
-
-## Set it up once
-
-Give your assistant the design guide once, and every request after that starts from it.
-
-1. Paste [`base/AI-INSTRUCTIONS.md`](../base/AI-INSTRUCTIONS.md) into a Claude or ChatGPT Project, a Gemini Gem, or your personal assistant's standing instructions. If the instructions box is too small for the whole file, add the file as a project file or knowledge file instead, and put this one line in the box: `Follow the Artifact Studio design guide in AI-INSTRUCTIONS.md for every page, report or deck you make for me.` That shorter route has not been tried yet.
-2. Download [`preferences.md`](../templates/preferences.md) and fill in the parts you care about: your usual voice and look, your layout habits, the things you never want. A blank line means "you choose".
-3. For colours and fonts, fill in [`design-spec.md`](../templates/design-spec.md) and paste it under "Brand" in your preferences file.
-4. Add the file to the same place.
-
-After that, this is enough:
-
-```
-Make a proposal from the attached estimate and site notes.
-```
-
-Anything you say in a request beats the file. "Use the keynote voice for this one" changes that page
-and leaves your file alone. The note under the page says which of your preferences it applied. If it
-does not, attach the file to the request and ask again.
-
-Does your assistant load skills? Add the folder
-[`skills/artifact-studio/`](../skills/artifact-studio/) as a skill and it reads the full instructions by
-itself. The [engineer guide](3-engineers.md#install-the-skill) has the steps.
-
-## Pick your job
-
-| You want | Go to |
-| --- | --- |
-| A monthly update your partner reads on a phone | [A one-page report](#a-one-page-report) |
-| A decision from a busy reader | [A decision brief](#a-decision-brief) |
-| One idea per screen, for a talk | [A keynote page](#a-keynote-page) |
-| A result people remember | [A customer story](#a-customer-story) |
-| One photo doing the work | [Photo and cinematic effects](#photo-and-cinematic-effects) |
-
-## How every job works
-
-1. Copy the prompt for your job. It holds the link to the design guide and the request. Set it up once, and you can drop the first three lines.
-2. Replace `[your notes]` with your notes, and send it.
-3. Read the note under the page. It lists what was assumed, what is missing and what to check.
-4. Check the numbers against your notes. Then share.
-
-Each request is the one a fresh Claude session ran to make the worked example beside it, after the
-same first line. Open the example to see the sample notes and the finished page. The companies and
-numbers are invented.
 
 ## A one-page report
 

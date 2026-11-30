@@ -181,3 +181,36 @@ of the website card (the promise, the captures, the gains) can join it in the mi
 | D17 | The old tested prompt (a scrolling keynote from notes) moves to the business guide as "Your first page, from sample notes"; Level 1 is the new enhance prompt | Yes: the enhance prompt is the instant experience, and the keynote prompt is a recurring job |
 | D18 | Apply the proposed daily builder prompt to the live scheduled task | After this branch merges: the builder reads the template and `LEVELS.md` from `main` |
 | D19 | The other fifteen projects get their levels in the migration waves of section 6, starting from the per-project table in your brief, checked against what each can do | Yes, with one recorded Level 1 run each before its page shows the three cards |
+
+## 9. Refinement, 30 November 2026: the product, not the documents
+
+Bradley approved the three-level architecture in principle and asked for Artifact Studio to be
+improved as a product before any migration. His decisions: D14 approved (the raw link); D15 the
+positioning "Professional design for your AI-generated content"; D16 GrokBot and Muse stay as
+targets, with intended and tested compatibility kept apart; D18 the live builder changes once the
+template is on `main`. He also set the three offerings (instant experiences, an assistant
+capability library, an engineering toolkit), Level 1 as the wow from one message, Level 2 for
+chatbots and personal assistants, Level 3 for developers and coding agents, and validation in three
+layers. The review of this round will be in `levels-refinement.html` beside this file.
+
+**D17: the decisions still open, including those left out of the last summary.**
+
+| # | Decision | Status and recommendation |
+| --- | --- | --- |
+| D2 | Where a new project's prompts link | Superseded: Level 1 links `base/INSTANT.md`, Level 2 `base/ASSISTANT.md`, Level 3 the skill folder. Recommend: new projects keep those two files in `base/` and have no `base/SKILL.md` copy |
+| D3 | Forwarding notes for the old `level-2-files/` and `level-3-files/` addresses | Open. Recommend none: prompts link into `base/`, which does not move |
+| D4 | The template's test project | Recommend: do not keep one. The verification loop builds a project from the template and checks it on every run |
+| D5 | The daily builder builds into `projects/<name>/` instead of `docs/<name>/` | Open. The proposed prompt assumes `projects/<name>/`, marked Draft until you merge |
+| D6 | `.claude/settings.json` turns on six outside plugins for anyone who opens the repository | Open. Your configuration; not changed |
+| D7 | The loose file `projects/harness_101_interactive_training.html` | Open. Move it or delete it; not touched |
+| D8 | The About page's capstone wording | Open. Your fact; not changed |
+| D10 | Pictures stay in `_build/img/` | Recommend keep |
+| D11 | The home page title | Open. Your call |
+| D12 | Two hand-kept copies of the method (`SKILL.md` and `_build/ai-instructions.md`) | Open, and now three related files: `INSTANT.md` is generated from one source and the kit; `ASSISTANT.md` is short and hand-kept. Recommend: generate the one-file edition from the skill in the migration, with the recorded tests run again |
+| D13 | A plugin per tool, and the MCP server inside Artifact Studio's plugin | Answered in part: plugins and servers are optional distribution. Recommend a plugin per tool for easy install, and the server stays a separate, documented step |
+| D19 | Migrate the other fifteen projects in waves | Waiting for your approval of this reference |
+| D20 | The level names: Instant experience, Assistant capability, Engineering toolkit | New: renamed from the earlier "Everyday productivity" and "Agentic engineering" to match your three offerings. Confirm or rename |
+| D21 | Set-up steps for GrokBot and Muse | New: the guide gives generic steps (wherever it keeps standing instructions) because no one here has used either. Give the exact steps, or have your team record them while running the tests |
+| D22 | Live Level 2 tests on Claude, ChatGPT, Gemini, Grok, GrokBot and Muse | New, needs your team: [the test scripts](../../../projects/artifact-studio/quality-results/level-2-tests.md) are ready; only a simulated assistant has run them |
+| D23 | Level 1 in a chat app | New, needs your team: run the prompt on your own artifact in Claude.ai, ChatGPT and Gemini; the three recorded runs are AI sessions outside any app |
+| D24 | Repository organisation by offering | New. Recommend keeping each tool's three levels in its own folder (`base/INSTANT.md`, `base/ASSISTANT.md`, `skills/`), and presenting the three libraries on the website and in the root README, rather than moving files into three top-level libraries |

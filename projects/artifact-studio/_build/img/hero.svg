@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
-<title id="t">Artifact Studio: designer-quality reports, made by you</title>
-<desc id="d">A title card that opens like a film, played once. Black bars part, and the words Designer-quality reports, made by you rise into place. Beside them a phone shows plain notes: grey lines and a small table. A line of light sweeps down the screen and the same notes become a designed page, with a picture, October revenue of 84,200 dollars in large type, a bar chart and the van decision due 5 December. Underneath: free, no setup, your own chatbot. The company and its numbers are invented.</desc>
+<title id="t">Artifact Studio: professional design for your AI-generated content</title>
+<desc id="d">A title card that opens like a film, played once. Black bars part, and the words Professional design for your AI-generated content rise into place. Beside them a phone shows plain notes: grey lines and a small table. A line of light sweeps down the screen and the same notes become a designed page, with a picture, October revenue of 84,200 dollars in large type, a bar chart and the van decision due 5 December. Underneath: free, no setup, your own chatbot. The company and its numbers are invented.</desc>
 <style>
 .bar{animation:open 1.3s cubic-bezier(.7,0,.2,1) .1s both}.bt{transform-origin:50% 0}.bb{transform-origin:50% 100%}
 .rise{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}.r1{animation-delay:.55s}.r2{animation-delay:.8s}
@@ -33,9 +33,9 @@
 <rect width="1280" height="540" rx="24" fill="url(#glow)"/>
 
 <g class="fade f1"><rect x="72" y="92" width="44" height="44" rx="11" fill="url(#icon)"/><rect x="85" y="100" width="18" height="28" rx="3" fill="#fff"/><rect x="88" y="104" width="12" height="7" rx="1.5" fill="#93c5fd"/><rect x="88" y="115" width="9" height="2.4" rx="1.2" fill="#2563eb"/><rect x="88" y="120" width="11" height="2.4" rx="1.2" fill="#bfdbfe"/><text x="130" y="122" style="font-size:22px;font-weight:700;fill:#c7d2fe">Artifact Studio</text></g>
-<g clip-path="url(#l1)"><text class="h rise r1" x="72" y="232">Designer-quality reports,</text></g>
-<g clip-path="url(#l2)"><text class="h rise r2" x="72" y="304">made by you.</text></g>
-<g class="fade f2"><text class="sub" x="72" y="362">Paste your notes into your chatbot. Get back a page,</text><text class="sub" x="72" y="394">a deck or a report that looks designed.</text></g>
+<g clip-path="url(#l1)"><text class="h rise r1" x="72" y="232">Professional design for</text></g>
+<g clip-path="url(#l2)"><text class="h rise r2" x="72" y="304">your AI-generated content.</text></g>
+<g class="fade f2"><text class="sub" x="72" y="362">One message turns what your chatbot made into a page,</text><text class="sub" x="72" y="394">a report or a deck that looks professionally designed.</text></g>
 <g class="fade f3"><rect x="72" y="428" width="76" height="38" rx="19" fill="none" stroke="#3b82f6" stroke-width="2"/><text class="chip" x="110" y="453" text-anchor="middle">Free</text><rect x="160" y="428" width="112" height="38" rx="19" fill="none" stroke="#3b82f6" stroke-width="2"/><text class="chip" x="216" y="453" text-anchor="middle">No setup</text><rect x="284" y="428" width="186" height="38" rx="19" fill="none" stroke="#3b82f6" stroke-width="2"/><text class="chip" x="377" y="453" text-anchor="middle">Your own chatbot</text></g>
 
 <rect x="952" y="62" width="248" height="416" rx="30" fill="#0f172a" stroke="#334155" stroke-width="2"/>

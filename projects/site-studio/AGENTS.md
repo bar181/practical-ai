@@ -71,7 +71,7 @@ Vercel settings and its own rules. Bradley Academy links to it through `SITE_WIS
    [`projects/agentic-process/base/LEVELS.md`](../agentic-process/base/LEVELS.md)) carries them in its
    `_build/site.json`, which `scripts/sync.mjs` reads into `app/content/generated/levels.json`. Its
    Overview then opens with **Three ways to use <tool>** (`app/components/Ways.tsx`: Level 1 instant
-   experience, Level 2 everyday productivity, Level 3 agentic engineering, each with the project's
+   experience, Level 2 assistant capability, Level 3 engineering toolkit, each with the project's
    own headline, line, audience and call to action), then **Try it now**: the Level 1 prompt beside
    the same artifact before and after (`app/components/BeforeAfter.tsx`, a toggle that turns to After
    once when it comes into view). The two Start here cards give way to a footer of links: how it

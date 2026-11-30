@@ -59,6 +59,7 @@ mcp = MCPServer(
         "get_template with part='starter' for a complete small file to fill (decks and social), or part='source' for a page's "
         "reference code; get_rules('build') before writing; get_rules('checklist') before showing the result. "
         "make_palette turns one brand colour into a checked palette. "
+        "To redesign a page the person already has: get_instant_kit, then check_preservation on the before and after, and check_contract on the result. "
         "Build one self-contained file from the person's own content. Invent no facts."
     ),
 )
@@ -191,6 +192,61 @@ def list_inspiration(tag: str = "") -> list[dict]:
         out.append({"file": os.path.relpath(path, ROOT), "title": (re.search(r"^# (.+)$", text, re.M) or [None, ""])[1], "filed": row("Filed"), "tags": tags,
                     "status": row("Status"), "what_works": sec("What works")[:1500], "closest": sec("Closest thing in the library")[:400], "decision": sec("Decision")[:400]})
     return out
+
+
+def _checker(name):
+    """The skill's own checkers, from the library's copy of the skill, so the server works when its folder is copied alone."""
+    import importlib.util
+    path = os.path.join(SKILL, "scripts", f"{name}.py")
+    if not os.path.exists(path):
+        raise ToolError(f"The library has no {name}.py. Run the build.")
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod
+
+
+def _temp(text, suffix):
+    import tempfile
+    f = tempfile.NamedTemporaryFile("w", suffix=suffix, delete=False, encoding="utf-8")
+    f.write(text); f.close()
+    return f.name
+
+
+@mcp.tool(annotations=READ)
+def check_preservation(before_html: str, after_html: str) -> dict:
+    """After redesigning an existing page, check that nothing was lost: every piece of text word for word,
+    every picture with its alt text, every link, and every element id, field name and script function.
+    Pass the two pages as HTML text. kept is true when text, pictures and links are all kept; missing
+    controls are warnings for a person or a browser test to confirm."""
+    a, b = _temp(before_html, ".html"), _temp(after_html, ".html")
+    try:
+        return _checker("check_preservation").compare(a, b)
+    finally:
+        os.remove(a); os.remove(b)
+
+
+@mcp.tool(annotations=READ)
+def check_contract(page_html: str, note: str = "") -> dict:
+    """Check a finished page against the output contract: one self-contained file, a viewport, a language,
+    a reduced-motion rule for any motion, nothing hidden until a script runs, and, when the delivery note
+    is given, its four headings in order: Chose, Assumed, Missing, Check before sharing."""
+    m = _checker("check_contract"); p = _temp(page_html, ".html"); n = _temp(note, ".md") if note else None
+    try:
+        r = {"page": m.check_page(p)}
+        if n: r["note"] = m.check_note(n)
+        r["ok"] = all(v["ok"] for v in r["page"].values()) and r.get("note", {"ok": True})["ok"]
+        return r
+    finally:
+        os.remove(p)
+        if n: os.remove(n)
+
+
+@mcp.tool(annotations=READ)
+def get_instant_kit() -> str:
+    """The instant kit: the style and script that give an existing page a cinematic opening, a type scale,
+    numbers that count up, bars that grow, reveals and depth, all readable with motion and scripts off.
+    Copy it into the page and add its classes; check the result with check_preservation."""
+    return _read("skills/artifact-studio/assets/instant-kit.html")
 
 
 def add_inspiration(title: str, what_works: str, source: str = "", tags: str = "") -> dict:

@@ -84,7 +84,9 @@ fixed. Only the design changes. No intake questions: the artifact answers them.
    Missing.
 3. **Choose** the voice and the look as in the steps, from what the artifact already is. Keep its
    brand colours and fonts if it has them.
-4. **Add the craft.** One or two effects, at most three moving parts, all readable with motion off.
+4. **Add the craft, boldly.** A careful redesign that looks almost the same has failed. An opening
+   screen, a type scale and depth always, then one or two effects, at most three moving parts, all
+   readable with motion off. The kit for this is in `INSTANT.md`, beside this file.
    - Photography: the artifact's own pictures get the treatment: a slow pan and zoom, one film
      grade, photo-filled type, a frame with depth. With no pictures, use type, colour and drawn
      parts. Never add a stock photo or a generated image unless asked.

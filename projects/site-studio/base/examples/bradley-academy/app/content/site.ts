@@ -48,7 +48,7 @@ export const site = {
     skillNote: "The skill, in the open Agent Skills format",
     indexNote: "The index of every tool",
     // The three ways to use a tool. The names and their order are the same on every tool page.
-    levelNames: { "1": "Instant experience", "2": "Everyday productivity", "3": "Agentic engineering" },
+    levelNames: { "1": "Instant experience", "2": "Assistant capability", "3": "Engineering toolkit" },
     waysTo: "Three ways to use",
     seeWays: "Three ways to use it",
     tryNow: "Try it now",
@@ -56,6 +56,7 @@ export const site = {
     before: "Before",
     after: "After",
     onThisPage: "On this page",
+    tryDemos: "Try all three yourself",
   },
   description:
     "Practical AI, free tools from Bradley Academy: expert work from the AI you already use, on the jobs you repeat. Paste one prompt into Claude, ChatGPT or Gemini to start.",
@@ -67,11 +68,11 @@ export const home = {
   lead: "Free tools for the jobs you repeat. Each one is a prompt you paste into Claude, ChatGPT or Gemini.",
   // The idea behind every tool, as three short points.
   idea: {
-    heading: "Each tool is a clear brief, written once",
+    heading: "Three ways to use every tool",
     points: [
-      { title: "Quality you can check", text: "The answer comes first, nothing is invented, and gaps are marked for you to fill." },
-      { title: "The same standard every time", text: "Save a tool once and every chat starts from it, not from a blank page." },
-      { title: "You stay in charge", text: "Nothing is sent, posted, paid or published without you." },
+      { title: "Instant experiences", text: "One message in the chat you already use, on your own work. No setup." },
+      { title: "Assistant capabilities", text: "A skill your chatbot or personal assistant keeps for the work you repeat, asked for in plain words." },
+      { title: "An engineering toolkit", text: "Skills, checkers and components for developers and coding agents to build with." },
     ],
   },
   starter: {

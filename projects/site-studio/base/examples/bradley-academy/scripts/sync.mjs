@@ -260,11 +260,11 @@ function readLevels(slug) {
     const lv = card.levels?.[n];
     if (!lv) fail(`level ${n} is missing`);
     if (lv.applies === false) return { n, applies: false, reason: lv.reason };
-    const shot = (side) => ({ name: side === "before" ? "Before" : "After", src: picture(lv.demo[side]?.src), alt: lv.demo[side]?.alt ?? fail(`the ${side} picture has no alt`) });
-    const demo = lv.demo ? { before: shot("before"), after: shot("after"), caption: lv.demo.caption } : undefined;
+    const shot = (d, side) => ({ name: side === "before" ? "Before" : "After", src: picture(d[side]?.src), alt: d[side]?.alt ?? fail(`the ${side} picture of ${d.name} has no alt`) });
+    const demos = (lv.demos ?? []).map((d) => ({ name: d.name, before: shot(d, "before"), after: shot(d, "after"), href: d.href, caption: d.caption }));
     return {
       n, applies: true, title: lv.title, headline: lv.headline, line: lv.line, audience: lv.audience,
-      configuration: lv.configuration, cta: lv.cta, how: lv.how, tab: ids[lv.guide] ?? null, demo,
+      configuration: lv.configuration, cta: lv.cta, how: lv.how, tab: ids[lv.guide] ?? null, demos, demoPage: lv.demo_page,
       evidence: { status: lv.evidence?.status, text: lv.evidence?.text },
     };
   });

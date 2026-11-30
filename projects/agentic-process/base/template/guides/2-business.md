@@ -12,7 +12,7 @@
 
 ## Set it up once
 
-1. Paste [`SKILL.md`](../skills/tool-name/SKILL.md) into a Claude or ChatGPT Project, a Gemini Gem, or a personal AI assistant's standing instructions.
+1. Paste [`ASSISTANT.md`](../base/ASSISTANT.md) into a Claude or ChatGPT Project, a Gemini Gem, Grok, or a personal assistant's standing instructions, and add the skill, [`SKILL.md`](../skills/tool-name/SKILL.md), as a file or knowledge if it takes files.
 2. [Any file the person fills in once, from templates/.]
 
 After that, this is enough:
@@ -20,6 +20,18 @@ After that, this is enough:
 ```
 [A one-line request.]
 ```
+
+## What you can say
+
+| You say | It does |
+| --- | --- |
+| [A plain-language request] | [What the assistant does] |
+
+## Where it is tested
+
+| Platform | Written for | Tested |
+| --- | --- | --- |
+| [Claude, ChatGPT, Gemini, Grok, GrokBot, Muse] | Yes | [tested, simulated or not tested, from _build/site.json] |
 
 ## Pick your job
 

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>November update - Greenline Landscaping</title>
+<!-- Greenline Landscaping is an invented business. Every figure on this page comes from the notes given in the chat. -->
+<style>
+:root {
+  --paper: #f4efe6;   /* brand second: the page */
+  --card: #fffdf8;    /* cards */
+  --line: #cfc5b2;    /* borders, and the comparison bar in the chart */
+  --muted: #55605a;   /* secondary text: 5.7 to 1 on the page */
+  --ink: #14261b;     /* main text: 13.9 to 1 on the page */
+  --green: #1f6f43;   /* brand main: the opening panel and labels */
+  --amber: #e0a526;   /* brand accent: shapes only, never small text */
+  --data: #1f6f43;    /* the chart's data colour, the brand green */
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --radius: 22px;
+  --shadow: 0 1px 2px rgb(20 38 27 / .06), 0 18px 40px -22px rgb(20 38 27 / .35);
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.55 var(--text); -webkit-font-smoothing: antialiased; }
+.wrap { width: min(100% - 32px, 46rem); margin-inline: auto; }
+
+/* The name, top left */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 18px 0; }
+.name { margin: 0; font-weight: 750; font-size: 1.05rem; letter-spacing: -.01em; color: var(--green); }
+.top span { font-size: .85rem; color: var(--muted); }
+
+/* Opening: the conclusion and the answer on the brand green */
+.open { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; padding: clamp(28px, 7vw, 56px) clamp(22px, 6vw, 52px); color: var(--paper); background: var(--green); background: linear-gradient(155deg, var(--green) 0%, color-mix(in srgb, var(--green) 70%, var(--ink)) 100%); box-shadow: 0 30px 60px -30px rgb(20 38 27 / .6); }
+.rings { position: absolute; top: 0; right: 0; z-index: -1; width: min(62%, 330px); height: auto; color: var(--paper); opacity: .13; pointer-events: none; }
+.kicker { margin: 0 0 14px; font: 700 .78rem/1.2 var(--text); letter-spacing: .16em; text-transform: uppercase; }
+.kicker::before { content: ""; display: block; width: 44px; height: 4px; margin-bottom: 16px; border-radius: 4px; background: var(--amber); }
+h1 { margin: 0 0 18px; max-width: 15ch; font: 780 clamp(2.15rem, 8.4vw, 3.6rem)/1.02 var(--text); letter-spacing: -.03em; text-wrap: balance; }
+.answer { margin: 0; max-width: 40ch; font-size: clamp(1.05rem, 2.8vw, 1.25rem); line-height: 1.55; }
+
+/* Sections */
+.section { margin-top: clamp(30px, 6vw, 48px); }
+.label { margin: 0 0 12px; font: 700 .76rem/1.2 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+.card, .tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.card { padding: clamp(20px, 5vw, 32px); }
+h2 { margin: 0 0 18px; font: 750 clamp(1.4rem, 4.8vw, 1.9rem)/1.15 var(--text); letter-spacing: -.02em; text-wrap: balance; }
+
+/* Three numbers: the largest first */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tile { padding: clamp(16px, 4vw, 24px); }
+.tile.lead { grid-column: 1 / -1; }
+.tile .k { margin: 0; font-size: .85rem; font-weight: 650; color: var(--muted); }
+.tile .big { margin: 10px 0 8px; font: 800 clamp(2.4rem, 11vw, 3.2rem)/1 var(--text); letter-spacing: -.035em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.tile:not(.lead) .big { font-size: clamp(2rem, 9vw, 2.6rem); }
+.tile .was { margin: 0; font-size: .92rem; color: var(--muted); }
+@media (min-width: 1000px) { .tiles { grid-template-columns: 1.4fr 1fr 1fr; } .tile.lead { grid-column: auto; } }
+
+/* The finding: two bars, because two values are a comparison */
+.chart { margin: 0; }
+.row + .row { margin-top: 18px; }
+.lab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; font-weight: 600; }
+.lab b { font: 800 1.35rem/1 var(--text); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.row.now .lab b { color: var(--green); }
+.track { height: 16px; border-radius: 8px; overflow: hidden; background: color-mix(in srgb, var(--line) 35%, transparent); }
+.bar { display: block; height: 100%; border-radius: 8px; background: var(--data); transform-origin: left; }
+.bar.cmp { background: var(--line); }
+figcaption { margin-top: 18px; font-size: .85rem; color: var(--muted); }
+.work { margin: 8px 0 0; font-size: .92rem; color: var(--muted); }
+
+/* What changed */
+.changed { position: relative; display: grid; gap: 18px; align-items: center; padding-left: clamp(30px, 7vw, 44px); }
+.changed::before { content: ""; position: absolute; left: clamp(14px, 3vw, 20px); top: 22px; bottom: 22px; width: 4px; border-radius: 4px; background: var(--amber); }
+.changed h2 { margin: 0; }
+.vans { display: flex; gap: 12px; }
+.vans svg { width: 76px; height: auto; }
+.van-old { fill: var(--line); }
+.van-new { fill: var(--green); }
+.wheel { fill: var(--ink); }
+.glass { fill: var(--card); }
+@media (min-width: 640px) { .changed { grid-template-columns: 1fr auto; } }
+
+/* Method and limits */
+.notes { display: grid; gap: 12px; }
+.notes h3 { margin: 0 0 8px; font: 700 1.05rem/1.3 var(--text); }
+.notes p { margin: 0; color: var(--muted); }
+.notes .label { margin-bottom: 10px; }
+@media (min-width: 720px) { .notes { grid-template-columns: 1fr 1fr; } }
+
+footer { margin-top: clamp(40px, 8vw, 64px); padding: 22px 0 44px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+footer p { margin: 0; }
+
+/* Motion: gentle, optional. The page is complete without it. */
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.css-scroll) .chart .bar { transform: scaleX(0); transition: transform 1.2s var(--ease) .1s; }
+  .js:not(.css-scroll) .chart.in .bar { transform: none; }
+}
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .chart .bar { animation: grow linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+  }
+}
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media print {
+  html, body { background: #fff; }
+  .open, .card, .tile { box-shadow: none; }
+  .bar { animation: none !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="name">Greenline Landscaping</p>
+    <span>Monthly update</span>
+  </header>
+
+  <main>
+    <section class="open" aria-labelledby="title">
+      <svg class="rings" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="200" cy="0" r="36"/><circle cx="200" cy="0" r="72"/><circle cx="200" cy="0" r="108"/><circle cx="200" cy="0" r="144"/><circle cx="200" cy="0" r="180"/></g></svg>
+      <p class="kicker">Monthly update &middot; November</p>
+      <h1 id="title">November revenue fell 5.7% from October</h1>
+      <p class="answer">Revenue was $79,400 in November, down from $84,200 in October. We completed 21 jobs, 44% of quotes became jobs, and we bought the second van on 2 December.</p>
+    </section>
+
+    <section class="section" aria-labelledby="numbers">
+      <p class="label" id="numbers">November in three numbers</p>
+      <div class="tiles">
+        <div class="tile lead">
+          <p class="k">Revenue</p>
+          <p class="big" data-count>$79,400</p>
+          <p class="was">October was $84,200</p>
+        </div>
+        <div class="tile">
+          <p class="k">Jobs completed</p>
+          <p class="big" data-count>21</p>
+          <p class="was">In November</p>
+        </div>
+        <div class="tile">
+          <p class="k">Quotes that became jobs</p>
+          <p class="big" data-count>44%</p>
+          <p class="was">In November</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="finding">
+      <p class="label">Finding</p>
+      <div class="card">
+        <h2 id="finding">November came in $4,800 below October</h2>
+        <figure class="chart">
+          <div class="row">
+            <div class="lab"><span>October</span><b>$84,200</b></div>
+            <div class="track" aria-hidden="true"><i class="bar cmp" style="width: 100%"></i></div>
+          </div>
+          <div class="row now">
+            <div class="lab"><span>November</span><b>$79,400</b></div>
+            <div class="track" aria-hidden="true"><i class="bar" style="width: 94.3%"></i></div>
+          </div>
+          <figcaption>Revenue for the month, in dollars. Source: your notes.</figcaption>
+        </figure>
+        <p class="work">Working: $84,200 minus $79,400 is $4,800. $4,800 divided by $84,200 is 5.7%.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="changed">
+      <p class="label">What changed</p>
+      <div class="card changed">
+        <h2 id="changed">We bought the second van on 2 December.</h2>
+        <div class="vans" aria-hidden="true">
+          <svg viewBox="0 0 66 38" focusable="false"><g class="van-old"><path d="M3 8a3 3 0 0 1 3-3h33a3 3 0 0 1 3 3v21H3z"/><path d="M42 13h10.5a3 3 0 0 1 2.3 1.1l7 8.4a3 3 0 0 1 .7 1.9V29H42z"/></g><rect class="glass" x="45" y="16" width="8" height="6" rx="1"/><circle class="wheel" cx="14" cy="30" r="5.5"/><circle class="wheel" cx="51" cy="30" r="5.5"/></svg>
+          <svg viewBox="0 0 66 38" focusable="false"><g class="van-new"><path d="M3 8a3 3 0 0 1 3-3h33a3 3 0 0 1 3 3v21H3z"/><path d="M42 13h10.5a3 3 0 0 1 2.3 1.1l7 8.4a3 3 0 0 1 .7 1.9V29H42z"/></g><rect class="glass" x="45" y="16" width="8" height="6" rx="1"/><circle class="wheel" cx="14" cy="30" r="5.5"/><circle class="wheel" cx="51" cy="30" r="5.5"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section notes" aria-label="Method and limits">
+      <div class="card">
+        <p class="label">Method</p>
+        <h3>Every figure comes from this month's notes.</h3>
+        <p>The fall in revenue is worked out from the two monthly totals, as shown under the chart.</p>
+      </div>
+      <div class="card">
+        <p class="label">Limits</p>
+        <h3>Jobs and quotes have no October figure beside them.</h3>
+        <p>This update does not cover why revenue fell.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Greenline Landscaping, two crews</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var root = document.documentElement;
+  root.classList.add("js");
+  if (window.CSS && CSS.supports && CSS.supports("(animation-timeline: view()) and (animation-range: entry)")) root.classList.add("css-scroll");
+  // Numbers count up to the exact text already on the page, then the original text is put back.
+  function count(el) {
+    var text = el.textContent, m = text.match(/[\d,]*\.?\d+/); if (!m) return;
+    var end = parseFloat(m[0].replace(/,/g, "")), dec = (m[0].split(".")[1] || "").length;
+    var pre = text.slice(0, m.index), post = text.slice(m.index + m[0].length), t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / 1200), v = end * (1 - Math.pow(1 - p, 3));
+      el.textContent = p < 1 ? pre + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + post : text;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      seen.unobserve(e.target);
+      e.target.classList.add("in");
+      if (e.target.hasAttribute("data-count")) count(e.target);
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll("[data-count], .chart").forEach(function (el) { seen.observe(el); });
+})();
+</script>
+</body>
+</html>

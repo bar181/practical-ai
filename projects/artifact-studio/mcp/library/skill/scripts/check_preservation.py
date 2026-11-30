@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""check_preservation.py BEFORE.html AFTER.html [--json]: did a redesign keep everything?
+
+The content-preservation check for "enhance something already made". It reads both files as HTML,
+with no browser and no network, and reports:
+
+  text      every piece of text in BEFORE appears in AFTER, word for word (only spacing may differ)
+  pictures  every picture in BEFORE is in AFTER, with the same source and the same alt text
+  links     every link target in BEFORE is still a link target in AFTER
+  controls  every element id, form field name and script function in BEFORE is still in AFTER
+
+Text inside <script>, <style>, <noscript> and <template> is not page text and is skipped. Text the
+page hides until a click (an answer behind a button) is still page text and is checked.
+
+Exit code 0 when text, pictures and links are all kept. Missing controls are reported as warnings:
+a rebuilt control can work with a new id, so a person or a browser test decides. Exit code 1 when
+anything is lost, 2 when a file cannot be read. Standard library only, Python 3.8 or later.
+"""
+import hashlib
+import json
+import re
+import sys
+from html.parser import HTMLParser
+
+SKIP = {"script", "style", "noscript", "template"}
+FIELDS = {"input", "select", "textarea", "button"}
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.skip = 0
+        self.texts, self.pictures, self.links = [], [], set()
+        self.ids, self.names, self.scripts = set(), set(), []
+        self._script = None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in SKIP:
+            self.skip += 1
+            if tag == "script":
+                self._script = []
+        if a.get("id"):
+            self.ids.add(a["id"])
+        if tag in FIELDS and a.get("name"):
+            self.names.add(a["name"])
+        if tag == "img":
+            src = a.get("src") or ""
+            self.pictures.append({"src": src, "key": key(src), "alt": a.get("alt", "")})
+        if tag == "a" and a.get("href") and not a["href"].startswith("javascript:"):
+            self.links.add(a["href"])
+        for k, v in attrs:                       # inline handlers name functions too: onclick="setCrew('a', this)"
+            if k.startswith("on") and v:
+                self.scripts.append(v)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag in SKIP:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        if tag in SKIP and self.skip:
+            self.skip -= 1
+            if tag == "script" and self._script is not None:
+                self.scripts.append("".join(self._script))
+                self._script = None
+
+    def handle_data(self, data):
+        if self._script is not None:
+            self._script.append(data)
+            return
+        if self.skip:
+            return
+        t = norm(data)
+        if t:
+            self.texts.append(t)
+
+
+def norm(s):
+    return re.sub(r"\s+", " ", s.replace(" ", " ")).strip()
+
+
+def key(src):
+    """A picture's identity: a data: address by the hash of its bytes, anything else by its address."""
+    return "sha256:" + hashlib.sha256(src.encode()).hexdigest()[:16] if src.startswith("data:") else src
+
+
+def functions(scripts):
+    found = set()
+    for s in scripts:
+        found |= set(re.findall(r"\bfunction\s+([A-Za-z_$][\w$]*)", s))
+        found |= set(re.findall(r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:function\b|\([^)]*\)\s*=>|[A-Za-z_$][\w$]*\s*=>)", s))
+    return found
+
+
+def read(path):
+    p = Page()
+    with open(path, encoding="utf-8") as f:
+        p.feed(f.read())
+    p.close()
+    return p
+
+
+def compare(before_path, after_path):
+    b, a = read(before_path), read(after_path)
+    whole = " " + " ".join(a.texts) + " "
+    missing_text = []
+    for t in dict.fromkeys(b.texts):            # each distinct piece once, in page order
+        if t not in whole:
+            missing_text.append(t)
+    after_pics = {p["key"]: p for p in a.pictures}
+    missing_pics, changed_alt = [], []
+    for p in b.pictures:
+        if p["key"] not in after_pics:
+            missing_pics.append(p["alt"] or p["src"][:60])
+        elif after_pics[p["key"]]["alt"] != p["alt"]:
+            changed_alt.append({"before": p["alt"], "after": after_pics[p["key"]]["alt"]})
+    used = " ".join(a.scripts)
+    report = {
+        "text": {"checked": len(dict.fromkeys(b.texts)), "missing": missing_text},
+        "pictures": {"checked": len(b.pictures), "missing": missing_pics, "alt_changed": changed_alt},
+        "links": {"checked": len(b.links), "missing": sorted(b.links - a.links)},
+        "controls": {
+            "ids_missing": sorted(b.ids - a.ids),
+            "field_names_missing": sorted(b.names - a.names),
+            "functions_missing": sorted(f for f in functions(b.scripts) if not re.search(r"\b" + re.escape(f) + r"\b", used)),
+        },
+    }
+    report["kept"] = not (missing_text or missing_pics or changed_alt or report["links"]["missing"])
+    return report
+
+
+def main(argv):
+    args = [x for x in argv if not x.startswith("--")]
+    if len(args) != 2:
+        print(__doc__)
+        return 2
+    try:
+        r = compare(*args)
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"cannot read: {e}")
+        return 2
+    if "--json" in argv:
+        print(json.dumps(r, indent=2))
+    else:
+        t, p, l, c = r["text"], r["pictures"], r["links"], r["controls"]
+        print(f"text      {t['checked'] - len(t['missing'])} of {t['checked']} kept")
+        for m in t["missing"]:
+            print(f"  missing: {m[:100]}")
+        print(f"pictures  {p['checked'] - len(p['missing'])} of {p['checked']} kept" + (f", {len(p['alt_changed'])} with a changed alt" if p["alt_changed"] else ""))
+        for m in p["missing"]:
+            print(f"  missing: {m}")
+        print(f"links     {l['checked'] - len(l['missing'])} of {l['checked']} kept")
+        for m in l["missing"]:
+            print(f"  missing: {m}")
+        warn = c["ids_missing"] + c["field_names_missing"] + c["functions_missing"]
+        print("controls  " + ("all ids, field names and functions kept" if not warn else "check by hand: " + ", ".join(warn)))
+        print("KEPT" if r["kept"] else "LOST: see above")
+    return 0 if r["kept"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

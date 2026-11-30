@@ -30,7 +30,11 @@ The short README, for a project with guides/. It is a product page for people; d
 The levels, for a project with guides/: _build/site.json holds "name" and "levels" "1" to "3". A level that
 applies has a title, headline, line, audience, use_case, interface, configuration, cta, guide, three to six
 acceptance lines and evidence (status: tested, partly tested or not yet tested; text; runs that exist).
-Level 1 has configuration "none" and prompt "## Try it now"; Level 3 lists capabilities whose paths exist.
+Each level that applies names its starting file in "link". Level 1 has configuration "none", prompt "## Try it now",
+and a prompt that links to its file as a raw GitHub address; its demos' pictures exist. Level 2 lists its plain-language
+commands and its platforms, each tested, simulated or not tested. Level 3 lists capabilities whose paths exist. Once a
+level has run, its evidence says what was checked for function and for quality. The three ways section is the README's
+first section.
 A level that adds nothing has "applies": false and a reason. Each guide is titled '<Tool>: <its level's title>'.
 The levels' titles, headlines and use cases differ from each other.
 
@@ -41,7 +45,9 @@ Exit code 1 if any rule is broken.
 import json, os, re, sys
 
 LEVEL_NAMES = {"1": "instant", "2": "business", "3": "engineers"}
-LEVEL_FIELDS = ("title", "headline", "line", "audience", "use_case", "interface", "configuration", "cta", "guide", "acceptance", "evidence")
+LEVEL_FIELDS = ("title", "headline", "line", "audience", "use_case", "interface", "configuration", "cta", "link", "guide", "acceptance", "evidence")
+PLATFORM_TESTED = ("tested", "simulated", "not tested")
+RAW = "https://raw.githubusercontent.com/bar181/practical-ai/main/projects/"
 EVIDENCE = ("tested", "partly tested", "not yet tested")
 
 
@@ -64,6 +70,8 @@ def check_levels(root, readme, guides):
     ways = re.search(r"^## Three ways to use " + re.escape(name) + r"\s*$(.*?)(?=^## )", readme, re.M | re.S)
     if not ways:
         out.append(f"README.md has no '## Three ways to use {name}' section")
+    elif not re.match(r"## Three ways to use", (re.search(r"^## .*$", readme, re.M) or [""])[0]):
+        out.append("README.md's first section is not '## Three ways to use ...': how to run each level goes at the top")
     seen = {"title": {}, "headline": {}, "use_case": {}}
     for n in ("1", "2", "3"):
         lv, tag = levels[n], f"level {n}"
@@ -84,6 +92,9 @@ def check_levels(root, readme, guides):
         for r in ev.get("runs", []):
             if not os.path.exists(at(r)): out.append(f"{tag}'s evidence links {r}, which does not exist")
         if ev.get("status") == "tested" and not ev.get("runs"): out.append(f"{tag} is marked tested with no run linked")
+        if ev.get("status") in ("tested", "partly tested") and not (ev.get("function") and ev.get("quality")):
+            out.append(f"{tag}'s evidence needs 'function' and 'quality': what was checked in each layer, kept apart")
+        if not os.path.exists(at(lv["link"])): out.append(f"{tag}'s link {lv['link']} does not exist")
         guide = lv["guide"]
         if guide != f"guides/{n}-{LEVEL_NAMES[n]}.md": out.append(f"{tag}'s guide is guides/{n}-{LEVEL_NAMES[n]}.md, not {guide}")
         elif os.path.basename(guide) not in guides: out.append(f"{tag}'s guide {guide} is missing")
@@ -95,10 +106,20 @@ def check_levels(root, readme, guides):
         if n == "1":
             if lv["configuration"] != "none": out.append("level 1 needs no set-up: its configuration is \"none\"")
             if lv.get("prompt") != "## Try it now": out.append("level 1's prompt is the README's '## Try it now'")
-            for side in ("before", "after"):
-                pic = (lv.get("demo") or {}).get(side)
-                if pic and not (pic.get("src") and pic.get("alt")): out.append(f"level 1's demo {side} needs a src and an alt")
-                elif pic and not os.path.exists(at(pic["src"])): out.append(f"level 1's demo picture {pic['src']} does not exist")
+            block = re.search(r"^## Try it now.*?```[a-z]*\n(.*?)\n```", readme, re.M | re.S)
+            raw = RAW + os.path.basename(root) + "/" + lv["link"]
+            if block and raw not in block.group(1): out.append(f"level 1's prompt does not link to its file: {raw}")
+            for d in lv.get("demos") or []:
+                for side in ("before", "after"):
+                    pic = d.get(side) or {}
+                    if not (pic.get("src") and pic.get("alt")): out.append(f"level 1's demo '{d.get('name')}' {side} needs a src and an alt")
+                    elif not os.path.exists(at(pic["src"])): out.append(f"level 1's demo picture {pic['src']} does not exist")
+        if n == "2":
+            if not lv.get("commands"): out.append("level 2 lists no commands: what a person says in plain words, and what the assistant does")
+            plats = lv.get("platforms") or []
+            if not plats: out.append("level 2 lists no platforms: each one it is written for, and whether it was tested")
+            for pl in plats:
+                if pl.get("tested") not in PLATFORM_TESTED: out.append(f"level 2's platform {pl.get('name')} says tested '{pl.get('tested')}'. Use one of: " + ", ".join(PLATFORM_TESTED))
         if n == "3":
             caps = lv.get("capabilities") or []
             if not caps: out.append("level 3 lists no capabilities: what an engineer gets beyond the Level 2 instructions")
