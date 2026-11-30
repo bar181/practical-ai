@@ -32,7 +32,7 @@ on:
   workflow_dispatch:
     inputs:
       paper:
-        description: "The file on main, for example projects/rubric-reviewer/level-2-files/gist/rubric-reviewer.md"
+        description: "The file on main, for example projects/rubric-reviewer/level-2-files/gist/rubric-review.md"
         required: true
       dry_run:
         description: "Dry run: show the gist, publish nothing"
@@ -65,7 +65,7 @@ jobs:
           if [ "$EVENT" = workflow_dispatch ]; then
             printf '%s\n' "$PAPER" > "$RUNNER_TEMP/papers.txt"
           else
-            git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- 'docs/*/paper.md' 'projects/*/quality-results/paper.md' 'projects/*/level-2-files/gist/*.md' > "$RUNNER_TEMP/papers.txt"
+            git diff --name-only --no-renames --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- 'docs/*/paper.md' 'projects/*/quality-results/paper.md' 'projects/*/level-2-files/gist/*.md' > "$RUNNER_TEMP/papers.txt"
           fi
           echo "Files:"; cat "$RUNNER_TEMP/papers.txt"
       - name: Publish

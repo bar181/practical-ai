@@ -72,7 +72,7 @@ same AI that wrote the rubric; two Claude models; no person has scored the posts
 
 ## The idea file (30 November 2026)
 
-[An idea file](../level-2-files/gist/rubric-reviewer.md) for a public gist was scored with this tool
+[An idea file](../level-2-files/gist/rubric-review.md) for a public gist was scored with this tool
 against a [rubric](idea-file-review/rubric.md) written before the review, with a pass mark of 85.
 Fresh sessions on a different model from the one that wrote it scored it 86 and then, after fixes,
 91. The two reviews and what was and was not changed are in
