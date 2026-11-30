@@ -178,13 +178,13 @@ Before you publish, run your starter prompt in a brand-new chat and keep the rep
 
 ## For developers
 
-**Level 2 in a repository. Built and used once.** Copy [the gist template](../../base/template/gist-template.md) to `projects/<slug>/level-2-files/gist/<name>.md`. Keep its last line, `Gist: not yet published.`, which the publisher reads and leaves out of the published copy.
+**Level 2 in a repository. Built and used once.** Copy [the gist template](../../base/template/gist-template.md) to `projects/<slug>/level-2-files/gist/<name>.md`, where `<slug>` is your project's folder and `<name>` becomes the gist's file name. Keep its last line, `Gist: not yet published.`, which the publisher reads and leaves out of the published copy.
 
-**Level 3: connect and automate. Built and tested end to end once.** GitHub Actions, GitHub's built-in automation, publishes the gist when the file is merged to `main`, so the merge is the approval. Two files do the work: the workflow, [`publish-gists.yml`](../../../../.github/workflows/publish-gists.yml), and the script it runs, [`publish_gist.py`](../../../../workshop/tools/publish_gist.py) (Python, no extra packages). To use them in your own repository, copy both to the same paths, then:
+**Level 3: connect and automate. Built and tested end to end once.** GitHub Actions, GitHub's built-in automation, publishes the gist when the file is merged to `main`, so the merge is the approval. Two files do the work: the workflow, [`publish-gists.yml`](../../../../.github/workflows/publish-gists.yml), and the script it runs, [`publish_gist.py`](../../../../workshop/tools/publish_gist.py) (Python, no extra packages). To use them in your own repository, copy both to the same paths. Then, once, before your first merge:
 
 1. Create a fine-grained personal access token: a GitHub key you limit to one permission. Give it only Gists, read and write.
 2. Save it as the secret `GIST_TOKEN` on a repository environment named `gists`, limited to `main`.
-3. Merge. The workflow turns relative links into full public addresses, publishes, and posts the gist link on the merge commit.
+3. Merge the pull request that adds your gist file. The workflow turns relative links into full public addresses, publishes, and posts the gist link on the merge commit.
 
 It updates the same gist on later merges, never touches a gist it did not create, and skips files without the last `Gist:` line. Cloud AI sessions cannot write gists, so publishing always runs from the repository. Details are in [Level 3](../../level-3-files/README.md).
 
