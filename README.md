@@ -29,7 +29,7 @@ Free tools for the jobs you repeat, for business people and developers alike.</p
   <a href="projects/research-brief/"><img src="assets/images/tiles/research-brief.svg" width="150" alt="Research brief with checked sources: compare options, every claim with its words"></a>
   <a href="projects/decision-support/"><img src="assets/images/tiles/decision-support.svg" width="150" alt="Decision support: from a loose question to a one-page brief, every source checked"></a>
   <a href="projects/rubric-reviewer/"><img src="assets/images/tiles/rubric-reviewer.svg" width="150" alt="Rubric reviewer: score any work out of 100, with proof"></a>
-  <a href="projects/gist-publisher/"><img src="assets/images/tiles/gist-publisher.svg" width="150" alt="Gist publisher: any AI project as a public gist people and agents can use"></a>
+  <a href="projects/gist-publisher/"><img src="assets/images/tiles/gist-publisher.svg" width="150" alt="Gist publisher: how to make a gist people and AI agents can use"></a>
   <a href="projects/learnings-database/"><img src="assets/images/tiles/learnings-database.svg" width="150" alt="Learnings database: stop making the same mistake twice"></a>
   <a href="projects/practical-ai-guide/"><img src="assets/images/tiles/practical-ai-guide.svg" width="150" alt="Practical AI guide: agentic office hours, ask your AI about any tool"></a>
   <a href="projects/rare-find/"><img src="assets/images/tiles/rare-find.svg" width="150" alt="Rare Find: a daily trivia game where rare answers win"></a>
@@ -246,16 +246,16 @@ managers and teachers who judge drafts every week, and teams who need a second c
 
 ### Gist publisher
 
-**Turn any AI project into a public gist that a newcomer can use within a minute and an AI agent
-can follow on its own.** Fifteen sections in a fixed order, a starter prompt that works with no
-links, a section for agents, and eight release gates. Anything the project cannot back stays marked
-missing. Bradley's publishing standard, as a skill, with a workflow that publishes on merge.
+**How to make a public gist that people can try within a minute and AI agents can follow on their
+own.** A short guide that stands alone: one order for every gist, a starter prompt that works with no
+links, a section for agents, and eight checks before publishing. Anything you cannot back stays
+marked missing.
 
 <p align="center">
-  <img src="projects/gist-publisher/_build/img/concept.svg" width="420" alt="From project to public gist, played once: your project's README, skill, worked example and evidence go through the standard, 15 sections in order, 8 release gates, gaps marked missing, and come out as one gist for people, who try it within 60 seconds, and agents, who run it from the For agents section.">
+  <img src="projects/gist-publisher/_build/img/concept.svg" width="420" alt="What you have, played once: your prompt, your notes, a worked example and your test results go through a fixed structure, 15 sections in order, 8 checks before publishing, gaps marked missing, and come out as one gist for people, who try it within 60 seconds, and agents, who run it from the For agents section.">
 </p>
 
-<p align="center"><a href="projects/gist-publisher/"><b>Publish your next tool properly</b></a></p>
+<p align="center"><a href="projects/gist-publisher/"><b>Write your next gist</b></a></p>
 
 ### Learnings database
 
@@ -310,7 +310,7 @@ every week. Connect it only where that removes work you repeat.
 | [**Research brief with checked sources**](projects/research-brief/) | [The try-it prompt](projects/research-brief/#try-it-now): your options and links in, one checked page out | Saved as a skill or Project with what you usually compare and the sources you trust. [Steps](projects/research-brief/level-2-files/README.md) | Not assigned: a one-off comparison has no recurring work to connect |
 | [**Decision support**](projects/decision-support/) | [The try-it prompt](projects/decision-support/#try-it-now): your decision and evidence in, a one-page brief out | Saved as a skill with your usual criteria, plus seven step skills and a link checker. [Steps](projects/decision-support/level-2-files/README.md) | Not built yet: your own transcripts and files as evidence, each claim traced to its file |
 | [**Rubric reviewer**](projects/rubric-reviewer/) | [The try-it prompt](projects/rubric-reviewer/#try-it-now): a rubric and a draft in, a score with proof and the top three fixes out | Both skills saved, with your own rubrics as project files; in a coding agent, run in a fresh sub-agent. [Steps](projects/rubric-reviewer/#get-started) | Not built yet: a score posted on each new draft or pull request for a person to read |
-| [**Gist publisher**](projects/gist-publisher/) | [The try-it prompt](projects/gist-publisher/#try-it-now): your project notes in, a draft gist and a release check out | The skill saved in Claude, ChatGPT or Gemini, or the gist template in a repository. [Steps](projects/gist-publisher/#get-started) | Built and tested once: the gist is published when its pull request is merged. [Level 3](projects/gist-publisher/level-3-files/README.md) |
+| [**Gist publisher**](projects/gist-publisher/) | [The try-it prompt](projects/gist-publisher/#try-it-now): your notes in, a draft gist and a check out | The starter prompt saved as a skill or project. [Steps](projects/gist-publisher/#get-started) | In this repository, a gist is published when its pull request is merged |
 | [**Learnings database**](projects/learnings-database/) | [The try-it prompt](projects/learnings-database/#try-it-now): "log that" and a lesson | A Claude or ChatGPT Project, a skill, or the Claude plugin (its `/log`, `/before-i-start` and `/weekly-review` commands work in Claude Code), or the idea file for a coding agent. [Steps](projects/learnings-database/level-2-files/README.md) | A team log in Supabase, reached through Supabase's own connector. [Steps](projects/learnings-database/level-3-files/README.md) |
 | [**Rare Find**](projects/rare-find/) | [Play in Claude](https://claude.ai/artifact/HyfbDjPjofvRttRYKgMCis), [in ChatGPT](projects/rare-find/#play-in-chatgpt-or-any-chatbot) or [in any browser](https://bar181.github.io/practical-ai/rare-find/) | The game's skill in any chatbot, so the AI checks answers and hosts. [Files](projects/rare-find/level-2-files/README.md) | The public web copy, with challenge links for friends |
 
@@ -362,7 +362,7 @@ is planned, not built yet.
 <details>
 <summary><b>Who has used it?</b></summary>
 
-Its author built and tested fourteen of the seventeen projects in Claude (AI built the other three: the daily builder, an AI scheduled task, built two, and Claude built Gist publisher from Bradley's standard), and used Artifact Studio for real for a
+Its author built and tested fourteen of the seventeen projects in Claude (AI built the other three: the daily builder, an AI scheduled task, built two, and Claude wrote Gist publisher from Bradley's guide), and used Artifact Studio for real for a
 client's course (the before and after above). Every project except the six newest, Research brief, Website audit, Decision support, Rubric reviewer, Weekly status update and Gist publisher, is now in use by other people, from
 business owners in Bradley's courses to agentic developers (reported by Bradley, 22 November 2026).
 Their results are not recorded here yet.
@@ -371,7 +371,7 @@ Their results are not recorded here yet.
 
 ## Status
 
-**30 November 2026.** Seventeen projects. Gist publisher was added on 30 November, built and reviewed by AI from Bradley's gist publishing standard. **24 November 2026.** Sixteen projects. The author built fourteen and tested them in Claude. The [daily builder](workshop/plans/daily-builder/README.md), an AI scheduled task, built Rubric reviewer and Weekly status update, and separate AI sessions reviewed them. Decision support, Rubric reviewer and Weekly status update were added on 24 November.
+**30 November 2026.** Seventeen projects. Gist publisher, a public guide to making gists, was added on 30 November, written and reviewed with AI. **24 November 2026.** Sixteen projects. The author built fourteen and tested them in Claude. The [daily builder](workshop/plans/daily-builder/README.md), an AI scheduled task, built Rubric reviewer and Weekly status update, and separate AI sessions reviewed them. Decision support, Rubric reviewer and Weekly status update were added on 24 November.
 
 - **In use by other people,** eleven projects, from business owners to agentic developers
   (reported by Bradley). Artifact Studio, Agentic Process, Document to action brief and Rare Find

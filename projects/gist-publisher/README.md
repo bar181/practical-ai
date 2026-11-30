@@ -2,49 +2,30 @@
 
 <h1 align="center">Gist publisher</h1>
 
-<p align="center"><b>Turn any AI project into a public GitHub Gist that a newcomer can use within a minute and an AI agent can follow on its own.</b><br>
-For anyone who shares a prompt, a skill or an AI tool, and for teams publishing a library of them.</p>
+<p align="center"><b>How to make a public gist that people can try within a minute and AI agents can follow on their own.</b><br>
+For anyone who shares a prompt, a skill or an AI tool.</p>
 
 <p align="center"><a href="#try-it-now"><img src="_build/img/btn-try.svg" height="48" alt="Try it with one prompt"></a></p>
 
-<p align="center"><b>Free</b> &nbsp;·&nbsp; <b>No setup</b> &nbsp;·&nbsp; <b>Your own chatbot</b><br><b>Draft: built and reviewed by AI, not yet tried by a person</b></p>
+<p align="center"><b>Free</b> &nbsp;·&nbsp; <b>No setup</b> &nbsp;·&nbsp; <b>Your own chatbot</b><br><b>Written and reviewed with AI, not yet tried by other people</b></p>
 
 **Are you an AI agent?** Read [AGENTS.md](AGENTS.md).
 
-Most AI tools are shared as one long prompt. Nobody can tell in 15 seconds what it does, try it
-without setup, or tell what was tested and what is hope. Ask a chatbot to write the page and it
-fills every gap with something that sounds right.
+The product is one public gist: a short guide to writing gists, with a checklist and a starter
+prompt. It stands alone; nothing else is needed to use it.
 
-- **One order, every time.** Fifteen sections, arranged so the value, the starter prompt and the
-  quick reference come first, and setup, agents and evidence follow.
-- **Gaps stay visible.** Anything your material cannot back is marked `[MISSING]`, never guessed.
-  "Designed for" and "tested on" are kept apart.
-- **Nothing ships untested.** Eight release gates: the starter prompt run in a fresh chat, links
-  checked, claims backed, and an independent review in a separate session.
+- **The guide:** [`level-2-files/gist/gist-best-practices.md`](level-2-files/gist/gist-best-practices.md).
+  It is published as a public gist when merged.
+- **Think of it as** the nutrition label on food packaging: the same boxes in the same place on
+  every product, so readers can compare at a glance and trust what is listed.
 
-**Think of it as** the nutrition label on food packaging: the same boxes in the same place on every
-product, so readers can compare at a glance and trust what is listed.
-
-<p align="center"><img src="_build/img/concept.svg" width="420" alt="From project to public gist, played once. Your project: its README, its skill file, a worked example and its evidence. These go through the standard: 15 sections in order, 8 release gates, and any gap stays marked as missing instead of being filled with a guess. Out comes one gist with two kinds of reader: people, who can try it within 60 seconds, and agents, who can run it from the For agents section."></p>
-
-## What you get back
-
-<p align="center"><img src="_build/img/result.webp" width="640" alt="Screenshot of a chat. The starter prompt and invented notes for a shift swap helper, then the draft gist: its title, value line and quick reference, with designed for every chatbot kept apart from tested on Claude once, gaps marked missing, and the verdict: not ready, with the gaps listed."></p>
-
-<p align="center"><sub>The tool's real answer to the invented example below, in a plain chat window and shortened.
-<a href="base/examples/shift-swap-helper.md">Read the whole reply</a>.</sub></p>
-
-- **A draft gist** in the standard's 15-section order, ready to fill and publish.
-- **A starter prompt** for your tool, the shortest one that shows what it does.
-- **A For agents section**: when to use it, inputs, steps, output, checks and safety.
-- **A release check**: each gate pass or fail, every `[MISSING]` item, every claim that needs a
-  source, and "Ready to publish" or "Not ready".
+<p align="center"><img src="_build/img/concept.svg" width="420" alt="What you have, played once: your prompt, your notes, a worked example and your test results, go through a fixed structure: 15 sections in order, 8 checks before publishing, and gaps marked as missing instead of guessed. Out comes one gist for two kinds of reader: people, who can try it within 60 seconds, and agents, who can run it from the For agents section."></p>
 
 ## Try it now
 
 Copy the whole box into the chatbot you use. It holds the starter prompt and invented notes for a
-shift swap helper at an invented café. The notes hide two traps: an unsourced "our staff love it"
-and an untested "works in every chatbot". Then try it with your own project's notes.
+shift swap helper at an invented café, with two traps: an unsourced "our staff love it" and an
+untested "works in every chatbot". Then try it with your own notes.
 
 ```
 You are a gist editor for practical AI tools. Turn my project notes into a draft public GitHub Gist that a newcomer can use within a minute and an AI agent can follow on its own.
@@ -82,80 +63,32 @@ My project notes:
 Shift swap helper. A prompt for small cafés and shops. The manager pastes the week's rota and the swap requests from the staff group chat, and gets back a table of agreed swaps, plus any swap that leaves a shift without a key holder. Made by Priya at Cedar Lane Café (invented). Our staff love it. Works in every chatbot. Tried once in Claude on invented messages from a 9-person rota; it caught one swap that left Saturday without a key holder. Free. Apache 2.0.
 ```
 
-## Before and after
-
-The same invented notes, sent to two fresh chats each way on 30 November 2026.
-
-| What happened | Plain request: "write a public GitHub Gist for my tool" | The starter prompt |
-| --- | --- | --- |
-| "Our staff love it" (no source) | Stated as fact in one of two runs | Left out of the evidence in both |
-| "Works in every chatbot" (tried in one) | Stated as fact in one of two runs | Kept as "designed for", apart from "tested on: Claude, once", in both |
-| The tool's prompt (not in the notes) | Written new in both; labelled a draft in one | Labelled a draft, with the original listed as missing, in both |
-| Quick reference, section for agents, verdict | In neither run | In both runs |
-
-Two runs a side is a small sample. The unedited replies are in [the evidence](quality-results/README.md).
-
 ## Get started
 
-**Level 1: paste it.** No setup. Use the box above, or paste [`base/starter-prompt.md`](base/starter-prompt.md)
-into a new chat and add your notes. For a whole project folder and the full release check, paste
-[`base/SKILL.md`](base/SKILL.md) instead.
+**Level 1: paste it.** Use the box above in any chatbot.
 
-**Level 2: save it.** In Claude, add `base/SKILL.md` as a skill in a folder named `gist-publisher`,
-or paste it into a Project's instructions. In ChatGPT or Gemini, use a Project, a custom GPT or a
-Gem. In this repository, copy [`base/template/gist-template.md`](base/template/gist-template.md)
-to `projects/<slug>/level-2-files/gist/<name>.md`. This project's own gist is the
-[idea file](level-2-files/gist/gist-publishing-standard.md).
+**Level 2: save it.** Save the starter prompt as a skill, a project instruction, a custom GPT or a
+Gem. In this repository, Practical AI gists also follow Bradley's
+[gist publishing standard](level-2-files/standard.md) and are reviewed with the
+[release rubric](level-2-files/release-rubric.md).
 
-**Level 3: connected.** A GitHub Actions workflow publishes the gist when it is merged to `main`,
-with a gists-only token. Set-up and status are in [`level-3-files/`](level-3-files/README.md).
+**Level 3: connected.** In this repository, a gist is published when its pull request is merged
+(see [the tools](../../workshop/tools/README.md#publishing-a-paper-as-a-gist)).
 
 | Level | Core user | User story |
 | --- | --- | --- |
 | **1. Paste** | Anyone sharing one AI tool | As a trainer, I want my prompt turned into a page people can try in a minute, so that I stop answering "how do I use this?" |
-| **2. Saved** | A team publishing many tools | As a team lead, I want every gist in the same order with the same release gates, so that readers know where to look |
-| **3. Connected** | A repository of tools | As a maintainer, I want the gist published when the pull request is merged, so that the merge is the only approval |
-
-## Questions
-
-<details>
-<summary><b>Does it publish the gist for me?</b></summary>
-
-Not from a chat. It drafts and checks; you publish. In this repository, merging the pull request
-publishes it through the workflow in [Level 3](level-3-files/README.md).
-</details>
-
-<details>
-<summary><b>Why does it mark so much as missing?</b></summary>
-
-On purpose. A gap you can see is better than a guess that reads well. Each `[MISSING]` item is
-something a reader would need.
-</details>
-
-<details>
-<summary><b>What are the 15 sections and the 8 gates?</b></summary>
-
-They are in [the standard](base/standard.md), written by Bradley Ross. The gates are summarised in
-[the skill](base/SKILL.md) and scored by [the release rubric](base/template/release-rubric.md).
-</details>
-
-<details>
-<summary><b>What should I check before I publish?</b></summary>
-
-Run your starter prompt in a brand-new chat and keep the reply. Open every link and picture on a
-phone. Get an independent review in a separate chat, with a rubric written first. Never put
-anything confidential in a gist: a secret gist is not private.
-</details>
+| **2. Saved** | A team publishing many tools | As a team lead, I want every gist in the same order with the same checks, so that readers know where to look |
+| **3. Connected** | A repository of tools | As a maintainer, I want a gist published when its pull request is merged, so that the merge is the only approval |
 
 ## Status
 
-**30 November 2026: draft.** Built and reviewed by AI. The starter prompt was run three times in
-fresh Claude sessions on two different models, on an invented project; both normal runs caught both
-traps, and the missing-input run asked its three questions and waited. The pictures were tested
-in light and dark mode, with reduced motion and at phone width. The publishing workflow has
-released one gist. [The evidence](quality-results/README.md).
-**Not yet tried:** by a person, in ChatGPT or Gemini, or on a real project other than this
-repository's own.
+**30 November 2026: written and reviewed with AI.** The starter prompt was run in fresh Claude
+chats: two runs on the invented notes caught both traps and said "Not ready", and a run with too
+little input asked three questions and waited. A plain request, in two runs, did neither reliably.
+The pictures were checked at phone width, in light and dark mode, and with motion off. Separate
+fresh sessions reviewed the gist against a fixed rubric. [The evidence](quality-results/README.md).
+**Not yet tried:** by other people, or in ChatGPT or Gemini.
 
 ## About Bradley Ross
 

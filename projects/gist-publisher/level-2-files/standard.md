@@ -1,8 +1,8 @@
 # Practical AI gist publishing standard, v1.0
 
 By [Bradley Ross](https://www.linkedin.com/in/bradaross/). The rules every Practical AI gist follows.
-[The gist writer skill](SKILL.md) applies them; [the release rubric](template/release-rubric.md)
-checks them.
+[The release rubric](release-rubric.md) checks them. The public guide for everyone else is
+[the gist](gist/gist-best-practices.md).
 
 ## Mission
 
@@ -333,4 +333,4 @@ rule comes from something observed, recorded in [the evidence](../quality-result
   Never put anything confidential in either kind.
 - **Publishing runs on merge, never from a chat.** Cloud AI sessions cannot write gists. The
   repository's workflow publishes on merge with a gists-only token, so the merge is the approval.
-  See [Level 3](../level-3-files/README.md).
+  See [the publishing tools](../../../workshop/tools/README.md#publishing-a-paper-as-a-gist).

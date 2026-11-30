@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 572" width="480" height="572" role="img" aria-labelledby="gc-t gc-d"><title id="gc-t">From project to public gist</title><desc id="gc-d">Played once. Your project: its README, its skill file, a worked example and its evidence. These go through the standard: 15 sections in order, 8 release gates, and any gap stays marked as missing instead of being filled with a guess. Out comes one gist with two kinds of reader: people, who can try it within 60 seconds, and agents, who can run it from the For agents section. One link, two kinds of reader.</desc><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 572" width="480" height="572" role="img" aria-labelledby="gc-t gc-d"><title id="gc-t">From project to public gist</title><desc id="gc-d">Played once. What you have: your prompt, your notes, a worked example and your test results. These go through a fixed structure: 15 sections in order, 8 checks before publishing, and any gap stays marked as missing instead of being filled with a guess. Out comes one gist with two kinds of reader: people, who can try it within 60 seconds, and agents, who can run it from the For agents section. One link, two kinds of reader.</desc><style>
 svg{--bg:#ffffff;--card:#f6f7f9;--line:#d9dee6;--ink:#0f1720;--muted:#4b5563;--acc:#6d28d9;--accbg:#f1ecff;--pass:#067647;--passbg:#ecfdf3;--onacc:#ffffff}
 @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--muted:#9da7b3;--acc:#a78bfa;--accbg:#231a3d;--pass:#47cd89;--passbg:#0f2a1c;--onacc:#0d1117}}
 .bg{fill:var(--bg);stroke:var(--line)}.card{fill:var(--card);stroke:var(--line);stroke-width:1.5}.accard{fill:var(--accbg);stroke:var(--acc);stroke-width:2.5}.passcard{fill:var(--passbg);stroke:var(--pass);stroke-width:2.5}
@@ -18,20 +18,20 @@ svg{--bg:#ffffff;--card:#f6f7f9;--line:#d9dee6;--ink:#0f1720;--muted:#4b5563;--a
 
 <g class="a" style="animation-delay:.2s">
 <rect class="card" x="24" y="62" width="432" height="128" rx="12"/>
-<text class="t h" x="42" y="94">Your project</text>
+<text class="t h" x="42" y="94">What you have</text>
 </g>
-<g class="a" style="animation-delay:.45s"><rect class="chip" x="42" y="108" width="190" height="32" rx="16"/><text class="t c" x="137" y="130">README</text></g>
-<g class="a" style="animation-delay:.6s"><rect class="chip" x="248" y="108" width="190" height="32" rx="16"/><text class="t c" x="343" y="130">SKILL.md</text></g>
+<g class="a" style="animation-delay:.45s"><rect class="chip" x="42" y="108" width="190" height="32" rx="16"/><text class="t c" x="137" y="130">Your prompt</text></g>
+<g class="a" style="animation-delay:.6s"><rect class="chip" x="248" y="108" width="190" height="32" rx="16"/><text class="t c" x="343" y="130">Your notes</text></g>
 <g class="a" style="animation-delay:.75s"><rect class="chip" x="42" y="148" width="190" height="32" rx="16"/><text class="t c" x="137" y="170">Worked example</text></g>
-<g class="a" style="animation-delay:.9s"><rect class="chip" x="248" y="148" width="190" height="32" rx="16"/><text class="t c" x="343" y="170">Evidence</text></g>
+<g class="a" style="animation-delay:.9s"><rect class="chip" x="248" y="148" width="190" height="32" rx="16"/><text class="t c" x="343" y="170">Test results</text></g>
 <path class="chev a" style="animation-delay:1.15s" d="M230 200l10 10 10-10"/>
 
 <g class="a" style="animation-delay:1.35s">
 <rect class="accard" x="24" y="222" width="432" height="142" rx="12"/>
-<text class="t h acc" x="42" y="254">The standard</text>
+<text class="t h acc" x="42" y="254">The structure</text>
 </g>
 <g class="a" style="animation-delay:1.65s"><circle class="dot" cx="48" cy="282" r="4"/><text class="t" x="62" y="288">15 sections, always in this order</text></g>
-<g class="a" style="animation-delay:1.95s"><circle class="dot" cx="48" cy="312" r="4"/><text class="t" x="62" y="318">8 release gates before publishing</text></g>
+<g class="a" style="animation-delay:1.95s"><circle class="dot" cx="48" cy="312" r="4"/><text class="t" x="62" y="318">8 checks before publishing</text></g>
 <g class="a" style="animation-delay:2.25s"><circle class="dot" cx="48" cy="342" r="4"/><text class="t" x="62" y="348">Gaps stay marked [MISSING]</text></g>
 <g class="a" style="animation-delay:2.6s"><path class="chev" d="M125 374l10 10 10-10"/><path class="chev" d="M335 374l10 10 10-10"/></g>
 

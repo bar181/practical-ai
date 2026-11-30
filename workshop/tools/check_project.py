@@ -5,7 +5,8 @@ The showcase layout, used by everything in projects/. base/ is enough to try the
   AGENTS.md        instructions for AI agents
   CLAUDE.md        points Claude Code at AGENTS.md
   LICENSE
-  base/            the few files a beginner needs: six things at most, counting an optional template/ folder to copy and an optional examples/ folder of worked examples (a file, or a folder for a complete tool)
+  base/            the few files a beginner needs: six things at most, counting an optional template/ folder to copy and an optional examples/ folder of worked examples (a file, or a folder for a complete tool).
+                   A project whose product is a public gist may have no base/: its gist, in level-2-files/gist/, is what a beginner opens
   level-2-files/   optional. What an advanced user adds, with a README.md
   level-3-files/   optional. Connections for agents, with a README.md
   _build/          optional. What the project is built from
@@ -40,7 +41,9 @@ if folders or exists("gates.json"):                                  # the earli
         except ValueError as e:
             problems.append(f"gates.json does not parse: {e}")
 else:                                                                # the showcase layout
-    for need in ("README.md", "AGENTS.md", "CLAUDE.md", "LICENSE", "base", "quality-results/README.md"):
+    gist_dir = os.path.join(root, "level-2-files", "gist")
+    gist_only = not exists("base") and os.path.isdir(gist_dir) and any(f.endswith(".md") for f in os.listdir(gist_dir))
+    for need in ("README.md", "AGENTS.md", "CLAUDE.md", "LICENSE", "quality-results/README.md") + (() if gist_only else ("base",)):
         if not exists(need): problems.append(f"missing {need}")
     if "## Status" not in text: problems.append("README.md has no '## Status' (who has and has not tried it)")
     if not re.search(r"^## Get started", text, re.M): problems.append("README.md has no section starting '## Get started' (the first run)")

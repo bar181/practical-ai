@@ -1,8 +1,8 @@
 # Release rubric
 
-For the independent review in section 13 of [the standard](../standard.md): a separate reviewer,
+For the independent review in section 13 of [the standard](standard.md): a separate reviewer,
 in a fresh session, scores the finished gist with the
-[rubric reviewer](../../../rubric-reviewer/base/SKILL.md). Give the reviewer this rubric, the gist
+[rubric reviewer](../../rubric-reviewer/base/SKILL.md). Give the reviewer this rubric, the gist
 and its pictures, and nothing about how it was built or any earlier score. Written on 30 November
 2026, before any gist was scored against it.
 
