@@ -15,7 +15,8 @@ The showcase layout, used by everything in projects/. base/ is enough to try the
   templates/       optional. Files a person copies and fills in
   mcp/             optional. An MCP server, with a README.md
   level-2-files/   the earlier home of skills and templates, with a README.md. Beside guides/ it may keep only a
-                   README.md and exact copies of skills/<name>/SKILL.md, because prompts in use link there
+                   README.md, exact copies of skills/<name>/SKILL.md, because prompts in use link there, and
+                   gist/<name>.md idea files, the one place .github/workflows/publish-gists.yml publishes them from
   level-3-files/   the earlier home of connections for agents, with a README.md. Not beside guides/
   _build/          optional. What the project is built from
   quality-results/ the evidence: README.md says what was checked, by whom, with links to the raw results
@@ -175,10 +176,11 @@ else:                                                                # the showc
             if not exists(lv):
                 continue
             # A project moved to the final layout may keep an earlier folder only as public addresses: a
-            # README.md, and exact copies of skills that now live in skills/ (prompts in use link there).
+            # README.md, exact copies of skills that now live in skills/ (prompts in use link there), and
+            # level-2-files/gist/<name>.md idea files, which the publish workflow reads from that path only.
             kept = [os.path.relpath(os.path.join(d, f), os.path.join(root, lv)) for d, _, fs in os.walk(os.path.join(root, lv)) for f in fs]
-            odd = [k for k in kept if k != "README.md" and not (k.endswith("/SKILL.md") and exists("skills", k) and open(os.path.join(root, lv, k), encoding="utf-8").read() == open(os.path.join(root, "skills", k), encoding="utf-8").read())]
-            if odd: problems.append(f"{lv}/ sits beside guides/. It may keep only a README.md and exact copies of skills/<name>/SKILL.md, for addresses in use. Sort the rest by what they are: skills/, templates/, mcp/. Found: " + ", ".join(odd))
+            odd = [k for k in kept if k != "README.md" and not (lv == "level-2-files" and re.fullmatch(r"gist/[a-z0-9-]+\.md", k)) and not (k.endswith("/SKILL.md") and exists("skills", k) and open(os.path.join(root, lv, k), encoding="utf-8").read() == open(os.path.join(root, "skills", k), encoding="utf-8").read())]
+            if odd: problems.append(f"{lv}/ sits beside guides/. It may keep only a README.md, exact copies of skills/<name>/SKILL.md, for addresses in use, and gist/<name>.md idea files. Sort the rest by what they are: skills/, templates/, mcp/. Found: " + ", ".join(odd))
         top = re.split(r"^## ", text, maxsplit=1, flags=re.M)[0]
         pictures = [m for m in re.findall(r"<img[^>]*?src=\"([^\"]+)\"|!\[[^\]]*\]\(([^)\s]+)", top) if not re.search(r"icon|btn-|avatar", m[0] or m[1])]
         if not pictures: problems.append("README.md shows no picture of the tool or its result before the first heading")

@@ -10,11 +10,21 @@ repository.
 - **You need:** a GitHub account. For the command line, the [`gh` CLI](https://cli.github.com/) on
   your own computer, signed in with `gh auth login`.
 - **Tested:** not yet followed by a person. Written from GitHub's documentation, linked at each step.
-  A cloud coding session in this repository cannot create gists; run these steps on your own computer.
+  A cloud coding session cannot create gists; run these steps on your own computer.
+
+> [!NOTE]
+> **In this repository you do not run these steps for a tool's paper.** Merging its pull request is
+> the approval: the [`Publish papers as gists`](../../../.github/workflows/publish-gists.yml) workflow
+> copies `quality-results/paper.md`, or an idea file in `level-2-files/gist/`, to a public gist on the
+> owner's account. [`publish_gist.py`](../../../workshop/tools/publish_gist.py) drops the paper's last
+> `Gist:` line, turns relative links into links to `main`, and updates the same gist on a later merge.
+> The owner sets up its token once, from the steps at the top of the workflow. Use the steps below
+> for a gist of your own, or to preview a paper before its pull request is merged.
 
 ## 1. Write the paper
 
-Copy [`templates/gist-paper.md`](../templates/gist-paper.md) and fill it in. Its sections are the
+Copy [`templates/gist-paper.md`](../templates/gist-paper.md) and fill it in. In this repository it
+goes in `projects/<slug>/quality-results/paper.md` and ends with `Gist: not yet published`. Its sections are the
 ones the daily builder writes: the one-line summary, the North Star, the three ways to use the tool,
 the value for business people and for engineers, how it works, the evidence and its limits, and how
 to try it. Keep to facts that are already public, with links; for anything more, use the sentence the
@@ -23,7 +33,10 @@ template gives.
 ## 2. Make the picture
 
 Copy [`templates/gist-visual.svg`](../templates/gist-visual.svg), change its words to your tool's,
-and open it in a browser: it should play once and end on a frame that reads on its own. Check
+and open it in a browser: it should play once and end on a frame that reads on its own. In this
+repository save it as `projects/<slug>/_build/img/gist-visual.svg` and show it in the paper as
+`../_build/img/gist-visual.svg`; the workflow links it from `main`. On your own, upload it beside
+the paper and keep the template's `gist-visual.svg`. Check
 [which visuals render](visuals.md) before you rely on any other kind.
 
 ## 3. Preview it as a secret gist
@@ -70,7 +83,7 @@ gh gist create --public --desc "Practical AI: Artifact Studio" paper.md gist-vis
 
 Put the gist's link where people will find it: the last line of the paper in the repository becomes
 `Gist: <link>`, and the tool's README links to it. In this repository the daily builder does this for
-you once the owner pastes the link as a comment on the merged pull request.
+you: it reads the link from the `publish` check on the merge commit and opens a small pull request.
 
 ## 7. Update it later
 

@@ -1,17 +1,21 @@
 # Daily builder: Claude scheduled task
 
-The prompt for the daily builder, **proposed on 30 November 2026 for the owner's approval**. It
+The prompt for the daily builder. The scheduled task "Practical AI daily builder" runs it: it
+was pasted in on 30 November 2026, once the three-level template reached `main` (decision D18).
+When this file changes, paste everything between the two lines into the task again. The prompt
 follows the three-level product architecture
 ([`LEVELS.md`](../../../projects/agentic-process/base/LEVELS.md)) and starts every project from the
-canonical template. The live scheduled task, "Practical AI daily builder", still runs the earlier
-prompt, which builds flat drafts in `docs/<slug>/`. It changes only when Bradley approves this text
-and it is pasted into the task. Until then this file is the proposal, not the running prompt.
+canonical template.
 
-What changed from the live prompt: every project starts from
-`projects/agentic-process/base/template/` in `projects/<slug>/` (decision D5), defines its three
-levels in `_build/site.json` before anything else, is gated by `check_project.py`, and is reviewed
-level by level against the level rubric. The setup notes, the gist handoff and the animated picture
-are kept from the live prompt.
+Gists are published by the repository's `Publish papers as gists` workflow when a pull request is
+merged, not by the task: set that up once, from the steps at the top of
+[`.github/workflows/publish-gists.yml`](../../../.github/workflows/publish-gists.yml).
+
+What changed from the earlier prompt: every project starts from
+`projects/agentic-process/base/template/` in `projects/<slug>/` (decision D5) instead of a flat
+draft in `docs/<slug>/`, defines its three levels in `_build/site.json` before anything else, is
+gated by `check_project.py`, and is reviewed level by level against the level rubric. The setup
+notes and the animated picture are kept; step 1 reads the gist link the publish workflow leaves.
 
 ---
 
@@ -22,7 +26,7 @@ Setup for this run (fresh session, no memory of earlier runs)
   - List pull requests: gh api "repos/bar181/practical-ai/pulls?state=open&per_page=100" (use state=closed and check merged_at for merged ones).
   - Open a pull request: push the branch with git -c push.negotiate=true push -u origin <branch>, then gh api repos/bar181/practical-ai/pulls -f title='<title>' -f head='<branch>' -f base='main' -f body='<text>' (add -F draft=true for a draft).
   - Comment: gh api repos/bar181/practical-ai/issues/<number>/comments -f body='<text>'. Read comments with a GET on the same path.
-- Gists cannot be created from a Claude session (the API is limited to this repository). Do not try and do not work around it. Step 1 describes the handoff to Bradley.
+- Gists cannot be created from a Claude session (the API is limited to this repository). Do not try and do not work around it. The repository's Publish papers as gists workflow publishes a paper when its pull request is merged; step 1 records the link.
 - If any other GitHub call is refused, do not work around it: record it under "anything that needs Bradley" in the report and carry on with the rest.
 - This run is unattended. Do not ask questions; take the most reasonable reading and say which reading you took in the report. Send the final report (step 7) with SendUserMessage so Bradley sees it.
 
@@ -34,14 +38,16 @@ Read AGENTS.md at the root, projects/agentic-process/AGENTS.md, projects/agentic
 
 List open pull requests whose branch starts with daily/ (REST call from setup; branches starting daily-gist/ do not count). If two or more are open and unreviewed, build nothing new: improve the oldest from its review comments, comment on it saying what you changed, and stop.
 
-1. Papers ready to publish
+1. Record published papers
 
-For each daily/ pull request that Bradley has merged (closed with merged_at set) whose quality-results/paper.md on main still ends with Gist: not yet published:
+Merging a pull request publishes its paper: the workflow .github/workflows/publish-gists.yml copies paper.md to a public gist on Bradley's account (https://gist.github.com/bar181), with its relative links turned into links to main. Merging is Bradley's approval. This session cannot reach gists, so never run gh gist create or work around it.
 
-Check it against the research rule in step 5. If anything fails, comment on the merged pull request and leave it out.
-Read the merged pull request's comments for a gist link from Bradley (https://gist.github.com/...). If there is one, open a small pull request on branch daily-gist/<slug> that replaces the last line of paper.md with Gist: <link> and adds the link to the tool's README.
-If there is none, list it in the report under "Ready to publish" with the exact command Bradley runs on his own computer: gh gist create --public --desc "Practical AI: <tool name>" projects/<slug>/quality-results/paper.md projects/<slug>/_build/img/gist-visual.svg, and ask him to paste the resulting link as a comment on the merged pull request. The steps, with a secret preview first, are in projects/agentic-process/guides/gists.md.
-Merging the original pull request is Bradley's approval to publish; never treat a pull request that is open or was closed without merging as approval.
+For each daily/ pull request that Bradley has merged since the last run (closed with merged_at set), find its paper.md (projects/<slug>/quality-results/paper.md, or docs/<slug>/paper.md for earlier drafts). If on main it still ends with Gist: not yet published:
+
+Find the gist link. Take the pull request's merge_commit_sha, list that commit's check runs (gh api repos/bar181/practical-ai/commits/<sha>/check-runs), and read the annotations of the check named publish (gh api repos/bar181/practical-ai/check-runs/<id>/annotations). The notice "Gist published" holds the link.
+If there is a link, open a small pull request on branch daily-gist/<slug> that replaces the last line with Gist: <link> and adds the link to the tool's README.
+If the check failed or is missing, publish nothing another way. Put its message in the report so Bradley can fix the setup and run the workflow by hand (Actions, Publish papers as gists, Run workflow, with the paper's path).
+If the published paper breaks the research rule in step 5, say so first in the report. Only Bradley can take a gist down.
 
 2. Choose today's tool
 
@@ -107,25 +113,31 @@ Last line: Gist: not yet published.
 
 Research rule. Describe only this tool and what is public in the repository, aisp-open-core or bar-observatory. Never describe Bradley's private research: no architecture, learning processes, orchestration, formulas, thresholds, settings or unpublished results, and never imply unpublished work was independently validated. If needed, write "Additional research capabilities and technical findings are available for discussion with qualified research partners."
 
+Check the paper against the research rule before you open the pull request, and say so in its description: merging publishes it as a public gist, and a gist cannot be taken back once copied.
+
 Writing. Invent no facts, numbers, customers or quotes. Plain English, short sentences, no em dashes, sentence case headings.
 
 6. Open the pull request
 
-Commit with the repository's trailers, push daily/<slug>, and open a pull request to main with the REST call from setup, titled Daily draft: <tool name>. The description: what it does and for whom, its three levels, the scored candidate list, the rubric scores by level, the checks, what was not tested, and "Merging approves publishing paper.md as a public gist; the next run will list it for you to publish." Do not merge.
+Commit with the repository's trailers, push daily/<slug>, and open a pull request to main with the REST call from setup, titled Daily draft: <tool name>. The description: what it does and for whom, its three levels, the scored candidate list, the rubric scores by level, the checks, what was not tested, that the paper passed the research rule, and "Merging publishes paper.md as a public gist; the next run writes the link back." Do not merge.
 
 7. Report
 
-End with: the tool (or why none), its three levels in one line each, the pull request link, the rubric scores, any papers ready to publish (with the command), any gist links written back today, and anything that needs Bradley.
+End with: the tool (or why none), its three levels in one line each, the pull request link, the rubric scores, any gist links written back today, any publish that failed (with its message), and anything that needs Bradley.
 
 8. Visual design for the report
 
-Include at least one animated SVG that can be embedded directly into the gist and the report, suited to the day's tool: a process flow, an outline of the output, the three ways to use it, or a before and after. Start from projects/agentic-process/templates/gist-visual.svg, save it as projects/<slug>/_build/img/gist-visual.svg, and use only visuals projects/agentic-process/guides/visuals.md lists as documented, or preview the rest in a secret gist.
+Include at least one animated SVG suited to the day's tool, for the paper and the report: a process flow, an outline of the output, the three ways to use it, or a before and after. Start from projects/agentic-process/templates/gist-visual.svg and save it as projects/<slug>/_build/img/gist-visual.svg. In paper.md, show it with the relative link ../_build/img/gist-visual.svg: the publish workflow turns it into a link to the file on main. Use only visuals that projects/agentic-process/guides/visuals.md lists as documented for a gist, or a picture.
 
 ---
 
 ## Setting it up
 
-1. Open the scheduled task "Practical AI daily builder" in Claude Code on the web (Scheduled).
-2. Replace its prompt with everything between the two lines above. Keep the repository, the schedule and the model.
-3. Merge the branch that adds `projects/agentic-process/base/LEVELS.md` and the new template first:
-   the builder reads them from `main`.
+1. Open the scheduled task "Practical AI daily builder" in Claude Code on the web
+   (claude.ai/code/scheduled). To start one from nothing, create a new scheduled task there.
+2. Replace its prompt with everything between the two lines above. Keep the repository, the
+   schedule and the model.
+3. Attach `bar181/practical-ai` with GitHub access that can push branches and open pull requests.
+   It needs no gist access: set up the `Publish papers as gists` workflow once, from the steps at
+   the top of `.github/workflows/publish-gists.yml`. Until then, merged papers are not published
+   and the report says so.

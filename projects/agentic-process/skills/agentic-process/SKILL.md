@@ -107,8 +107,8 @@ levels with their runs, and the level rubric from `base/LEVELS.md` if a separate
 implementation choice and why; external sources reviewed (source, version, licence); assumptions;
 and what a person decides next. If the tool gets a technical paper, write it from
 `templates/gist-paper.md` in the Agentic Process project, with its picture from
-`templates/gist-visual.svg`; a person publishes it as a gist (`guides/gists.md`). Do not merge,
-publish or send anything.
+`templates/gist-visual.svg`. A person publishes it as a gist (`guides/gists.md`); in this
+repository, merging the pull request does. Do not merge, publish or send anything.
 
 ## Rules
 

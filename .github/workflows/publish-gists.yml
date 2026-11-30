@@ -1,0 +1,76 @@
+name: Publish papers as gists
+
+# Publishes a tool's technical paper or idea file as a public gist on the token owner's account
+# (https://gist.github.com/bar181) when it reaches main. Merging the pull request is the
+# approval: nothing on a branch or an open pull request is ever published.
+#   A paper is docs/<slug>/paper.md or projects/<slug>/quality-results/paper.md. An idea file is
+#   projects/<slug>/level-2-files/gist/<name>.md. Either is published only if its last line is
+#   "Gist: not yet published." or "Gist: <link>"; a file without that line is skipped.
+#   workshop/tools/publish_gist.py does the work; read it for what goes into the gist.
+#   A later merge that changes the file updates the same gist.
+# Why a workflow: Claude sessions in the cloud can reach this repository only, never your gists,
+# so they cannot run `gh gist create`. This workflow holds the one token that can.
+# After a run, the gist link is in the run's summary and in a notice on the "publish" check of the
+# merge commit, which a Claude session can read and turn into a small pull request for the link.
+#
+# One-time setup by the repository owner. Never paste the token into a chat.
+#   1. Make a token: GitHub, Settings, Developer settings, Personal access tokens, Fine-grained
+#      tokens, Generate new token. Repository access: Public repositories. Account permissions:
+#      Gists, Read and write. Nothing else. Pick an expiry and note the date.
+#   2. In this repository: Settings, Environments, New environment, named `gists`.
+#      Deployment branches and tags: Selected branches and tags, add `main`.
+#      Environment secrets: add `GIST_TOKEN` with the token.
+#      Optional: Required reviewers, add yourself, to approve each publish again after the merge.
+#   3. To publish a paper merged before this was set up, run this workflow by hand (Actions,
+#      Publish papers as gists, Run workflow) with the paper's path. Tick "dry run" to see the gist
+#      first; it publishes nothing.
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/*/paper.md", "projects/*/quality-results/paper.md", "projects/*/level-2-files/gist/*.md"]
+  workflow_dispatch:
+    inputs:
+      paper:
+        description: "The file on main, for example projects/rubric-reviewer/level-2-files/gist/rubric-review.md"
+        required: true
+      dry_run:
+        description: "Dry run: show the gist, publish nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-gists
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: gists
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Find the papers to publish
+        env:
+          EVENT: ${{ github.event_name }}
+          PAPER: ${{ inputs.paper }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            printf '%s\n' "$PAPER" > "$RUNNER_TEMP/papers.txt"
+          else
+            git diff --name-only --no-renames --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- 'docs/*/paper.md' 'projects/*/quality-results/paper.md' 'projects/*/level-2-files/gist/*.md' > "$RUNNER_TEMP/papers.txt"
+          fi
+          echo "Files:"; cat "$RUNNER_TEMP/papers.txt"
+      - name: Publish
+        env:
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+          SKIP: ${{ github.event_name == 'push' && '--skip-unmarked' || '' }}
+        run: xargs -r -d '\n' python3 workshop/tools/publish_gist.py $DRY_RUN $SKIP < "$RUNNER_TEMP/papers.txt"

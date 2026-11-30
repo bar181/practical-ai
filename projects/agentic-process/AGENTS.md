@@ -22,7 +22,8 @@ People start at the [README](README.md) and the [guides](guides/).
   start one, write "not yet run" and put the exact test messages in the hand-back.
 - Never write a result yourself and present it as a test result. Keep structure, function and
   quality apart, and mark each platform tested, simulated or not tested.
-- Hand back; do not merge, publish or send anything. A person publishes a gist.
+- Hand back; do not merge, publish or send anything. A person publishes a gist. In this repository,
+  merging the pull request publishes the paper through `.github/workflows/publish-gists.yml`.
 
 ## Where things are
 

@@ -1,5 +1,7 @@
 <!-- The technical paper for a tool, published as a gist. 900 to 1,500 words. Replace every [bracket],
-     keep the headings in this order, and delete this comment. How to publish: guides/gists.md. -->
+     keep the headings in this order, and delete this comment. How to publish: guides/gists.md.
+     In this repository the paper is projects/<slug>/quality-results/paper.md, its picture is
+     ../_build/img/gist-visual.svg, and merging the pull request publishes it. -->
 
 # [Tool name]: [what it does, in a few words]
 

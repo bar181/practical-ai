@@ -96,7 +96,8 @@ chat app.
 ### How do I publish a paper about my tool as a gist?
 
 Start from [the gist paper template](templates/gist-paper.md), preview it as a secret gist, then make
-it public. [The step-by-step guide](guides/gists.md) covers the website and the `gh` command line.
+it public. [The step-by-step guide](guides/gists.md) covers the website and the `gh` command line. In
+this repository, merging a tool's pull request publishes its paper for you.
 
 ### Which visuals work in a README and in a gist?
 

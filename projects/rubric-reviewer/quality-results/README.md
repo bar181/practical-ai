@@ -52,6 +52,32 @@ for an EU rule), and a line nothing in the work meets. The tool scored the email
 pass it, failed both gates, and checked all 22 quotes by script (one crossed a line break and only
 matched with spaces and line breaks treated alike).
 
+## Social media rubric trial (30 November 2026)
+
+A standard [social media post rubric](../base/template/social-media-post.md), with score guidance
+for every line, was added to the library and run on one invented Instagram post in two rounds. Two
+fresh sessions scored each round, one on the same model that wrote the post and one on a different
+model. Between rounds, the builder revised the post from the round 1 changes.
+
+| | Same model as the writer | Different model |
+| --- | --- | --- |
+| Round 1 | 30/100, two gates failed | 19/100, one gate failed |
+| Round 2 | 92/100, does not pass: one gate failed on the word "hands-on" | 89/100, passes; "hands-on" flagged |
+
+Both reviewers named the same invented claims and the same unconfirmed word, split on one gate
+each round, and flagged the split themselves. Every quote in the evidence columns was in the post.
+The inputs, all four reviews unedited, and the quote check are in
+[`social-rubric-trial/`](social-rubric-trial/README.md). Limits: one invented post, written by the
+same AI that wrote the rubric; two Claude models; no person has scored the posts.
+
+## The idea file (30 November 2026)
+
+[An idea file](../level-2-files/gist/rubric-review.md) for a public gist was scored with this tool
+against a [rubric](idea-file-review/rubric.md) written before the review, with a pass mark of 85.
+Fresh sessions on a different model from the one that wrote it scored it 86 and then, after fixes,
+91. The two reviews and what was and was not changed are in
+[`idea-file-review/`](idea-file-review/README.md).
+
 ## Every point lost
 
 **Round 1 (87):**
