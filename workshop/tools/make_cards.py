@@ -5,8 +5,7 @@ shows it on the tools page and the home page, so a visitor sees a tool's output 
 A wide capture fills the card. A tall capture shows its top. Phone captures stand side by side on a mat.
 Run it from the repository root after a source picture changes:  python3 workshop/tools/make_cards.py
 Name projects to make only theirs:  python3 workshop/tools/make_cards.py gist-publisher
-A card is a picture of a real output. Where a tool has none yet, its card is a still of the drawing its
-README shows (a -poster.webp beside it). Needs Pillow.
+Needs Pillow.
 """
 import os, sys
 from PIL import Image
@@ -19,7 +18,7 @@ SOURCES = {
     "artifact-studio": ["before-plain-poster.webp", "scroll-lesson-poster.webp"],
     "decision-support": ["result.webp"],
     "document-to-action-brief": ["example-brief.webp"],
-    "gist-publisher": ["concept-poster.webp"],             # the last frame of concept.svg: no output captured yet
+    "gist-publisher": ["result.webp"],
     "learnings-database": ["example-reply.webp"],
     "meeting-notes-to-actions": ["result.webp"],
     "practical-ai-guide": ["result.webp"],

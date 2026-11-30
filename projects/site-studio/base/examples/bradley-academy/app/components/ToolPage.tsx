@@ -34,7 +34,7 @@ function details(t: Tool, guides: GuideDoc[]): { you: DetailLink[]; agents: Deta
   ];
   const agents: DetailLink[] = [
     { href: fileOnGitHub(t, "AGENTS.md"), label: "AGENTS.md", note: site.labels.agentsNote },
-    { href: fileOnGitHub(t, t.skill), label: "SKILL.md", note: site.labels.skillNote },
+    ...(t.skill ? [{ href: fileOnGitHub(t, t.skill), label: "SKILL.md", note: site.labels.skillNote }] : []),
     { href: "/llms.txt", label: "llms.txt", note: site.labels.indexNote },
   ];
   return { you, agents };

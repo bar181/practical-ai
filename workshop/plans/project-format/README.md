@@ -533,8 +533,8 @@ none of the others has a generated library.
 | --- | --- |
 | 1 | Tone Studio and Web Sections, the other two of the design set |
 | 2 | The three starting tools on the website: Meeting notes to actions, Write and edit in my voice, Document to action brief |
-| 3 | Website audit, Site Studio, Learnings database, Agentic Process, Practical AI guide, Research brief, Decision support |
-| 4 | Rubric reviewer, Weekly status update, then Rare Find, whose quick start is "Play" |
+| 3 | Website audit, Site Studio, Learnings database, Practical AI guide, Research brief, Decision support. Agentic Process moved on 30 November 2026 |
+| 4 | Rubric reviewer, Weekly status update, Gist publisher, then Rare Find, whose quick start is "Play" |
 
 **Once, for the whole repository**
 
@@ -545,9 +545,10 @@ none of the others has a generated library.
       every tool page uses the short layout. The project folders still move one at a time.
 - [ ] Make the checker require the short README and the new folders everywhere, and drop the two
       level folders from what it allows.
-- [ ] Update the Agentic Process template and builder skill, so a new tool starts in this format.
-- [ ] Update `projects/README.md` and `docs/README.md`, which still describe three tools and three
-      levels.
+- [x] Update the Agentic Process template and builder skill, so a new tool starts in this format.
+      Done on 30 November 2026 (#39), when Agentic Process moved to the final layout itself.
+- [x] Update `projects/README.md` and `docs/README.md`, which still described three tools and three
+      levels. Done on 30 November 2026: `projects/README.md` lists all seventeen.
 - [ ] Decide whether the MCP server should install with the plugin. Today the plugin installs the
       skill, and the server is set up by hand from the engineer guide.
 

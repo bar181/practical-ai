@@ -39,14 +39,8 @@ IVORY, IVORY_DIM, BRASS, CRIMSON_HI = "#f4ebdd", "#cdbfae", "#d9ad55", "#d0405a"
 LINE = "rgb(244 235 221 / 0.14)"
 
 # Tools in the repository that the website does not show yet: their card words and glyph.
-EXTRA = {
-    "gist-publisher": {
-        "name": "Gist publisher",
-        "line": "A gist people can try in a minute, and agents can follow on their own.",
-        # A page with an arrow leaving it: the guide, published
-        "glyph": "M10 6h18l8 8v28H10zM28 6v8h8M16 33l14-14M22 19h8v8",
-    },
-}
+# Each is {"name": ..., "line": ..., "glyph": an SVG path on a 48 by 48 grid}. Empty while the site has every tool.
+EXTRA = {}
 
 
 PLAIN_PAGE = "M12 6h18l8 8v28H12zM30 6v8h8M17 22h14M17 28h14M17 34h9"

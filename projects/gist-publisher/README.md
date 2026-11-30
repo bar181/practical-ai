@@ -11,8 +11,9 @@ For anyone who shares a prompt, a skill or an AI tool.</p>
 
 **Are you an AI agent?** Read [AGENTS.md](AGENTS.md).
 
-The product is one public gist: a short guide to writing gists, with a checklist and a starter
-prompt. It stands alone; nothing else is needed to use it.
+Gist publisher is a short guide and a starter prompt for turning your notes on a prompt, a skill or
+an AI tool into a public GitHub gist. People can try what it describes within a minute, and AI agents
+can follow it on their own. The product is one public gist, with a checklist, that stands alone.
 
 - **The guide:** [`level-2-files/gist/gist-best-practices.md`](level-2-files/gist/gist-best-practices.md).
   It is published as a public gist when merged.
@@ -80,6 +81,30 @@ Gem. In this repository, Practical AI gists also follow Bradley's
 | **1. Paste** | Anyone sharing one AI tool | As a trainer, I want my prompt turned into a page people can try in a minute, so that I stop answering "how do I use this?" |
 | **2. Saved** | A team publishing many tools | As a team lead, I want every gist in the same order with the same checks, so that readers know where to look |
 | **3. Connected** | A repository of tools | As a maintainer, I want a gist published when its pull request is merged, so that the merge is the only approval |
+
+## Questions
+
+### Who is it for?
+
+Anyone who shares an AI tool: a trainer with one prompt, a team that publishes many tools and wants
+them in the same order with the same checks, or a repository that publishes a gist when a pull
+request is merged.
+
+### What does the starter prompt give back?
+
+Two parts. A draft gist in fifteen sections, always in the same order, including a quick reference
+and a section for agents. Then a release check that lists every gap and every claim that needs a source or
+a test, and ends "Ready to publish" or "Not ready".
+
+### Which chatbots does it work in?
+
+It is written for any chatbot. So far it has run in fresh Claude chats; it is not yet tried in
+ChatGPT or Gemini.
+
+### What does it not do?
+
+It does not publish anything, and it invents no results, users, numbers or test platforms. A person
+reads the release check, fills the gaps and decides when to publish.
 
 ## Status
 

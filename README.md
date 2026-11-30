@@ -56,7 +56,7 @@ Each card shows what the tool makes. Open one to see it, then copy its prompt.
   <a href="projects/research-brief/"><img src="assets/images/tiles/research-brief.svg" width="250" alt="Research brief with checked sources: Options in, one page out, every claim with its words."></a>
   <a href="projects/decision-support/"><img src="assets/images/tiles/decision-support.svg" width="250" alt="Decision support: A loose question in, one page out: the answer first, every source checked."></a>
   <a href="projects/rubric-reviewer/"><img src="assets/images/tiles/rubric-reviewer.svg" width="250" alt="Rubric reviewer: A rubric first, then a score out of 100 with proof for every line."></a>
-  <a href="projects/gist-publisher/"><img src="assets/images/tiles/gist-publisher.svg" width="250" alt="Gist publisher: A gist people can try in a minute, and agents can follow on their own."></a>
+  <a href="projects/gist-publisher/"><img src="assets/images/tiles/gist-publisher.svg" width="250" alt="Gist publisher: Your notes in, a draft gist and a release check out."></a>
   <a href="projects/agentic-process/"><img src="assets/images/tiles/agentic-process.svg" width="250" alt="Agentic Process: A job you repeat, set up properly once."></a>
   <a href="projects/learnings-database/"><img src="assets/images/tiles/learnings-database.svg" width="250" alt="Learnings database: Each lesson kept once, and back in front of you before similar work."></a>
   <a href="projects/practical-ai-guide/"><img src="assets/images/tiles/practical-ai-guide.svg" width="250" alt="Practical AI guide: Ask your AI about any tool. It answers from the source."></a>
@@ -89,9 +89,9 @@ repeat every week]
 
 | | What it is | For | Where |
 | --- | --- | --- | --- |
-| **1. Instant experiences** | One message in the chat you already use, on your own work. No setup | Everyone | Claude, ChatGPT, Gemini or the chatbot you use |
-| **2. Assistant capabilities** | A skill your chatbot or personal assistant keeps for the work you repeat, asked for in plain words | Business users and their assistants | A Project, a Gem or a personal assistant: ChatGPT, Claude, Gemini, Grok, GrokBot, Muse |
-| **3. An engineering toolkit** | Skills, checkers and components for developers and coding agents to build with | Agentic developers and coding agents | Claude Code, Codex and other coding agents |
+| **1. Instant experience** | One message in the chat you already use, on your own work. No setup | Everyone | Claude, ChatGPT, Gemini or the chatbot you use |
+| **2. Assistant capability** | A skill your chatbot or personal assistant keeps for the work you repeat, asked for in plain words | Business users and their assistants | A Project, a Gem or a personal assistant: ChatGPT, Claude, Gemini, Grok, GrokBot, Muse |
+| **3. Engineering toolkit** | Skills, checkers and components for developers and coding agents to build with | Agentic developers and coding agents | Claude Code, Codex and other coding agents |
 
 Not every tool has all three, and each tool's page says where it has been tested.
 [Artifact Studio](projects/artifact-studio/) is the first with all three:

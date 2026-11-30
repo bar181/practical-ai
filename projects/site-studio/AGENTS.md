@@ -89,8 +89,11 @@ Vercel settings and its own rules. Bradley Academy links to it through `SITE_WIS
    its light copies.
 5. **Phone first.** Check every change at 390 pixels wide: no sideways scrolling, 44 pixel tap
    targets, readable with motion off. Pre-rendered pages must read fully before any script runs.
-6. **Add a tool** by adding its slug to `app/content/slugs.ts`, its entry to `tools.ts`, and its
-   README heading to `scripts/sync.mjs`. The page, the home card and the sitemap follow.
+6. **Add a tool** by adding its slug to `app/content/slugs.ts` and to a group in `site.ts`, its glyph to
+   `app/components/Glyph.tsx`, its entry to `tools.ts`, and its
+   README heading to `scripts/sync.mjs`. The page, the home card and the sitemap follow. Then make its card
+   picture (`python3 workshop/tools/make_cards.py <slug>`) and its tile in the repository README
+   (`python3 workshop/tools/make_readme_art.py`), which reads the new entry.
 7. A person approves anything that is published or merged.
 8. **Protect the research.** aisp-open-core and bar-observatory are public (Bradley, 23 November
    2026), so anything in them may appear, verbatim or summarised, with a link. Research is shown to

@@ -89,8 +89,6 @@ export type Stage =
 export type Tool = {
   slug: ToolSlug;
   name: string;
-  /** Path under media/ to the tool's square icon, cut from its tile by scripts/sync.mjs. */
-  icon: string;
   /** The value in one line, from the visitor's side. It is the page's main heading. */
   promise: string;
   /** One short sentence under it: who it is for, or what goes in and what comes out. */
@@ -124,8 +122,8 @@ export type Tool = {
   status: { date: string; label: string; text: string };
   /** The project's folder on GitHub. */
   readme: string;
-  /** The skill file, as a path inside the project folder. */
-  skill: string;
+  /** The skill file, as a path inside the project folder. A tool without one leaves it out. */
+  skill?: string;
   explainer?: string;
   /** Detail tabs after the overview: real examples and how it was tested. */
   tabs: Tab[];

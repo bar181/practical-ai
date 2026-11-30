@@ -1,6 +1,6 @@
 # Practical AI: what is ready, and what comes next
 
-A one-page summary for anyone deciding where to start. Updated 24 November 2026.
+A one-page summary for anyone deciding where to start. Updated 30 November 2026.
 
 ## What is ready
 
@@ -18,17 +18,18 @@ a visionary keynote or a lesson to teach from, but most people do not know to as
 puts them on a menu, so one sentence turns rough notes into a professional page fitted to the
 reader.
 
-**How you use it:** paste one prompt with your notes, read the page that comes back, check the
-numbers against your notes, and share it. Then ask for the same notes as a deck or a social picture in
-one sentence. For the words in a tone, use Tone Studio first; for the sections of a site, Web
-Sections.
+**How you use it:** three ways. Paste one message to redesign something your chatbot already made,
+with every word and picture kept. Keep it in your assistant for the reports and pages you repeat.
+Or build its skill, checkers and effects kit into your own agents. Check the numbers before you
+share. For the words in a tone, use Tone Studio first; for the sections of a site, Web Sections.
 
 **Use cases:** a monthly report for a business partner, a deck for a team meeting, a cinematic launch
 page, a page that opens with your own photo.
 
 **Where it stands:** in user testing since 18 November 2026; results are not in yet. Built and
-checked by its author, with 22 runs by fresh AI sessions. Tried
-only in Claude so far. [Open the project](../projects/artifact-studio/) ·
+checked by its author, with 22 runs by fresh AI sessions. On 30 November 2026 it gained its three
+ways to use it: the instant experience ran in fresh AI sessions on three invented artifacts, and the
+assistant capability only in a simulated assistant. Tried only in Claude so far. [Open the project](../projects/artifact-studio/) ·
 [the explainer page](reports/artifact-studio.html) ·
 [the showcase](https://bar181.github.io/practical-ai/artifact-studio/showcase.html) and [the components](https://bar181.github.io/practical-ai/artifact-studio/components.html), live ·
 [the evidence](../projects/artifact-studio/quality-results/README.md).
@@ -53,7 +54,9 @@ log of lessons learned, meeting notes into actions.
 **Where it stands:** in user testing since 18 November 2026; results are not in yet. In one blind
 pilot, a tool built with Agentic Process scored 93/100. The
 direct-build version scored 73/100 on the same brief. That was one build task, one unseen notice
-and one blind reviewer. [Open the project](../projects/agentic-process/) ·
+and one blind reviewer. Since 30 November 2026 it is also the template for new projects: the builder
+skill, the project template, and guides to publishing a gist and to the visuals GitHub shows.
+[Open the project](../projects/agentic-process/) ·
 [the explainer page](reports/agentic-process.html) ·
 [the evidence](../projects/agentic-process/quality-results/README.md).
 

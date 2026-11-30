@@ -11,7 +11,6 @@ import { toolSlugs, type ToolSlug } from "./slugs";
 const websiteAudit: Tool = {
   slug: "website-audit",
   name: "Website audit",
-  icon: "icons/website-audit.svg",
   promise: "Know what is holding your website back, and what to fix first.",
   sub: "For anyone with a website, from a page made in Claude or ChatGPT to a company site.",
   cardLine: "A score out of 100, and the five fixes that matter most.",
@@ -149,7 +148,6 @@ const websiteAudit: Tool = {
 const guide: Tool = {
   slug: "practical-ai-guide",
   name: "Practical AI guide",
-  icon: "icons/practical-ai-guide.svg",
   promise: "Ask your AI about any tool. Get the answer, and the file it came from.",
   sub: "For anyone who has found Practical AI and wants an answer now, without reading every README.",
   cardLine: "Ask your AI about any tool. It answers from the source.",
@@ -257,7 +255,6 @@ const guide: Tool = {
 const siteStudio: Tool = {
   slug: "site-studio",
   name: "Site Studio",
-  icon: "icons/site-studio.svg",
   promise: "Publish a website, from a shared page to your own domain.",
   sub: "For anyone who has made a page with AI and wants it online.",
   cardLine: "A page you made with AI, online at an address you choose.",
@@ -423,7 +420,6 @@ const siteStudio: Tool = {
 const webSections: Tool = {
   slug: "web-sections",
   name: "Web Sections",
-  icon: "icons/web-sections.svg",
   promise: "The right sections, in the right order, before anyone picks a colour.",
   sub: "For anyone starting a website or a page, and for the AI building it.",
   cardLine: "Say what the page must do; get its sections in order.",
@@ -545,7 +541,6 @@ const webSections: Tool = {
 const toneStudio: Tool = {
   slug: "tone-studio",
   name: "Tone Studio",
-  icon: "icons/tone-studio.svg",
   promise: "The same true facts, said the way your reader needs to hear them.",
   sub: "For anyone writing a pitch, a deck, a one-pager or an announcement.",
   cardLine: "Your facts, in the tone and order your reader needs.",
@@ -678,7 +673,6 @@ const toneStudio: Tool = {
 const artifactStudio: Tool = {
   slug: "artifact-studio",
   name: "Artifact Studio",
-  icon: "icons/artifact-studio.svg",
   promise: "Professional design for your AI-generated content.",
   sub: "One message makes a page your chatbot already made look designed. Or paste your notes and start fresh, in Claude, ChatGPT or Gemini.",
   cardLine: "What your chatbot made, redesigned like a professional did it.",
@@ -851,7 +845,6 @@ const artifactStudio: Tool = {
 const meetingNotes: Tool = {
   slug: "meeting-notes-to-actions",
   name: "Meeting notes to actions",
-  icon: "icons/meeting-notes-to-actions.svg",
   promise: "Leave every meeting knowing who is doing what, and who never agreed to.",
   sub: "For whoever leaves the meeting and has to send the notes.",
   cardLine: "A meeting in, owners, dates and the gaps out.",
@@ -1022,7 +1015,6 @@ const meetingNotes: Tool = {
 const myVoice: Tool = {
   slug: "write-in-my-voice",
   name: "Write and edit in my voice",
-  icon: "icons/write-in-my-voice.svg",
   promise: "Make it sound like you, without changing what you promised.",
   sub: "For anyone whose emails and posts come out stiff or generic.",
   cardLine: "Your draft in, in your own voice, with every fact kept.",
@@ -1194,7 +1186,6 @@ const myVoice: Tool = {
 const researchBrief: Tool = {
   slug: "research-brief",
   name: "Research brief with checked sources",
-  icon: "icons/research-brief.svg",
   promise: "Compare your options on one page, and see the exact words behind every claim.",
   sub: "For anyone who has to choose between suppliers, tools or venues and show someone why.",
   cardLine: "Options in, one page out, every claim with its words.",
@@ -1359,7 +1350,6 @@ const researchBrief: Tool = {
 const decisionSupport: Tool = {
   slug: "decision-support",
   name: "Decision support",
-  icon: "icons/decision-support.svg",
   promise: "A loose question in. A one-page decision brief out, every source checked.",
   sub: "For owners, managers, consultants and tech leads who have to decide and explain why.",
   cardLine: "A loose question in, one page out: the answer first, every source checked.",
@@ -1513,7 +1503,6 @@ const decisionSupport: Tool = {
 const rubricReviewer: Tool = {
   slug: "rubric-reviewer",
   name: "Rubric reviewer",
-  icon: "icons/rubric-reviewer.svg",
   promise: "Score any work out of 100, with proof for every line.",
   sub: "For managers, teachers and trainers who judge drafts every week, and teams who need a second check on AI output.",
   cardLine: "A rubric first, then a score out of 100 with proof for every line.",
@@ -1668,7 +1657,6 @@ const rubricReviewer: Tool = {
 const weeklyStatus: Tool = {
   slug: "weekly-status-update",
   name: "Weekly status update",
-  icon: "icons/weekly-status-update.svg",
   promise: "Rough notes in. A two-minute update out, with nothing from last week dropped.",
   sub: "For project leads, freelancers and anyone who reports on work every week.",
   cardLine: "Rough notes in, a two-minute update out, with nothing from last week dropped.",
@@ -1811,7 +1799,6 @@ const weeklyStatus: Tool = {
 const documentBrief: Tool = {
   slug: "document-to-action-brief",
   name: "Document to action brief",
-  icon: "icons/document-to-action-brief.svg",
   promise: "Know what a document asks of you, by when, and where it says so.",
   sub: "For the notice, contract, tender, policy or bill you have to act on.",
   cardLine: "A long document in, what to do and by when out.",
@@ -1947,7 +1934,6 @@ const documentBrief: Tool = {
 const learnings: Tool = {
   slug: "learnings-database",
   name: "Learnings database",
-  icon: "icons/learnings-database.svg",
   promise: "Stop making the same mistake twice.",
   sub: "A lessons-learned log your AI keeps for you, in the chatbot you already use.",
   cardLine: "Each lesson kept once, and back in front of you before similar work.",
@@ -2085,7 +2071,6 @@ const learnings: Tool = {
 const agenticProcess: Tool = {
   slug: "agentic-process",
   name: "Agentic Process",
-  icon: "icons/agentic-process.svg",
   promise: "Teach your AI a job once, and it does it the same way every week.",
   sub: "For the jobs you keep re-explaining: meeting notes, supplier notices, quotes.",
   cardLine: "A job you repeat, set up properly once.",
@@ -2233,7 +2218,6 @@ const agenticProcess: Tool = {
 const rareFind: Tool = {
   slug: "rare-find",
   name: "Rare Find",
-  icon: "icons/rare-find.svg",
   promise: "The daily trivia game where the right answer nobody else thought of wins.",
   sub: "Asked to name a bird, anyone can say Eagle. Say Shoebill and you take the round.",
   cardLine: "A daily quiz where the rarest right answer scores the most.",
@@ -2373,6 +2357,57 @@ const rareFind: Tool = {
   ],
 };
 
+const gistPublisher: Tool = {
+  slug: "gist-publisher",
+  name: "Gist publisher",
+  promise: "A public gist people can try in a minute, and agents can follow on their own.",
+  sub: "For anyone who shares a prompt, a skill or an AI tool.",
+  cardLine: "Your notes in, a draft gist and a release check out.",
+  who: "Anyone who shares an AI tool, from a trainer with one prompt to a team publishing many.",
+  analogy: "Think of it as the nutrition label on food packaging: the same boxes in the same place on every product, so readers can compare at a glance and trust what is listed.",
+  title: "Gist publisher: a public gist people and agents can use",
+  description: "Turn your notes on a prompt, a skill or an AI tool into a draft public gist, with every gap marked and a release check. Free. Copy one prompt.",
+  stage: {
+    kind: "window",
+    caption: "A reply to the try-it prompt, on invented notes for a café's shift swap helper. Unedited.",
+    shots: [
+      {
+        name: "The draft gist",
+        src: "gist-publisher/result.webp",
+        alt: "Screenshot of a chat. The draft gist for an invented shift swap helper opens with a one-sentence value and a quick reference table. Gaps are marked MISSING, assumptions are marked assumed, and the table keeps Designed for, any chatbot, apart from Tested on, Claude once on invented messages.",
+      },
+    ],
+  },
+  how: {
+    src: "gist-publisher/concept.svg",
+    alt: "What you have, played once: your prompt, your notes, a worked example and your test results, go through a fixed structure: 15 sections in order, 8 checks before publishing, and gaps marked as missing instead of guessed. Out comes one gist for two kinds of reader: people, who can try it within 60 seconds, and agents, who can run it from the For agents section.",
+  },
+  gets: [
+    { gain: "Saves time", title: "A gist people can try in a minute", text: "One prompt to copy near the top, then fifteen sections in a fixed order." },
+    { gain: "Fewer mistakes", title: "Gaps marked, never guessed", text: "Anything your notes do not say is marked MISSING, and \"designed for\" stays apart from \"tested on\"." },
+    { gain: "Better quality", title: "A release check before you publish", text: "Every gap and every claim that needs a source or a test, then \"Ready to publish\" or \"Not ready\"." },
+  ],
+  pairs: [
+    { slug: "rubric-reviewer", text: "Reviews the gist against a release rubric in a fresh session." },
+    { slug: "agentic-process", text: "Builds the tool the gist is about." },
+  ],
+  tryIt: {
+    check: "Before you publish, read the release check and fill every gap it lists.",
+    tested: "Tested in Claude; not yet in ChatGPT or Gemini, or by other people.",
+  },
+  notDo: [
+    "Not a publisher. It drafts the gist and checks it; a person publishes it.",
+    "Not a source of results. It invents no users, numbers or test platforms; a gap stays marked.",
+  ],
+  status: {
+    date: "30 November 2026",
+    label: "Written and reviewed with AI",
+    text: "The starter prompt ran in fresh Claude chats on invented notes: it caught both planted traps and said Not ready. Not yet tried by other people, or in ChatGPT or Gemini.",
+  },
+  readme: "https://github.com/bar181/practical-ai/tree/main/projects/gist-publisher",
+  tabs: [],
+};
+
 const all: Record<ToolSlug, Tool> = {
   "website-audit": websiteAudit,
   "practical-ai-guide": guide,
@@ -2390,6 +2425,7 @@ const all: Record<ToolSlug, Tool> = {
   "learnings-database": learnings,
   "agentic-process": agenticProcess,
   "rare-find": rareFind,
+  "gist-publisher": gistPublisher,
 };
 
 export const tools: Tool[] = toolSlugs.map((s) => all[s]);

@@ -26,7 +26,8 @@
 5. **Write the README and the guides** in the template's order. The README opens with how to run each level.
 6. **Run each level in a fresh session** and save each run in `quality-results/`. Have a separate reviewer judge the results.
 7. **Check the folder:** `python3 workshop/tools/check_project.py projects/<name>`, and `python3 workshop/tools/check_links.py .`.
-8. **Write the paper** from [the gist template](../templates/gist-paper.md), and publish it as a gist: [the step-by-step guide](gists.md).
+8. **Register it, in this repository.** Add the skill to `.claude-plugin/marketplace.json`; the tool to the website ([Site Studio's rule 6](../../site-studio/AGENTS.md#rules-for-this-site)); its card picture with `python3 workshop/tools/make_cards.py <name>`; its tile with `python3 workshop/tools/make_readme_art.py`; and that tile to the root README.
+9. **Write the paper** from [the gist template](../templates/gist-paper.md), and publish it as a gist: [the step-by-step guide](gists.md).
 
 ## Hand the whole build to your coding agent
 

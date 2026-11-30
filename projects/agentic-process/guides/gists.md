@@ -63,7 +63,9 @@ gh gist create --desc "Practical AI: Artifact Studio" paper.md gist-visual.svg
 ## 4. Check it
 
 Open the link it gives you. Read the paper as a stranger would, and check each visual you used shows
-as you expect. GitHub documents maps for gists, and documents diagrams, maths and the rest for
+as you expect. For a gist people should be able to try within a minute and agents follow on their own,
+check it against [Gist publisher's guide](../../gist-publisher/level-2-files/gist/gist-best-practices.md):
+its sections, its checks before publishing, and gaps marked rather than filled. GitHub documents maps for gists, and documents diagrams, maths and the rest for
 Markdown files in repositories, not for gists: [the visuals guide](visuals.md) says which is which.
 If something does not show, use a picture instead.
 
