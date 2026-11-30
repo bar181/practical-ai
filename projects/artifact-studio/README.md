@@ -97,7 +97,7 @@ sample notes. Before you share, check every number against the original.
 
 Set it up once. Paste the design guide into a Claude or ChatGPT Project, a Gemini Gem or your
 personal AI assistant's standing instructions, with a preferences file for your look. Then a
-one-line request is enough. The [business guide](guides/2-business.md) has the steps and six
+one-line request is enough. The [business guide](guides/2-business.md) has the steps and five
 everyday jobs.
 
 ### How do I use it with Claude Code, Codex or another agent?

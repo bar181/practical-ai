@@ -153,7 +153,7 @@ not how much set-up it takes. Level 1, instant experience, for everyone with no 
 everyday productivity, for business users and their AI assistants; Level 3, agentic engineering, for
 agentic developers. The presentation is standard; each tool's use cases, titles, demonstrations and
 calls to action are its own. This supersedes the earlier reading of the levels as prompt, plugin and
-server stages. The review of this revision, with captures, will be in `levels-review.html` beside this file.
+server stages. The review of this revision, with captures and an independent score against the level rubric, is in [`levels-review.html`](levels-review.html).
 
 **What is on the branch, for approval:**
 

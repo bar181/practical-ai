@@ -46,7 +46,7 @@ invented.
 
 Give your assistant the design guide once, and every request after that starts from it.
 
-1. Paste [`base/AI-INSTRUCTIONS.md`](../base/AI-INSTRUCTIONS.md) into a Claude or ChatGPT Project, a Gemini Gem, or your personal assistant's standing instructions.
+1. Paste [`base/AI-INSTRUCTIONS.md`](../base/AI-INSTRUCTIONS.md) into a Claude or ChatGPT Project, a Gemini Gem, or your personal assistant's standing instructions. If the instructions box is too small for the whole file, add the file as a project file or knowledge file instead, and put this one line in the box: `Follow the Artifact Studio design guide in AI-INSTRUCTIONS.md for every page, report or deck you make for me.` That shorter route has not been tried yet.
 2. Download [`preferences.md`](../templates/preferences.md) and fill in the parts you care about: your usual voice and look, your layout habits, the things you never want. A blank line means "you choose".
 3. For colours and fonts, fill in [`design-spec.md`](../templates/design-spec.md) and paste it under "Brand" in your preferences file.
 4. Add the file to the same place.
