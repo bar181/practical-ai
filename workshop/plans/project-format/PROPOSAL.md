@@ -145,3 +145,39 @@ entry; write `_build/site.json` (if D1 is approved); make the README follow the 
 | D11 | The title on the home page. Reviewers read "Senior agentic engineer and research lead" as underselling a researcher and architect; you chose it on 22 November 2026, and your rules also allow "agentic architect" | Your call, for example "Research lead in deterministic AI, and agentic architect" |
 | D12 | Generate the one-file edition for chatbots from the skill and its cards | Yes, after approval, with the recorded tests run again: the try-it prompt links to it |
 | D13 | A plugin for every tool, and the MCP server inside Artifact Studio's plugin | A plugin per tool comes with the migration; the server stays a separate, documented step unless you want it bundled |
+
+## 8. Revision, 30 November 2026: three levels of use
+
+Bradley revised the architecture: the three levels are about **who is using a tool and what for**,
+not how much set-up it takes. Level 1, instant experience, for everyone with no setup; Level 2,
+everyday productivity, for business users and their AI assistants; Level 3, agentic engineering, for
+agentic developers. The presentation is standard; each tool's use cases, titles, demonstrations and
+calls to action are its own. This supersedes the earlier reading of the levels as prompt, plugin and
+server stages. The review of this revision, with captures, will be in `levels-review.html` beside this file.
+
+**What is on the branch, for approval:**
+
+| Part | Where |
+| --- | --- |
+| The standard: the levels, the metadata, the acceptance criteria and the rubric | [`projects/agentic-process/base/LEVELS.md`](../../../projects/agentic-process/base/LEVELS.md) |
+| The reference: Artifact Studio's levels, in project-local metadata | [`projects/artifact-studio/_build/site.json`](../../../projects/artifact-studio/_build/site.json) |
+| Level 1 for Artifact Studio: enhance an artifact already in the chat, with one recorded run | [`README.md#try-it-now`](../../../projects/artifact-studio/README.md#try-it-now), [the run](../../../projects/artifact-studio/quality-results/runs/2026-11-30-enhance-existing/note.md) |
+| The guides, one per level | [`guides/`](../../../projects/artifact-studio/guides/): `1-instant.md` (was `1-quick-start.md`), `2-business.md`, `3-engineers.md` |
+| The website layout: Three ways to use it, the Level 1 prompt beside a before-and-after toggle, a footer of links | `app/components/Ways.tsx`, `BeforeAfter.tsx`, `ToolPage.tsx`; read from `_build/site.json` by `scripts/sync.mjs` |
+| The canonical template, now the full project folder with level metadata | [`projects/agentic-process/base/template/`](../../../projects/agentic-process/base/template/) |
+| The checker: levels against the README, the guides and the folder | [`workshop/tools/check_project.py`](../../../workshop/tools/check_project.py) |
+| The daily builder's prompt, proposed; the live task is unchanged | [`workshop/plans/daily-builder/scheduled-task-prompt.md`](../daily-builder/scheduled-task-prompt.md) |
+
+**Decision D1 is answered:** level definitions live in each project's `_build/site.json`. The rest
+of the website card (the promise, the captures, the gains) can join it in the migration.
+
+**New decisions for the owner:**
+
+| # | Decision | Recommended |
+| --- | --- | --- |
+| D14 | The Level 1 prompt links to the one-file guide as raw text (`base/AI-INSTRUCTIONS.md`), not to the project's GitHub folder as in your example | Keep the raw link: a chatbot reads it in one step, and every tested prompt uses it. A folder link shows GitHub's page, and the assistant must find the instructions from there |
+| D15 | The hero promise. Your example used "Make your AI outputs look extraordinary"; the page keeps "Designer-quality reports, made by you", which is in the README's title card and five other files | Keep it for now. If you prefer the new line, it changes in the title card, the website, the tools list, `docs/README.md` and `llms.txt` together |
+| D16 | Level 2 names GrokBot and Muse as examples of personal AI assistants, as you did. Neither has been tried | Keep them as examples, with "not yet tried" in the evidence; drop them if you would rather name only tested assistants |
+| D17 | The old tested prompt (a scrolling keynote from notes) moves to the business guide as "Your first page, from sample notes"; Level 1 is the new enhance prompt | Yes: the enhance prompt is the instant experience, and the keynote prompt is a recurring job |
+| D18 | Apply the proposed daily builder prompt to the live scheduled task | After this branch merges: the builder reads the template and `LEVELS.md` from `main` |
+| D19 | The other fifteen projects get their levels in the migration waves of section 6, starting from the per-project table in your brief, checked against what each can do | Yes, with one recorded Level 1 run each before its page shows the three cards |
