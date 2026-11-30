@@ -69,6 +69,7 @@ supplies judgement and approves.
 | Website audit | Scores any website out of 100 on eight areas, lists five fixes and writes the business's core context card; Level 3 adds a crawler-eye checker for a coding agent | **Built, new:** [project](../../projects/website-audit/) · [plan](website-audit/) |
 | Short video guide | The right route for a short video, finished in under 30 minutes | [Draft](../drafts/short-video/) · [plan](short-video/) |
 | Training explainer with avatar | A topic becomes a taught video in a chosen teaching style | [Draft](../drafts/training-explainer/) · [plan](training-explainer/) |
+| Cinematic explainer | A big idea becomes an explainer people play, step through and share, every fact checked; Cosmic Zoom is the example | **Plan:** [plan](cinematic-explainer/) · [the example](https://bar181.github.io/practical-ai/featured/cosmic-zoom.html#planck-length) |
 | Training website | A course site with lessons, a schedule and an assistant | [Plan](training-website/) |
 | Student AI assistant | A course assistant that answers from the lesson material and names its source | [Plan](student-assistant/) |
 

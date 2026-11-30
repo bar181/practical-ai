@@ -6,6 +6,7 @@ import { SceneImage } from "../components/Scene";
 import { SmartLink } from "../components/SmartLink";
 import { SplitText } from "../components/SplitText";
 import { Works } from "../components/Works";
+import { FeaturedBand } from "../components/Featured";
 import { faqJsonLd, pageMeta, personJsonLd } from "../lib/meta";
 import { Questions, asQuestions } from "../components/Questions";
 import { media } from "../lib/paths";
@@ -84,6 +85,9 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      {/* The featured explainer, one click from its own page */}
+      <FeaturedBand />
 
       {/* Three doors, each with a picture of what is behind it */}
       <section className="doors-section" aria-labelledby="doors-h">

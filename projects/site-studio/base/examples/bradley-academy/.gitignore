@@ -3,3 +3,4 @@ build/
 .react-router/
 public/media/
 app/content/generated/
+public/featured/

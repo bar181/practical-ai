@@ -1135,3 +1135,35 @@ td { color: var(--ivory-dim); }
 .offer-line { display: block; height: 2px; margin: 0.25rem 0 1.5rem; background: linear-gradient(90deg, var(--brass), var(--crimson-hi) 70%, transparent); transform-origin: left; }
 /* The Tools page opening gets the same letterbox bars as the other openings */
 .tools-hero { position: relative; }
+
+/* The featured explainer. The one bold thing is the screen: the explainer's first frame, lit like a
+   cinema screen in the velvet dark, with one play control. Pressed, the explainer itself plays there. */
+.screen { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #05060a; color: var(--ivory); text-decoration: none; box-shadow: 0 0 0 1px rgb(217 173 85 / 0.32), 0 30px 90px rgb(0 0 0 / 0.55), 0 0 120px rgb(217 173 85 / 0.08); }
+.screen img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease), filter 600ms; }
+.screen-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 0.7rem; min-height: 50px; padding: 0.7rem 1.35rem 0.7rem 1.1rem; border-radius: 999px; background: rgb(27 13 17 / 0.8); border: 1px solid rgb(217 173 85 / 0.65); font-weight: 700; white-space: nowrap; backdrop-filter: blur(6px); transition: background-color 300ms, color 300ms; }
+.screen-dot { width: 0; height: 0; border-left: 13px solid var(--brass); border-block: 8px solid transparent; transition: border-color 300ms; }
+.screen:hover img, .screen:focus-visible img { transform: scale(1.03); filter: brightness(1.12); }
+.screen:hover .screen-play, .screen:focus-visible .screen-play { background: var(--brass); color: var(--velvet); }
+.screen:hover .screen-dot, .screen:focus-visible .screen-dot { border-left-color: var(--velvet); }
+/* Playing: the explainer brings its own controls under its picture, so the frame grows to hold them.
+   Under 720 pixels wide the explainer turns its picture upright, so the frame grows taller still. */
+.screen-on { aspect-ratio: auto; container-type: inline-size; }
+.screen-on iframe { display: block; width: 100%; height: calc(56.25cqw + 250px); border: 0; background: #05060a; }
+@container (max-width: 720px) { .screen-on iframe { height: calc(155.6cqw + 300px); } }
+
+.featured { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem); background: radial-gradient(70% 80% at 25% 40%, var(--velvet-3), var(--velvet) 70%); border-block: 1px solid var(--line); }
+.featured-grid { display: grid; gap: 2rem; align-items: center; }
+.featured-hook { font: 600 clamp(1.75rem, 1.15rem + 1.8vw, 2.6rem)/1.1 var(--display); letter-spacing: -0.02em; max-width: 24ch; margin: 0 0 1rem; text-wrap: balance; }
+.featured-lead { color: var(--ivory-dim); font-size: var(--step-1); max-width: 46ch; }
+@media (min-width: 900px) { .featured-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(2rem, 1rem + 4vw, 4.5rem); } }
+
+.feature-hero { position: relative; overflow: hidden; padding-block: calc(var(--header-h) + 2.5rem) clamp(3rem, 2rem + 3vw, 5rem); background: radial-gradient(80% 60% at 50% 30%, var(--velvet-3), var(--velvet) 70%); }
+.feature-title { font: 600 clamp(2.1rem, 1.3rem + 3.2vw, 4.2rem)/1.04 var(--display); letter-spacing: -0.025em; max-width: 21ch; margin: 0 0 1rem; text-wrap: balance; }
+.feature-stage { margin-top: clamp(1.75rem, 1rem + 2vw, 3rem); }
+.feature-build { display: grid; gap: 2.5rem; align-items: start; }
+.feature-steps h3 { font: italic 500 var(--step-2)/1.2 var(--display); color: var(--brass); margin: 0 0 0.75rem; }
+.feature-steps ol { margin: 0 0 1.25rem; padding-left: 1.6rem; }
+.feature-steps li { padding: 0.55rem 0 0.55rem 0.35rem; border-top: 1px solid var(--line); }
+.feature-steps li::marker { color: var(--brass); font: 600 1.05rem var(--display); }
+@media (min-width: 980px) { .feature-build { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: clamp(2.5rem, 1rem + 4vw, 5rem); } }
+@media (prefers-reduced-motion: reduce) { .screen img, .screen-play, .screen-dot { transition: none; } .screen:hover img, .screen:focus-visible img { transform: none; } }
