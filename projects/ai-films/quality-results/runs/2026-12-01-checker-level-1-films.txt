@@ -1,0 +1,47 @@
+# check_film.py --strict on the three Level 1 films, 1 December 2026. Run by the builder after the sessions finished. Unedited output below.
+
+film.html: passes the AI Films contract
+  ok   C1  one-file    
+  ok   C2  page        The Great Water Trip
+  ok   C3  script      9 scenes, kind explainer
+  ok   C4  facts       16 facts, 5 marked check
+  ok   C5  captions    
+  ok   C6  narration   
+  ok   C7  sound-waits 
+  ok   C8  controls    8 buttons
+  ok   C9  keys        
+  ok   C10 less-motion 
+  ok   C11 scene-links 
+  ok   C12 size        51 KB
+exit 0
+
+film.html: passes the AI Films contract
+  ok   C1  one-file    
+  ok   C2  page        Rise Together
+  ok   C3  script      8 scenes, kind story
+  ok   C4  facts       a story: no fact list needed
+  ok   C5  captions    
+  ok   C6  narration   
+  ok   C7  sound-waits 
+  ok   C8  controls    8 buttons
+  ok   C9  keys        
+  ok   C10 less-motion 
+  ok   C11 scene-links 
+  ok   C12 size        51 KB
+exit 0
+
+film.html: passes the AI Films contract
+  ok   C1  one-file    
+  ok   C2  page        How returns work here
+  ok   C3  script      9 scenes, kind explainer
+  ok   C4  facts       14 facts, 14 marked check
+  ok   C5  captions    
+  ok   C6  narration   
+  ok   C7  sound-waits 
+  ok   C8  controls    7 buttons
+  ok   C9  keys        
+  ok   C10 less-motion 
+  ok   C11 scene-links 
+  ok   C12 size        72 KB
+exit 0
+

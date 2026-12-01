@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rise Together</title>
+<style>
+:root{--bg:#0e0b09;--panel:#1a1512;--ink:#f6efe6;--muted:#bcae9e;--accent:#f2a93b;--line:#3a312a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.film{max-width:1100px;margin:0 auto;padding:16px}
+.eyebrow{margin:0;color:var(--accent);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.film-head h1{font-family:ui-serif,Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 12px;line-height:1.15}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.pic{position:absolute;inset:0;overflow:hidden;background:#000}
+.shot{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.shot.on{opacity:1}
+.cam{width:100%;height:100%;transform-origin:50% 50%;animation:var(--cam) var(--dur,10s) ease-in-out both}
+.cam svg{width:100%;height:100%;display:block}
+@keyframes zoomIn{from{transform:scale(1)}to{transform:scale(1.14)}}
+@keyframes zoomOut{from{transform:scale(1.22)}to{transform:scale(1)}}
+@keyframes panL{from{transform:scale(1.12) translateX(3.5%)}to{transform:scale(1.12) translateX(-3.5%)}}
+@keyframes drift{from{transform:scale(1.06) translate(-1.5%,1%)}to{transform:scale(1.15) translate(1.5%,-1%)}}
+.card{position:absolute;left:16px;top:16px;z-index:3;background:rgba(14,11,9,.74);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 14px;max-width:60%}
+.card .num{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.card h2{margin:0;font-family:ui-serif,Georgia,"Times New Roman",serif;font-size:clamp(1.05rem,2.2vw,1.5rem);font-weight:600;line-height:1.2}
+.caption{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;width:min(92%,900px);margin:0;text-align:center;background:rgba(0,0,0,.68);padding:8px 14px;border-radius:8px;font-size:clamp(.95rem,1.8vw,1.15rem);line-height:1.4}
+.overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,rgba(24,16,10,.6),rgba(6,4,3,.94))}
+.overlay[hidden]{display:none}
+.overlay .kicker{margin:0;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:.8rem}
+.overlay h2{font-family:ui-serif,Georgia,"Times New Roman",serif;font-size:clamp(2rem,6vw,3.6rem);margin:.1em 0 0;font-weight:600;line-height:1.1}
+.overlay .sub{color:var(--muted);margin:.4em 0 .6em;max-width:36em}
+.overlay .q{margin:0 0 1em;max-width:34em;font-style:italic}
+.overlay .hint{color:var(--muted);font-size:.85rem;margin:.9em 0 0}
+.big{font:inherit;font-size:1.05rem;padding:12px 26px;border-radius:999px;background:var(--accent);color:#1b120a;border:0;font-weight:700;cursor:pointer;margin-top:.4em}
+.big:focus-visible,.controls button:focus-visible,.thumbs a:focus-visible,.vol input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.progress{height:4px;background:var(--line);border-radius:2px;margin:10px 0 0;overflow:hidden}
+.progress div{height:100%;width:0;background:var(--accent)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.controls button{font:inherit;font-size:.92rem;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:40px}
+.controls button:hover{border-color:var(--accent)}
+.controls button[aria-pressed="true"]{background:var(--accent);color:#1b120a;border-color:var(--accent)}
+.controls button:disabled{opacity:.5;cursor:not-allowed}
+.vol{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;margin-left:auto}
+.vol input{accent-color:var(--accent);width:120px}
+.thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.thumbs a{display:block;color:var(--muted);text-decoration:none;font-size:.76rem;border-radius:8px;border:2px solid transparent;overflow:hidden;background:var(--panel)}
+.thumbs a[aria-current="true"]{border-color:var(--accent);color:var(--ink)}
+.thumbs svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.thumbs svg *{animation:none!important}
+.thumbs span{display:block;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.keys,.shape{color:var(--muted);font-size:.86rem;margin:10px 0 0}
+.shape{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+/* motion inside the pictures */
+.stage.paused .shot *,.stage.paused .cam{animation-play-state:paused!important}
+.flick{animation:flick 2.6s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes flick{from{opacity:.6}to{opacity:1}}
+.twinkle{animation:twinkle 2.2s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+.bob{animation:bob 1.1s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+.breathe{animation:bob 2.8s ease-in-out infinite alternate}
+.squish{transform-box:fill-box;transform-origin:50% 100%;animation:squish 1.1s ease-in-out infinite alternate}
+@keyframes squish{from{transform:scale(1,1)}to{transform:scale(1.14,.82)}}
+.steam{opacity:0;animation:steam 3.2s ease-in infinite;animation-delay:var(--d,0s)}
+@keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:.55}100%{transform:translateY(-120px);opacity:0}}
+.shake{transform-box:fill-box;transform-origin:50% 50%;animation:shake .22s linear infinite}
+@keyframes shake{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.pulse{transform-box:fill-box;transform-origin:50% 50%;animation:pulse 1s ease-out infinite}
+@keyframes pulse{from{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
+.spin{transform-box:fill-box;transform-origin:50% 100%;animation:spin 8s linear infinite}
+.spin.fast{animation-duration:.9s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rise{animation:rise var(--dur,10s) ease-out both}
+@keyframes rise{from{transform:translateY(170px)}to{transform:translateY(0)}}
+.cloud{animation:cloud var(--dur,10s) linear both}
+@keyframes cloud{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+.smoke{opacity:.5;animation:smoke 8s linear infinite;animation-delay:var(--d,0s)}
+@keyframes smoke{0%{transform:translate(-80px,30px);opacity:0}25%{opacity:.6}100%{transform:translate(140px,-90px);opacity:0}}
+.fadein{animation:fadein 2.2s ease both;animation-delay:var(--d,0s)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.ghost{opacity:.6;animation:ghost 2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes ghost{0%,100%{opacity:.12}50%{opacity:.95}}
+.dash{stroke-dasharray:16 12;animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-56}}
+.toss{animation:toss 2.6s ease-in-out 2s both}
+@keyframes toss{0%{transform:translate(0,0)}50%{transform:translate(235px,-110px)}100%{transform:translate(470px,325px)}}
+.fall{transform-box:fill-box;transform-origin:50% 50%;animation:fall 4.5s linear infinite;animation-delay:var(--d,0s)}
+@keyframes fall{from{transform:translateY(-260px) rotate(0)}to{transform:translateY(1100px) rotate(240deg)}}
+.swing{transform-box:view-box;transform-origin:800px 0;animation:swing 3.2s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.coldin{opacity:.45;animation:coldin var(--dur,10s) ease-in both}
+@keyframes coldin{0%,40%{opacity:0}100%{opacity:.45}}
+.glow{animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.35}to{opacity:.9}}
+.stepback{animation:stepback var(--dur,10s) ease-in-out both}
+@keyframes stepback{0%,55%{transform:translate(0,0)}100%{transform:translate(0,-26px)}}
+@media (max-width:719px){
+  .stage{aspect-ratio:auto;display:flex;flex-direction:column;border-radius:12px;background:var(--panel);min-height:420px}
+  .card{position:static;order:1;max-width:none;border:0;border-radius:0;background:transparent;padding:12px 14px 8px}
+  .pic{position:relative;inset:auto;order:2;aspect-ratio:16/9;width:100%}
+  .caption{position:static;order:3;transform:none;width:auto;background:transparent;border-radius:0;text-align:left;padding:10px 14px 16px}
+  .thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .vol{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .shot{transition:none}
+  .cam,.cam svg *{animation:none!important}
+}
+</style>
+</head>
+<body>
+<main class="film">
+  <header class="film-head">
+    <p class="eyebrow" id="runtime">A short film</p>
+    <h1 id="film-title">Rise Together</h1>
+  </header>
+
+  <section class="player" aria-label="Film player">
+    <div class="stage paused" id="stage">
+      <div class="card" id="card"><span class="num" id="card-num">Scene 1</span><h2 id="card-title"></h2></div>
+      <div class="pic" id="pic" role="img" aria-label="Scene picture"></div>
+      <p class="caption" id="caption" aria-live="polite"></p>
+
+      <div class="overlay" id="start">
+        <p class="kicker">A short film</p>
+        <h2 id="start-title">Rise Together</h2>
+        <p class="sub">A baker who does everything herself learns to ask her team for help.</p>
+        <button class="big" id="start-play" type="button">Play the film</button>
+        <p class="hint">Music starts with your first tap; M turns it off. N turns on narration.</p>
+      </div>
+
+      <div class="overlay" id="end" hidden>
+        <p class="kicker">The end</p>
+        <h2 id="end-title">Rise Together</h2>
+        <p class="sub" id="end-invented"></p>
+        <p class="q" id="end-question"></p>
+        <button class="big" id="end-replay" type="button">Watch again</button>
+      </div>
+    </div>
+
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+
+    <div class="controls" role="group" aria-label="Film controls">
+      <button type="button" id="btn-prev">Previous</button>
+      <button type="button" id="btn-play">Play</button>
+      <button type="button" id="btn-next">Next</button>
+      <button type="button" id="btn-restart">Restart</button>
+      <button type="button" id="btn-narr" aria-pressed="false">Narration: off</button>
+      <button type="button" id="btn-music" aria-pressed="false">Music: off</button>
+      <label class="vol">Volume <input id="vol" type="range" min="0" max="100" value="60" aria-label="Music volume"></label>
+    </div>
+
+    <nav class="thumbs" id="thumbs" aria-label="Scenes"></nav>
+    <p class="keys">Keys: Left and Right change scene, Space plays or pauses, Home and End jump to the first and last scene, N narration, M music.</p>
+  </section>
+
+  <p class="shape">Shape: a story, because you gave a character and a lesson. Eight scenes follow the short-form story beats. Everything in it is invented.</p>
+</main>
+
+<script type="application/json" id="film-script">
+{
+  "title": "Rise Together",
+  "kind": "story",
+  "audience": "A team meeting on delegation: a manager and their team",
+  "invented": "This story is invented. Rosa, her team, Leo and the bakery are all made up.",
+  "endQuestion": "For the meeting: what is one tray you are still carrying alone, and who could take it?",
+  "scenes": [
+    {
+      "id": "before-dawn",
+      "title": "Before dawn",
+      "caption": "4 a.m. Rosa runs the ovens, the till and the orders alone. Theo: \"There are four of us. You don't have to carry every tray.\"",
+      "narration": "Four in the morning. Rosa has baked every loaf here herself for twelve years. Her baker Theo says, \"There are four of us. You don't have to carry every tray.\"",
+      "seconds": 9, "art": "alone", "camera": "zoomIn", "mood": "calm"
+    },
+    {
+      "id": "a-roll-for-leo",
+      "title": "A roll for Leo",
+      "caption": "Leo is ten cents short. Rosa waves it off and slips a warm roll into his bag.",
+      "narration": "Young Leo counts his coins and comes up ten cents short. Rosa winks, waves it away, and slips a warm roll into his bag.",
+      "seconds": 9, "art": "counter", "camera": "drift", "mood": "warm"
+    },
+    {
+      "id": "the-big-order",
+      "title": "The big order",
+      "caption": "A wedding on Saturday: a three-tier cake and 400 rolls. Rosa glances at her team, then: \"Leave it with me.\"",
+      "narration": "Then the phone rings. A wedding on Saturday: a three-tier cake and four hundred rolls. Rosa glances at her team, hesitates, and says, \"Leave it with me.\"",
+      "seconds": 10, "art": "phone", "camera": "zoomIn", "mood": "tense"
+    },
+    {
+      "id": "doing-it-all",
+      "title": "Doing it all",
+      "caption": "She mixes, serves, answers the phone and pipes icing, all at once. Every offer of help gets the same reply: \"I've got it.\"",
+      "narration": "She mixes, serves, answers the phone and pipes icing, all at once. Amina offers to decorate. Jun offers to deliver. Rosa smiles: \"I've got it.\"",
+      "seconds": 10, "art": "juggle", "camera": "panL", "mood": "busy"
+    },
+    {
+      "id": "one-tier-done",
+      "title": "One tier done",
+      "caption": "Thursday night: the first tier is perfect. Then she sees the clock. 400 rolls, not one started.",
+      "narration": "Thursday night, the first tier is perfect, and Rosa feels unstoppable. Then she looks at the clock. Four hundred rolls. Not one started.",
+      "seconds": 9, "art": "tier", "camera": "zoomOut", "mood": "turn"
+    },
+    {
+      "id": "burnt-trays",
+      "title": "Burnt trays",
+      "caption": "2 a.m. Smoke, burnt rolls, cracked icing. Rosa sees it at last: \"Every hand reached out, and I said no.\"",
+      "narration": "Two in the morning. Smoke, burnt trays, cracked icing. Rosa sits on the floury floor and sees it at last: \"Every hand reached out, and I said no.\"",
+      "seconds": 10, "art": "burnt", "camera": "drift", "mood": "dark"
+    },
+    {
+      "id": "asking-for-help",
+      "title": "Asking for help",
+      "caption": "At dawn she calls her team. Theo takes the rolls, Amina the icing, Jun the delivery. Rosa shows each one how, then lets go.",
+      "narration": "At dawn she calls her team. Theo takes the rolls. Amina takes the icing. Jun plans the delivery. Rosa shows each of them how, then steps back and trusts them.",
+      "seconds": 10, "art": "handoff", "camera": "zoomOut", "mood": "rising"
+    },
+    {
+      "id": "after-dawn",
+      "title": "After dawn",
+      "caption": "Saturday, sunrise. The same bakery, four people at the ovens. The cake leaves on time, and Rosa has a minute for Leo.",
+      "narration": "Saturday, sunrise. The same bakery, but four people at the ovens now. The cake leaves on time, and this time Rosa has a minute to wave to Leo.",
+      "seconds": 10, "art": "together", "camera": "zoomOut", "mood": "resolve"
+    }
+  ]
+}
+</script>
+<script>
+/* Drawings. Each scene's "art" key in the film script names one function below. */
+var ART = (function () {
+  'use strict';
+  var U = 0;
+  var P = {
+    rosa:  { body: '#b5452f', apron: '#f3e8d6', skin: '#c68a60', hair: '#3a2418', hat: 1 },
+    theo:  { body: '#2f5b88', apron: '#e8dfcf', skin: '#7f5136', hair: '#1b130f' },
+    amina: { body: '#3c7650', apron: '#eee4d3', skin: '#a56d4a', hair: '#2a1a12', scarf: '#8a4470' },
+    jun:   { body: '#c4952c', apron: '#ebe1cf', skin: '#dcae88', hair: '#15100c' },
+    leo:   { body: '#5f86bf', apron: '#5f86bf', skin: '#d49f78', hair: '#5a3720' }
+  };
+  var ARMS = {
+    down:  ['M-46 -150 Q-70 -90 -58 -40 M46 -150 Q70 -90 58 -40', [-58, -40, 58, -40]],
+    work:  ['M-46 -150 Q-80 -100 -30 -85 M46 -150 Q80 -100 30 -85', [-30, -85, 30, -85]],
+    up:    ['M-46 -150 Q-70 -90 -58 -40 M46 -150 Q95 -200 90 -265', [-58, -40, 90, -265]],
+    out:   ['M-46 -150 Q-70 -90 -58 -40 M46 -150 Q110 -140 150 -150', [-58, -40, 150, -150]],
+    phone: ['M-46 -150 Q-70 -90 -58 -40 M46 -150 Q78 -170 40 -200', [-58, -40, 40, -200]]
+  };
+  function svg(body) {
+    return '<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + body + '</svg>';
+  }
+  function toque(x, y) {
+    return '<path d="M' + (x - 34) + ' ' + (y + 8) + ' Q' + (x - 60) + ' ' + (y - 42) + ' ' + (x - 22) + ' ' + (y - 50) +
+      ' Q' + x + ' ' + (y - 78) + ' ' + (x + 22) + ' ' + (y - 50) + ' Q' + (x + 60) + ' ' + (y - 42) + ' ' + (x + 34) + ' ' + (y + 8) + 'Z" fill="#fbf6ee"/>' +
+      '<rect x="' + (x - 34) + '" y="' + y + '" width="68" height="16" rx="4" fill="#fbf6ee"/>';
+  }
+  function person(x, y, s, c, o) {
+    o = o || {};
+    var a = ARMS[o.arms || 'down'], h = a[1];
+    var scarf = c.scarf ? '<path d="M-41 -196 Q-46 -248 0 -248 Q46 -248 41 -196 Q41 -172 28 -164 L28 -198 Q0 -230 -28 -198 L-28 -164 Q-41 -172 -41 -196Z" fill="' + c.scarf + '"/>' : '';
+    var hair = c.scarf ? '' : '<path d="M-37 -206 Q-36 -244 0 -244 Q36 -244 37 -206 Q20 -226 -37 -206Z" fill="' + c.hair + '"/>';
+    var handset = o.arms === 'phone' ? '<rect x="26" y="-234" width="22" height="66" rx="10" fill="#d9cbb6"/>' : '';
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" opacity="' + (o.op == null ? 1 : o.op) + '">' +
+      '<g class="' + (o.anim || '') + '" style="--d:' + (o.d || '0s') + '">' +
+      '<ellipse cx="0" cy="4" rx="72" ry="12" fill="#000" opacity=".28"/>' +
+      '<path d="M-58 0 L-50 -148 Q0 -176 50 -148 L58 0Z" fill="' + c.body + '"/>' +
+      '<path d="M-34 -6 L-30 -128 L30 -128 L34 -6Z" fill="' + c.apron + '"/>' +
+      '<path d="' + a[0] + '" stroke="' + c.body + '" stroke-width="24" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="' + h[0] + '" cy="' + h[1] + '" r="13" fill="' + c.skin + '"/><circle cx="' + h[2] + '" cy="' + h[3] + '" r="13" fill="' + c.skin + '"/>' +
+      '<circle cx="0" cy="-200" r="36" fill="' + c.skin + '"/>' + hair + scarf + handset +
+      (c.hat ? toque(0, -246) : '') +
+      '</g></g>';
+  }
+  function night(top) {
+    var s = '', st = [[640, 180], [700, 245], [760, 168], [860, 205], [690, 320], [905, 318], [830, 262], [975, 170], [640, 400]];
+    st.forEach(function (p, k) {
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (k % 3 ? 2.5 : 3.6) + '" fill="#fff" class="twinkle" style="--d:' + (k * 0.37).toFixed(2) + 's"/>';
+    });
+    s += '<circle cx="930" cy="215" r="34" fill="#f3ecd2"/><circle cx="946" cy="204" r="30" fill="' + top + '"/>';
+    return s + roofs('#080c1c');
+  }
+  function roofs(fill) {
+    return '<path d="M600 440V385H655V350H715V392H785V362H850V402H925V372H1000V440Z" fill="' + fill + '"/>';
+  }
+  function day() {
+    return '<g class="cloud"><ellipse cx="700" cy="220" rx="70" ry="24" fill="#fff" opacity=".85"/><ellipse cx="740" cy="205" rx="44" ry="26" fill="#fff" opacity=".85"/>' +
+      '<ellipse cx="900" cy="300" rx="60" ry="20" fill="#fff" opacity=".7"/></g>' + roofs('#8a6758');
+  }
+  function sunrise(leo) {
+    return '<circle cx="800" cy="420" r="150" fill="#fff1c9" opacity=".35"/><g class="rise"><circle cx="800" cy="395" r="105" fill="#fff4cf" opacity=".3"/>' +
+      '<circle cx="800" cy="395" r="66" fill="#fff6d8"/></g>' + roofs('#7d4f52') +
+      (leo ? person(905, 472, 0.5, P.leo, { arms: 'up', anim: 'bob' }) : '');
+  }
+  function dawn() {
+    return '<ellipse cx="800" cy="450" rx="260" ry="70" fill="#ffd6a0" opacity=".55" class="glow"/>' + roofs('#3b2f4f');
+  }
+  function shelves(kind) {
+    var s = '', cols = ['#c98a46', '#d9a05a', '#b8773c', '#e0b06a'];
+    for (var r = 0; r < 3; r++) {
+      var y = 300 + r * 120;
+      s += '<rect x="270" y="' + y + '" width="270" height="12" rx="3" fill="#6d4630"/>';
+      if (kind === 'empty') continue;
+      for (var c = 0; c < 4; c++) {
+        var x = 304 + c * 66, burnt = kind === 'burnt';
+        s += '<ellipse cx="' + x + '" cy="' + (y - 21) + '" rx="28" ry="21" fill="' + (burnt ? '#241914' : cols[(r + c) % 4]) + '"/>';
+        if (!burnt) s += '<path d="M' + (x - 14) + ' ' + (y - 28) + 'l10 -7M' + x + ' ' + (y - 26) + 'l10 -7" stroke="#8a5428" stroke-width="3" stroke-linecap="round"/>';
+      }
+    }
+    return s;
+  }
+  function ovens(g, hot) {
+    var s = '<rect x="1140" y="288" width="340" height="22" rx="6" fill="#3d3430"/><rect x="1150" y="300" width="320" height="400" rx="14" fill="#2c2522"/>';
+    for (var r = 0; r < 2; r++) for (var c = 0; c < 2; c++) {
+      var x = 1170 + c * 150, y = 325 + r * 180;
+      s += '<rect x="' + x + '" y="' + y + '" width="130" height="150" rx="10" fill="#171211"/>' +
+        '<rect x="' + (x + 15) + '" y="' + (y + 20) + '" width="100" height="80" rx="6" fill="' + (hot || '#ff9940') + '" opacity="' + g + '" class="flick" style="--d:' + ((r * 2 + c) * 0.4) + 's"/>' +
+        '<rect x="' + (x + 20) + '" y="' + (y + 120) + '" width="90" height="8" rx="4" fill="#9a8a80"/>';
+    }
+    return s;
+  }
+  function clock(h, fast, sc) {
+    var ticks = '';
+    for (var k = 0; k < 12; k++) ticks += '<rect x="-3" y="-55" width="6" height="' + (k % 3 ? 7 : 13) + '" fill="#5b3b28" transform="rotate(' + k * 30 + ')"/>';
+    return '<g transform="translate(1310 190) scale(' + (sc || 1) + ')"><circle r="62" fill="#f4ecdf" stroke="#5b3b28" stroke-width="8"/>' + ticks +
+      '<g transform="rotate(' + h * 30 + ')"><line x1="0" y1="0" x2="0" y2="-30" stroke="#2a1d17" stroke-width="7" stroke-linecap="round"/></g>' +
+      '<line x1="0" y1="0" x2="0" y2="-46" stroke="#2a1d17" stroke-width="4" stroke-linecap="round" class="spin' + (fast ? ' fast' : '') + '"/>' +
+      '<circle r="6" fill="#b5452f"/></g>';
+  }
+  function aprons(show) {
+    var s = '', cs = [P.theo, P.amina, P.jun];
+    for (var k = 0; k < 3; k++) {
+      var x = 1045 + k * 35;
+      s += '<circle cx="' + x + '" cy="322" r="4" fill="#9a8a80"/>';
+      if (show) s += '<path d="M' + (x - 9) + ' 326 L' + (x + 9) + ' 326 L' + (x + 14) + ' 400 L' + (x - 14) + ' 400Z" fill="' + cs[k].body + '" opacity=".9"/>';
+    }
+    return s;
+  }
+  function room(o) {
+    var u = o.u, fr = o.frame || '#5b3b28';
+    return '<defs><linearGradient id="sk' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + o.sky[0] + '"/><stop offset="1" stop-color="' + o.sky[1] + '"/></linearGradient>' +
+      '<radialGradient id="lg' + u + '" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffd890" stop-opacity="' + o.lamp + '"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="vg' + u + '" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="' + (o.vig || 0.6) + '"/></radialGradient>' +
+      '<clipPath id="cw' + u + '"><rect x="600" y="140" width="400" height="300" rx="8"/></clipPath></defs>' +
+      '<rect width="1600" height="900" fill="' + o.wall + '"/>' +
+      '<rect x="0" y="700" width="1600" height="200" fill="' + o.floor + '"/><rect x="0" y="694" width="1600" height="8" fill="#000" opacity=".25"/>' +
+      '<g clip-path="url(#cw' + u + ')"><rect x="600" y="140" width="400" height="300" fill="url(#sk' + u + ')"/>' + (o.view || '') + '</g>' +
+      '<path d="M800 140V440M600 290H1000" stroke="' + fr + '" stroke-width="10"/>' +
+      '<rect x="600" y="140" width="400" height="300" rx="8" fill="none" stroke="' + fr + '" stroke-width="16"/>' +
+      '<rect x="580" y="440" width="440" height="18" rx="4" fill="' + fr + '"/>' +
+      '<rect x="50" y="250" width="180" height="450" rx="6" fill="' + (o.door || '#4a3226') + '"/>' +
+      '<rect x="70" y="270" width="140" height="190" rx="4" fill="url(#sk' + u + ')" opacity=".85"/><circle cx="205" cy="490" r="8" fill="#d9a441"/>' +
+      shelves(o.shelf || 'full') + ovens(o.ovens == null ? 0.8 : o.ovens, o.hot) + clock(o.clock == null ? 4 : o.clock, o.fast, o.clockScale) +
+      '<path d="M800 0V96" stroke="#1a1514" stroke-width="4"/><path d="M748 130 Q800 70 852 130Z" fill="#3a3330"/>' +
+      '<ellipse cx="800" cy="130" rx="52" ry="8" fill="#ffe2a8" opacity="' + (0.3 + o.lamp * 0.7) + '"/>';
+  }
+  function cone(u, cls) {
+    return '<path d="M752 134 L520 700 L1080 700 L848 134Z" fill="url(#lg' + u + ')" class="' + (cls || 'flick') + '" style="mix-blend-mode:screen"/>';
+  }
+  function finish(u, tint, op) {
+    return (tint ? '<rect width="1600" height="900" fill="' + tint + '" opacity="' + op + '"/>' : '') + '<rect width="1600" height="900" fill="url(#vg' + u + ')"/>';
+  }
+  function bench() {
+    return '<rect x="350" y="596" width="900" height="22" rx="6" fill="#a8744a"/><rect x="370" y="618" width="860" height="82" fill="#7a4f31"/><path d="M370 642H1230" stroke="#5f3c25" stroke-width="4"/>';
+  }
+  function steam(x, y) {
+    var s = '';
+    for (var k = 0; k < 3; k++) s += '<g transform="translate(' + (x + k * 24 - 24) + ' ' + y + ')"><path d="M0 0 q-12 -20 0 -40 q12 -20 0 -40" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" class="steam" style="--d:' + (k * 0.9) + 's"/></g>';
+    return s;
+  }
+  function tray(x, y, kind) {
+    var s = '<rect x="' + (x - 80) + '" y="' + (y - 8) + '" width="160" height="12" rx="4" fill="#8a8f99"/>';
+    for (var k = 0; k < 4; k++) {
+      var cx = x - 54 + k * 36;
+      if (kind === 'empty') s += '<circle cx="' + cx + '" cy="' + (y - 22) + '" r="14" fill="none" stroke="#e9dcc6" stroke-width="3" stroke-dasharray="5 5"/>';
+      else s += '<ellipse cx="' + cx + '" cy="' + (y - 20) + '" rx="16" ry="12" fill="' + (kind === 'burnt' ? '#1d1410' : '#d29a52') + '"/>';
+    }
+    return s;
+  }
+  function cake(x, base, tiers, cracked) {
+    var w = [190, 140, 90], h = [78, 66, 56], s = '', y = base;
+    for (var k = 0; k < tiers; k++) {
+      y -= h[k];
+      s += '<rect x="' + (x - w[k] / 2) + '" y="' + y + '" width="' + w[k] + '" height="' + h[k] + '" rx="10" fill="#fbf3ea"/>' +
+        '<path d="M' + (x - w[k] / 2 + 6) + ' ' + (y + 10) + ' q' + (w[k] / 8) + ' 16 ' + (w[k] / 4) + ' 0 t' + (w[k] / 4) + ' 0 t' + (w[k] / 4) + ' 0 t' + (w[k] / 4 - 12) + ' 0" stroke="#e7a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>';
+    }
+    if (tiers === 3) s += '<circle cx="' + x + '" cy="' + (y - 10) + '" r="10" fill="#e7a3b8"/>';
+    if (cracked) s += '<path d="M' + (x - 30) + ' ' + (base - 78) + ' l16 22 l-14 18 l18 20 l-10 18" stroke="#3a2a22" stroke-width="5" fill="none"/>';
+    return s;
+  }
+  function hand(d, c, ex, ey, delay) {
+    return '<g class="fadein" style="--d:' + delay + 's" opacity=".6"><path d="' + d + '" stroke="' + c.body + '" stroke-width="34" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="' + ex + '" cy="' + ey + '" r="22" fill="' + c.skin + '"/></g>';
+  }
+  function slumped(x, y) {
+    var c = P.rosa;
+    return '<g transform="translate(' + x + ' ' + y + ')"><g class="breathe">' +
+      '<ellipse cx="0" cy="8" rx="170" ry="20" fill="#000" opacity=".45"/>' +
+      '<path d="M-110 0 Q-128 -112 -48 -150 Q18 -172 58 -118 L72 0Z" fill="' + c.body + '"/>' +
+      '<path d="M-10 0 Q36 -118 122 -96 Q150 -62 152 0Z" fill="#7a2f22"/>' +
+      '<path d="M-36 -108 Q50 -110 118 -86" stroke="' + c.body + '" stroke-width="26" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="120" cy="-86" r="13" fill="' + c.skin + '"/><circle cx="62" cy="-146" r="36" fill="' + c.skin + '"/>' +
+      '<path d="M28 -152 Q34 -188 68 -184 Q96 -180 98 -156 Q66 -170 28 -152Z" fill="' + c.hair + '"/></g></g>' +
+      '<g transform="translate(' + (x - 230) + ' ' + (y - 14) + ') rotate(-24)" opacity=".85">' + toque(0, 0) + '</g>';
+  }
+  function badge(x, y, icon, label, delay) {
+    return '<g class="fadein" style="--d:' + delay + 's"><g transform="translate(' + x + ' ' + y + ')">' +
+      '<circle r="50" fill="#1a1512" opacity=".9" stroke="#f2a93b" stroke-width="4"/>' + icon +
+      '<text y="-66" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="30" font-weight="700" fill="#fbf6ee" stroke="#1a1512" stroke-width="6" paint-order="stroke">' + label + '</text></g></g>';
+  }
+  var SANS = 'font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif"';
+
+  return {
+    /* 1. Opening image: night, one lamp, Rosa alone; Theo in the doorway; three aprons unused. */
+    alone: function () {
+      var u = U++;
+      return svg(room({ u: u, sky: ['#070c22', '#1c2a58'], wall: '#2a1f1b', floor: '#1a1411', lamp: 0.6, ovens: 0.85, clock: 4,
+        view: night('#070c22'), frame: '#3e2a1e', door: '#33241c', vig: 0.72 }) +
+        aprons(true) + person(140, 700, 0.92, P.theo, { op: 0.8 }) +
+        person(800, 640, 1.15, P.rosa, { arms: 'work', anim: 'bob' }) + bench() +
+        '<ellipse cx="800" cy="594" rx="70" ry="24" fill="#f1dfbf" class="squish"/>' +
+        tray(1080, 596, 'full') + steam(1080, 560) + cone(u) + finish(u, '#0a1030', 0.22));
+    },
+    /* 2. Save the cat: a roll for Leo. */
+    counter: function () {
+      var u = U++, pastry = '';
+      for (var k = 0; k < 6; k++) pastry += '<ellipse cx="' + (210 + k * 110) + '" cy="745" rx="36" ry="20" fill="' + (k % 2 ? '#d9a05a' : '#c98a46') + '"/>' +
+        '<ellipse cx="' + (210 + k * 110) + '" cy="792" rx="32" ry="18" fill="' + (k % 2 ? '#e7a3b8' : '#f3e2c4') + '"/>';
+      return svg(room({ u: u, sky: ['#8fc3e8', '#f6dcb0'], wall: '#4a3126', floor: '#2a1d16', lamp: 0.35, ovens: 0.7, clock: 8, view: day(), vig: 0.45 }) +
+        person(760, 640, 1.2, P.rosa, { arms: 'out' }) +
+        '<rect x="0" y="585" width="1180" height="24" rx="4" fill="#b07b4e"/><rect x="0" y="609" width="1180" height="291" fill="#7a4f31"/>' +
+        '<rect x="140" y="660" width="720" height="170" rx="10" fill="#cfe3ea" opacity=".22" stroke="#e8d7bf" stroke-width="4"/>' + pastry +
+        '<rect x="960" y="505" width="150" height="80" rx="8" fill="#3b3330"/><rect x="978" y="518" width="114" height="34" rx="4" fill="#9fd3b6" opacity=".85"/>' +
+        '<circle cx="1125" cy="576" r="9" fill="#e5b94c" class="twinkle"/><circle cx="1148" cy="579" r="9" fill="#e5b94c" class="twinkle" style="--d:.5s"/>' +
+        person(1350, 860, 0.85, P.leo) +
+        '<path d="M1376 800 L1424 800 L1432 866 L1368 866Z" fill="#d8bf93"/>' +
+        '<ellipse cx="940" cy="470" rx="22" ry="15" fill="#d29a52" class="toss"/>' + finish(u, '#ffb070', 0.1));
+    },
+    /* 3. Catalyst and debate: the phone rings; the order is far too big for one person. */
+    phone: function () {
+      var u = U++, dots = '', keys = '';
+      for (var r = 0; r < 20; r++) {
+        var row = '';
+        for (var c = 0; c < 20; c++) row += '<circle cx="' + (1236 + c * 13.5) + '" cy="' + (372 + r * 13.5) + '" r="4.6" fill="#f1d9a8"/>';
+        dots += '<g class="fadein" style="--d:' + (1.5 + r * 0.18).toFixed(2) + 's">' + row + '</g>';
+      }
+      for (var k = 0; k < 9; k++) keys += '<circle cx="' + (-16 + (k % 3) * 16) + '" cy="' + (-4 + Math.floor(k / 3) * 18) + '" r="5" fill="#8a7f72"/>';
+      return svg('<defs><linearGradient id="sk' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3566"/><stop offset="1" stop-color="#d27a4c"/></linearGradient>' +
+        '<radialGradient id="vg' + u + '" cx=".5" cy=".5" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient></defs>' +
+        '<rect width="1600" height="900" fill="#34242a"/><rect y="720" width="1600" height="180" fill="#1d1418"/>' +
+        '<rect x="110" y="140" width="310" height="280" rx="8" fill="url(#sk' + u + ')"/>' +
+        '<path d="M110 420V360H170V330H230V370H300V340H360V380H420V420Z" fill="#1d1830"/>' +
+        '<rect x="110" y="140" width="310" height="280" rx="8" fill="none" stroke="#5b3b28" stroke-width="14"/><path d="M265 140V420" stroke="#5b3b28" stroke-width="10"/>' +
+        person(220, 780, 0.95, P.theo, { op: 0.5 }) + person(345, 790, 0.92, P.amina, { op: 0.5 }) + person(470, 780, 0.95, P.jun, { op: 0.5 }) +
+        '<g transform="translate(640 330)"><g class="shake"><rect x="-42" y="-78" width="84" height="150" rx="14" fill="#d9cbb6"/>' +
+        '<rect x="-26" y="-60" width="52" height="30" rx="4" fill="#4a5a52"/>' + keys + '</g></g>' +
+        '<g transform="translate(640 330)"><g class="pulse"><path d="M-72 -50 Q-98 0 -72 50 M72 -50 Q98 0 72 50" stroke="#f2a93b" stroke-width="6" fill="none" stroke-linecap="round"/></g></g>' +
+        person(780, 780, 1.25, P.rosa, { arms: 'phone' }) +
+        '<path d="M640 402 C640 600 800 640 826 566" stroke="#d9cbb6" stroke-width="5" fill="none"/>' +
+        '<rect x="960" y="130" width="570" height="560" rx="12" fill="#5b3b28"/><rect x="978" y="148" width="534" height="524" rx="6" fill="#a7744a"/>' +
+        '<g transform="rotate(-4 1090 240)"><rect x="1000" y="170" width="180" height="140" fill="#fbf6ee"/>' +
+        '<text x="1090" y="214" text-anchor="middle" ' + SANS + ' font-size="22" font-weight="700" fill="#5b3b28">WEDDING</text>' +
+        '<text x="1090" y="270" text-anchor="middle" ' + SANS + ' font-size="44" font-weight="800" fill="#b5452f">SAT</text>' +
+        '<circle cx="1090" cy="180" r="8" fill="#b5452f"/></g>' +
+        '<g class="fadein" style="--d:.8s" fill="none" stroke="#fbf6ee" stroke-width="5" stroke-dasharray="12 9">' +
+        '<rect x="1010" y="560" width="170" height="90" rx="8"/><rect x="1035" y="480" width="120" height="80" rx="8"/><rect x="1060" y="415" width="70" height="65" rx="8"/></g>' +
+        '<text x="1364" y="352" text-anchor="middle" ' + SANS + ' font-size="30" font-weight="700" fill="#fbf6ee">400 rolls</text>' + dots +
+        '<rect width="1600" height="900" fill="#4a0f1c" opacity=".14"/><rect width="1600" height="900" fill="url(#vg' + u + ')"/>');
+    },
+    /* 4. Fun and games: four Rosas at four stations; the team offers help from the back. */
+    juggle: function () {
+      var u = U++, tickets = '';
+      for (var k = 0; k < 7; k++) tickets += '<rect x="' + (160 + k * 210) + '" y="0" width="46" height="62" rx="3" fill="#fbf6ee" class="fall" style="--d:' + (k * 0.65).toFixed(2) + 's"/>';
+      return svg(room({ u: u, sky: ['#86bde6', '#f3d9ad'], wall: '#56382a', floor: '#2c1f17', lamp: 0.3, ovens: 0.95, clock: 2, view: day(), vig: 0.45 }) +
+        person(140, 700, 0.8, P.jun, { arms: 'up', op: 0.85 }) + person(560, 690, 0.72, P.theo, { arms: 'up', op: 0.85 }) + person(700, 690, 0.72, P.amina, { arms: 'up', op: 0.85 }) +
+        person(380, 800, 1.1, P.rosa, { arms: 'work', anim: 'ghost', d: '0s' }) + person(740, 800, 1.1, P.rosa, { arms: 'out', anim: 'ghost', d: '.5s' }) +
+        person(1080, 800, 1.1, P.rosa, { arms: 'phone', anim: 'ghost', d: '1s' }) + person(1430, 800, 1.1, P.rosa, { arms: 'work', anim: 'ghost', d: '1.5s' }) +
+        '<rect x="0" y="748" width="1600" height="16" fill="#a8744a"/><rect x="0" y="764" width="1600" height="136" fill="#6b4329"/>' +
+        '<rect x="250" y="730" width="120" height="18" rx="6" fill="#c9c1b6"/><rect x="335" y="610" width="28" height="130" rx="8" fill="#d8d0c4"/>' +
+        '<rect x="246" y="600" width="124" height="44" rx="20" fill="#d8d0c4"/><path d="M262 680 Q310 760 358 680Z" fill="#a9b3bd"/>' +
+        '<rect x="590" y="680" width="120" height="68" rx="8" fill="#3b3330"/><rect x="604" y="692" width="92" height="26" rx="4" fill="#9fd3b6"/>' +
+        '<rect x="960" y="714" width="90" height="34" rx="10" fill="#2b2b2b"/><g transform="translate(1005 704)"><g class="shake"><rect x="-48" y="-12" width="96" height="22" rx="11" fill="#3a3a3a"/></g></g>' +
+        '<g transform="translate(1005 700)"><g class="pulse"><path d="M-70 -30 Q-88 0 -70 30 M70 -30 Q88 0 70 30" stroke="#f2a93b" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>' +
+        cake(1330, 748, 2) + '<path d="M1380 590 L1420 560 L1440 590 L1400 640Z" fill="#f3d7e6"/>' +
+        tickets + finish(u, '#ffcf80', 0.06));
+    },
+    /* 5. Midpoint: a false win under the lamp, then the clock races and the light turns cold. */
+    tier: function () {
+      var u = U++;
+      return svg(room({ u: u, sky: ['#060a1c', '#141d40'], wall: '#2b201c', floor: '#1a1311', lamp: 0.95, ovens: 0.5, clock: 11, fast: true, clockScale: 1.45,
+        view: night('#060a1c'), shelf: 'empty', vig: 0.65 }) +
+        person(560, 640, 1.15, P.rosa, { arms: 'up' }) + bench() +
+        '<circle cx="800" cy="545" r="150" fill="#ffe7b0" class="glow"/>' + cake(800, 596, 1) +
+        tray(1000, 596, 'empty') + tray(1170, 596, 'empty') + cone(u) +
+        '<rect width="1600" height="900" fill="#1b3a6b" class="coldin"/>' + finish(u));
+    },
+    /* 6. All is lost: smoke, burnt trays, Rosa on the floor, and the hands she turned away. */
+    burnt: function () {
+      var u = U++, sm = '';
+      [[300, 260, 0], [700, 200, 1.6], [1100, 240, 3.2], [500, 380, 4.8], [1250, 360, 6.4]].forEach(function (p) {
+        sm += '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><g class="smoke" style="--d:' + p[2] + 's"><ellipse rx="170" ry="60" fill="#6f6a66"/><ellipse cx="80" cy="-30" rx="110" ry="50" fill="#7d7874"/></g></g>';
+      });
+      return svg(room({ u: u, sky: ['#030409', '#0b0e1c'], wall: '#1b1413', floor: '#110c0b', lamp: 0.35, ovens: 0.45, hot: '#d1452a', clock: 2, shelf: 'burnt',
+        view: roofs('#020306'), frame: '#2e2019', door: '#241a15', vig: 0.85 }) +
+        bench() + tray(520, 596, 'burnt') + tray(1060, 596, 'burnt') + cake(800, 596, 1, true) + slumped(800, 840) +
+        hand('M-30 700 Q150 690 330 740', P.theo, 330, 740, 2) +
+        hand('M1630 640 Q1460 660 1290 730', P.amina, 1290, 730, 3.5) +
+        hand('M1040 930 Q1050 880 1020 800', P.jun, 1020, 800, 5) +
+        sm + cone(u, 'swing') + finish(u, '#200a08', 0.18));
+    },
+    /* 7. Break into three: clear handoffs at dawn; Rosa shows how, then steps back. */
+    handoff: function () {
+      var u = U++, L = '';
+      [['M800 640 Q580 540 380 650', 1], ['M800 640 Q1000 540 1160 650', 3], ['M800 640 Q1120 500 1400 660', 5]].forEach(function (l) {
+        L += '<g class="fadein" style="--d:' + l[1] + 's"><path d="' + l[0] + '" stroke="#f2a93b" stroke-width="6" fill="none" stroke-linecap="round" class="dash"/></g>';
+      });
+      var trayIcon = '<rect x="-34" y="6" width="68" height="8" rx="3" fill="#c9ccd2"/><ellipse cx="-20" cy="-4" rx="11" ry="9" fill="#d29a52"/><ellipse cx="0" cy="-4" rx="11" ry="9" fill="#d29a52"/><ellipse cx="20" cy="-4" rx="11" ry="9" fill="#d29a52"/>';
+      var bagIcon = '<path d="M-22 -24 L22 -24 L4 28 L-4 28Z" fill="#f3d7e6"/><rect x="-24" y="-32" width="48" height="10" rx="4" fill="#e7a3b8"/>';
+      var vanIcon = '<rect x="-36" y="-18" width="46" height="32" rx="4" fill="#f2a93b"/><path d="M10 -8 H28 L38 4 V14 H10Z" fill="#f2a93b"/><circle cx="-22" cy="16" r="7" fill="#222"/><circle cx="24" cy="16" r="7" fill="#222"/>';
+      return svg(room({ u: u, sky: ['#2b3770', '#f2a477'], wall: '#3a2a24', floor: '#211812', lamp: 0.55, ovens: 0.9, clock: 5, shelf: 'empty', view: dawn(), vig: 0.55 }) +
+        person(360, 800, 1.08, P.theo) + person(1180, 800, 1.05, P.amina) + person(1420, 810, 1.05, P.jun) +
+        '<g class="stepback">' + person(800, 820, 1.15, P.rosa, { arms: 'out' }) + '</g>' + L +
+        badge(360, 470, trayIcon, 'Rolls', 1.6) + badge(1180, 470, bagIcon, 'Icing', 3.6) + badge(1420, 470, vanIcon, 'Delivery', 5.6) +
+        cone(u) + finish(u, '#ffb070', 0.06));
+    },
+    /* 8. Final image: the opening shot again, at sunrise, with four people and Leo waving outside. */
+    together: function () {
+      var u = U++;
+      return svg(room({ u: u, sky: ['#f29e6b', '#fde4b8'], wall: '#4a3324', floor: '#2d1f17', lamp: 0.3, ovens: 0.9, clock: 6, view: sunrise(true), frame: '#6a4630', door: '#5a3b2a', vig: 0.4 }) +
+        aprons(false) +
+        person(430, 640, 1.1, P.theo, { arms: 'work', anim: 'bob', d: '.2s' }) + person(620, 640, 1.08, P.amina, { arms: 'work', anim: 'bob', d: '.6s' }) +
+        person(1010, 640, 1.15, P.rosa, { arms: 'up', anim: 'bob' }) + person(1200, 640, 1.1, P.jun, { arms: 'work', anim: 'bob', d: '.4s' }) +
+        bench() + cake(800, 596, 3) + tray(430, 596, 'full') + steam(430, 560) + tray(1170, 596, 'full') + steam(1170, 560) +
+        cone(u) + finish(u, '#ffc58a', 0.08));
+    }
+  };
+})();
+</script>
+<script>
+/* The player. It reads the film script above and builds every scene from it. */
+(function () {
+  'use strict';
+  var film = JSON.parse(document.getElementById('film-script').textContent);
+  var S = film.scenes;
+  function $(id) { return document.getElementById(id); }
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var stage = $('stage');
+  var i = 0, playing = false, ended = false, elapsed = 0, last = performance.now();
+  var hasSpeech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  var narr = false, voice = null, speakId = 0, spokenAt = -1;
+
+  /* Titles, runtime and the end card come from the film script. */
+  var total = S.reduce(function (a, s) { return a + s.seconds; }, 0);
+  document.title = film.title;
+  $('film-title').textContent = $('start-title').textContent = $('end-title').textContent = film.title;
+  $('runtime').textContent = 'A short ' + film.kind + ' film · ' + S.length + ' scenes · about ' + Math.floor(total / 60) + ' min ' + (total % 60) + ' s';
+  $('end-invented').textContent = film.invented || '';
+  $('end-question').textContent = film.endQuestion || '';
+
+  /* Thumbnail strip: one link per scene (#scene-id). */
+  S.forEach(function (s, k) {
+    var a = document.createElement('a');
+    a.href = '#' + s.id;
+    a.setAttribute('aria-label', 'Scene ' + (k + 1) + ': ' + s.title);
+    a.innerHTML = ART[s.art]();
+    var t = document.createElement('span');
+    t.textContent = (k + 1) + '. ' + s.title;
+    a.appendChild(t);
+    a.addEventListener('click', function (e) { e.preventDefault(); hideStart(); go(k); });
+    $('thumbs').appendChild(a);
+  });
+
+  function render(k) {
+    var s = S[k], pic = $('pic');
+    var shot = document.createElement('div');
+    shot.className = 'shot';
+    shot.style.setProperty('--dur', s.seconds + 's');
+    shot.innerHTML = '<div class="cam" style="--cam:' + s.camera + '">' + ART[s.art]() + '</div>';
+    var old = Array.prototype.slice.call(pic.querySelectorAll('.shot'));
+    pic.appendChild(shot);
+    pic.setAttribute('aria-label', 'Scene ' + (k + 1) + ' picture: ' + s.title);
+    if (reduce.matches) {
+      shot.classList.add('on');
+      old.forEach(function (o) { o.remove(); });
+    } else {
+      requestAnimationFrame(function () { requestAnimationFrame(function () { shot.classList.add('on'); }); });
+      old.forEach(function (o) { o.classList.remove('on'); setTimeout(function () { o.remove(); }, 1100); });
+    }
+  }
+
+  function go(k) {
+    k = Math.max(0, Math.min(S.length - 1, k));
+    i = k; elapsed = 0; ended = false;
+    $('end').hidden = true;
+    render(k);
+    $('card-num').textContent = 'Scene ' + (k + 1) + ' of ' + S.length;
+    $('card-title').textContent = S[k].title;
+    $('caption').textContent = S[k].caption;
+    Array.prototype.forEach.call($('thumbs').children, function (a, n) { a.setAttribute('aria-current', n === k ? 'true' : 'false'); });
+    try { history.replaceState(null, '', '#' + S[k].id); } catch (e) { /* some frames block this */ }
+    setMood(S[k].mood);
+    stopSpeech();
+    if (playing && narr) speak();
+  }
+
+  function next() { if (i < S.length - 1) go(i + 1); else finish(); }
+  function prev() { hideStart(); go(i - 1); }
+  function finish() {
+    playing = false; ended = true; stopSpeech();
+    stage.classList.add('paused');
+    $('end').hidden = false;
+    elapsed = S[i].seconds * 1000;
+    syncPlay();
+  }
+  function hideStart() { $('start').hidden = true; }
+  function play() {
+    hideStart();
+    if (ended) go(0);
+    playing = true; last = performance.now();
+    stage.classList.remove('paused');
+    if (narr) speak();
+    syncPlay();
+  }
+  function pause() {
+    playing = false;
+    stage.classList.add('paused');
+    stopSpeech();
+    syncPlay();
+  }
+  function toggle() { if (playing) pause(); else play(); }
+  function restart() { hideStart(); go(0); play(); }
+  function syncPlay() {
+    var b = $('btn-play');
+    b.textContent = playing ? 'Pause' : 'Play';
+    b.setAttribute('aria-label', playing ? 'Pause the film' : 'Play the film');
+  }
+
+  /* The clock: scenes move on after their seconds, or when the narrator finishes the line. */
+  function tick(now) {
+    var dt = now - last; last = now;
+    var dur = S[i].seconds * 1000;
+    if (playing) {
+      elapsed += dt;
+      if (narr && hasSpeech) {
+        if (spokenAt >= 0 && elapsed >= spokenAt + 900) next();
+        else if (elapsed > dur * 3) next();
+      } else if (elapsed >= dur) next();
+    }
+    $('bar').style.width = ((i + Math.min(1, elapsed / dur)) / S.length * 100).toFixed(2) + '%';
+    requestAnimationFrame(tick);
+  }
+
+  /* Narration with the device's own voices. Off until the viewer asks. */
+  function pickVoice() {
+    if (!hasSpeech) return;
+    var vs = speechSynthesis.getVoices().filter(function (v) { return /^en([-_]|$)/i.test(v.lang); });
+    function score(v) {
+      return (/natural|neural|premium|enhanced/i.test(v.name) ? 4 : 0) +
+        (/google|samantha|daniel|karen|moira|serena|aria|jenny|libby|sonia|ryan/i.test(v.name) ? 2 : 0) +
+        (/en[-_](us|gb)/i.test(v.lang) ? 1 : 0) + (v.localService ? 0 : 1);
+    }
+    vs.sort(function (a, b) { return score(b) - score(a); });
+    voice = vs[0] || null;
+  }
+  function speak() {
+    if (!hasSpeech) return;
+    var me = ++speakId;
+    speechSynthesis.cancel();
+    spokenAt = -1;
+    var u = new SpeechSynthesisUtterance(S[i].narration);
+    if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-US'; }
+    u.rate = 0.95;
+    u.onend = u.onerror = function () { if (me === speakId) spokenAt = elapsed; };
+    /* a short wait after cancel(): some browsers drop a line spoken straight after it */
+    setTimeout(function () { if (me === speakId) speechSynthesis.speak(u); }, 80);
+  }
+  function stopSpeech() {
+    speakId++; spokenAt = -1;
+    if (hasSpeech) speechSynthesis.cancel();
+  }
+  function toggleNarr() {
+    if (!hasSpeech) return;
+    narr = !narr;
+    var b = $('btn-narr');
+    b.setAttribute('aria-pressed', String(narr));
+    b.textContent = 'Narration: ' + (narr ? 'on' : 'off');
+    if (narr && playing) speak(); else stopSpeech();
+  }
+  if (hasSpeech) {
+    pickVoice();
+    if ('onvoiceschanged' in speechSynthesis) speechSynthesis.onvoiceschanged = pickVoice;
+  } else {
+    $('btn-narr').disabled = true;
+    $('btn-narr').textContent = 'Narration: not available here';
+  }
+
+  /* Music composed in the page: a soft chord bed that follows each scene's mood, and a gentle pluck. */
+  var MOODS = {
+    calm:    { n: [130.81, 164.81, 196.00, 246.94], t: 900 },
+    warm:    { n: [174.61, 220.00, 261.63, 329.63], t: 800 },
+    tense:   { n: [110.00, 164.81, 246.94, 261.63], t: 700 },
+    busy:    { n: [98.00, 146.83, 246.94, 329.63], t: 330 },
+    turn:    { n: [164.81, 196.00, 246.94, 293.66], t: 520 },
+    dark:    { n: [73.42, 110.00, 174.61, 261.63], t: 1400 },
+    rising:  { n: [87.31, 130.81, 196.00, 220.00], t: 650 },
+    resolve: { n: [130.81, 196.00, 293.66, 329.63], t: 600 }
+  };
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var ac = null, master = null, musicOn = false, firstTap = false, pad = [], mood = 'calm', arpT = null, arpN = 0;
+  function vol() { return Number($('vol').value) / 100 * 0.6; }
+  function initAudio() {
+    if (ac) return true;
+    if (!AC) return false;
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1600;
+    master.connect(lp); lp.connect(ac.destination);
+    return true;
+  }
+  function buildPad() {
+    var now = ac.currentTime;
+    pad.forEach(function (p) {
+      p.g.gain.cancelScheduledValues(now); p.g.gain.setTargetAtTime(0, now, 0.7);
+      p.o.forEach(function (o) { try { o.stop(now + 4); } catch (e) { /* already stopped */ } });
+    });
+    pad = [];
+    MOODS[mood].n.forEach(function (f) {
+      var g = ac.createGain(); g.gain.value = 0; g.connect(master);
+      var o1 = ac.createOscillator(), o2 = ac.createOscillator(), g2 = ac.createGain();
+      o1.type = 'sine'; o2.type = 'triangle'; o1.frequency.value = f; o2.frequency.value = f * 1.004; g2.gain.value = 0.35;
+      o1.connect(g); o2.connect(g2); g2.connect(g);
+      o1.start(now); o2.start(now);
+      g.gain.setTargetAtTime(0.06, now, 1.2);
+      pad.push({ g: g, o: [o1, o2] });
+    });
+  }
+  function pluck(f) {
+    var now = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(0.045, now + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+    o.connect(g); g.connect(master); o.start(now); o.stop(now + 1.6);
+  }
+  function arp() {
+    if (!musicOn) return;
+    var m = MOODS[mood], order = [0, 2, 1, 3, 2, 1];
+    if (playing) pluck(m.n[order[arpN++ % order.length]] * 2);
+    arpT = setTimeout(arp, m.t);
+  }
+  function musicStart() {
+    if (!initAudio()) return;
+    if (ac.state === 'suspended') ac.resume();
+    musicOn = true;
+    master.gain.cancelScheduledValues(ac.currentTime);
+    master.gain.setTargetAtTime(vol(), ac.currentTime, 0.6);
+    buildPad();
+    clearTimeout(arpT); arp();
+    syncMusic();
+  }
+  function musicStop() {
+    musicOn = false; clearTimeout(arpT);
+    if (ac) { master.gain.cancelScheduledValues(ac.currentTime); master.gain.setTargetAtTime(0, ac.currentTime, 0.25); }
+    syncMusic();
+  }
+  function toggleMusic() { if (!AC) return; firstTap = true; if (musicOn) musicStop(); else musicStart(); }
+  function setMood(m) { mood = MOODS[m] ? m : 'calm'; if (ac && musicOn) buildPad(); }
+  function syncMusic() {
+    if (!AC) return;
+    var b = $('btn-music');
+    b.setAttribute('aria-pressed', String(musicOn));
+    b.textContent = 'Music: ' + (musicOn ? 'on' : 'off');
+  }
+  if (!AC) { $('btn-music').disabled = true; $('btn-music').textContent = 'Music: not available here'; $('vol').disabled = true; }
+
+  /* Music starts only after the viewer's first tap in the player (or Space, Enter, an arrow key), or the Music button or M. */
+  function firstGesture(e) {
+    if (firstTap || !AC) return;
+    var t = e.target;
+    if (e.type === 'keydown') {
+      if (!/^( |Spacebar|Enter|ArrowLeft|ArrowRight|Home|End)$/.test(e.key)) return;
+    } else if (!(t && t.closest && t.closest('.player'))) return;
+    if (t && t.closest && t.closest('#btn-music')) return;
+    firstTap = true;
+    musicStart();
+  }
+  document.addEventListener('pointerdown', firstGesture, true);
+  document.addEventListener('keydown', firstGesture, true);
+  $('vol').addEventListener('input', function () { if (ac && musicOn) master.gain.setTargetAtTime(vol(), ac.currentTime, 0.1); });
+
+  /* Controls and keys. */
+  $('btn-prev').addEventListener('click', prev);
+  $('btn-next').addEventListener('click', function () { hideStart(); next(); });
+  $('btn-play').addEventListener('click', toggle);
+  $('btn-restart').addEventListener('click', restart);
+  $('btn-narr').addEventListener('click', toggleNarr);
+  $('btn-music').addEventListener('click', toggleMusic);
+  $('start-play').addEventListener('click', play);
+  $('end-replay').addEventListener('click', restart);
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if ((tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') && !/^[nNmM]$/.test(e.key)) return;
+    switch (e.key) {
+      case 'ArrowRight': e.preventDefault(); hideStart(); next(); break;
+      case 'ArrowLeft': e.preventDefault(); prev(); break;
+      case ' ': case 'Spacebar': if (tag === 'BUTTON') return; e.preventDefault(); toggle(); break;
+      case 'Home': e.preventDefault(); hideStart(); go(0); break;
+      case 'End': e.preventDefault(); hideStart(); go(S.length - 1); break;
+      case 'n': case 'N': toggleNarr(); break;
+      case 'm': case 'M': toggleMusic(); break;
+    }
+  });
+  function indexOfHash() {
+    var h = '';
+    try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { h = ''; }
+    for (var k = 0; k < S.length; k++) if (S[k].id === h) return k;
+    return -1;
+  }
+  window.addEventListener('hashchange', function () { var k = indexOfHash(); if (k >= 0 && k !== i) { hideStart(); go(k); } });
+
+  /* Start: a scene link opens on that scene; otherwise the title card shows over scene 1. */
+  var startAt = indexOfHash();
+  go(startAt >= 0 ? startAt : 0);
+  if (startAt >= 0) hideStart();
+  syncPlay(); syncMusic();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

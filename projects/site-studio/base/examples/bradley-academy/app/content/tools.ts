@@ -2469,7 +2469,7 @@ const aiFilms: Tool = {
   ],
   tryIt: {
     check: "Before you show it, read the fact list and find a source for anything marked check.",
-    tested: "Being run in fresh AI sessions; not yet tried by a person, or in ChatGPT or Gemini.",
+    tested: "Run in fresh AI sessions on four messages; not yet tried by a person, or in ChatGPT or Gemini.",
     play: [
       { href: "/ai-films/cosmic-zoom/", label: "Watch the science film", newTab: true },
       { href: "/ai-films/save-the-cat/", label: "Watch the story film", newTab: true },
@@ -2483,7 +2483,7 @@ const aiFilms: Tool = {
   status: {
     date: "1 December 2026",
     label: "New",
-    text: "New. Being run in fresh AI sessions; no person has tried it yet. The checker passes the science film. The example films' facts have not been checked by a separate reviewer.",
+    text: "New. Fresh AI sessions made three films from one message each, and all three pass the checker; no person has tried it yet. The example films' facts have not been checked by a separate reviewer.",
   },
   readme: "https://github.com/bar181/practical-ai/tree/main/projects/ai-films",
   skill: "skills/ai-films/SKILL.md",

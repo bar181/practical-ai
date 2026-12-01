@@ -25,11 +25,16 @@
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "One fresh AI session (Claude, standing in for a chat app, given only the message and INSTANT.md) ran the case with nothing to film. The runs that make films are not recorded yet. No person, and no ChatGPT or Gemini chat, has tried it.",
-        "function": "The case with no topic: the reply asked for a topic or a story in one line and made no film, as INSTANT.md says.",
-        "quality": "Not yet judged by a reviewer.",
+        "text": "Four fresh AI sessions (Claude in Claude Code, standing in for a chat app, each given only the message and INSTANT.md) ran the four test messages on 1 December 2026. All three films they made pass the checker and play without errors. No person, and no ChatGPT or Gemini chat, has tried it.",
+        "function": "Nothing to film: one line asking for a topic, and no film. The water cycle for ten-year-olds: 9 scenes, 16 facts, 5 marked check. A bakery story on delegation: 8 scenes on the short-form beats, ending on a card that says it is invented. A shop's returns process with no facts given: 9 scenes, every shop rule (14) shown as [needs: ...], none guessed. Each film passes check_film.py --strict, 12 of 12, and played in Chromium at 1280 and 390 pixels wide with no script errors, no outside requests and an address for each scene. Claude Code loaded this folder's AGENTS.md into the sessions; the two that reported it said they did not follow it.",
+        "quality": "Not yet judged by a reviewer who did not build it. The builder noted two small overlaps: a label behind the title card in the water-cycle film's last scene, and the shop sign behind it in the returns film.",
         "runs": [
-          "quality-results/runs/2026-12-01-instant-missing/reply.md"
+          "quality-results/runs/2026-12-01-instant-missing/reply.md",
+          "quality-results/runs/2026-12-01-instant-explainer/film.html",
+          "quality-results/runs/2026-12-01-instant-story/film.html",
+          "quality-results/runs/2026-12-01-instant-gaps/film.html",
+          "quality-results/runs/2026-12-01-checker-level-1-films.txt",
+          "quality-results/runs/2026-12-01-playback-level-1-films.md"
         ]
       }
     },
@@ -169,11 +174,12 @@
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "The checker ran on the two reference films on 1 December 2026: the science film passes, and the story film fails four checks. No person has installed the skill or the plugin yet.",
-        "function": "check_film.py, without --strict: cosmic-zoom.html passes every check, with warnings for C3 and C4 (it has no film-script block). save-the-cat-meta-movie.html fails C1 (it loads Tailwind and Google Fonts from the web), C5 (no aria-live region), C10 (no reduced-motion rule) and C11 (no scene addresses).",
+        "text": "The checker ran on the two reference films and the three Level 1 films on 1 December 2026: the science film and the three new films pass, and the story film fails four checks. No person has installed the skill or the plugin yet.",
+        "function": "check_film.py, without --strict: cosmic-zoom.html passes every check, with warnings for C3 and C4 (it has no film-script block). save-the-cat-meta-movie.html fails C1 (it loads Tailwind and Google Fonts from the web), C5 (no aria-live region), C10 (no reduced-motion rule) and C11 (no scene addresses). With --strict, the three films from the Level 1 runs pass all twelve checks.",
         "quality": "Not yet judged by a reviewer.",
         "runs": [
-          "quality-results/runs/2026-12-01-checker-reference-films.txt"
+          "quality-results/runs/2026-12-01-checker-reference-films.txt",
+          "quality-results/runs/2026-12-01-checker-level-1-films.txt"
         ]
       }
     }

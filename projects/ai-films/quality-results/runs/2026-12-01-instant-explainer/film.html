@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Great Water Trip</title>
+<style>
+:root{--bg:#0b1120;--panel:#131b2d;--ink:#eef3fb;--muted:#a9b7cd;--accent:#ffd27a;--line:#25314a;--btn:#1c2740;--btn-h:#283757;--sea:#5ec8ff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.4}
+body{min-height:100vh}
+.player{max-width:1120px;margin:0 auto;padding:16px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin:2px 0 12px}
+.top h1{font-size:clamp(1.3rem,2.6vw,1.9rem);margin:0}
+.aud{margin:0;color:var(--muted);font-size:.95rem}
+.screen{border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 12px 40px rgba(0,0,0,.45);position:relative}
+.stage-box{position:relative}
+.stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#0d2440;cursor:pointer}
+.layer{position:absolute;inset:0;opacity:1;transition:opacity .9s ease}
+.layer.enter{opacity:0}
+.layer svg{display:block;width:100%;height:100%}
+.card{position:absolute;left:16px;top:16px;z-index:4;max-width:min(46%,430px);padding:12px 16px;border-radius:12px;background:rgba(7,13,27,.66);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
+.card.show{animation:cardin .7s ease both}
+@keyframes cardin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.kick{margin:0 0 2px;font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.card h2{margin:0 0 6px;font-size:clamp(1.1rem,2.4vw,1.6rem);line-height:1.15}
+.measure{margin:0;font-weight:650;font-size:clamp(.86rem,1.5vw,1.02rem)}
+.comp{margin:4px 0 0;color:#d4e1f5;font-size:clamp(.82rem,1.4vw,.96rem)}
+.captions{padding:12px 18px;min-height:5.4em;border-top:1px solid var(--line)}
+.cap{margin:0;font-size:clamp(1.02rem,2vw,1.28rem);font-weight:650}
+.narr{margin:4px 0 0;color:var(--muted);font-size:clamp(.9rem,1.6vw,1.02rem)}
+.progress{height:5px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:14px 0 8px}
+.group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;color:var(--ink);background:var(--btn);border:1px solid #33415f;border-radius:10px;min-height:44px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+button:hover{background:var(--btn-h)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button svg{width:18px;height:18px;fill:currentColor;flex:none}
+button.primary{background:#ffd27a;color:#1a1405;border-color:#ffd27a;font-weight:700;min-width:104px;justify-content:center}
+button.primary:hover{background:#ffe2a3}
+button[aria-pressed="true"]{background:#1f4d6b;border-color:#5ec8ff}
+.vol{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.92rem}
+.vol input{width:110px;accent-color:#ffd27a}
+.count{color:var(--muted);font-size:.92rem;min-width:7.5em;text-align:right}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x proximity}
+.thumb{flex:0 0 140px;scroll-snap-align:start;color:var(--ink);text-decoration:none;background:var(--panel);border:2px solid transparent;border-radius:10px;overflow:hidden;font-size:.82rem}
+.thumb .tpic{display:block;aspect-ratio:16/9;background:#0d2440}
+.thumb .tpic svg{display:block;width:100%;height:100%}
+.thumb .tl{display:block;padding:6px 8px}
+.thumb b{color:var(--accent);margin-right:4px}
+.thumb[aria-current="true"]{border-color:var(--accent)}
+.thumb.facts-thumb .tpic{display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--accent);font-weight:800}
+.shape{margin:6px 0 2px;font-size:.98rem}
+.help{margin:2px 0 18px;color:var(--muted);font-size:.88rem}
+kbd{font:inherit;font-size:.82rem;background:var(--btn);border:1px solid #33415f;border-radius:5px;padding:0 5px}
+.endcard{position:absolute;inset:0;z-index:6;overflow:auto;background:linear-gradient(180deg,#1b2350 0%,#0d2c4d 60%,#0a1f38 100%);padding:clamp(16px,3vw,32px)}
+.endcard[hidden]{display:none}
+.endcard h2{margin:0 0 6px;font-size:clamp(1.2rem,2.6vw,1.8rem)}
+.end-lead{margin:0 0 12px;color:#d4e1f5;max-width:60ch}
+.facts{margin:0 0 16px;padding-left:1.4em;display:grid;gap:8px}
+.facts li{line-height:1.35}
+.src{display:block;color:var(--muted);font-size:.88rem}
+.src.check{color:#ffb38a;font-weight:700}
+.end-btns{display:flex;flex-wrap:wrap;gap:8px}
+/* scene motion */
+.cam{transform-origin:800px 450px}
+.cam-zoom-in{animation:camzi var(--dur) linear both}
+.cam-zoom-out{animation:camzo var(--dur) linear both}
+.cam-pan-up{animation:campu var(--dur) linear both}
+.cam-pan-down{animation:campd var(--dur) linear both}
+.cam-pan-right{animation:campr var(--dur) linear both}
+@keyframes camzi{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+@keyframes camzo{from{transform:scale(1.16)}to{transform:scale(1.02)}}
+@keyframes campu{from{transform:scale(1.12) translateY(-34px)}to{transform:scale(1.12) translateY(34px)}}
+@keyframes campd{from{transform:scale(1.12) translateY(34px)}to{transform:scale(1.12) translateY(-34px)}}
+@keyframes campr{from{transform:scale(1.12) translateX(50px)}to{transform:scale(1.12) translateX(-50px)}}
+.a-bob{animation:bob 3s ease-in-out infinite}
+.a-drift{animation:drift 8s linear infinite}
+.a-rise{animation:rise 4s ease-out infinite}
+.a-fall{animation:fall 1.1s linear infinite}
+.a-snow{animation:snow 8s linear infinite}
+.a-spin{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}
+.a-ripple{animation:ripple 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.a-flow{animation:flow 2s linear infinite}
+.a-flowback{animation:flowback 2s linear infinite}
+.a-pulse{animation:pulse 2.6s ease-in-out infinite}
+.a-grow{animation:grow 1.8s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:center}
+.a-gather{animation:gather 3.6s cubic-bezier(.2,.7,.2,1) both}
+.a-up{animation:up var(--dur) ease-in-out both}
+.a-ride{animation:ride var(--dur) ease-in-out both}
+.a-sunrise{animation:sunrise var(--dur) ease-out both}
+.a-sunset{animation:sunset var(--dur) ease-in both}
+.a-light{animation:light var(--dur) ease-in-out both}
+.a-merc{animation:merc var(--dur) ease-in-out both;transform-box:fill-box;transform-origin:50% 100%}
+.a-shiver{animation:shiver .45s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes drift{to{transform:translateX(calc(var(--len) * -1))}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}25%{opacity:.9}100%{transform:translateY(-240px);opacity:0}}
+@keyframes fall{from{transform:translateY(var(--f0))}to{transform:translateY(var(--f1))}}
+@keyframes snow{from{transform:translate(0,-520px)}to{transform:translate(var(--sx,40px),520px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ripple{from{transform:scale(.3);opacity:.9}to{transform:scale(1.8);opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-140}}
+@keyframes flowback{to{stroke-dashoffset:140}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes grow{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes gather{from{transform:translate(var(--dx),var(--dy));opacity:0}to{transform:translate(0,0);opacity:1}}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(var(--up,-300px))}}
+@keyframes ride{0%{transform:translate(0,0)}33%{transform:translate(240px,58px)}66%{transform:translate(480px,108px)}100%{transform:translate(720px,168px)}}
+@keyframes sunrise{from{transform:translateY(70px)}to{transform:translateY(-30px)}}
+@keyframes sunset{from{transform:translateY(-40px)}to{transform:translateY(80px)}}
+@keyframes light{from{opacity:0}to{opacity:var(--lo,.4)}}
+@keyframes merc{from{transform:scaleY(1)}to{transform:scaleY(.25)}}
+@keyframes shiver{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.stage.paused *{animation-play-state:paused !important}
+.stage.paused .a-grow,.stage.paused .a-gather{animation-play-state:running !important}
+.thumb svg *{animation:none !important}
+/* phone: card above the picture, caption below, nothing on the picture */
+@media (max-width:719px){
+  .player{padding:12px 16px}
+  .stage{aspect-ratio:1/1}
+  .card{position:static;max-width:none;border-radius:0;border:0;border-bottom:1px solid var(--line);background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .controls{justify-content:flex-start}
+  .count{text-align:left}
+  .thumb{flex-basis:118px}
+}
+/* less motion when asked: cut between scenes, nothing zooms or drifts */
+@media (prefers-reduced-motion:reduce){
+  .stage *,.card,.layer{animation:none !important;transition:none !important}
+  .progress i{transition:none}
+}
+</style>
+</head>
+<body>
+<main class="player">
+  <header class="top">
+    <h1 id="film-title">The Great Water Trip</h1>
+    <p class="aud" id="film-aud"></p>
+  </header>
+
+  <section class="screen" aria-label="Film">
+    <div class="card" id="card">
+      <p class="kick" id="card-num"></p>
+      <h2 id="card-title"></h2>
+      <p class="measure" id="card-measure"></p>
+      <p class="comp" id="card-comp"></p>
+    </div>
+    <div class="stage-box">
+      <div class="stage paused" id="stage" role="img" aria-label="Film picture"></div>
+      <div class="endcard" id="endcard" hidden>
+        <p class="kick">The end</p>
+        <h2 id="facts-h" tabindex="-1">Facts to check</h2>
+        <p class="end-lead">Every figure and claim in this film, with where it comes from. Where it says <b>check</b>, look it up before you teach it.</p>
+        <ol class="facts" id="facts"></ol>
+        <div class="end-btns">
+          <button type="button" id="btn-again">Watch again</button>
+          <button type="button" id="btn-back">Back to the last scene</button>
+        </div>
+      </div>
+    </div>
+    <div class="captions" id="captions" aria-live="polite">
+      <p class="cap" id="cap"></p>
+      <p class="narr" id="narr"></p>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  </section>
+
+  <div class="controls">
+    <div class="group" role="group" aria-label="Playback">
+      <button type="button" id="btn-prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg><span>Previous</span></button>
+      <button type="button" id="btn-play" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M7 4v16l13-8z"/></svg><span id="play-label">Play</span></button>
+      <button type="button" id="btn-next" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg><span>Next</span></button>
+      <button type="button" id="btn-restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg><span>Restart</span></button>
+    </div>
+    <div class="group" role="group" aria-label="Sound">
+      <button type="button" id="btn-narr" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg><span>Narration</span></button>
+      <button type="button" id="btn-music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5a3 3 0 1 1-2-2.8V5.5l12-2.5v11.5a3 3 0 1 1-2-2.8V7.4L9 9z"/></svg><span>Music</span></button>
+      <label class="vol" for="vol">Volume <input type="range" id="vol" min="0" max="100" value="50"></label>
+      <span class="count" id="count" aria-live="off"></span>
+    </div>
+  </div>
+
+  <nav class="thumbs" id="thumbs" aria-label="Scenes"></nav>
+
+  <p class="shape" id="shape"></p>
+  <p class="help">Keys: <kbd>Left</kbd> and <kbd>Right</kbd> move between scenes, <kbd>Space</kbd> plays or pauses, <kbd>Home</kbd> and <kbd>End</kbd> go to the first and last scene, <kbd>N</kbd> turns narration on or off, <kbd>M</kbd> turns music on or off. Sound stays off until you ask: music starts on your first tap, narration when you press Narration.</p>
+</main>
+
+<script type="application/json" id="film-script">
+{
+  "title": "The Great Water Trip",
+  "kind": "explainer",
+  "audience": "A class of ten-year-olds",
+  "shape": "Explainer: one drop's journey round the water cycle, from first step to last, so the class can follow it in order.",
+  "scenes": [
+    {
+      "id": "sea", "title": "The sea", "art": "sea", "camera": "zoom-in", "mood": "calm", "seconds": 8,
+      "measure": "About 97% of Earth's water is in the oceans",
+      "comparison": "97 out of every 100 cups of Earth's water are salty sea",
+      "caption": "You are a drop of water in the sea.",
+      "narration": "You are a drop of water in the big blue sea. Almost all of Earth's water lives here, salty and deep. Your trip is about to begin."
+    },
+    {
+      "id": "evaporation", "title": "Evaporation", "art": "evaporate", "camera": "pan-up", "mood": "warm", "seconds": 8,
+      "measure": "Step 1: the sun heats the sea",
+      "comparison": "Like a puddle that vanishes on a sunny day",
+      "caption": "The sun's heat turns you into water vapour. The salt stays in the sea.",
+      "narration": "The sun warms the sea. Your tiny parts jiggle faster and faster, until you escape into the air as water vapour, a gas you cannot see."
+    },
+    {
+      "id": "rising", "title": "Rising up", "art": "rise", "camera": "pan-up", "mood": "rising", "seconds": 8,
+      "measure": "The air cools by about 6.5 °C for every kilometre up",
+      "comparison": "That is why mountain tops are colder than the beach",
+      "caption": "Up you go. The higher you rise, the colder the air.",
+      "narration": "Up you rise on the warm air. The higher you go, the colder it gets. Brrr! Up here, your tiny parts slow down as you cool."
+    },
+    {
+      "id": "condensation", "title": "Condensation", "art": "cloud", "camera": "zoom-in", "mood": "cool", "seconds": 8,
+      "measure": "A cloud droplet is about 0.02 mm across",
+      "comparison": "Thinner than one hair on your head",
+      "caption": "You cool into a tiny droplet. Countless droplets make a cloud.",
+      "narration": "In the cold air you turn back into a tiny droplet of liquid. Countless droplets crowd together and make a cloud. That change is called condensation."
+    },
+    {
+      "id": "precipitation", "title": "Precipitation", "art": "rain", "camera": "pan-down", "mood": "rain", "seconds": 8,
+      "measure": "About a million cloud droplets make one raindrop",
+      "comparison": "As many as the seconds in 11 days",
+      "caption": "Droplets join up until they are heavy enough to fall.",
+      "narration": "Droplets bump and join until they are too heavy to float. Down you fall as rain, or as snow when it is cold. This is precipitation."
+    },
+    {
+      "id": "ice", "title": "Snow and ice", "art": "ice", "camera": "zoom-out", "mood": "ice", "seconds": 8,
+      "measure": "About 69% of Earth's fresh water is frozen",
+      "comparison": "About 7 out of every 10 cups of fresh water are ice",
+      "caption": "Some water waits a long time as snow and ice.",
+      "narration": "Some snow lands on high mountains and stays frozen. Glaciers and ice sheets hold most of Earth's fresh water, sometimes for a very long time."
+    },
+    {
+      "id": "collection", "title": "Collection", "art": "ground", "camera": "pan-right", "mood": "earth", "seconds": 8,
+      "measure": "About 30% of fresh water is under the ground",
+      "comparison": "Held between grains of sand and rock, like water in a sponge",
+      "caption": "Water soaks into the ground and runs into rivers.",
+      "narration": "Other drops soak into the ground or run into streams. Rivers carry the water downhill, back toward the sea. This part is called collection."
+    },
+    {
+      "id": "transpiration", "title": "Plants breathe out", "art": "plants", "camera": "zoom-in", "mood": "growing", "seconds": 8,
+      "measure": "Roots, then stem, then leaves, then air",
+      "comparison": "Like a breath you cannot see",
+      "caption": "Plants drink water up and breathe some back out.",
+      "narration": "Plants drink water through their roots and let some out through tiny holes in their leaves. That vapour floats up to start the trip again."
+    },
+    {
+      "id": "home", "title": "Back to the sea", "art": "home", "camera": "zoom-out", "mood": "home", "seconds": 9,
+      "measure": "The same water, going round for billions of years",
+      "comparison": "Some water in your glass may once have rained on a dinosaur",
+      "caption": "Back in the sea, ready to go round again. That trip is the water cycle.",
+      "narration": "And here you are, back in the sea. The same water goes round and round. That trip is the water cycle. Every drop you drink is a traveller."
+    }
+  ],
+  "facts": [
+    { "claim": "About 97% of Earth's water is in the oceans, and it is salty.", "source": "USGS Water Science School, 'Where is Earth's water?' (oceans: about 96.5%)" },
+    { "claim": "When sea water evaporates, the salt stays behind, so water vapour is fresh water.", "source": "USGS Water Science School, 'Evaporation and the water cycle'" },
+    { "claim": "Water vapour is a gas you cannot see.", "source": "USGS Water Science School, 'Evaporation and the water cycle'" },
+    { "claim": "When water warms, its tiny particles move faster; when it cools, they slow down.", "source": "The particle model of matter, taught in school science" },
+    { "claim": "In the lowest layer of the air, the temperature drops by about 6.5 °C for every kilometre up, on average.", "source": "International Standard Atmosphere (ICAO), standard lapse rate" },
+    { "claim": "Clouds are made of tiny drops of liquid water or ice crystals floating in the air.", "source": "NASA Knows! (Grades 5-8), 'What are clouds?'" },
+    { "claim": "A typical cloud droplet is about 0.02 mm across, and a human hair is about 0.07 mm thick.", "source": "check" },
+    { "claim": "It takes about a million cloud droplets to make one raindrop.", "source": "check" },
+    { "claim": "One million seconds is about 11.6 days.", "source": "Arithmetic: 1,000,000 seconds divided by 86,400 seconds in a day" },
+    { "claim": "Precipitation is water falling from clouds as rain, snow, sleet or hail.", "source": "USGS Water Science School, 'Precipitation and the water cycle'" },
+    { "claim": "About 69% of Earth's fresh water is frozen in ice caps, glaciers and permanent snow.", "source": "USGS Water Science School, 'Where is Earth's water?' (68.7%)" },
+    { "claim": "Glaciers and ice sheets can hold water for a very long time.", "source": "check" },
+    { "claim": "About 30% of Earth's fresh water is groundwater, held in spaces between grains of soil, sand and rock.", "source": "USGS Water Science School, 'Where is Earth's water?' (30.1%)" },
+    { "claim": "Rivers carry water downhill, and most rivers end at the sea.", "source": "check" },
+    { "claim": "Plants take in water through their roots and let water vapour out through tiny holes in their leaves, called stomata. This is transpiration.", "source": "USGS Water Science School, 'Evapotranspiration and the water cycle'" },
+    { "claim": "Earth's water has gone round the water cycle for billions of years, so some water in your glass may once have fallen as rain on dinosaurs.", "source": "check" }
+  ]
+}
+</script>
+<script>
+/* Scene pictures. Each scene in the film script names its picture in "art". */
+var ART = (function(){
+  'use strict';
+  var W = 1600, H = 900;
+  function rnd(seed){ var s = seed >>> 0; return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function lin(id, a, b){ return '<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'; }
+  function glow(id, c){ return '<radialGradient id="'+id+'"><stop offset="0" stop-color="#fff6cf"/><stop offset=".3" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>'; }
+  function sky(p, a, b){ return '<defs>'+lin(p+'sky', a, b)+'</defs><rect x="-300" y="-300" width="2200" height="1500" fill="url(#'+p+'sky)"/>'; }
+  function wave(y, amp, len, fill, dur, op){
+    var d = 'M'+(-len*2)+','+y;
+    for (var x = -len*2; x < W + len*2; x += len){ d += ' q'+(len/4)+','+(-amp)+' '+(len/2)+',0 t'+(len/2)+',0'; }
+    d += ' L'+(W+len*2)+','+(H+80)+' L'+(-len*2)+','+(H+80)+' Z';
+    return '<g class="a-drift" style="--len:'+len+'px;animation-duration:'+dur+'s"><path d="'+d+'" fill="'+fill+'"'+(op ? ' opacity="'+op+'"' : '')+'/></g>';
+  }
+  /* "You", the drop. o: cls, style, fill, op, dash, stroke */
+  function drop(x, y, s, o){
+    o = o || {};
+    return '<g transform="translate('+x+' '+y+')"'+(o.op ? ' opacity="'+o.op+'"' : '')+'>'+
+      '<g class="'+(o.cls || 'a-bob')+'"'+(o.style ? ' style="'+o.style+'"' : '')+'><g transform="scale('+s+')">'+
+      '<path d="M0,-62 C14,-40 42,-12 42,18 A42,42 0 0 1 -42,18 C-42,-12 -14,-40 0,-62 Z" fill="'+(o.fill || '#5ec8ff')+'" stroke="'+(o.stroke || '#ffffff')+'" stroke-width="4"'+(o.dash ? ' stroke-dasharray="10 8"' : '')+'/>'+
+      '<ellipse cx="-17" cy="-6" rx="7" ry="13" fill="#fff" opacity=".55" transform="rotate(25 -17 -6)"/>'+
+      '<circle cx="-13" cy="14" r="5.5" fill="#12304a"/><circle cx="13" cy="14" r="5.5" fill="#12304a"/>'+
+      '<circle cx="-24" cy="27" r="5" fill="#ff8fa3" opacity=".55"/><circle cx="24" cy="27" r="5" fill="#ff8fa3" opacity=".55"/>'+
+      '<path d="M-11,28 Q0,38 11,28" fill="none" stroke="#12304a" stroke-width="4" stroke-linecap="round"/>'+
+      '</g></g></g>';
+  }
+  function puff(list, fill, cls){
+    return list.map(function(c, i){ return '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="'+fill+'"'+(cls ? ' class="'+cls+'" style="animation-delay:'+(i*0.3).toFixed(1)+'s"' : '')+'/>'; }).join('');
+  }
+  function wisp(x, y, delay, col, w){
+    return '<g class="a-rise" style="animation-delay:'+delay+'s"><path d="M'+x+','+y+' q18,-28 0,-56 q-18,-28 0,-56 q18,-28 0,-56" fill="none" stroke="'+(col || '#fff')+'" stroke-width="'+(w || 6)+'" stroke-linecap="round" opacity=".85"/></g>';
+  }
+  function birds(){
+    return '<g class="a-bob" style="animation-duration:5s" fill="none" stroke="#1d2b4a" stroke-width="5" stroke-linecap="round" opacity=".7">'+
+      '<path d="M500,210 q16,-14 32,0 q16,-14 32,0"/><path d="M590,178 q12,-10 24,0 q12,-10 24,0"/><path d="M455,250 q10,-9 20,0 q10,-9 20,0"/></g>';
+  }
+  function sea(p, top, bottom, y){
+    return '<defs>'+lin(p+'sea', top, bottom)+'</defs><rect x="-300" y="'+y+'" width="2200" height="'+(H-y+300)+'" fill="url(#'+p+'sea)"/>';
+  }
+
+  return {
+    sea: function(p){
+      return sky(p, '#2f5d9a', '#ffc99a') + birds() +
+        '<defs>'+glow(p+'sun', '#ffd97a')+'</defs>' +
+        '<g class="a-sunrise"><circle cx="1040" cy="470" r="240" fill="url(#'+p+'sun)"/><circle cx="1040" cy="470" r="82" fill="#fff0b8"/></g>' +
+        sea(p, '#2e86c8', '#0a3561', 520) +
+        '<g class="a-pulse" stroke="#ffe6a8" stroke-width="6" stroke-linecap="round" opacity=".8"><path d="M990,560 h100"/><path d="M960,600 h70 M1060,600 h60"/><path d="M1000,645 h90"/></g>' +
+        wave(548, 12, 240, '#3d97d6', 10, .85) + wave(600, 16, 320, '#2a78b8', 13, .9) +
+        drop(800, 640, 1.25) +
+        wave(700, 20, 280, '#1f63a0', 9, .95) + wave(790, 18, 360, '#164f86', 14, 1) +
+        '<g class="a-pulse"><rect x="660" y="448" width="280" height="76" rx="38" fill="#ffffff" opacity=".96"/>' +
+        '<text x="800" y="499" text-anchor="middle" font-size="40" font-weight="700" fill="#12304a" font-family="system-ui,sans-serif">You are here</text>' +
+        '<path d="M784,522 L800,546 L816,522 Z" fill="#ffffff"/></g>';
+    },
+
+    evaporate: function(p){
+      var rays = '', i, a;
+      for (i = 0; i < 12; i++){ a = i * Math.PI / 6; rays += '<line x1="'+(Math.cos(a)*128).toFixed(1)+'" y1="'+(Math.sin(a)*128).toFixed(1)+'" x2="'+(Math.cos(a)*178).toFixed(1)+'" y2="'+(Math.sin(a)*178).toFixed(1)+'"/>'; }
+      var w = '', xs = [430, 540, 660, 770, 880, 990, 1110, 1200];
+      xs.forEach(function(x, k){ w += wisp(x, 650, -(k * 0.55).toFixed(2)); });
+      var salt = '', r = rnd(7);
+      for (i = 0; i < 14; i++){ salt += '<rect x="'+(420 + r()*220).toFixed(0)+'" y="'+(668 + r()*40).toFixed(0)+'" width="9" height="9" fill="#ffffff" opacity=".9" transform="rotate('+(r()*40).toFixed(0)+' 500 690)"/>'; }
+      return sky(p, '#3fa6ef', '#c4ecff') +
+        '<g transform="translate(1110 190)"><g class="a-spin"><g stroke="#ffe27a" stroke-width="11" stroke-linecap="round">'+rays+'</g></g><circle r="108" fill="#ffd54a"/><circle r="82" fill="#ffe680"/></g>' +
+        '<g stroke="#ffe27a" stroke-width="5" stroke-dasharray="18 22" fill="none" opacity=".8" class="a-flow"><path d="M1040,300 L900,600"/><path d="M1090,320 L1030,610"/><path d="M1150,310 L1180,600"/></g>' +
+        sea(p, '#3a9be0', '#0d4378', 620) +
+        wave(640, 10, 240, '#4aa8e8', 9, .85) + salt +
+        '<text x="530" y="770" text-anchor="middle" font-size="30" font-weight="600" fill="#ffffff" font-family="system-ui,sans-serif">salt stays in the sea</text>' +
+        w + drop(800, 660, 1.05, { cls: 'a-up', style: '--up:-330px', op: .85, fill: '#9edcff', dash: true }) +
+        wave(740, 16, 300, '#1f63a0', 12, .95) +
+        '<rect class="a-light" style="--lo:.18" x="-300" y="-300" width="2200" height="1500" fill="#ff9a3c" opacity=".18"/>';
+    },
+
+    rise: function(p){
+      var lines = '', i, y, dots = '', r = rnd(11);
+      for (i = 1; i <= 4; i++){ y = 820 - i*170; lines += '<line x1="360" y1="'+y+'" x2="1100" y2="'+y+'" stroke="#ffffff" stroke-width="3" stroke-dasharray="14 18" opacity=".3"/>'; }
+      for (i = 0; i < 16; i++){ dots += '<g class="a-rise" style="animation-delay:-'+(r()*4).toFixed(2)+'s;animation-duration:'+(3 + r()*2).toFixed(1)+'s"><circle cx="'+(560 + r()*480).toFixed(0)+'" cy="'+(500 + r()*380).toFixed(0)+'" r="'+(5 + r()*6).toFixed(1)+'" fill="#e6f6ff" opacity=".8"/></g>'; }
+      return sky(p, '#14315f', '#86ccf7') + lines +
+        '<text x="380" y="120" font-size="32" font-weight="700" fill="#ffffff" opacity=".85" font-family="system-ui,sans-serif">higher and colder</text>' +
+        '<polygon points="250,900 560,560 860,900" fill="#2c5a4d"/><polygon points="600,900 930,500 1300,900" fill="#234a40"/>' +
+        '<polygon points="930,500 885,566 908,558 932,585 956,558 978,572" fill="#ffffff"/>' +
+        dots + drop(800, 800, .9, { cls: 'a-up', style: '--up:-590px', op: .8, fill: '#bfe6ff', dash: true }) +
+        '<g><rect x="1160" y="150" width="40" height="580" rx="20" fill="#ffffff" opacity=".92"/><circle cx="1180" cy="744" r="38" fill="#e8453c"/>' +
+        '<rect class="a-merc" x="1170" y="190" width="20" height="550" rx="10" fill="#e8453c"/>' +
+        '<text x="1140" y="205" text-anchor="end" font-size="30" font-weight="700" fill="#cfe9ff" font-family="system-ui,sans-serif">cold</text>' +
+        '<text x="1140" y="712" text-anchor="end" font-size="30" font-weight="700" fill="#ffe0b0" font-family="system-ui,sans-serif">warm</text></g>';
+    },
+
+    cloud: function(p){
+      var r = rnd(23), d = '', i, a, rr, tx, ty;
+      for (i = 0; i < 48; i++){
+        a = r() * Math.PI * 2; rr = Math.sqrt(r());
+        tx = 800 + Math.cos(a) * 300 * rr; ty = 430 + Math.sin(a) * 105 * rr;
+        d += '<circle class="a-gather" style="--dx:'+((r()-.5)*1000).toFixed(0)+'px;--dy:'+((r()-.5)*600).toFixed(0)+'px;animation-delay:'+(r()*2.4).toFixed(2)+'s" cx="'+tx.toFixed(0)+'" cy="'+ty.toFixed(0)+'" r="'+(7 + r()*6).toFixed(1)+'" fill="#a7dcff" stroke="#ffffff" stroke-width="2"/>';
+      }
+      return sky(p, '#5d8fcf', '#cfe2f4') +
+        '<ellipse cx="800" cy="548" rx="340" ry="46" fill="#9fb7d4" opacity=".55"/>' +
+        puff([[540,470,92],[640,420,122],[780,360,152],[930,392,132],[1050,445,104],[720,482,122],[900,484,122]], '#ffffff', 'a-grow') +
+        puff([[1240,200,40],[1290,180,52],[1340,205,38]], '#eef5fd') + puff([[300,170,34],[345,150,44],[390,172,32]], '#eef5fd') +
+        d + drop(690, 470, .42) + drop(915, 458, .42, { style: 'animation-delay:-1.2s' }) + drop(800, 430, .78, { style: 'animation-delay:-.6s' });
+    },
+
+    rain: function(p){
+      var r = rnd(31), s = '', i, x, y, rip = '';
+      for (i = 0; i < 74; i++){
+        x = 270 + r()*1060; y = 250 + r()*540;
+        s += '<line class="a-fall" style="--f0:'+(230 - y).toFixed(0)+'px;--f1:'+(830 - y).toFixed(0)+'px;animation-duration:'+(.9 + r()*.45).toFixed(2)+'s;animation-delay:-'+(r()*1.3).toFixed(2)+'s" x1="'+x.toFixed(0)+'" y1="'+y.toFixed(0)+'" x2="'+(x-8).toFixed(0)+'" y2="'+(y+46).toFixed(0)+'" stroke="#d7ecff" stroke-width="4" stroke-linecap="round" opacity=".75"/>';
+      }
+      [[800,846,0],[800,846,.8],[800,846,1.6],[560,860,.4],[1060,858,1.2]].forEach(function(c){
+        rip += '<ellipse class="a-ripple" style="animation-delay:'+c[2]+'s" cx="'+c[0]+'" cy="'+c[1]+'" rx="60" ry="12" fill="none" stroke="#e2f2ff" stroke-width="4"/>';
+      });
+      return sky(p, '#3d4b5f', '#93a7bb') +
+        '<path d="M-300,760 C200,690 500,730 800,700 C1100,670 1400,720 1900,700 L1900,900 L-300,900 Z" fill="#4f7a62" opacity=".8"/>' +
+        s + drop(800, 300, 1, { cls: 'a-up', style: '--up:470px' }) +
+        '<rect x="-300" y="800" width="2200" height="400" fill="#3e6b4f"/>' +
+        '<ellipse cx="800" cy="848" rx="230" ry="36" fill="#6d93b8"/><ellipse cx="560" cy="862" rx="90" ry="16" fill="#6d93b8"/><ellipse cx="1060" cy="860" rx="100" ry="16" fill="#6d93b8"/>' + rip +
+        puff([[400,170,120],[560,130,150],[760,150,165],[960,130,150],[1160,170,130],[1300,205,100]], '#5a6878') +
+        '<rect x="300" y="160" width="1000" height="100" rx="50" fill="#5a6878"/>' +
+        puff([[520,200,80],[760,205,95],[1010,200,85]], '#66768a');
+    },
+
+    ice: function(p){
+      var r = rnd(41), f = '', i;
+      for (i = 0; i < 46; i++){
+        f += '<circle class="a-snow" style="--sx:'+((r()-.5)*120).toFixed(0)+'px;animation-duration:'+(6 + r()*5).toFixed(1)+'s;animation-delay:-'+(r()*10).toFixed(1)+'s" cx="'+(260 + r()*1080).toFixed(0)+'" cy="'+(r()*880).toFixed(0)+'" r="'+(3.5 + r()*4.5).toFixed(1)+'" fill="#ffffff" opacity=".9"/>';
+      }
+      return sky(p, '#7fb6e6', '#eaf5ff') +
+        '<rect class="a-light" style="--lo:.3" x="-300" y="-300" width="2200" height="1500" fill="#ffb3c7" opacity=".3"/>' +
+        '<polygon points="150,900 520,420 880,900" fill="#93adc8"/><polygon points="900,900 1270,380 1650,900" fill="#93adc8"/>' +
+        '<polygon points="520,420 470,500 500,490 524,515 552,488 575,505" fill="#ffffff"/><polygon points="1270,380 1210,470 1248,455 1272,482 1300,455 1328,470" fill="#ffffff"/>' +
+        '<polygon points="380,900 800,170 1220,900" fill="#6c8aa8"/><polygon points="800,170 1220,900 905,900" fill="#5a7896"/>' +
+        '<polygon points="800,170 688,362 740,340 780,388 822,345 870,382 912,362" fill="#ffffff"/>' +
+        '<path d="M752,380 C735,520 700,650 640,900 L960,900 C900,650 865,520 848,380 Z" fill="#d4eeff" opacity=".95"/>' +
+        '<g stroke="#a9d4f2" stroke-width="5" stroke-linecap="round" fill="none"><path d="M760,560 q40,10 80,0"/><path d="M735,660 q65,14 130,0"/><path d="M710,770 q90,16 180,0"/></g>' +
+        drop(800, 470, .85, { cls: 'a-shiver', fill: '#e3f5ff', stroke: '#9fd0f0' }) + f;
+    },
+
+    ground: function(p){
+      var r = rnd(53), g = '', i, river = 'M360,335 C480,350 560,380 620,393 C720,415 790,430 860,447 C960,470 1040,490 1110,507 L1160,520';
+      for (i = 0; i < 70; i++){ g += '<circle cx="'+(-100 + r()*1250).toFixed(0)+'" cy="'+(635 + r()*155).toFixed(0)+'" r="'+(6 + r()*6).toFixed(1)+'" fill="#c9a06b"/>'; }
+      return sky(p, '#79c3f3', '#dff3ff') +
+        puff([[470,120,48],[530,100,60],[595,125,45]], '#ffffff') +
+        '<g stroke="#5aa9e6" stroke-width="5" stroke-linecap="round">' +
+        [480,520,560,600].map(function(x, k){ return '<line class="a-fall" style="--f0:0px;--f1:90px;animation-delay:-'+(k*.3)+'s" x1="'+x+'" y1="170" x2="'+(x-5)+'" y2="196"/>'; }).join('') + '</g>' +
+        '<defs>'+lin(p+'soil', '#9a6a45', '#5b3b25')+'</defs>' +
+        '<rect x="1150" y="520" width="800" height="500" fill="#2a7dc0"/>' + '<path d="M1160,540 q40,-12 80,0 t80,0 t80,0 t80,0 t80,0" stroke="#7cc6ff" stroke-width="5" fill="none"/>' +
+        '<path d="M-300,330 C300,330 640,400 900,450 C1060,480 1120,505 1160,520 L1160,1000 L-300,1000 Z" fill="url(#'+p+'soil)"/>' +
+        '<path d="M-300,330 C300,330 640,400 900,450 C1060,480 1120,505 1160,520" stroke="#55b35a" stroke-width="22" fill="none"/>' +
+        '<rect x="-300" y="620" width="1460" height="180" fill="#3f7fc0" opacity=".5"/>' + g +
+        '<text x="380" y="730" font-size="34" font-weight="700" fill="#ffffff" font-family="system-ui,sans-serif">groundwater</text>' +
+        '<g stroke="#8fd0ff" stroke-width="7" stroke-dasharray="10 16" stroke-linecap="round" fill="none" class="a-flow"><path d="M450,352 L450,620"/><path d="M650,398 L650,620"/><path d="M880,446 L880,620"/></g>' +
+        '<path d="'+river+'" stroke="#3aa0f0" stroke-width="28" stroke-linecap="round" fill="none"/>' +
+        '<path class="a-flow" d="'+river+'" stroke="#c8ecff" stroke-width="6" stroke-dasharray="30 40" stroke-linecap="round" fill="none"/>' +
+        drop(380, 298, .55, { cls: 'a-ride' });
+    },
+
+    plants: function(p){
+      var leaves = '', w = '';
+      [680, 760, 840, 920].forEach(function(x, k){ w += wisp(x, 200, -(k*0.9).toFixed(1), '#ffffff', 5); });
+      var roots = ['M800,680 C790,740 740,780 690,830','M800,680 C810,750 870,790 930,840','M800,690 C800,760 802,800 806,880','M760,800 C740,820 720,830 690,845','M860,790 C890,805 910,800 950,790'];
+      return sky(p, '#8fd6ff', '#eefaff') +
+        '<defs>'+glow(p+'sun', '#ffe07a')+'</defs><g class="a-pulse"><circle cx="440" cy="150" r="150" fill="url(#'+p+'sun)"/></g><circle cx="440" cy="150" r="62" fill="#ffe680"/>' +
+        '<path d="M-300,620 C200,520 500,600 800,560 C1100,520 1400,600 1900,560 L1900,700 L-300,700 Z" fill="#8fd18f"/>' +
+        '<rect x="-300" y="660" width="2200" height="400" fill="#7b5235"/><rect x="-300" y="640" width="2200" height="30" fill="#5cb85c"/>' +
+        '<g stroke="#c79a6a" stroke-width="11" stroke-linecap="round" fill="none">' + roots.map(function(d){ return '<path d="'+d+'"/>'; }).join('') + '</g>' +
+        '<g stroke="#8fd8ff" stroke-width="5" stroke-dasharray="8 16" stroke-linecap="round" fill="none" class="a-flowback">' + roots.slice(0, 3).map(function(d){ return '<path d="'+d+'"/>'; }).join('') + '</g>' +
+        '<path d="M768,680 L782,430 L818,430 L832,680 Z" fill="#7a4a2a"/>' +
+        '<path class="a-flow" d="M800,676 L800,436" stroke="#8fd8ff" stroke-width="6" stroke-dasharray="10 14" stroke-linecap="round"/>' +
+        puff([[800,330,150],[680,385,100],[920,385,100],[735,255,95],[870,255,95]], '#3f9c4a') +
+        puff([[760,300,60],[860,330,55],[700,380,40]], '#55b763') +
+        '<g><path d="M500,640 L500,590" stroke="#3f9c4a" stroke-width="6"/><circle cx="500" cy="582" r="16" fill="#ff8fb1"/><circle cx="500" cy="582" r="6" fill="#ffd54a"/></g>' +
+        '<g><path d="M1100,640 L1100,585" stroke="#3f9c4a" stroke-width="6"/><circle cx="1100" cy="576" r="16" fill="#b48cff"/><circle cx="1100" cy="576" r="6" fill="#ffd54a"/></g>' +
+        w + drop(800, 200, .6, { cls: 'a-up', style: '--up:-150px', op: .8, fill: '#c8ecff', dash: true });
+    },
+
+    home: function(p){
+      var stars = '', r = rnd(61), i;
+      for (i = 0; i < 18; i++){ stars += '<circle class="a-pulse" style="animation-delay:-'+(r()*2.6).toFixed(2)+'s" cx="'+(280 + r()*1040).toFixed(0)+'" cy="'+(30 + r()*200).toFixed(0)+'" r="'+(2 + r()*2.5).toFixed(1)+'" fill="#fff8e0"/>'; }
+      var label = function(x, y, t){ return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="28" font-weight="700" fill="#ffffff" font-family="system-ui,sans-serif">'+t+'</text>'; };
+      return sky(p, '#2b2462', '#ff9e6e') + stars +
+        '<defs>'+glow(p+'sun', '#ffb26b')+'</defs>' +
+        '<g class="a-sunset"><circle cx="1040" cy="500" r="240" fill="url(#'+p+'sun)"/><circle cx="1040" cy="500" r="82" fill="#ffd08a"/></g>' +
+        '<ellipse class="a-flowback" cx="800" cy="285" rx="330" ry="150" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="22 18" opacity=".85"/>' +
+        puff([[770,135,32],[805,120,40],[842,138,30]], '#ffffff') + label(805, 92, 'condensation') +
+        '<g stroke="#cfe8ff" stroke-width="5" stroke-linecap="round"><line x1="455" y1="250" x2="449" y2="282"/><line x1="480" y1="262" x2="474" y2="294"/><line x1="505" y1="250" x2="499" y2="282"/></g>' + label(470, 340, 'precipitation') +
+        wisp(1130, 320, -1, '#ffffff', 5) + label(1130, 348, 'evaporation') +
+        label(800, 468, 'collection') +
+        sea(p, '#2b6fa8', '#0a2a4d', 520) +
+        '<g class="a-pulse" stroke="#ffd29a" stroke-width="6" stroke-linecap="round" opacity=".7"><path d="M990,560 h100"/><path d="M960,600 h70 M1060,600 h60"/></g>' +
+        wave(548, 12, 240, '#3a83c2', 10, .85) + wave(600, 16, 320, '#2a6aa6', 13, .9) +
+        drop(800, 640, 1.25) +
+        wave(700, 20, 280, '#1c5590', 9, .95) + wave(790, 18, 360, '#13447a', 14, 1);
+    }
+  };
+})();
+</script>
+<script>
+/* The player. It reads the film script and builds every scene from it. */
+(function(){
+  'use strict';
+  var film = JSON.parse(document.getElementById('film-script').textContent);
+  var scenes = film.scenes, N = scenes.length;
+  function $(id){ return document.getElementById(id); }
+  var stage = $('stage'), card = $('card'), endcard = $('endcard'), bar = $('bar');
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var speechOK = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  var idx = 0, playing = false, ended = false, elapsed = 0, last = 0, uid = 0;
+  var narrationOn = false, utter = null, spokenDone = false, doneAt = 0;
+
+  /* ---------- music: a soft chord bed made in the page ---------- */
+  var music = (function(){
+    var MOODS = { calm:[48,52,55,59,64], warm:[53,57,60,64,69], rising:[55,60,62,67,74], cool:[45,52,55,60,64],
+      rain:[40,47,52,55,59], ice:[45,57,59,64,71], earth:[50,53,57,60,65], growing:[43,50,55,59,62], home:[48,55,62,64,67] };
+    var ctx = null, master = null, filt = null, on = false, held = true, vol = 0.5, mood = 'calm', voices = [], bells = null;
+    function hz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+    function init(){
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = 0;
+      filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 1500; filt.Q.value = 0.4;
+      filt.connect(master); master.connect(ctx.destination); return true;
+    }
+    function chord(m){
+      var notes = MOODS[m] || MOODS.calm, t = ctx.currentTime, oscs = [];
+      var g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 2.5); g.connect(filt);
+      notes.forEach(function(n, i){
+        [-5, 5].forEach(function(det){
+          var o = ctx.createOscillator(), og = ctx.createGain();
+          o.type = i === 0 ? 'sine' : 'triangle'; o.frequency.value = hz(n); o.detune.value = det;
+          og.gain.value = i === 0 ? 0.08 : 0.04; o.connect(og); og.connect(g); o.start(t); oscs.push(o);
+        });
+      });
+      var l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = 0.13; lg.gain.value = 0.15; l.connect(lg); lg.connect(g.gain); l.start(t); oscs.push(l);
+      return { g: g, oscs: oscs };
+    }
+    function swap(){
+      var t = ctx.currentTime;
+      voices.forEach(function(v){
+        v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.linearRampToValueAtTime(0, t + 2);
+        v.oscs.forEach(function(o){ try { o.stop(t + 2.2); } catch (e) {} });
+      });
+      voices = [chord(mood)];
+    }
+    function bell(){
+      if (!ctx || !on || held) return;
+      var notes = MOODS[mood] || MOODS.calm, n = notes[1 + Math.floor(Math.random() * (notes.length - 1))] + 12;
+      var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = hz(n); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.6); o.connect(g); g.connect(filt); o.start(t); o.stop(t + 2.7);
+    }
+    function level(){ if (ctx) master.gain.setTargetAtTime(on && !held ? vol * 0.6 : 0, ctx.currentTime, 0.35); }
+    return {
+      get on(){ return on; },
+      start: function(){
+        if (!ctx && !init()) return false;
+        on = true; held = false; if (ctx.state === 'suspended') ctx.resume();
+        swap(); level(); if (!bells) bells = setInterval(bell, 1900); return true;
+      },
+      stop: function(){
+        on = false; level(); if (bells) { clearInterval(bells); bells = null; }
+        if (!ctx) return; var t = ctx.currentTime, vs = voices; voices = [];
+        vs.forEach(function(v){ v.oscs.forEach(function(o){ try { o.stop(t + 1.5); } catch (e) {} }); });
+      },
+      hold: function(h){ held = h; if (h === false && ctx && ctx.state === 'suspended') ctx.resume(); level(); },
+      setMood: function(m){ if (m === mood) return; mood = m; if (ctx && on) swap(); },
+      setVolume: function(v){ vol = v; level(); }
+    };
+  })();
+
+  /* ---------- narration: the device's own voices ---------- */
+  function pickVoice(){
+    var vs = speechSynthesis.getVoices().filter(function(v){ return /^en([-_]|$)/i.test(v.lang); });
+    var best = null, bs = -99;
+    vs.forEach(function(v){
+      var s = 0, n = v.name;
+      if (/natural|neural|premium|enhanced/i.test(n)) s += 5;
+      if (/google|samantha|daniel|serena|karen|moira|aria|jenny|libby|sonia|ava|allison|kate|oliver/i.test(n)) s += 3;
+      if (/en[-_](GB|US)/i.test(v.lang)) s += 1;
+      if (v.localService) s += 1;
+      if (/compact|espeak|robot|novelty|whisper|zarvox|bells|bad news|bubbles|cellos|trinoids/i.test(n)) s -= 6;
+      if (s > bs) { bs = s; best = v; }
+    });
+    return best;
+  }
+  if (speechOK && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', function(){});
+  function stopSpeech(){ utter = null; if (speechOK) speechSynthesis.cancel(); }
+  function speakCurrent(){
+    stopSpeech(); spokenDone = false;
+    if (!narrationOn || !speechOK) return;
+    var u = new SpeechSynthesisUtterance(scenes[idx].narration), v = pickVoice();
+    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-GB'; }
+    u.rate = 0.95; u.pitch = 1.05;
+    u.onend = u.onerror = function(){ if (utter === u) { spokenDone = true; doneAt = performance.now(); } };
+    utter = u;
+    setTimeout(function(){ if (utter === u) speechSynthesis.speak(u); }, 60);
+  }
+
+  /* ---------- building the page from the script ---------- */
+  document.title = film.title;
+  $('film-title').textContent = film.title;
+  $('film-aud').textContent = 'For ' + film.audience.charAt(0).toLowerCase() + film.audience.slice(1) + ' · ' + N + ' scenes · about ' + Math.round(scenes.reduce(function(a, s){ return a + s.seconds; }, 0)) + ' seconds';
+  $('shape').innerHTML = '<b>Shape:</b> ';
+  $('shape').appendChild(document.createTextNode(film.shape || film.kind));
+
+  var NS = 'http://www.w3.org/2000/svg';
+  function makeSvg(s, cls){
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 1600 900'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+    var art = ART[s.art] || ART.sea, p = 'u' + (++uid) + '-';
+    svg.innerHTML = '<g class="cam' + (cls ? ' ' + cls : '') + '">' + art(p) + '</g>';
+    return svg;
+  }
+
+  var thumbs = $('thumbs'), thumbEls = [];
+  scenes.forEach(function(s, i){
+    var a = document.createElement('a');
+    a.className = 'thumb'; a.href = '#' + s.id; a.setAttribute('aria-label', 'Scene ' + (i + 1) + ': ' + s.title);
+    var pic = document.createElement('span'); pic.className = 'tpic'; pic.appendChild(makeSvg(s));
+    var tl = document.createElement('span'); tl.className = 'tl'; tl.innerHTML = '<b>' + (i + 1) + '</b>';
+    tl.appendChild(document.createTextNode(s.title));
+    a.appendChild(pic); a.appendChild(tl);
+    a.addEventListener('click', function(e){ e.preventDefault(); goTo(i); });
+    thumbs.appendChild(a); thumbEls.push(a);
+  });
+  if (film.kind === 'explainer' && film.facts) {
+    var fa = document.createElement('a');
+    fa.className = 'thumb facts-thumb'; fa.href = '#facts';
+    fa.innerHTML = '<span class="tpic" aria-hidden="true">?</span><span class="tl">Facts to check</span>';
+    fa.addEventListener('click', function(e){ e.preventDefault(); showEnd(true); });
+    thumbs.appendChild(fa);
+    var ol = $('facts');
+    film.facts.forEach(function(f){
+      var li = document.createElement('li'), c = document.createElement('span'), src = document.createElement('span');
+      c.textContent = f.claim;
+      var chk = !f.source || /^check$/i.test(f.source);
+      src.className = 'src' + (chk ? ' check' : ''); src.textContent = chk ? 'Source: check' : 'Source: ' + f.source;
+      li.appendChild(c); li.appendChild(src); ol.appendChild(li);
+    });
+  }
+
+  function setHash(h){ try { history.replaceState(null, '', '#' + h); } catch (e) {} }
+
+  function render(){
+    var s = scenes[idx];
+    var layer = document.createElement('div');
+    layer.className = 'layer' + (reduce.matches ? '' : ' enter');
+    layer.style.setProperty('--dur', s.seconds + 's');
+    layer.appendChild(makeSvg(s, 'cam-' + (s.camera || 'zoom-in')));
+    var old = Array.prototype.slice.call(stage.querySelectorAll('.layer'));
+    stage.appendChild(layer);
+    if (reduce.matches) { old.forEach(function(o){ o.remove(); }); }
+    else {
+      void layer.offsetWidth; layer.classList.remove('enter');
+      setTimeout(function(){ old.forEach(function(o){ o.remove(); }); }, 950);
+    }
+    stage.setAttribute('aria-label', 'Scene ' + (idx + 1) + ' of ' + N + ': ' + s.title + '. ' + s.caption);
+    $('card-num').textContent = 'Scene ' + (idx + 1) + ' of ' + N;
+    $('card-title').textContent = s.title;
+    $('card-measure').textContent = s.measure || '';
+    $('card-comp').textContent = s.comparison || '';
+    card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
+    $('cap').textContent = s.caption;
+    $('narr').textContent = s.narration;
+    $('count').textContent = 'Scene ' + (idx + 1) + ' of ' + N;
+    thumbEls.forEach(function(t, i){ t.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+    card.hidden = false;
+    var te = thumbEls[idx];
+    if (te) { var tr = thumbs.getBoundingClientRect(), r = te.getBoundingClientRect();
+      if (r.left < tr.left || r.right > tr.right) thumbs.scrollLeft += (r.left - tr.left) - (tr.width - r.width) / 2; }
+  }
+
+  function goTo(i){
+    i = Math.max(0, Math.min(N - 1, i));
+    hideEnd(); idx = i; elapsed = 0; spokenDone = false;
+    render(); setHash(scenes[i].id);
+    music.setMood(scenes[i].mood);
+    if (playing) speakCurrent(); else stopSpeech();
+    drawBar();
+  }
+  function showEnd(fromUser){
+    ended = true; setPlaying(false); stopSpeech();
+    endcard.hidden = false; card.hidden = true; setHash('facts');
+    $('cap').textContent = 'The end.';
+    $('narr').textContent = 'Facts to check are on screen: every figure and claim, with its source.';
+    $('count').textContent = 'The end';
+    thumbEls.forEach(function(t){ t.setAttribute('aria-current', 'false'); });
+    bar.style.width = '100%';
+    if (fromUser) $('facts-h').focus();
+  }
+  function hideEnd(){ if (!endcard.hidden) endcard.hidden = true; ended = false; }
+
+  function setPlaying(p){
+    playing = p;
+    stage.classList.toggle('paused', !p);
+    $('play-label').textContent = p ? 'Pause' : 'Play';
+    $('play-icon').setAttribute('d', p ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4v16l13-8z');
+    $('btn-play').setAttribute('aria-label', p ? 'Pause' : 'Play');
+  }
+  function play(){
+    if (ended) { goTo(0); }
+    setPlaying(true); last = 0; music.hold(false); speakCurrent();
+  }
+  function pause(){ setPlaying(false); stopSpeech(); music.hold(true); }
+  function togglePlay(){ if (playing) pause(); else play(); }
+  function next(){ if (ended) return; if (idx < N - 1) goTo(idx + 1); else showEnd(true); }
+  function prev(){ if (ended) { goTo(N - 1); return; } goTo(idx - 1); }
+  function restart(){ goTo(0); play(); }
+
+  function toggleNarration(){
+    narrationOn = !narrationOn;
+    $('btn-narr').setAttribute('aria-pressed', String(narrationOn));
+    if (narrationOn && !ended) speakCurrent(); else stopSpeech();
+  }
+  function toggleMusic(){
+    musicTouched = true;
+    if (music.on) music.stop(); else music.start();
+    $('btn-music').setAttribute('aria-pressed', String(music.on));
+  }
+
+  function words(t){ return t.split(/\s+/).length; }
+  function sceneLength(s){ return narrationOn && speechOK ? Math.max(s.seconds * 1000, words(s.narration) * 430) : s.seconds * 1000; }
+  function drawBar(){
+    if (ended) return;
+    var f = Math.min(1, elapsed / sceneLength(scenes[idx]));
+    bar.style.width = ((idx + f) / N * 100).toFixed(2) + '%';
+  }
+
+  function tick(t){
+    var dt = last ? Math.min(t - last, 250) : 0; last = t;
+    if (playing && !ended) {
+      elapsed += dt;
+      var s = scenes[idx], base = s.seconds * 1000, go = false;
+      if (narrationOn && speechOK) {
+        if (spokenDone) { if (t - doneAt > 800) go = true; }
+        else if (elapsed > Math.max(base, words(s.narration) * 450) + 5000) go = true;
+      } else if (elapsed >= base) go = true;
+      if (go) { if (idx < N - 1) goTo(idx + 1); else showEnd(false); }
+      drawBar();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- controls ---------- */
+  $('btn-prev').addEventListener('click', prev);
+  $('btn-next').addEventListener('click', next);
+  $('btn-play').addEventListener('click', togglePlay);
+  $('btn-restart').addEventListener('click', restart);
+  $('btn-narr').addEventListener('click', toggleNarration);
+  $('btn-music').addEventListener('click', toggleMusic);
+  $('btn-again').addEventListener('click', restart);
+  $('btn-back').addEventListener('click', function(){ goTo(N - 1); });
+  $('vol').addEventListener('input', function(e){ music.setVolume(e.target.value / 100); });
+  stage.addEventListener('click', togglePlay);
+
+  /* Music starts on the viewer's first tap, unless that tap is on the music controls. */
+  var musicTouched = false;
+  document.addEventListener('pointerdown', function(e){
+    if (musicTouched) return;
+    if (e.target.closest && e.target.closest('#btn-music, #vol')) return;
+    musicTouched = true;
+    if (!music.on && music.start()) $('btn-music').setAttribute('aria-pressed', 'true');
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = e.target && e.target.tagName, k = e.key;
+    if (tag === 'INPUT' && /^(ArrowLeft|ArrowRight|ArrowUp|ArrowDown|Home|End)$/.test(k)) return;
+    if (k === ' ' || k === 'Spacebar') {
+      if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT') return;
+      e.preventDefault(); togglePlay();
+    } else if (k === 'ArrowRight') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft') { e.preventDefault(); prev(); }
+    else if (k === 'Home') { e.preventDefault(); goTo(0); }
+    else if (k === 'End') { e.preventDefault(); goTo(N - 1); }
+    else if (k === 'n' || k === 'N') { toggleNarration(); }
+    else if (k === 'm' || k === 'M') { toggleMusic(); }
+  });
+
+  /* A link for each scene: #sea, #evaporation ... and #facts */
+  function fromHash(){
+    var h = decodeURIComponent((location.hash || '').slice(1));
+    if (h === 'facts') { showEnd(false); return true; }
+    for (var i = 0; i < N; i++) { if (scenes[i].id === h) { if (i !== idx || ended) goTo(i); return true; } }
+    return false;
+  }
+  window.addEventListener('hashchange', fromHash);
+
+  render();
+  fromHash();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

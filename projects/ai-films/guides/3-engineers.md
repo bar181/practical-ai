@@ -4,7 +4,7 @@
 
 - **For:** agentic developers and coding agents: Claude Code, Codex and others.
 - **You need:** an agent that loads Agent Skills, and Python 3 for the checker. No key, no network.
-- **Tested:** the checker ran on both reference films ([the output](../quality-results/runs/2026-12-01-checker-reference-films.txt)). The skill has not yet been installed by a person.
+- **Tested:** the checker ran on both reference films and on the three films from the Level 1 runs ([reference films](../quality-results/runs/2026-12-01-checker-reference-films.txt), [Level 1 films](../quality-results/runs/2026-12-01-checker-level-1-films.txt)). The skill has not yet been installed by a person.
 
 ## What you get
 

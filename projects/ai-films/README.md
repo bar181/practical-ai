@@ -34,7 +34,7 @@ play here.
 
 **You get** a one-to-two-minute film in the chat: six to twelve animated scenes with captions, a
 narrator you switch on, music and controls, then a note with the scenes and, for an explainer, the
-facts to check.
+facts to check. [A recorded run](quality-results/runs/2026-12-01-instant-explainer/), unedited.
 
 <p align="center">
   <a href="https://bar181.github.io/practical-ai/ai-films/cosmic-zoom/"><img src="_build/img/cosmic-zoom-dna.webp" width="49%" alt="The science film, Cosmic Zoom: a DNA double helix two nanometres wide, with its card and the caption The double helix. A four-letter code written along this ladder holds the instructions for building you."></a>
@@ -137,9 +137,10 @@ as a file ending in `.html` and double-click it.
 
 ## Status
 
-**New, 1 December 2026.** No person has tried it yet. Level 1 is being run in fresh AI sessions,
-each given only the prompt above; so far one is recorded, the case with nothing to film. The
-checker passes the science film and lists four gaps in the story film. Level 2 has not been run.
+**New, 1 December 2026.** No person has tried it yet. In fresh AI sessions given only the prompt
+above, it made three films (an explainer, a story, and a shop's process with every missing fact
+marked as a gap) and asked for a topic when given none. All three films pass the checker. Not yet
+run in ChatGPT or Gemini, and Level 2 has not been run.
 The two example films come from Bradley Ross; their facts have not been checked by a separate
 reviewer. All other example content is invented. [What was checked, and what was not](quality-results/README.md).
 

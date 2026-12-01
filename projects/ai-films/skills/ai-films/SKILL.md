@@ -132,7 +132,7 @@ One HTML file. A program can check every line below with `scripts/check_film.py`
 | C4 | For an explainer, the film script has `facts`: each `{"claim": ..., "source": ...}`, with `"check"` as the source where there is none. The film ends on a "Facts to check" card that lists them |
 | C5 | Shows the caption of every scene in a region with `aria-live="polite"` |
 | C6 | Narrates with `speechSynthesis`, off until the viewer presses a Narration button or N |
-| C7 | Has no `autoplay`. Music made with Web Audio starts only after a tap, the Music button or M, and has a volume control |
+| C7 | Has no `autoplay`. Music made with Web Audio starts on the viewer's first tap or key press on the page, toggles with the Music button or M, and has a volume control |
 | C8 | Has buttons named Previous, Play or Pause, and Next, plus Restart |
 | C9 | Answers keys: Left and Right step, Space plays or pauses, Home and End jump, N narration, M music |
 | C10 | Under `prefers-reduced-motion: reduce`, cuts between scenes instead of zooming or drifting |
@@ -142,7 +142,9 @@ One HTML file. A program can check every line below with `scripts/check_film.py`
 **How the parts fit.** Read the film script, then draw the stage, the title card, the caption and
 the thumbnail strip from it. One function, `goTo(i)`, changes scene: it draws the scene, updates the
 caption and the address, speaks the line if narration is on, and sets the music's chord. While
-playing, the next scene comes when the narration ends, or after `seconds` when it is off.
+playing, the next scene comes when the narration ends, but never before `seconds`; with narration
+off, after `seconds`. If a line never ends (some voices fail silently), move on after three times
+`seconds`.
 
 **The stage.** 16:9 with `aspect-ratio`. Under 720 pixels wide it becomes taller (about 9:14), with
 the title card above the picture and the caption below, so nothing covers the picture. Text sizes

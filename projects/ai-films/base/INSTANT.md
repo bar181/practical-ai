@@ -12,7 +12,7 @@ nothing to make a film about, reply with one line asking for a topic or a story,
 | A topic, a process or an idea to understand | An **explainer** | A journey along one line: small to large, past to present, first step to last, cause to effect |
 | Characters, a pitch, a lesson told as a tale | A **story** | The story beats below, short form |
 
-Say which shape you chose, in one line, under the film.
+Say which shape you chose, in one line of the note under the film in this chat.
 
 ## What the film must be
 
@@ -62,9 +62,11 @@ into eight scenes:
    explainer, the measure and the comparison.
 4. **Captions** on screen for every scene, in a region with `aria-live="polite"`.
 5. **Narration** with the device's own voices (`speechSynthesis`), off until the viewer presses
-   Narration or N. Prefer a natural English voice. While playing, move on when the line ends.
+   Narration or N. Prefer a natural English voice. Every scene's line is 15 to 30 words, in a story
+   too. While playing, move on when the line ends, but never before the scene's `seconds`.
 6. **Music** composed in the page with Web Audio: a soft chord bed that follows each scene's
-   mood. It starts only after the viewer's first tap, or the Music button or M. A volume control.
+   mood. Browsers allow sound only after the viewer acts, so it starts on the viewer's first tap or
+   key press on the page (the Music button or M toggles it). A volume control.
 7. **Controls:** Previous, Play or Pause, Next, Restart; a strip of scene thumbnails to jump to;
    keys Left, Right, Space, Home, End, N and M; a link for each scene (`#scene-id`).
 8. **Less motion when asked:** under `prefers-reduced-motion: reduce`, cut between scenes instead

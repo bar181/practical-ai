@@ -27,7 +27,9 @@ A film of six to twelve scenes, one to two minutes long. Each scene is a picture
 title card and a caption. A narrator reads each scene in one of your device's own voices once you
 turn it on, and music composed in the page plays once you tap. Under the film, a short note: the
 shape it chose (an explainer or a story), the scenes in one line each, and for an explainer, every
-fact to check.
+fact to check. In the test runs, a fresh AI session made [a water-cycle explainer](../quality-results/runs/2026-12-01-instant-explainer/),
+[a story about a bakery](../quality-results/runs/2026-12-01-instant-story/) and
+[a shop's returns process](../quality-results/runs/2026-12-01-instant-gaps/), each from one message.
 
 Two finished films show what the method can do:
 
