@@ -36,7 +36,10 @@ structure made here, not how often a plain chat gets it wrong.
 - **This guide's three pictures** ([`../_build/img/`](../_build/img/)) are 480 units wide with
   text of 18 units or more. Rendered in light mode, dark mode and with reduced motion, and at 292
   pixels wide: all text readable.
-- **Not yet done:** viewing them inside the published gist, after release.
+- **Inside the published gist, after release (30 November 2026).** Opened anonymously in a
+  phone-sized browser (390 pixels wide): all three pictures loaded from the repository's `main`
+  branch and showed at 292 pixels wide, text readable. Each began animating when scrolled into
+  view.
 
 ## The independent review
 
@@ -76,7 +79,7 @@ asked for less detail, not more. Both passing scores are close to the threshold:
 | Check | Status |
 | --- | --- |
 | The starter prompt has been tested | Pass: three fresh-session runs, above; unchanged since |
-| Links and pictures work | Pass before release: every repository link resolves (link checker, 0 broken); every outside link opens, apart from the LinkedIn and GitHub profiles, which refuse automated checks; the pictures are readable at phone width. After release: check them inside the published gist |
+| Links and pictures work | Pass before release: every repository link resolves (link checker, 0 broken); every outside link opens, apart from the LinkedIn and GitHub profiles, which refuse automated checks; the pictures are readable at phone width. After release: every link and picture in the published gist opened, and the pictures rendered inside it on a phone |
 | Evidence supports every material claim | Pass, as far as the review found |
 | Test results and examples are not misrepresented | Pass: every quoted output is word for word; replies are unedited |
 | No secrets or confidential information | Pass: no keys, tokens or private data; all examples invented |
@@ -84,4 +87,12 @@ asked for less detail, not more. Both passing scores are close to the threshold:
 | Limitations and development status are stated | Pass |
 | The independent review meets the threshold | Pass: 87 and 86 in two blind reviews, against 85 |
 
-**Release status: ready to publish.** All 8 checks pass. The gist is published when its pull request is merged; a person approves that merge. After release: open the gist on a phone and record that the three pictures render inside it.
+**Release status: published on 30 November 2026,** when its pull request was merged with
+Bradley's approval: [gist.github.com/bar181/d56332a789dfc76d34092234dec3976d](https://gist.github.com/bar181/d56332a789dfc76d34092234dec3976d).
+
+Checked after release, without signing in: the page opened; it is listed on the public profile,
+which shows public gists only; its text matches the repository word for word, with the author
+block and without the internal `Gist:` line; every picture and link opened, apart from the
+LinkedIn and GitHub profiles, which refuse automated checks; nothing shaped like a token appeared in
+the gist or the job log. The source file's last line still reads "not yet published": editing it
+would republish the gist, so it is left as it is.
