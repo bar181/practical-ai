@@ -27,6 +27,11 @@ cpSync(join(repo, "assets", "images"), join(media, "shared"), { recursive: true 
 // The owner's photographs, and their light WebP copies (made by scripts/make_webp.py).
 cpSync(join(repo, "projects", "artifact-studio", "_build", "photos"), join(media, "photos"), { recursive: true });
 cpSync(join(site, "..", "..", "..", "_build", "photos-webp"), join(media, "photos-webp"), { recursive: true });
+// The featured explainer, from its plan: the page itself at /featured/cosmic-zoom.html, and its pictures.
+const plan = join(repo, "workshop", "plans", "cinematic-explainer");
+mkdirSync(join(site, "public", "featured"), { recursive: true });
+cpSync(join(plan, "example", "cosmic-zoom.html"), join(site, "public", "featured", "cosmic-zoom.html"));
+cpSync(join(plan, "img"), join(media, "featured"), { recursive: true });
 
 // The width and height of a WebP or SVG picture, read from its first bytes. Other kinds get no size.
 function pictureSize(file) {
@@ -77,10 +82,13 @@ const headings = {
   "weekly-status-update": /^## Try it now/m,
   "website-audit": /^## Get started: try it now/m,
   starter: /^## Not sure where to start\?/m,
+  featured: /^## Try it now/m,
 };
 const prompts = {};
 for (const [key, heading] of Object.entries(headings)) {
-  const file = key === "starter" ? join(repo, "README.md") : join(repo, "projects", key, "README.md");
+  const file = key === "starter" ? join(repo, "README.md")
+    : key === "featured" ? join(repo, "workshop", "plans", "cinematic-explainer", "README.md")
+    : join(repo, "projects", key, "README.md");
   const text = readFileSync(file, "utf8");
   const at = text.search(heading);
   if (at < 0) throw new Error(`No try-it heading in ${file}`);

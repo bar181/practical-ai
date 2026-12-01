@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmic Zoom: From Quark to Universe</title>
+<style>
+  :root{--fg:#e9eef7;--dim:#9aa7bd;--acc:#7fffd4}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#05060a;color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:14px}
+  .stage{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:14px;background:#000;container-type:inline-size;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .stage svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .card{position:absolute;left:3%;top:5%;width:34%;padding:1.2cqw 1.4cqw;background:rgba(6,10,20,.55);border:1px solid rgba(255,255,255,.08);border-radius:1cqw;backdrop-filter:blur(6px);transition:opacity .5s,transform .5s}
+  .card.out{opacity:0;transform:translateY(-6px)}
+  .realm{font-size:max(10px,.95cqw);letter-spacing:.18em;text-transform:uppercase;color:var(--acc);opacity:.85}
+  .name{font-size:max(16px,2.4cqw);font-weight:650;margin:.3cqw 0 .7cqw;line-height:1.1}
+  .k{font-size:max(9px,.8cqw);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:.6cqw}
+  .v{font-size:max(12px,1.35cqw);line-height:1.35}
+  .sci{font-size:max(11px,1.05cqw);color:var(--dim);font-variant-numeric:tabular-nums}
+  .vs{font-size:max(11px,1.05cqw);color:#ffd58a;margin-top:.4cqw}
+  .power{position:absolute;top:4.5%;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
+  .power .p{font-size:max(18px,3.4cqw);font-weight:300;letter-spacing:.04em;font-variant-numeric:tabular-nums;text-shadow:0 0 20px rgba(127,255,212,.35)}
+  .power .f{font-size:max(10px,.95cqw);color:var(--dim);margin-top:.2cqw}
+  .cc{position:absolute;left:26%;right:8%;bottom:5%;text-align:left;pointer-events:none}
+  .cc span{display:inline;background:rgba(0,0,0,.78);color:#fff;font-size:max(12px,1.5cqw);line-height:1.55;padding:.25cqw .6cqw;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:.3cqw}
+  .cc span:empty{display:none}
+  .cc .tag{color:#ffe28a;font-weight:600}
+  .caret{display:inline-block;width:.5em;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 10px}
+  button{background:#141b2d;color:var(--fg);border:1px solid #2b3654;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer}
+  button:hover{background:#1d2742}
+  button.primary{background:#1c3b3a;border-color:#2f6b66}
+  label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--dim)}
+  .stepn{margin-left:auto;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .strip{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x proximity}
+  .strip button{flex:0 0 auto;width:92px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;scroll-snap-align:center;background:#0c1220}
+  .strip button.on{border-color:var(--acc);background:#10221f;box-shadow:0 0 0 1px var(--acc) inset}
+  .strip svg{width:56px;height:56px;border-radius:6px;background:#05070d}
+  .strip .tn{font-size:11px;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+  .strip .tp{font-size:10px;color:var(--dim)}
+  .hint{font-size:12px;color:var(--dim)}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  /* Phones and narrow panes: taller stage, scene letterboxed in the middle band,
+     card above it and caption below it so nothing covers the zoom. */
+  @media (max-width:720px){
+    .wrap{padding:8px}
+    .stage{aspect-ratio:9/14;border-radius:10px}
+    .card{left:3%;right:3%;top:2%;width:auto;padding:10px 12px;border-radius:8px}
+    .realm{font-size:10px}.name{font-size:18px;margin:2px 0 4px}.k{font-size:9px;margin-top:4px}
+    .v{font-size:13px;line-height:1.3}.sci{display:none}.vs{font-size:12px;margin-top:3px}
+    .power{top:33.5%}.power .p{font-size:20px}.power .f{font-size:10px}
+    .cc{left:3%;right:3%;top:calc(68.1% + 10px);bottom:auto}
+    .cc span{font-size:13px;line-height:1.5;padding:2px 6px}
+    .controls{gap:8px}.controls button{min-height:44px}
+    .stepn{margin-left:0;width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){.card{transition:none}.caret{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage" id="stage">
+    <svg class="scene" id="scene" viewBox="0 0 1600 900" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-label="Animated zoom from the Planck length out to the observable universe">
+      <defs id="defs">
+        <radialGradient id="foamGlow"><stop offset="0" stop-color="#8a5cff" stop-opacity=".35"/><stop offset="1" stop-color="#8a5cff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="qhalo"><stop offset="0" stop-color="#ff6b6b" stop-opacity=".55"/><stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
+        <radialGradient id="qcore" cx=".38" cy=".35"><stop offset="0" stop-color="#ffe2e2"/><stop offset=".5" stop-color="#ff3b3b"/><stop offset="1" stop-color="#8a0000"/></radialGradient>
+        <radialGradient id="gR" cx=".38" cy=".35"><stop offset="0" stop-color="#ffd0d0"/><stop offset="1" stop-color="#d62828"/></radialGradient>
+        <radialGradient id="gG" cx=".38" cy=".35"><stop offset="0" stop-color="#d6ffd6"/><stop offset="1" stop-color="#2a9d4a"/></radialGradient>
+        <radialGradient id="gB" cx=".38" cy=".35"><stop offset="0" stop-color="#d6e6ff"/><stop offset="1" stop-color="#2a5bd6"/></radialGradient>
+        <radialGradient id="protonG"><stop offset="0" stop-color="#ff9ab0" stop-opacity=".35"/><stop offset=".85" stop-color="#ff9ab0" stop-opacity=".1"/><stop offset="1" stop-color="#ff9ab0" stop-opacity="0"/></radialGradient>
+        <radialGradient id="ballP" cx=".35" cy=".32"><stop offset="0" stop-color="#ffc0b5"/><stop offset=".55" stop-color="#d9483b"/><stop offset="1" stop-color="#6e1a12"/></radialGradient>
+        <radialGradient id="ballN" cx=".35" cy=".32"><stop offset="0" stop-color="#f0f3fa"/><stop offset=".55" stop-color="#8e98ab"/><stop offset="1" stop-color="#3a4150"/></radialGradient>
+        <radialGradient id="cloud"><stop offset="0" stop-color="#8fbcff" stop-opacity=".6"/><stop offset=".6" stop-color="#5e8fe6" stop-opacity=".2"/><stop offset="1" stop-color="#5e8fe6" stop-opacity="0"/></radialGradient>
+        <radialGradient id="ballO" cx=".35" cy=".32"><stop offset="0" stop-color="#ffb3b3"/><stop offset=".6" stop-color="#e53935"/><stop offset="1" stop-color="#7f1313"/></radialGradient>
+        <radialGradient id="ballH" cx=".35" cy=".32"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9aa5b8"/></radialGradient>
+        <radialGradient id="virusG" cx=".4" cy=".38"><stop offset="0" stop-color="#d9c2ff"/><stop offset=".6" stop-color="#7b4bc9"/><stop offset="1" stop-color="#3c1f6e"/></radialGradient>
+        <linearGradient id="bactG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9ec98"/><stop offset="1" stop-color="#357d32"/></linearGradient>
+        <radialGradient id="rbcG" cx=".42" cy=".4"><stop offset="0" stop-color="#ff7a7a"/><stop offset=".7" stop-color="#c62828"/><stop offset="1" stop-color="#7f1010"/></radialGradient>
+        <linearGradient id="hairG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#21140c"/><stop offset=".45" stop-color="#7a5539"/><stop offset="1" stop-color="#21140c"/></linearGradient>
+        <radialGradient id="sandG" cx=".4" cy=".35"><stop offset="0" stop-color="#f6dea8"/><stop offset="1" stop-color="#b98a45"/></radialGradient>
+        <radialGradient id="appleG" cx=".35" cy=".35"><stop offset="0" stop-color="#ff8a80"/><stop offset=".6" stop-color="#d32f2f"/><stop offset="1" stop-color="#6d0000"/></radialGradient>
+        <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d7b4"/><stop offset="1" stop-color="#c99368"/></linearGradient>
+        <linearGradient id="whaleG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b9bbf"/><stop offset="1" stop-color="#284a66"/></linearGradient>
+        <linearGradient id="mtnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d3e0"/><stop offset=".5" stop-color="#6b7a8f"/><stop offset="1" stop-color="#2f3947"/></linearGradient>
+        <radialGradient id="moonG" cx=".35" cy=".35"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".65" stop-color="#9a9a9a"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient>
+        <radialGradient id="earthG" cx=".38" cy=".35"><stop offset="0" stop-color="#6ec3ff"/><stop offset=".6" stop-color="#1e6fd9"/><stop offset="1" stop-color="#0a2a66"/></radialGradient>
+        <radialGradient id="atmo"><stop offset=".88" stop-color="#7fd1ff" stop-opacity="0"/><stop offset=".93" stop-color="#7fd1ff" stop-opacity=".55"/><stop offset="1" stop-color="#7fd1ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="shade" cx=".3" cy=".3"><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+        <radialGradient id="sunG" cx=".42" cy=".4"><stop offset="0" stop-color="#fffbe0"/><stop offset=".55" stop-color="#ffd34d"/><stop offset="1" stop-color="#ff8a00"/></radialGradient>
+        <radialGradient id="sunHalo"><stop offset=".5" stop-color="#ffb300" stop-opacity=".5"/><stop offset="1" stop-color="#ffb300" stop-opacity="0"/></radialGradient>
+        <radialGradient id="glowY"><stop offset="0" stop-color="#fff4c2"/><stop offset=".35" stop-color="#ffcc33" stop-opacity=".6"/><stop offset="1" stop-color="#ffcc33" stop-opacity="0"/></radialGradient>
+        <radialGradient id="glowB"><stop offset="0" stop-color="#e3f1ff"/><stop offset=".35" stop-color="#8fb8ff" stop-opacity=".5"/><stop offset="1" stop-color="#8fb8ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="radioG"><stop offset="0" stop-color="#7fffd4" stop-opacity=".02"/><stop offset=".95" stop-color="#7fffd4" stop-opacity=".12"/><stop offset="1" stop-color="#7fffd4" stop-opacity="0"/></radialGradient>
+        <radialGradient id="bubbleG"><stop offset="0" stop-color="#ff9f7a" stop-opacity=".04"/><stop offset=".9" stop-color="#ff9f7a" stop-opacity=".18"/><stop offset="1" stop-color="#ff9f7a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="helioG"><stop offset="0" stop-color="#7fb8ff" stop-opacity=".03"/><stop offset=".95" stop-color="#7fb8ff" stop-opacity=".22"/><stop offset="1" stop-color="#7fb8ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="galCore"><stop offset="0" stop-color="#fff3d6"/><stop offset=".3" stop-color="#ffcc80" stop-opacity=".7"/><stop offset="1" stop-color="#ffcc80" stop-opacity="0"/></radialGradient>
+        <radialGradient id="diskG"><stop offset="0" stop-color="#9fb6ff" stop-opacity=".18"/><stop offset="1" stop-color="#9fb6ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="vignette"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+        <clipPath id="earthClip"><circle r="100"/></clipPath>
+        <clipPath id="jupClip"><circle r="100"/></clipPath>
+        <clipPath id="uniClip"><circle r="90"/></clipPath>
+      </defs>
+      <rect id="bg" width="1600" height="900" fill="#14051f"/>
+      <use id="sfA" href="#sfpat"/>
+      <use id="sfB" href="#sfpat"/>
+      <g id="objects"></g>
+      <rect width="1600" height="900" fill="url(#vignette)" pointer-events="none"/>
+      <g id="ruler"></g>
+      <g id="scalebar" transform="translate(48 640)">
+        <text id="sbLabel" x="0" y="-14" fill="#e9eef7" font-size="22" font-weight="600"></text>
+        <line id="sbLine" x1="0" y1="0" x2="100" y2="0" stroke="#e9eef7" stroke-width="3"/>
+        <line x1="0" y1="-8" x2="0" y2="8" stroke="#e9eef7" stroke-width="3"/>
+        <line id="sbEnd" x1="100" y1="-8" x2="100" y2="8" stroke="#e9eef7" stroke-width="3"/>
+        <text id="sbFrame" x="0" y="34" fill="#9aa7bd" font-size="15"></text>
+      </g>
+    </svg>
+    <div class="power"><div class="p" id="power">10⁰ m</div><div class="f" id="frameW"></div></div>
+    <div class="card" id="card">
+      <div class="realm" id="realm"></div>
+      <div class="name" id="name"></div>
+      <div class="k" id="actualK">Actual size</div>
+      <div class="v" id="actual"></div>
+      <div class="sci" id="sci"></div>
+      <div class="k">Relatable comparison</div>
+      <div class="v" id="compare"></div>
+      <div class="vs" id="vsyou"></div>
+    </div>
+    <div class="cc" aria-hidden="true"><span id="cc"></span></div>
+    <div class="sr-only" aria-live="polite" id="live"></div>
+  </div>
+
+  <div class="controls">
+    <button id="prev" title="Previous step (Left arrow)">&#9664; Prev</button>
+    <button id="play" class="primary" title="Play or pause (Space)">Pause</button>
+    <button id="next" title="Next step (Right arrow)">Next &#9654;</button>
+    <button id="restart">Restart</button>
+    <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"> <span id="speedV">1×</span></label>
+    <span class="stepn" id="stepn"></span>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div class="hint">Click any symbol to zoom straight to it. Keys: Left / Right to step, Home / End to jump to either end, Space to play or pause. Each step has its own link (for example #proton) you can share.</div>
+</div>
+
+<script>
+(() => {
+"use strict";
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const LY = 9.4607e15;
+
+/* ---------- data: every step, smallest to largest ---------- */
+const STEPS = [
+ {n:"Planck length", m:1.6e-35, h:"1.6 × 10⁻³⁵ m, the smallest meaningful length",
+  c:"Blow an atom up to the size of the observable universe and a Planck length would be about as tall as a skyscraper.",
+  s:"We begin at the Planck length, the smallest distance physics can describe. Down here, space itself may fizz with quantum uncertainty."},
+ {n:"Quark", m:1e-18, h:"Under 0.000000000000000001 m (no measurable size)",
+  c:"At least 1,000 times smaller than the proton it lives in.",
+  s:"A quark. As far as any experiment can tell, it has no size at all; we only know it's smaller than this. Quarks never appear alone."},
+ {n:"Proton", m:1.7e-15, h:"1.7 femtometres",
+  c:"If a proton were a grain of sand, a hydrogen atom around it would be about 30 m wide, the length of a blue whale.",
+  s:"Three quarks, tied together by gluons, make a proton. Most of its mass comes from the energy of that binding, not from the quarks."},
+ {n:"Atomic nucleus (carbon)", m:5.5e-15, h:"About 5.5 femtometres",
+  c:"If the atom were a football stadium, its nucleus would be a pea on the centre spot.",
+  s:"Protons and neutrons pack into a nucleus. This is carbon: six of each, squeezed tighter than anything you can picture."},
+ {n:"Hydrogen atom", m:1.06e-10, h:"0.1 nanometres",
+  c:"A million atoms side by side would span the thickness of a sheet of paper.",
+  s:"A huge jump. Hydrogen's nucleus, a single proton, shrinks to an invisible speck inside an electron cloud about 60,000 times wider. An atom is almost entirely empty space."},
+ {n:"Water molecule", m:2.8e-10, h:"About 0.28 nanometres",
+  c:"One drop of water holds about 1.7 sextillion of these.",
+  s:"Two hydrogens and one oxygen share electrons to make water. Every living thing ahead of us depends on it."},
+ {n:"DNA double helix", m:2e-9, h:"2 nanometres wide",
+  c:"Unwound, the DNA in one of your cells is about 2 m long, packed into a nucleus 6 micrometres across.",
+  s:"The double helix. A four-letter code written along this ladder holds the instructions for building you."},
+ {n:"Hemoglobin protein", m:5.5e-9, h:"About 5.5 nanometres",
+  c:"Each red blood cell carries about 270 million of them.",
+  s:"Hemoglobin, a protein machine that grabs oxygen in your lungs and lets it go wherever your muscles need it."},
+ {n:"Flu virus", m:1e-7, h:"About 100 nanometres",
+  c:"About 700 would fit across the width of a human hair.",
+  s:"An influenza virus. It carries genes but can't copy itself, so it hijacks your cells to do the work."},
+ {n:"E. coli bacterium", m:2e-6, h:"About 2 micrometres long",
+  c:"About 35 laid end to end match the width of a human hair.",
+  s:"A bacterium, a complete living cell. In good conditions it can split in two every 20 minutes."},
+ {n:"Red blood cell", m:7.5e-6, h:"7.5 micrometres",
+  c:"Your body holds about 25 trillion of them.",
+  s:"A red blood cell, soft enough to squeeze through capillaries narrower than itself. Each one lives about 120 days."},
+ {n:"Human hair (width)", m:7e-5, h:"About 70 micrometres",
+  c:"Close to the thinnest thing your eye can see without help.",
+  s:"A single hair, covered in overlapping scales like roof shingles. Everything before this was invisible to you."},
+ {n:"Grain of sand", m:5e-4, h:"About 0.5 mm",
+  c:"About the size of the full stop at the end of this sentence.",
+  s:"A grain of sand, mostly quartz, quite possibly millions of years old."},
+ {n:"Ant", m:5e-3, h:"About 5 mm long",
+  c:"Researchers estimate around 20 quadrillion ants live on Earth.",
+  s:"An ant. It can carry many times its own weight, and its colony behaves almost like a single organism."},
+ {n:"Apple", m:8e-2, h:"About 8 cm",
+  c:"About the width of your palm.",
+  s:"An apple. We've reached things you can hold in your hand. Nearly home."},
+ {n:"Human", m:1.7, h:"About 1.7 metres",
+  c:"The yardstick for every 'times smaller' and 'times larger' line in this tour.",
+  s:"You. About 35 powers of ten above the Planck length and 27 below the edge of the observable universe. From here, everything gets bigger than you."},
+ {n:"Blue whale", m:30, h:"Up to 30 metres",
+  c:"About two and a half school buses, end to end.",
+  s:"A blue whale, the largest animal known to have ever lived, longer and heavier than any dinosaur found so far."},
+ {n:"Eiffel Tower", m:330, h:"330 metres tall",
+  c:"About 190 people standing on each other's heads.",
+  s:"The Eiffel Tower. For 41 years it was the tallest structure people had ever built."},
+ {n:"Mount Everest", m:8849, h:"8,849 metres above sea level",
+  c:"Airliners cruise only a little higher than its summit.",
+  s:"Mount Everest, the highest point on Earth's surface, still rising a few millimetres a year."},
+ {n:"A large city", m:4e4, h:"About 40 km across",
+  c:"About a 30 minute drive across on an empty highway.",
+  s:"A large city. Millions of lives, and from up here, a glowing grid."},
+ {n:"The Moon", m:3.474e6, h:"3,474 km wide",
+  c:"A little narrower than Australia.",
+  s:"The Moon. Most scientists think it formed from debris after a Mars-sized body struck the young Earth."},
+ {n:"Earth", m:1.2742e7, h:"12,742 km wide",
+  c:"Driving nonstop at 100 km/h, you'd circle it in about 17 days.",
+  s:"Earth. Every person, ocean and city we passed fits on this one blue sphere."},
+ {n:"Jupiter", m:1.3982e8, h:"139,820 km wide",
+  c:"About 11 Earths side by side.",
+  s:"Jupiter, the largest planet. Its Great Red Spot is a storm wider than Earth."},
+ {n:"The Moon's orbit", m:7.688e8, h:"768,800 km across",
+  c:"Light takes about 1.3 seconds to reach the Moon.",
+  s:"The Moon's orbit around Earth. When the Moon is at its farthest, every other planet in the Solar System could just squeeze into the gap."},
+ {n:"The Sun", m:1.3927e9, h:"1.39 million km wide",
+  c:"About 109 Earths across.",
+  s:"The Sun holds 99.8% of the Solar System's mass. It's an ordinary star, and we're about to pass billions more."},
+ {n:"Earth's orbit", m:2.992e11, h:"About 300 million km across (2 AU)",
+  c:"Sunlight takes 8 minutes 20 seconds to reach us.",
+  s:"Earth's orbit, with Mercury, Venus and Mars. One lap is one year."},
+ {n:"Orbit of Neptune", m:9e12, h:"About 9 billion km across (60 AU)",
+  c:"Light takes about 4 hours to travel from the Sun to Neptune.",
+  s:"The giant planets. Past Neptune lies the Kuiper Belt, home to Pluto and countless icy worlds."},
+ {n:"Heliosphere", m:3.6e13, h:"About 36 billion km (around 240 AU)",
+  c:"Voyager 1, launched in 1977, is out here. On 18 November 2026 it became the first spacecraft one light-day from Earth.",
+  s:"The heliosphere, a bubble blown by the solar wind. Voyager 1 crossed its edge in 2012 and is now in interstellar space."},
+ {n:"Oort Cloud", m:3e16, h:"Roughly 3 light-years across (estimated)",
+  c:"A comet out here can take millions of years to finish one orbit.",
+  s:"The Oort Cloud, a vast thin shell of icy bodies. No one has seen it directly; we infer it from long-period comets."},
+ {n:"Nearest star", lab:"Distance", m:4.01e16, h:"4.24 light-years to Proxima Centauri",
+  c:"Voyager 1 would need about 75,000 years to get there.",
+  s:"Our nearest neighbours, the Alpha Centauri stars. Their light is over four years old by the time it reaches you."},
+ {n:"Our radio bubble", m:1.9e18, h:"About 200 light-years across",
+  c:"Our earliest radio broadcasts have travelled about 100 light-years in every direction.",
+  s:"Every star inside this sphere could, in principle, have picked up our oldest radio signals. Thousands of stars sit inside it."},
+ {n:"The Local Bubble", m:9.5e18, h:"About 1,000 light-years across",
+  c:"Light crossing it set off around the year 1000.",
+  s:"The Local Bubble, a pocket of hot, thin gas carved out by ancient supernovae. Our Sun drifts through it."},
+ {n:"The Milky Way", m:9.5e20, h:"About 100,000 light-years across",
+  c:"The Sun takes about 230 million years to orbit the centre once.",
+  s:"The Milky Way, somewhere between 100 and 400 billion stars. Every star you've ever seen at night lives in here."},
+ {n:"The Local Group", m:9.5e22, h:"About 10 million light-years across",
+  c:"Andromeda, 2.5 million light-years away, is the most distant thing most people can see with the naked eye.",
+  s:"The Local Group: the Milky Way, Andromeda and dozens of smaller galaxies held together by gravity."},
+ {n:"Virgo Supercluster", m:1.04e24, h:"About 110 million light-years across",
+  c:"Light from its far side set off while dinosaurs were alive.",
+  s:"The Virgo Supercluster, at least 100 groups and clusters of galaxies. Our Local Group sits out near its edge."},
+ {n:"Laniakea Supercluster", m:4.9e24, h:"About 520 million light-years across",
+  c:"Home to roughly 100,000 galaxies.",
+  s:"Laniakea, Hawaiian for 'immense heaven'. Its galaxies all drift toward a shared gravitational centre."},
+ {n:"The cosmic web", m:2.8e25, h:"Billions of light-years",
+  c:"Most of this volume is empty void; galaxies line the filaments.",
+  s:"The cosmic web. Galaxies gather along threads and sheets wrapped around enormous empty voids, the largest pattern in nature."},
+ {n:"Observable universe", m:8.8e26, h:"About 93 billion light-years across",
+  c:"Light from the edge set out 13.8 billion years ago; space has stretched since.",
+  s:"The observable universe, the farthest light that has had time to reach us. Beyond it, the universe almost certainly continues. We just can't see it."}
+];
+STEPS.forEach(s => s.e = Math.log10(s.m));
+const N = STEPS.length;
+const HUMAN = 15;
+const slug = st => st.n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+STEPS.forEach(st => st.id = slug(st));
+let RM = false; try { RM = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+
+const REALMS = [[-40,"Quantum realm"],[-12,"Atoms and molecules"],[-7.5,"Microscopic life"],[-3.6,"Human scale"],[3.5,"Planet Earth"],[6.3,"Solar System"],[15.5,"The stars"],[20.5,"Galaxies"],[24.3,"Cosmic structure"]];
+const realmOf = e => { let r = REALMS[0][1]; for (const [t, n] of REALMS) if (e >= t) r = n; return r; };
+
+/* ---------- helpers ---------- */
+let seed = 11;
+const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const gauss = () => Math.sqrt(-2 * Math.log(R() + 1e-9)) * Math.cos(2 * Math.PI * R());
+const f = n => Math.round(n * 10) / 10;
+const C = (x, y, r, fill, extra = "") => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${fill}" ${extra}/>`;
+const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+function smooth(p) {
+  const n = p.length; let m = mid(p[n - 1], p[0]); let d = `M${f(m[0])},${f(m[1])}`;
+  for (let i = 0; i < n; i++) { const q = mid(p[i], p[(i + 1) % n]); d += `Q${f(p[i][0])},${f(p[i][1])} ${f(q[0])},${f(q[1])}`; }
+  return d + "Z";
+}
+function blob(cx, cy, rx, ry, n = 10, v = .35) {
+  const p = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, k = 1 - v / 2 + R() * v; p.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]); }
+  return smooth(p);
+}
+function wavy(x1, y1, x2, y2, amp, waves, steps = 40) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L; let d = "";
+  for (let i = 0; i <= steps; i++) { const t = i / steps, o = Math.sin(t * Math.PI * 2 * waves) * amp; d += (i ? "L" : "M") + f(x1 + dx * t + nx * o) + "," + f(y1 + dy * t + ny * o); }
+  return d;
+}
+const rot = (dur, rev) => `<animateTransform attributeName="transform" type="rotate" from="0" to="${rev ? -360 : 360}" dur="${dur}s" repeatCount="indefinite"/>`;
+const label = (x, y, t, fill = "#cfe0ff", size = 10, anchor = "middle") => `<text x="${x}" y="${y}" fill="${fill}" font-size="${size}" text-anchor="${anchor}">${t}</text>`;
+function inDisk(r) { let x, y; do { x = (R() * 2 - 1) * r; y = (R() * 2 - 1) * r; } while (x * x + y * y > r * r); return [x, y]; }
+function stars(n, r, col = "#dfe8ff") { let s = ""; for (let i = 0; i < n; i++) { const [x, y] = inDisk(r); s += C(x, y, .5 + R() * 1.2, col, `opacity="${f(.3 + R() * .6)}"`); } return s; }
+const sunDot = (x = 0, y = 0, g = 12, c = 3.5) => C(x, y, g, "url(#glowY)") + C(x, y, c, "#fff4c2");
+
+/* ---------- shared defs ---------- */
+function galMini() {
+  let s = C(0, 0, 100, "url(#diskG)") + C(0, 0, 34, "url(#galCore)");
+  for (let k = 0; k < 2; k++) {
+    let d = ""; for (let i = 0; i <= 60; i++) { const th = i / 60 * 3 * Math.PI, r = Math.min(100, 10 * Math.exp(.235 * th)), a = th + k * Math.PI; d += (i ? "L" : "M") + f(Math.cos(a) * r) + "," + f(Math.sin(a) * r); }
+    s += `<path d="${d}" fill="none" stroke="#cfe0ff" stroke-opacity=".5" stroke-width="12" stroke-linecap="round"/>`;
+    s += `<path d="${d}" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  return `<g id="galmini">${s}</g>`;
+}
+function webCore() {
+  const nodes = [[0, 0]]; for (let i = 0; i < 46; i++) nodes.push(inDisk(150));
+  let s = "", seen = new Set();
+  nodes.forEach((a, i) => {
+    const near = nodes.map((b, j) => [j, Math.hypot(a[0] - b[0], a[1] - b[1])]).filter(q => q[0] !== i).sort((p, q) => p[1] - q[1]).slice(0, 3);
+    near.forEach(([j]) => {
+      const key = i < j ? i + "-" + j : j + "-" + i; if (seen.has(key)) return; seen.add(key);
+      const b = nodes[j]; const m = mid(a, b); const cx = m[0] + gauss() * 8, cy = m[1] + gauss() * 8;
+      s += `<path d="M${f(a[0])},${f(a[1])}Q${f(cx)},${f(cy)} ${f(b[0])},${f(b[1])}" fill="none" stroke="#7c8cff" stroke-opacity=".1" stroke-width="6"/>`;
+      s += `<path d="M${f(a[0])},${f(a[1])}Q${f(cx)},${f(cy)} ${f(b[0])},${f(b[1])}" fill="none" stroke="#a9b6ff" stroke-opacity=".35" stroke-width="1.2"/>`;
+      for (let k = 0; k < 7; k++) { const t = R(), x = (1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * cx + t * t * b[0], y = (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * cy + t * t * b[1]; s += C(x + gauss() * 1.5, y + gauss() * 1.5, .7 + R(), "#cdd6ff", `opacity="${f(.4 + R() * .5)}"`); }
+    });
+  });
+  nodes.forEach(([x, y]) => { s += C(x, y, 6 + R() * 7, "url(#glowB)") + C(x, y, 1.4, "#fff"); });
+  return `<g id="webcore">${s}</g>`;
+}
+function starPattern() {
+  let s = ""; for (let i = 0; i < 280; i++) s += C((R() * 2 - 1) * 1650, (R() * 2 - 1) * 950, .6 + R() * 1.4, "#e6ecff", `opacity="${f(.25 + R() * .75)}"`);
+  return `<g id="sfpat">${s}</g>`;
+}
+
+/* ---------- symbols: one per step, drawn around (0,0), ~100 unit radius ---------- */
+const SYM = [
+ // 0 Planck foam
+ () => { let s = C(0, 0, 120, "url(#foamGlow)"); const cols = ["#b08cff", "#6fd3ff", "#ff8cf0"];
+   for (let i = 0; i < 70; i++) { const [x, y] = inDisk(110), r = 3 + R() * 14;
+     s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="none" stroke="${cols[i % 3]}" stroke-opacity=".55" stroke-width="1.5"><animate attributeName="r" values="${f(r)};${f(r * 1.7)};${f(r * .3)};${f(r)}" dur="${f(1.2 + R() * 2)}s" repeatCount="indefinite"/></circle>`; }
+   return s; },
+ // 1 Quark
+ () => { let s = C(0, 0, 100, "url(#qhalo)");
+   for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2 + .3; s += `<path d="${wavy(Math.cos(a) * 34, Math.sin(a) * 34, Math.cos(a) * 96, Math.sin(a) * 96, 5, 4)}" fill="none" stroke="#ffe08a" stroke-opacity=".55" stroke-width="2"/>`; }
+   return s + `<circle r="32" fill="url(#qcore)"><animate attributeName="r" values="30;35;30" dur="1.6s" repeatCount="indefinite"/></circle>`; },
+ // 2 Proton
+ () => { const p = [0, 1, 2].map(k => [Math.cos(k * 2.094 - 1.57) * 46, Math.sin(k * 2.094 - 1.57) * 46]); let g = "";
+   for (let k = 0; k < 3; k++) { const a = p[k], b = p[(k + 1) % 3]; g += `<path d="${wavy(a[0], a[1], b[0], b[1], 6, 6, 60)}" fill="none" stroke="#ffe08a" stroke-opacity=".75" stroke-width="2.5"/>`; }
+   g += C(p[0][0], p[0][1], 20, "url(#gR)") + C(p[1][0], p[1][1], 20, "url(#gG)") + C(p[2][0], p[2][1], 20, "url(#gB)");
+   return C(0, 0, 100, "url(#protonG)", `stroke="#ff9ab0" stroke-opacity=".25"`) + `<g>${rot(18)}${g}</g>`; },
+ // 3 Nucleus
+ () => { const N = 12, balls = []; const types = []; for (let i = 0; i < N; i++) types.push(i % 2);
+   for (let k = 0; k < N; k++) { const r = 62 * Math.sqrt((k + .5) / N), th = k * 2.39996; balls.push([Math.cos(th) * r, Math.sin(th) * r, types[(k * 7) % N]]); }
+   let s = ""; balls.reverse().forEach(([x, y, t]) => s += C(x, y, 30, t ? "url(#ballP)" : "url(#ballN)"));
+   return `<g><animateTransform attributeName="transform" type="translate" values="0 0;1.5 -1;-1 1.5;0 0" dur=".35s" repeatCount="indefinite"/>${s}</g>`; },
+ // 4 Hydrogen atom
+ () => C(0, 0, 100, "url(#cloud)") +
+   `<g transform="rotate(28)"><ellipse rx="80" ry="30" fill="none" stroke="#9cc4ff" stroke-opacity=".28"/><circle r="5" fill="#d9ebff"><animateMotion dur="2.4s" repeatCount="indefinite" path="M80,0 A80,30 0 1,1 -80,0 A80,30 0 1,1 80,0"/></circle></g>` +
+   `<g transform="rotate(-38)"><ellipse rx="70" ry="24" fill="none" stroke="#9cc4ff" stroke-opacity=".18"/></g>` + C(0, 0, 2.2, "#ff5a4f") + label(0, 92, "nucleus at centre, too small to see", "#9cc4ff", 8),
+ // 5 Water
+ () => { const H1 = [-54, 30], H2 = [54, 30], O = [0, -12];
+   return `<line x1="${O[0]}" y1="${O[1]}" x2="${H1[0]}" y2="${H1[1]}" stroke="#c9d2e3" stroke-width="12"/><line x1="${O[0]}" y1="${O[1]}" x2="${H2[0]}" y2="${H2[1]}" stroke="#c9d2e3" stroke-width="12"/>` +
+     C(O[0], O[1], 48, "url(#ballO)") + C(H1[0], H1[1], 30, "url(#ballH)") + C(H2[0], H2[1], 30, "url(#ballH)") + label(0, -2, "O", "#fff", 22) + label(-54, 37, "H", "#334", 18) + label(54, 37, "H", "#334", 18); },
+ // 6 DNA (to scale: 2 nm wide, 3.4 nm per turn, a base pair every 0.34 nm)
+ () => { let a = "", b = "", rungs = ""; const cols = ["#ffb74d", "#4dd0e1", "#f06292", "#aed581"], A = 90, K = 2 * Math.PI / 340, PH = 2.3;
+   for (let y = -520, i = 0; y <= 520; y += 4, i++) { a += (i ? "L" : "M") + f(A * Math.sin(y * K)) + "," + y; b += (i ? "L" : "M") + f(A * Math.sin(y * K + PH)) + "," + y; }
+   for (let y = -510, i = 0; y <= 520; y += 34, i++) rungs += `<line x1="${f(A * Math.sin(y * K))}" y1="${y}" x2="${f(A * Math.sin(y * K + PH))}" y2="${y}" stroke="${cols[i % 4]}" stroke-width="7" stroke-opacity=".85"/>`;
+   return rungs + `<path d="${a}" fill="none" stroke="#64b5f6" stroke-width="12" stroke-linecap="round"/><path d="${b}" fill="none" stroke="#ba68c8" stroke-width="12" stroke-linecap="round"/>`; },
+ // 7 Hemoglobin
+ () => { let s = ""; [[-30, -28, "#e57373"], [30, -28, "#ba68c8"], [-30, 28, "#ba68c8"], [30, 28, "#e57373"]].forEach(([x, y, c]) => {
+     s += `<path d="${blob(x, y, 50, 46, 12, .25)}" fill="${c}" fill-opacity=".85" stroke="#fff" stroke-opacity=".15"/>`;
+     for (let i = 0; i < 6; i++) s += C(x + gauss() * 18, y + gauss() * 18, 3 + R() * 4, "#fff", `opacity=".12"`);
+     s += `<rect x="${x - 8}" y="${y - 8}" width="16" height="16" fill="#5d0000" transform="rotate(45 ${x} ${y})"/>` + C(x, y, 3, "#ffcc80"); });
+   return s; },
+ // 8 Virus
+ () => { let s = ""; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a);
+     s += `<line x1="${f(c * 64)}" y1="${f(sn * 64)}" x2="${f(c * 90)}" y2="${f(sn * 90)}" stroke="#d1b3ff" stroke-width="5"/>` + C(c * 94, sn * 94, 7, i % 3 ? "#ffcc80" : "#80deea"); }
+   let dots = ""; for (let i = 0; i < 26; i++) { const [x, y] = inDisk(58); dots += C(x, y, 2 + R() * 3, "#fff", `opacity=".15"`); }
+   return `<g>${rot(40)}${s}${C(0, 0, 68, "url(#virusG)")}${dots}</g>`; },
+ // 9 Bacterium
+ () => { let s = ""; for (let k = 0; k < 3; k++) { const y = -18 + k * 18; s += `<path d="${wavy(-98, y, -230, y + (k - 1) * 30, 7, 3.5)}" fill="none" stroke="#9ccc65" stroke-opacity=".6" stroke-width="2.5"/>`; }
+   s += `<rect x="-100" y="-40" width="200" height="80" rx="40" fill="url(#bactG)" stroke="#2e6b2b" stroke-width="3"/>`;
+   s += `<path d="${wavy(-60, 0, 60, 0, 10, 4)}" fill="none" stroke="#2e6b2b" stroke-opacity=".5" stroke-width="3"/>`;
+   for (let i = 0; i < 14; i++) s += C(-80 + R() * 160, -25 + R() * 50, 2.5, "#e8ffe0", `opacity=".35"`);
+   return s; },
+ // 10 Red blood cell
+ () => `<ellipse cx="6" cy="10" rx="100" ry="86" fill="#000" opacity=".3"/><ellipse rx="100" ry="86" fill="url(#rbcG)"/><ellipse rx="50" ry="42" fill="#7a1010" opacity=".55"/><path d="M-70,-40 Q-30,-75 30,-70" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>`,
+ // 11 Hair
+ () => { let s = `<rect x="-100" y="-800" width="200" height="1600" fill="url(#hairG)"/>`;
+   for (let y = -800; y <= 800; y += 34) s += `<path d="M-100,${y} Q0,${y - 20} 100,${y}" fill="none" stroke="#120a05" stroke-opacity=".55" stroke-width="2"/>`;
+   return s + `<rect x="-36" y="-800" width="16" height="1600" fill="#fff" opacity=".08"/>`; },
+ // 12 Sand
+ () => { const pts = []; for (let i = 0; i < 11; i++) { const a = i / 11 * Math.PI * 2, r = 78 + R() * 22; pts.push([Math.cos(a) * r, Math.sin(a) * r * .85]); }
+   let s = `<polygon points="${pts.map(p => f(p[0]) + "," + f(p[1])).join(" ")}" fill="url(#sandG)"/>`; const cx = -10, cy = -12;
+   for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], light = R() > .5;
+     s += `<polygon points="${cx},${cy} ${f(a[0])},${f(a[1])} ${f(b[0])},${f(b[1])}" fill="${light ? "#fff" : "#000"}" opacity="${f(.04 + R() * .12)}"/>`; }
+   return s; },
+ // 13 Ant (top view, head to the right)
+ () => { let s = ""; const col = "#3b2416";
+   for (const k of [-1, 0, 1]) for (const sg of [-1, 1]) s += `<polyline points="${25 + k * 12},0 ${25 + k * 30},${sg * 40} ${25 + k * 58},${sg * 80}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+   for (const sg of [-1, 1]) s += `<polyline points="90,${sg * 8} 118,${sg * 36} 142,${sg * 24}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
+   return s + `<ellipse cx="-56" cy="0" rx="44" ry="31" fill="${col}"/><circle cx="-8" cy="0" r="7" fill="${col}"/><ellipse cx="25" cy="0" rx="28" ry="14" fill="${col}"/><circle cx="76" cy="0" r="22" fill="${col}"/><ellipse cx="-66" cy="-10" rx="16" ry="7" fill="#fff" opacity=".12"/>`; },
+ // 14 Apple
+ () => `<path d="M0,-55 C35,-80 95,-60 90,10 C86,70 40,100 0,85 C-40,100 -86,70 -90,10 C-95,-60 -35,-80 0,-55Z" fill="url(#appleG)"/><path d="M0,-55 Q4,-80 12,-98" fill="none" stroke="#5d4037" stroke-width="6" stroke-linecap="round"/><path d="M10,-80 Q45,-112 74,-86 Q42,-62 10,-80Z" fill="#66bb6a"/><ellipse cx="-42" cy="-18" rx="11" ry="24" fill="#fff" opacity=".22" transform="rotate(20 -42 -18)"/>`,
+ // 15 Human
+ () => `<ellipse cx="0" cy="102" rx="46" ry="6" fill="#000" opacity=".35"/>` +
+   `<line x1="-12" y1="10" x2="-15" y2="96" stroke="url(#skinG)" stroke-width="16" stroke-linecap="round"/><line x1="12" y1="10" x2="15" y2="96" stroke="url(#skinG)" stroke-width="16" stroke-linecap="round"/>` +
+   `<line x1="-27" y1="-55" x2="-36" y2="12" stroke="#e8bf96" stroke-width="11" stroke-linecap="round"/><line x1="27" y1="-55" x2="36" y2="12" stroke="#e8bf96" stroke-width="11" stroke-linecap="round"/>` +
+   `<path d="M-28,-60 Q0,-68 28,-60 L22,14 L-22,14Z" fill="#4f7fb8"/><rect x="-6" y="-70" width="12" height="10" fill="#e8bf96"/><circle cx="0" cy="-83" r="17" fill="#f2cfaa"/>`,
+ // 16 Blue whale
+ () => { let g = ""; for (let i = 0; i < 9; i++) g += `<path d="M${-80 + i * 8},${14 + i * .4} Q${-30 + i * 8},${24} ${10 + i * 6},${16}" fill="none" stroke="#d7e6f2" stroke-opacity=".2" stroke-width="1.5"/>`;
+   return `<path d="M-100,5 C-95,-25 -20,-32 60,-14 C75,-10 85,-6 92,-2 L112,-24 C114,-14 110,-4 105,0 C110,4 114,14 112,24 L92,2 C60,18 -40,30 -90,18 C-100,15 -102,10 -100,5Z" fill="url(#whaleG)"/>${g}<path d="M-30,18 Q-20,38 -5,40 Q-12,28 -14,18Z" fill="#284a66"/><circle cx="-70" cy="4" r="2.5" fill="#0d1a26"/>`; },
+ // 17 Eiffel Tower
+ () => { let lat = ""; for (let y = -50; y < 100; y += 14) { const w = 8 + (y + 60) * .38; lat += `<line x1="${f(-w)}" y1="${y}" x2="${f(w * .8)}" y2="${y + 14}" stroke="#5e4630" stroke-width="1.5"/><line x1="${f(w)}" y1="${y}" x2="${f(-w * .8)}" y2="${y + 14}" stroke="#5e4630" stroke-width="1.5"/>`; }
+   return `<path d="M-75,100 Q-30,10 -9,-60 L-3,-100 L3,-100 L9,-60 Q30,10 75,100 L50,100 Q20,55 0,52 Q-20,55 -50,100Z" fill="#9c7a54"/>${lat}<rect x="-34" y="26" width="68" height="7" fill="#7a5d3f"/><rect x="-17" y="-22" width="34" height="6" fill="#7a5d3f"/><line x1="0" y1="-100" x2="0" y2="-112" stroke="#9c7a54" stroke-width="2"/>`; },
+ // 18 Everest
+ () => `<polygon points="-140,100 -80,20 -50,48 -20,0 10,-100 45,-20 70,0 140,100" fill="url(#mtnG)"/><polygon points="10,-100 45,-20 70,0 140,100 20,100" fill="#000" opacity=".22"/><polygon points="10,-100 -12,-55 -2,-60 8,-44 20,-62 32,-48" fill="#f5f9ff"/><polygon points="-80,20 -92,36 -82,34 -74,40 -70,32" fill="#f5f9ff" opacity=".85"/>`,
+ // 19 City skyline
+ () => { let s = `<ellipse cx="0" cy="40" rx="130" ry="70" fill="#ffb347" opacity=".12"/>`; let x = -100;
+   while (x < 100) { const w = 6 + R() * 10, h = 15 + R() * 70 + (Math.abs(x) < 20 ? 40 : 0); s += `<rect x="${f(x)}" y="${f(40 - h)}" width="${f(w)}" height="${f(h)}" fill="#1d2a44"/>`;
+     for (let wy = 40 - h + 4; wy < 36; wy += 6) for (let wx = x + 1.5; wx < x + w - 2; wx += 3.5) if (R() > .45) s += `<rect x="${f(wx)}" y="${f(wy)}" width="1.6" height="2" fill="#ffd77a" opacity="${f(.4 + R() * .6)}"/>`;
+     x += w + .8; }
+   return s + `<rect x="-110" y="40" width="220" height="8" fill="#0f1626"/>`; },
+ // 20 Moon
+ () => { let s = C(0, 0, 100, "url(#moonG)"); [[-30, -20, 34, 26], [25, 15, 28, 20], [-10, 40, 22, 14]].forEach(([x, y, rx, ry]) => s += `<path d="${blob(x, y, rx, ry)}" fill="#4a4a4a" opacity=".35"/>`);
+   for (let i = 0; i < 16; i++) { const [x, y] = inDisk(85), r = 3 + R() * 9; s += C(x, y, r, "#555", `opacity=".35" stroke="#ddd" stroke-opacity=".25"`); }
+   return s; },
+ // 21 Earth
+ () => { let land = "", clouds = "";
+   const L = [[-60, -30, 35, 25], [-50, 30, 20, 35], [20, -40, 40, 22], [30, 20, 25, 30], [70, -10, 18, 30], [-10, 72, 45, 12], [0, -85, 50, 10]];
+   for (const off of [0, 200]) L.forEach(([x, y, rx, ry]) => land += `<path d="${blob(x + off, y, rx, ry, 11, .4)}" fill="#3f9b4a"/>`);
+   for (const off of [0, 200]) for (let i = 0; i < 7; i++) clouds += `<ellipse cx="${f(-100 + R() * 200 + off)}" cy="${f(-80 + R() * 160)}" rx="${f(20 + R() * 30)}" ry="${f(3 + R() * 5)}" fill="#fff" opacity=".45"/>`;
+   return C(0, 0, 112, "url(#atmo)") + `<g clip-path="url(#earthClip)">${C(0, 0, 100, "url(#earthG)")}<g><animateTransform attributeName="transform" type="translate" from="0 0" to="-200 0" dur="40s" repeatCount="indefinite"/>${land}</g><g><animateTransform attributeName="transform" type="translate" from="0 0" to="-200 0" dur="26s" repeatCount="indefinite"/>${clouds}</g>${C(0, 0, 100, "url(#shade)")}</g>`; },
+ // 22 Jupiter
+ () => { const cols = ["#e8d3b0", "#c89b6d", "#f2e6cf", "#b5784a", "#e3c49a", "#a86a3d", "#efe0c4", "#c08a5c"]; let b = "", y = -100, i = 0;
+   while (y < 100) { const h = 10 + R() * 18; b += `<rect x="-100" y="${f(y)}" width="200" height="${f(h + 1)}" fill="${cols[i++ % cols.length]}"/>`; y += h; }
+   return `<g clip-path="url(#jupClip)">${b}<ellipse cx="35" cy="38" rx="22" ry="12" fill="#c1440e"/><ellipse cx="35" cy="38" rx="14" ry="7" fill="#e0662e"/>${C(0, 0, 100, "url(#shade)")}</g>`; },
+ // 23 Moon's orbit
+ () => `<circle r="100" fill="none" stroke="#9fb7d9" stroke-opacity=".4" stroke-dasharray="4 5"/>` + C(0, 0, 10, "url(#glowB)") + C(0, 0, 4, "#3f8cff") +
+   `<circle r="2.2" fill="#ddd"><animateMotion dur="7s" repeatCount="indefinite" path="M100,0 A100,100 0 1,0 -100,0 A100,100 0 1,0 100,0"/></circle>` + label(0, -10, "Earth") + label(0, 116, "Moon's path"),
+ // 24 Sun
+ () => { let s = `<circle r="160" fill="url(#sunHalo)"><animate attributeName="r" values="150;175;150" dur="4s" repeatCount="indefinite"/></circle>` + C(0, 0, 100, "url(#sunG)");
+   for (let i = 0; i < 50; i++) { const [x, y] = inDisk(92); s += C(x, y, 2 + R() * 4, "#fff6c0", `opacity=".18"`); }
+   return s + C(-30, 20, 5, "#7a3b00", `opacity=".45"`) + C(-22, 25, 3, "#7a3b00", `opacity=".45"`) + C(40, -30, 4, "#7a3b00", `opacity=".4"`); },
+ // 25 Inner planets
+ () => { let s = ""; const P = [[39, "#b0a49a", 2.2, 2.4, "Mercury"], [72, "#e8c27a", 3.2, 6, "Venus"], [100, "#4f9cff", 3.4, 10, "Earth"], [152, "#e0633a", 2.8, 19, "Mars"]];
+   P.forEach(([r]) => s += `<circle r="${r}" fill="none" stroke="#6f86a8" stroke-opacity=".4"/>`); s += sunDot(0, 0, 16, 4.5);
+   P.forEach(([r, c, pr, d, n]) => s += `<g>${rot(d, true)}${C(r, 0, pr, c)}${n === "Earth" ? label(r, -8, "Earth", "#9fc4ff", 9) : ""}</g>`);
+   return s; },
+ // 26 Outer planets
+ () => { let s = ""; const P = [[17, "#d8b08c", 3.6, 12], [32, "#e6d39a", 3.2, 30], [64, "#9fe0e6", 2.8, 80], [100, "#5b7fff", 2.8, 160]];
+   for (let i = 0; i < 160; i++) { const a = R() * Math.PI * 2, r = 106 + R() * 50; s += C(Math.cos(a) * r, Math.sin(a) * r, .7, "#bcd0ee", `opacity=".45"`); }
+   P.forEach(([r]) => s += `<circle r="${r}" fill="none" stroke="#6f86a8" stroke-opacity=".4"/>`); s += sunDot(0, 0, 9, 2.5);
+   P.forEach(([r, c, pr, d], i) => s += `<g>${rot(d, true)}${C(r, 0, pr, c)}${i === 1 ? `<ellipse cx="${r}" cy="0" rx="6" ry="2" fill="none" stroke="#e6d39a" stroke-width=".8"/>` : ""}</g>`);
+   return s + label(100, -8, "Neptune", "#9fb7ff", 9) + label(128, 150, "Kuiper Belt", "#9fb7ff", 9); },
+ // 27 Heliosphere
+ () => `<path d="M-100,0 C-100,-70 -40,-100 20,-100 C120,-100 220,-60 280,0 C220,60 120,100 20,100 C-40,100 -100,70 -100,0Z" fill="url(#helioG)" stroke="#7fb8ff" stroke-opacity=".45"/>` +
+   `<circle r="62" fill="none" stroke="#7fb8ff" stroke-opacity=".3" stroke-dasharray="3 4"/><circle r="25" fill="none" stroke="#6f86a8" stroke-opacity=".5"/>` + sunDot(0, 0, 8, 2.5) + label(0, -30, "Neptune's orbit", "#9fb7d9", 8) +
+   `<line x1="0" y1="0" x2="-120" y2="80" stroke="#fff" stroke-opacity=".35" stroke-dasharray="2 4"/>` + C(-120, 80, 2.6, "#fff") + label(-120, 96, "Voyager 1 (173 AU)", "#e3eeff", 10) + label(0, 118, "edge of the Sun's wind", "#7fb8ff", 9),
+ // 28 Oort cloud
+ () => { let s = ""; for (let i = 0; i < 480; i++) { const u = R() * 2 - 1, ph = R() * Math.PI * 2, r = 50 + R() * 50, q = Math.sqrt(1 - u * u) * r; s += C(Math.cos(ph) * q, Math.sin(ph) * q, .9, "#bcd6ff", `opacity="${f(.25 + R() * .45)}"`); }
+   return s + sunDot(0, 0, 6, 1.8); },
+ // 29 Alpha Centauri
+ () => `<line x1="0" y1="0" x2="200" y2="0" stroke="#8899bb" stroke-opacity=".6" stroke-dasharray="5 5"/>` + sunDot(0, 0, 12, 3.5) + label(0, 22, "Sun", "#ffe9a8", 11) +
+   C(200, -4, 12, "url(#glowY)") + C(200, -4, 3.5, "#fff2c0") + C(207, 3, 2.6, "#ffcf8a") + C(196, 14, 1.8, "#ff6b4a") + label(204, -20, "Alpha Centauri A + B", "#ffe9a8", 10) + label(196, 30, "Proxima", "#ff9a7a", 10) + label(100, -10, "about 4.2 light-years", "#aabbdd", 11),
+ // 30 Radio bubble
+ () => { let s = C(0, 0, 100, "url(#radioG)", `stroke="#7fffd4" stroke-opacity=".35"`) + stars(80, 125);
+   for (let i = 0; i < 4; i++) s += `<circle r="0" fill="none" stroke="#7fffd4" stroke-width="1.5"><animate attributeName="r" values="0;100" dur="6s" begin="${i * 1.5}s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".8;0" dur="6s" begin="${i * 1.5}s" repeatCount="indefinite"/></circle>`;
+   return s + sunDot(0, 0, 7, 2.2) + label(0, -10, "Sun", "#ffe9a8", 9); },
+ // 31 Local Bubble
+ () => `<path d="${blob(0, 0, 100, 92, 14, .3)}" fill="url(#bubbleG)" stroke="#ff9f7a" stroke-opacity=".35"/>` + stars(170, 150) + C(0, 0, 4, "none", `stroke="#7fffd4" stroke-width="1.2"`) + C(0, 0, 1.6, "#ffe9a8") + label(0, -9, "Sun", "#7fffd4", 9),
+ // 32 Milky Way (Sun at centre of frame, galactic core offset)
+ () => { const ox = 52; let s = C(ox, 0, 112, "url(#diskG)") + C(ox, 0, 46, "url(#galCore)") + `<ellipse cx="${ox}" cy="0" rx="26" ry="9" fill="#ffe0a3" opacity=".5" transform="rotate(25 ${ox} 0)"/>`;
+   for (let k = 0; k < 4; k++) for (let i = 0; i < 150; i++) { const th = R() * 3.1 * Math.PI, r = Math.min(104, 10 * Math.exp(.235 * th)), a = th + k * Math.PI / 2 + Math.PI, j = 3 + r * .08;
+     const x = ox + Math.cos(a) * r + gauss() * j, y = Math.sin(a) * r + gauss() * j, q = R(); s += C(x, y, .6 + R() * 1.1, q < .15 ? "#ff9fc3" : q < .55 ? "#cfe0ff" : "#fff3d6", `opacity="${f(.45 + R() * .5)}"`); }
+   return s + C(0, 0, 5, "none", `stroke="#7fffd4" stroke-width="1.5"`) + label(0, -10, "You are here", "#7fffd4", 10); },
+ // 33 Local Group
+ () => { let s = `<circle r="100" fill="none" stroke="#5a6a8a" stroke-opacity=".35" stroke-dasharray="4 6"/>`;
+   for (let i = 0; i < 26; i++) s += C(gauss() * 10, gauss() * 10, .8 + R(), "#cfe0ff", `opacity=".5"`);
+   for (let i = 0; i < 26; i++) s += C(50 + gauss() * 12, -15 + gauss() * 12, .8 + R(), "#cfe0ff", `opacity=".5"`);
+   for (let i = 0; i < 30; i++) { const [x, y] = inDisk(95); s += C(x, y, .7, "#cfe0ff", `opacity=".35"`); }
+   return s + `<use href="#galmini" transform="scale(.07)"/><use href="#galmini" transform="translate(50 -15) rotate(35) scale(.12 .05)"/><use href="#galmini" transform="translate(40 8) scale(.035)"/>` +
+     label(0, 16, "Milky Way", "#7fffd4", 9) + label(50, -28, "Andromeda", "#cfe0ff", 9); },
+ // 34 Virgo Supercluster (Local Group at centre)
+ () => { let s = ""; for (let i = 0; i < 230; i++) s += C(88 + gauss() * 13, -32 + gauss() * 13, .6 + R() * 1.2, "#dfe8ff", `opacity="${f(.4 + R() * .5)}"`);
+   for (let g = 0; g < 16; g++) { const [gx, gy] = inDisk(120); const n = 5 + Math.floor(R() * 10); for (let i = 0; i < n; i++) s += C(gx + gauss() * 5, gy + gauss() * 5, .6 + R(), "#cfe0ff", `opacity=".55"`); }
+   return s + C(88, -32, 26, "url(#glowB)", `opacity=".5"`) + label(88, -2, "Virgo Cluster", "#cfe0ff", 10) + C(0, 0, 4, "none", `stroke="#7fffd4" stroke-width="1.3"`) + label(0, 14, "Local Group", "#7fffd4", 9); },
+ // 35 Laniakea
+ () => { const GA = [55, -15]; let s = `<path d="${blob(20, 0, 115, 100, 14, .3)}" fill="#ffb36b" fill-opacity=".04" stroke="#ffb36b" stroke-opacity=".35"/>`;
+   for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2 + R() * .3, r = 95 + R() * 40, x = 20 + Math.cos(a) * r, y = Math.sin(a) * r * .9; const m = mid([x, y], GA); const cx = m[0] - (GA[1] - y) * .3, cy = m[1] + (GA[0] - x) * .3;
+     s += `<path d="M${f(x)},${f(y)}Q${f(cx)},${f(cy)} ${GA[0]},${GA[1]}" fill="none" stroke="#ffcf8a" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="4 6"><animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1.4s" repeatCount="indefinite"/></path>`;
+     for (let k = 0; k < 14; k++) { const t = R(), px = (1 - t) * (1 - t) * x + 2 * (1 - t) * t * cx + t * t * GA[0], py = (1 - t) * (1 - t) * y + 2 * (1 - t) * t * cy + t * t * GA[1]; s += C(px + gauss() * 3, py + gauss() * 3, .6 + R() * .9, "#ffe7c4", `opacity=".6"`); } }
+   return s + C(GA[0], GA[1], 18, "url(#glowY)", `opacity=".7"`) + label(GA[0], GA[1] - 14, "Great Attractor", "#ffcf8a", 9) + C(0, 0, 3.5, "none", `stroke="#7fffd4" stroke-width="1.2"`) + label(0, 13, "Milky Way", "#7fffd4", 9); },
+ // 36 Cosmic web
+ () => `<use href="#webcore"/>` + C(0, 0, 4, "none", `stroke="#7fffd4" stroke-width="1.3"`) + label(0, 16, "us, somewhere on a filament", "#7fffd4", 9),
+ // 37 Observable universe
+ () => { let s = C(0, 0, 112, "url(#glowB)", `opacity=".25"`) + C(0, 0, 100, "#05060d") + `<g clip-path="url(#uniClip)"><use href="#webcore" transform="scale(.6)"/></g>`;
+   const cols = ["#ff9a3c", "#ffcf5a", "#3a7bd5", "#6fb1ff", "#e2643b"];
+   for (let i = 0; i < 320; i++) { const a = R() * Math.PI * 2, r = 89 + R() * 10; s += C(Math.cos(a) * r, Math.sin(a) * r, 1.5 + R() * 3, cols[i % 5], `opacity=".55"`); }
+   return s + `<circle r="100" fill="none" stroke="#ffb36b" stroke-opacity=".55" stroke-width="2"/>` + C(0, 0, 2, "#7fffd4") + label(0, -8, "You are here", "#7fffd4", 9) + label(0, 116, "edge of what we can see", "#ffb36b", 9); }
+];
+
+/* ---------- build the scene ---------- */
+const defs = $("defs");
+defs.insertAdjacentHTML("beforeend", starPattern() + galMini() + webCore());
+const symHTML = SYM.map((fn, i) => `<g id="s${i}">${fn()}</g>`).join("");
+defs.insertAdjacentHTML("beforeend", symHTML);
+
+const objG = $("objects");
+const uses = STEPS.map((s, i) => { const u = document.createElementNS(NS, "use"); u.setAttribute("href", "#s" + i); u.style.display = "none"; objG.appendChild(u); return u; });
+
+/* ruler on the right */
+const RX = 1548, RTOP = 110, RBOT = 790, ZMIN = -36, ZMAX = 28;
+const ry = z => RBOT - (z - ZMIN) / (ZMAX - ZMIN) * (RBOT - RTOP);
+(() => {
+  let s = `<line x1="${RX}" y1="${RTOP}" x2="${RX}" y2="${RBOT}" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>`;
+  for (let z = -30; z <= 20; z += 10) s += `<text x="${RX - 12}" y="${ry(z) + 4}" fill="#9aa7bd" font-size="12" text-anchor="end">10${sup(z)}</text><line x1="${RX - 8}" y1="${ry(z)}" x2="${RX}" y2="${ry(z)}" stroke="#9aa7bd"/>`;
+  STEPS.forEach((st, i) => s += `<line x1="${RX}" y1="${f(ry(st.e))}" x2="${RX + 7}" y2="${f(ry(st.e))}" stroke="${i === HUMAN ? "#ffd58a" : "#7fffd4"}" stroke-opacity=".6"/>`);
+  s += `<text x="${RX + 10}" y="${ry(STEPS[HUMAN].e) + 4}" fill="#ffd58a" font-size="12">you</text>`;
+  s += `<g id="rmark"><polygon points="${RX - 16},-7 ${RX - 2},0 ${RX - 16},7" fill="#7fffd4"/><line x1="${RX - 2}" y1="0" x2="${RX + 14}" y2="0" stroke="#7fffd4" stroke-width="2"/></g>`;
+  $("ruler").innerHTML = s;
+})();
+
+/* stepper strip */
+const strip = $("strip");
+const btns = STEPS.map((st, i) => {
+  const b = document.createElement("button");
+  b.innerHTML = `<svg viewBox="-125 -125 250 250" aria-hidden="true" focusable="false"><use href="#s${i}"/></svg><span class="tn">${st.n}</span><span class="tp">10${sup(Math.round(st.e))} m</span>`;
+  b.title = st.n; b.onclick = () => goTo(i); strip.appendChild(b); return b;
+});
+
+/* ---------- formatting ---------- */
+function sup(n) { const m = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" }; return String(n).split("").map(c => m[c] || c).join(""); }
+const WORDS = ["", "thousand", "million", "billion", "trillion", "quadrillion", "quintillion", "sextillion", "septillion", "octillion", "nonillion", "decillion"];
+function big(x) {
+  if (x < 1000) return x.toLocaleString(undefined, { maximumSignificantDigits: x < 10 ? 2 : 3 });
+  const k = Math.floor(Math.log10(x) / 3);
+  if (k >= WORDS.length) return "10" + sup(Math.round(Math.log10(x)));
+  if (k === 1) return Math.round(x).toLocaleString(undefined, { maximumSignificantDigits: 3 });
+  return (x / Math.pow(10, k * 3)).toLocaleString(undefined, { maximumSignificantDigits: 3 }) + " " + WORDS[k];
+}
+function len(m) {
+  const n = v => v.toLocaleString(undefined, { maximumSignificantDigits: 3 });
+  if (m >= .1 * LY) { const v = m / LY; return big(v) + (Math.abs(v - 1) < 1e-9 ? " light-year" : " light-years"); }
+  if (m >= 1e3) return big(m / 1e3) + " km";
+  if (m >= 1) return n(m) + " m";
+  if (m >= 1e-2) return n(m * 100) + " cm";
+  if (m >= 1e-3) return n(m * 1e3) + " mm";
+  if (m >= 1e-6) return n(m * 1e6) + " µm";
+  if (m >= 1e-9) return n(m * 1e9) + " nm";
+  if (m >= 1e-12) return n(m * 1e12) + " pm";
+  if (m >= 1e-15) return n(m * 1e15) + " fm";
+  return "10" + sup(Math.round(Math.log10(m))) + " m";
+}
+function sci(m) { const [a, b] = m.toExponential(2).split("e"); return `${parseFloat(a)} × 10${sup(parseInt(b))} m`; }
+function vsYou(m) { const r = m / 1.7; if (r > .5 && r < 2) return "About your height"; return r < 1 ? `${big(1 / r)} times smaller than you` : `${big(r)} times larger than you`; }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+/* background colour by scale */
+const BG = [[-36, "#14051f"], [-18, "#1b0a33"], [-14, "#1d0d2c"], [-10, "#08132e"], [-8, "#061f2b"], [-5, "#0b2420"], [-3, "#1a1d1a"], [0, "#1c1f28"], [3, "#13202e"], [5, "#0b1626"], [7, "#03060f"], [10, "#000000"], [30, "#000000"]];
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+function bgAt(z) {
+  for (let i = 0; i < BG.length - 1; i++) if (z <= BG[i + 1][0]) { const t = clamp((z - BG[i][0]) / (BG[i + 1][0] - BG[i][0]), 0, 1), a = hex(BG[i][1]), b = hex(BG[i + 1][1]); return "rgb(" + a.map((v, k) => Math.round(lerp(v, b[k], t))).join(",") + ")"; }
+  return "#000";
+}
+
+/* ---------- state + playback ---------- */
+let z = STEPS[0].e, idx = 0, playing = true, speed = 1, tween = null, dwell = 0, typed = 0, last = null;
+const capText = i => STEPS[i].s;
+
+function setCard(i) {
+  const st = STEPS[i];
+  $("realm").textContent = realmOf(st.e);
+  $("name").textContent = st.n;
+  $("actualK").textContent = st.lab || "Actual size";
+  $("actual").textContent = st.h;
+  $("sci").textContent = sci(st.m);
+  $("compare").textContent = st.c;
+  $("vsyou").textContent = i === HUMAN ? "Reference size: you" : vsYou(st.m);
+  $("stepn").textContent = `Step ${i + 1} of ${N}`;
+  btns.forEach((b, k) => { b.classList.toggle("on", k === i); if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+  $("live").textContent = `${st.n}. ${st.h}. ${st.s}`;
+  try { if (location.hash !== "#" + st.id) history.replaceState(null, "", "#" + st.id); } catch (e) {}
+  const b = btns[i]; strip.scrollTo({ left: b.offsetLeft - strip.clientWidth / 2 + b.offsetWidth / 2, behavior: "smooth" });
+}
+function goTo(j) {
+  j = clamp(j, 0, N - 1); if (j === idx && !tween) return;
+  const d = Math.abs(STEPS[j].e - z);
+  tween = { from: z, to: STEPS[j].e, t: 0, dur: Math.min(5.5, 1.5 + .14 * d) * (RM ? .35 : 1), j };
+  $("card").classList.add("out"); $("cc").innerHTML = ""; typed = 0;
+}
+function arrive(j) { idx = j; tween = null; dwell = 0; typed = RM ? capText(j).length : 0; setCard(j); $("card").classList.remove("out"); }
+const dwellFor = i => 3 + capText(i).length / 30;
+function setPlay(p) { playing = p; $("play").textContent = p ? "Pause" : (idx === N - 1 && !tween ? "Replay" : "Play"); }
+
+$("play").onclick = () => { if (!playing && idx === N - 1 && !tween) { goTo(0); setPlay(true); return; } setPlay(!playing); };
+$("next").onclick = () => goTo((tween ? tween.j : idx) + 1);
+$("prev").onclick = () => goTo((tween ? tween.j : idx) - 1);
+$("restart").onclick = () => { z = STEPS[0].e; arrive(0); setPlay(true); };
+$("speed").oninput = e => { speed = parseFloat(e.target.value); $("speedV").textContent = speed + "×"; };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.altKey || e.ctrlKey || e.metaKey) return;
+  // Space or Enter on a focused button already activates that button; don't also toggle play.
+  if ((e.key === " " || e.key === "Enter") && e.target.closest && e.target.closest("button")) return;
+  if (e.key === "Home") { e.preventDefault(); goTo(0); return; }
+  if (e.key === "End") { e.preventDefault(); goTo(N - 1); return; }
+  if (e.key === "ArrowRight") { e.preventDefault(); $("next").click(); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); $("prev").click(); }
+  else if (e.key === " ") { e.preventDefault(); $("play").click(); }
+});
+
+/* ---------- render ---------- */
+const CX = 800, CY = 450, D0 = 1.8; // a symbol fills ~360 px when z equals its size
+const stage = $("stage");
+function render() {
+  const bgc = bgAt(z); $("bg").setAttribute("fill", bgc); stage.style.background = bgc;
+  // objects: zoom + fade by distance from their own scale
+  for (let i = 0; i < N; i++) {
+    const d = z - STEPS[i].e;
+    let op = d < 0 ? 1 + d / .38 : (d < .6 ? 1 : 1 - (d - .6) / .8);
+    op = clamp(op, 0, 1);
+    const u = uses[i];
+    if (op <= .01) { if (u.style.display !== "none") u.style.display = "none"; continue; }
+    u.style.display = "";
+    u.setAttribute("transform", `translate(${CX} ${CY}) scale(${(D0 * Math.pow(10, -d)).toPrecision(5)})`);
+    u.setAttribute("opacity", op.toFixed(3));
+  }
+  // drifting particles / stars give continuous zoom motion
+  const uz = z * 2.6, fr = uz - Math.floor(uz);
+  const starOp = .2 + .75 * clamp((z - 6) / 3, 0, 1);
+  $("sfA").setAttribute("transform", `translate(${CX} ${CY}) scale(${Math.pow(2, 1 - fr).toFixed(4)})`);
+  $("sfA").setAttribute("opacity", (fr * starOp).toFixed(3));
+  $("sfB").setAttribute("transform", `translate(${CX} ${CY}) scale(${Math.pow(2, -fr).toFixed(4)})`);
+  $("sfB").setAttribute("opacity", ((1 - fr) * starOp).toFixed(3));
+  // scale bar
+  const ppm = 360 / Math.pow(10, z);
+  const k = Math.floor(Math.log10(340 / ppm));
+  const px = Math.pow(10, k) * ppm;
+  $("sbLine").setAttribute("x2", px.toFixed(1)); $("sbEnd").setAttribute("x1", px.toFixed(1)); $("sbEnd").setAttribute("x2", px.toFixed(1));
+  $("sbLabel").textContent = len(Math.pow(10, k));
+  $("sbFrame").textContent = "10" + sup(k) + " m";
+  // headline power + frame width
+  $("power").textContent = "10" + sup(Math.round(z)) + " m";
+  $("frameW").textContent = "Frame width ≈ " + len(1600 / ppm);
+  // ruler marker
+  $("rmark").setAttribute("transform", `translate(0 ${ry(z).toFixed(1)})`);
+}
+
+function frame(now) {
+  const dt = last == null ? 0 : Math.min(.05, (now - last) / 1000); last = now;
+  if (tween) {
+    tween.t += dt * speed;
+    const p = clamp(tween.t / tween.dur, 0, 1);
+    z = lerp(tween.from, tween.to, ease(p));
+    if (p >= 1) arrive(tween.j);
+  } else {
+    const txt = capText(idx);
+    if (typed < txt.length) { typed = Math.min(txt.length, typed + dt * Math.max(speed, .5) * 42); }
+    const shown = txt.slice(0, Math.floor(typed));
+    const html = `<span class="tag">[${STEPS[idx].n}]</span> ` + shown.replace(/&/g, "&amp;").replace(/</g, "&lt;") + (typed < txt.length ? '<span class="caret">▌</span>' : "");
+    const cc = $("cc"); if (cc.dataset.k !== idx + ":" + Math.floor(typed)) { cc.innerHTML = html; cc.dataset.k = idx + ":" + Math.floor(typed); }
+    if (playing) {
+      dwell += dt * speed;
+      if (dwell > dwellFor(idx)) { if (idx < N - 1) goTo(idx + 1); else setPlay(false); }
+    }
+  }
+  render();
+  requestAnimationFrame(frame);
+}
+function fromHash() { const h = decodeURIComponent((location.hash || "").slice(1)); const j = STEPS.findIndex(st => st.id === h); return j; }
+window.addEventListener("hashchange", () => { const j = fromHash(); if (j >= 0 && j !== idx) goTo(j); });
+const start = fromHash();
+if (start > 0) { z = STEPS[start].e; arrive(start); setPlay(false); } else { arrive(0); }
+if (RM) { try { $("scene").pauseAnimations(); } catch (e) {} setPlay(false); }
+render(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

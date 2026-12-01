@@ -11,6 +11,7 @@ import { SplitText } from "../components/SplitText";
 import { media } from "../lib/paths";
 import { faqJsonLd, pageMeta } from "../lib/meta";
 import { Questions } from "../components/Questions";
+import { FeaturedBand } from "../components/Featured";
 
 const bySlug = (slug: string): Tool => {
   const t = tools.find((x) => x.slug === slug);
@@ -63,6 +64,9 @@ export default function PracticalAI() {
           </ul>
         </div>
       </section>
+
+      {/* The featured explainer, one click from its own page */}
+      <FeaturedBand />
 
       {/* Every tool, with a picture of what it makes */}
       <section className="tool-groups" id="all-tools" aria-labelledby="groups-h">
