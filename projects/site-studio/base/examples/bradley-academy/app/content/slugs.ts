@@ -5,6 +5,8 @@ export const toolSlugs = [
   "web-sections",
   "tone-studio",
   "artifact-studio",
+  // Then films and explainers
+  "ai-films",
   // Then put it online
   "site-studio",
   "website-audit",

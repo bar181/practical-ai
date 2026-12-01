@@ -1,0 +1,32 @@
+# check_film.py on the two reference films, 1 December 2026. Command: python3 skills/ai-films/scripts/check_film.py <film> (without --strict). Unedited output below.
+
+cosmic-zoom.html: passes the AI Films contract
+  ok   C1  one-file    
+  ok   C2  page        Cosmic Zoom: From Quark to Universe
+  warn C3  script      no <script type="application/json" id="film-script">
+  warn C4  facts       no film script to read the facts from
+  ok   C5  captions    
+  ok   C6  narration   
+  ok   C7  sound-waits 
+  ok   C8  controls    7 buttons
+  ok   C9  keys        
+  ok   C10 less-motion 
+  ok   C11 scene-links 
+  ok   C12 size        80 KB
+exit 0
+
+save-the-cat-meta-movie.html: fails the AI Films contract
+  FAIL C1  one-file    <script> https://cdn.tailwindcss.com; <link> https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap
+  ok   C2  page        SAVE THE CAT: The Meta-Movie — Interactive 15-Beat Screenwriting Experience
+  warn C3  script      no <script type="application/json" id="film-script">
+  warn C4  facts       no film script to read the facts from
+  FAIL C5  captions    no aria-live region
+  ok   C6  narration   
+  ok   C7  sound-waits 
+  ok   C8  controls    7 buttons
+  ok   C9  keys        
+  FAIL C10 less-motion prefers-reduced-motion is not used
+  FAIL C11 scene-links no location.hash: scenes have no address
+  ok   C12 size        73 KB
+exit 1
+

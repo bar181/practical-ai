@@ -1,6 +1,6 @@
 # The projects
 
-Seventeen tools, one job each. Each folder works when copied on its own. The repository
+Eighteen tools, one job each. Each folder works when copied on its own. The repository
 [README](../README.md) shows what each one makes, and the [website](https://bar181.github.io/practical-ai/tools/)
 has a page for each with a live example.
 
@@ -24,6 +24,7 @@ has a page for each with a live example.
 | Tool | What it does |
 | --- | --- |
 | [Artifact Studio](artifact-studio/) | What your chatbot made, redesigned like a professional did it. |
+| [AI Films](ai-films/) | A topic or a story in, a narrated film out. |
 | [Web Sections](web-sections/) | Say what the page must do; get its sections in order. |
 | [Site Studio](site-studio/) | A page you made with AI, online at an address you choose. |
 | [Website audit](website-audit/) | A score out of 100, and the five fixes that matter most. |
@@ -71,7 +72,7 @@ a-project/
   _build/            what the project is built from, with site.json for its levels. Not needed to use it
 ```
 
-Artifact Studio and Agentic Process have the final layout, with `guides/`, `skills/` and
+Artifact Studio, Agentic Process and AI Films have the final layout, with `guides/`, `skills/` and
 `_build/site.json`. The other fifteen keep `level-2-files/` and `level-3-files/` until each moves:
 [the to-do list](../workshop/plans/project-format/README.md#to-do). Check a folder with
 `python3 workshop/tools/check_project.py projects/<name>`.

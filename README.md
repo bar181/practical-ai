@@ -4,15 +4,19 @@
 
 <p align="center"><b>Expert work from the AI you already use.</b></p>
 
-Practical AI is seventeen free, open-source tools for the jobs you repeat at work: meeting notes,
+Practical AI is eighteen free, open-source tools for the jobs you repeat at work: meeting notes,
 documents to act on, reports, websites, decisions and research. Each tool does one job. Try it in one
 message, keep it in your AI assistant for the work you repeat, or build it into your own systems.
 
 <p align="center">
-  <a href="#seventeen-tools-one-job-each"><img src="assets/images/btn-projects.svg" height="48" alt="See the tools"></a>
+  <a href="#eighteen-tools-one-job-each"><img src="assets/images/btn-projects.svg" height="48" alt="See the tools"></a>
   &nbsp;
   <a href="#not-sure-where-to-start"><img src="assets/images/btn-start.svg" height="48" alt="Get the starter prompt"></a>
 </p>
+
+<p align="center"><a href="https://bar181.github.io/practical-ai/ai-films/cosmic-zoom/"><img src="projects/ai-films/_build/img/cosmic-zoom.webp" width="64%" alt="Featured, AI Films: a still from Cosmic Zoom, a narrated science film in one web page. Earth on a starry stage, with a card that says 12,742 kilometres wide and a caption."></a></p>
+<p align="center"><b>Featured: <a href="projects/ai-films/">AI Films</a>.</b> Your topic or story, as a narrated film that plays in your browser.<br>
+<a href="https://bar181.github.io/practical-ai/ai-films/cosmic-zoom/">Watch the science film</a>, 38 steps from the Planck length to the observable universe.</p>
 
 <p align="center">
   <a href="projects/artifact-studio/"><img src="projects/artifact-studio/_build/img/card.webp" width="31%" alt="What Artifact Studio made from one lesson: a plain document beside the same lesson as a designed page"></a>
@@ -26,7 +30,7 @@ message, keep it in your AI assistant for the work you repeat, or build it into 
 
 <p align="center"><b>Are you an AI agent?</b> Start at <a href="AGENTS.md">AGENTS.md</a>, or the index of every tool, <a href="llms.txt"><code>llms.txt</code></a>. <b>Prefer a website?</b> <a href="https://bar181.github.io/practical-ai/tools/">Bradley Academy</a> shows every tool with live examples.</p>
 
-## Seventeen tools. One job each.
+## Eighteen tools. One job each.
 
 Each card shows what the tool makes. Open one to see it, then copy its prompt.
 
@@ -44,6 +48,7 @@ Each card shows what the tool makes. Open one to see it, then copy its prompt.
 
 <p align="center">
   <a href="projects/artifact-studio/"><img src="assets/images/tiles/artifact-studio.svg" width="250" alt="Artifact Studio: What your chatbot made, redesigned like a professional did it."></a>
+  <a href="projects/ai-films/"><img src="assets/images/tiles/ai-films.svg" width="250" alt="AI Films: A topic or a story in, a narrated film out."></a>
   <a href="projects/web-sections/"><img src="assets/images/tiles/web-sections.svg" width="250" alt="Web Sections: Say what the page must do; get its sections in order."></a>
   <a href="projects/site-studio/"><img src="assets/images/tiles/site-studio.svg" width="250" alt="Site Studio: A page you made with AI, online at an address you choose."></a>
   <a href="projects/website-audit/"><img src="assets/images/tiles/website-audit.svg" width="250" alt="Website audit: A score out of 100, and the five fixes that matter most."></a>
@@ -105,7 +110,7 @@ this repository with `/plugin marketplace add bar181/practical-ai`, then
 
 ### What is Practical AI?
 
-Practical AI is seventeen free, open-source tools for jobs people repeat at work: meeting notes,
+Practical AI is eighteen free, open-source tools for jobs people repeat at work: meeting notes,
 documents to act on, reports, websites, decisions and research. Each tool starts as a prompt you paste
 into Claude, ChatGPT or Gemini, with a worked example and its test results. Bradley Ross built them
 from the courses he teaches.
@@ -178,7 +183,7 @@ Agentics Foundation. These tools come out of that teaching.
 
 | Folder | What it holds |
 | --- | --- |
-| [`projects/`](projects/) | The seventeen tools. Each folder works when copied on its own |
+| [`projects/`](projects/) | The eighteen tools. Each folder works when copied on its own |
 | [`docs/`](docs/) | What is ready, the priority list, and an explainer page for some tools |
 | [`assets/images/`](assets/images/) | Images shared across the repository. This README's pictures are made from the website's words and pictures by [`make_readme_art.py`](workshop/tools/make_readme_art.py), so the two match |
 | [`workshop/`](workshop/) | How tools get built: plans, earlier drafts, skills and checking scripts. You do not need it to use a tool |

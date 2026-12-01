@@ -1,0 +1,181 @@
+{
+  "about": "AI Films' three ways in, by who is using it. The README, the guides and the website follow this file. The standard is projects/agentic-process/base/LEVELS.md. Each level's link is the one file that starts it, chosen for its use case.",
+  "name": "AI Films",
+  "levels": {
+    "1": {
+      "title": "A film from one message",
+      "headline": "Make a short film from one message",
+      "line": "Name a topic or a story, and watch it play with a narrator, captions and music.",
+      "audience": "Everyone",
+      "use_case": "Turn a topic to explain or a story to tell into a one-to-two-minute film in the chat already open",
+      "interface": "The chat you already have open: Claude, ChatGPT or Gemini",
+      "configuration": "none",
+      "cta": "Make your first film",
+      "how": "Open Claude, ChatGPT or Gemini, write your topic or story in the last lines, and send this.",
+      "prompt": "## Try it now",
+      "link": "base/INSTANT.md",
+      "guide": "guides/1-instant.md",
+      "demos": [],
+      "acceptance": [
+        "One message in a chat already open gives a film that plays. No install, no account, no file to download first.",
+        "The film has six to twelve scenes, each a moving picture with a caption, plus narration and music that start only when the viewer asks.",
+        "An explainer lists every figure and claim with its source or marked to check; a story says it is fiction.",
+        "The page passes scripts/check_film.py --strict: one file that plays offline, the film script, captions, controls, keys and scene links.",
+        "It never uses a real person's likeness or voice, or anything from an existing film, and publishes nothing."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "One fresh AI session (Claude, standing in for a chat app, given only the message and INSTANT.md) ran the case with nothing to film. The runs that make films are not recorded yet. No person, and no ChatGPT or Gemini chat, has tried it.",
+        "function": "The case with no topic: the reply asked for a topic or a story in one line and made no film, as INSTANT.md says.",
+        "quality": "Not yet judged by a reviewer.",
+        "runs": [
+          "quality-results/runs/2026-12-01-instant-missing/reply.md"
+        ]
+      }
+    },
+    "2": {
+      "title": "A film studio in your assistant",
+      "headline": "Give your assistant a film studio",
+      "line": "Training explainers, product walkthroughs and story pitches, asked for in plain words.",
+      "audience": "Business users and their assistants: ChatGPT, Claude, Gemini, Grok, GrokBot, Muse",
+      "use_case": "Make, update and brand the explainers and story films a team uses every week",
+      "interface": "A Claude or ChatGPT Project, a Gemini Gem, Grok, or a personal assistant such as GrokBot or Muse",
+      "configuration": "once: the standing instructions and the skill file, then the brand, audience and voice the assistant remembers",
+      "cta": "Explore business films",
+      "link": "base/ASSISTANT.md",
+      "guide": "guides/2-business.md",
+      "commands": [
+        {
+          "say": "Make a two-minute explainer on our returns process for new staff",
+          "do": "An explainer that walks the process step by step from the person's facts, with a fact list"
+        },
+        {
+          "say": "Tell this as a story for the team meeting",
+          "do": "A story film on the eight-scene short form of the beats, with invented characters"
+        },
+        {
+          "say": "Turn this pitch into a short film",
+          "do": "A story that teaches: the customer is the hero and the product is the insight"
+        },
+        {
+          "say": "Make scene 4 shorter",
+          "do": "Changes only that scene, keeps the rest, returns the whole page and lists the change"
+        },
+        {
+          "say": "Use our brand",
+          "do": "Applies the saved colours, typeface, name and voice"
+        },
+        {
+          "say": "What do I need to check?",
+          "do": "Lists every figure and claim with its source, or marked to check"
+        }
+      ],
+      "platforms": [
+        {
+          "name": "Claude",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it, as a Project; not yet run"
+        },
+        {
+          "name": "ChatGPT",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it, as a Project or custom GPT; not yet run"
+        },
+        {
+          "name": "Gemini",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it, as a Gem; not yet run"
+        },
+        {
+          "name": "Grok",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "GrokBot",
+          "kind": "personal assistant",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "Muse",
+          "kind": "personal assistant",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        }
+      ],
+      "acceptance": [
+        "Set up once where the person already works; after that a one-line request is enough.",
+        "It answers the six commands above, each with a test script in quality-results/level-2-tests.md.",
+        "A saved brand and audience are used without being repeated.",
+        "An update changes only the scenes named and keeps every other scene, id and line.",
+        "It never publishes, and never invents a fact in an explainer."
+      ],
+      "evidence": {
+        "status": "not yet tested",
+        "text": "Not yet run on any platform. The test scripts are written; no person or session has run them.",
+        "function": "",
+        "quality": "",
+        "runs": []
+      }
+    },
+    "3": {
+      "title": "A film toolkit for agents",
+      "headline": "Build film-making into your agents",
+      "line": "A skill, a film checker and two reference films an agent can build on.",
+      "audience": "Agentic developers and coding agents",
+      "use_case": "Generate films in a pipeline and check each one against a contract a program can read",
+      "interface": "Claude Code, Codex or any agent that loads Agent Skills",
+      "configuration": "as needed: the skill folder, or the plugin, and Python 3 for the checker",
+      "cta": "Explore developer capabilities",
+      "link": "skills/ai-films/",
+      "guide": "guides/3-engineers.md",
+      "capabilities": [
+        {
+          "name": "Agent skill",
+          "path": "skills/ai-films/SKILL.md",
+          "what": "The method and the page contract, installable as a plugin or pasted into any chatbot"
+        },
+        {
+          "name": "Film checker",
+          "path": "skills/ai-films/scripts/check_film.py",
+          "what": "Checks any film page against the twelve contract lines; text or JSON out, exit code for pipelines"
+        },
+        {
+          "name": "Reference explainer",
+          "path": "base/examples/cosmic-zoom.html",
+          "what": "Cosmic Zoom, 38 steps from the Planck length to the observable universe: a data-first film that passes the checker"
+        },
+        {
+          "name": "Reference story film",
+          "path": "base/examples/save-the-cat-meta-movie.html",
+          "what": "The fifteen beats acted out by a story that teaches them; needs a network connection for its styles"
+        },
+        {
+          "name": "Story guide",
+          "path": "guides/story.md",
+          "what": "The fifteen beats, the short forms and the explainer journey, for people and agents"
+        }
+      ],
+      "acceptance": [
+        "Installs as a plugin or a skill folder in an agent that reads Agent Skills.",
+        "The checker runs with the Python standard library only, prints a line per contract item and exits 1 on any failure.",
+        "The checker's --json output gives each check's id, name, result and detail for a program.",
+        "The reference explainer passes the checker; the reference story film's failures are listed in the evidence."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "The checker ran on the two reference films on 1 December 2026: the science film passes, and the story film fails four checks. No person has installed the skill or the plugin yet.",
+        "function": "check_film.py, without --strict: cosmic-zoom.html passes every check, with warnings for C3 and C4 (it has no film-script block). save-the-cat-meta-movie.html fails C1 (it loads Tailwind and Google Fonts from the web), C5 (no aria-live region), C10 (no reduced-motion rule) and C11 (no scene addresses).",
+        "quality": "Not yet judged by a reviewer.",
+        "runs": [
+          "quality-results/runs/2026-12-01-checker-reference-films.txt"
+        ]
+      }
+    }
+  }
+}

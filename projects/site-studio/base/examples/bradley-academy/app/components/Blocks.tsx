@@ -8,7 +8,7 @@ function Pic({ p }: { p: Picture }) {
   if (p.href) {
     return (
       <figure className="pic pic-link">
-        <SmartLink href={p.href}>
+        <SmartLink href={p.href} newTab={p.newTab}>
           {img}
           <span className="pic-open">{p.caption ? <strong>{p.caption}</strong> : null}<span>Open the live page</span></span>
         </SmartLink>

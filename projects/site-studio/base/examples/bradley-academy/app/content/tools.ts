@@ -2408,6 +2408,140 @@ const gistPublisher: Tool = {
   tabs: [],
 };
 
+const aiFilms: Tool = {
+  slug: "ai-films",
+  name: "AI Films",
+  promise: "Your topic or story, as a narrated film that plays in your browser.",
+  sub: "One message to your chatbot: animated scenes, captions, a narrator and music, in one page.",
+  cardLine: "A topic or a story in, a narrated film out.",
+  who: "Anyone who explains things or tells stories: a teacher, a trainer, a manager with a process to show, or a founder with a pitch.",
+  analogy: "Think of it as a planetarium show you can make at your desk: you bring the topic, your AI brings the projector, the narrator and the score.",
+  title: "AI Films: narrated films and explainers from one message",
+  description: "Turn a topic or a story into a short narrated film that plays in your browser: scenes, captions, a narrator and music. Free. Copy one prompt.",
+  stage: {
+    kind: "window",
+    caption: "Two finished films, each one web page: Cosmic Zoom, a science explainer, and a story film that teaches the fifteen story beats.",
+    shots: [
+      {
+        name: "The science film",
+        src: "ai-films/cosmic-zoom.webp",
+        alt: "A still from Cosmic Zoom: Earth on a starry stage at ten to the seven metres, with a card that says 12,742 kilometres wide and you would drive around it nonstop in about 17 days, a scale bar, a ladder of powers of ten and the caption Earth. Every person, ocean and city we passed fits on this one blue sphere.",
+        href: "/ai-films/cosmic-zoom/",
+        newTab: true,
+      },
+      {
+        name: "The story film",
+        src: "ai-films/story-film.webp",
+        alt: "A still from the story film, Save the Cat: the meta-movie. Beat 3 of 15: a writer at her desk at night with an orange cat at the rainy window, the screenplay page beside it and the craft lesson below.",
+        href: "/ai-films/save-the-cat/",
+        newTab: true,
+      },
+    ],
+  },
+  how: {
+    src: "ai-films/how-it-works.svg",
+    alt: "How AI Films works, played once. One: your topic or story, in one line. Two: it picks the shape, a journey for an explainer or the story beats for a story, and writes the scenes. Three: one web page that plays like a film, with scenes, captions, a narrator and music. You check the facts, then you share it.",
+  },
+  gets: [
+    {
+      gain: "Saves time",
+      title: "A film from one message",
+      text: "No camera, no editing software, no account. It plays offline.",
+      picture: { src: "ai-films/cosmic-zoom-dna.webp", alt: "Cosmic Zoom at two nanometres: a DNA double helix with its card and caption" },
+    },
+    {
+      gain: "Better quality",
+      title: "A story people follow",
+      text: "The beats screenwriters use, or a journey with a comparison at every step.",
+      picture: { src: "ai-films/story-film.webp", alt: "The story film at beat 3 of 15, the save-the-cat moment, with the screenplay page and the craft lesson" },
+    },
+    {
+      gain: "Fewer mistakes",
+      title: "Facts you can check",
+      text: "An explainer ends with every figure and claim, with its source or marked to check.",
+      picture: { src: "ai-films/cosmic-zoom-sun.webp", alt: "Cosmic Zoom at the Sun: a card with its width, 1.39 million kilometres, and a comparison, about 109 Earths across" },
+    },
+  ],
+  pairs: [
+    { slug: "tone-studio", text: "Writes the script in the tone your viewers need." },
+    { slug: "artifact-studio", text: "Designs the page around the film." },
+    { slug: "site-studio", text: "Puts the film online at your own address." },
+  ],
+  tryIt: {
+    check: "Before you show it, read the fact list and find a source for anything marked check.",
+    tested: "Being run in fresh AI sessions; not yet tried by a person, or in ChatGPT or Gemini.",
+    play: [
+      { href: "/ai-films/cosmic-zoom/", label: "Watch the science film", newTab: true },
+      { href: "/ai-films/save-the-cat/", label: "Watch the story film", newTab: true },
+    ],
+  },
+  notDo: [
+    "It does not publish, post or send anything: a person decides.",
+    "It does not make a video file. Record the screen for one.",
+    "It does not copy characters or music from existing films.",
+  ],
+  status: {
+    date: "1 December 2026",
+    label: "New",
+    text: "New. Being run in fresh AI sessions; no person has tried it yet. The checker passes the science film. The example films' facts have not been checked by a separate reviewer.",
+  },
+  readme: "https://github.com/bar181/practical-ai/tree/main/projects/ai-films",
+  skill: "skills/ai-films/SKILL.md",
+  tabs: [
+    {
+      id: "examples",
+      label: "The films",
+      intro: "Two finished films. Each one opens on its own page, in a new tab.",
+      blocks: [
+        {
+          kind: "gallery",
+          size: "wide",
+          pictures: [
+            {
+              src: "ai-films/cosmic-zoom.webp",
+              caption: "Cosmic Zoom: from quark to universe",
+              alt: "Cosmic Zoom at Earth, with its card, scale bar and caption",
+              href: "/ai-films/cosmic-zoom/",
+              newTab: true,
+            },
+            {
+              src: "ai-films/story-film.webp",
+              caption: "Save the Cat: the meta-movie",
+              alt: "The story film at beat 3 of 15, with the screenplay page and the craft lesson",
+              href: "/ai-films/save-the-cat/",
+              newTab: true,
+            },
+          ],
+        },
+        {
+          kind: "text",
+          heading: "The science film",
+          paras: [
+            "Cosmic Zoom travels 38 steps, from the Planck length to the observable universe. Each step has its real size, a comparison you already know, and one line of narration.",
+            "The narrator uses voices built into your device and the music is composed live in your browser, so both are free and work offline. Every step has its own link to share.",
+          ],
+        },
+        {
+          kind: "text",
+          heading: "The story film",
+          paras: [
+            "The fifteen story beats are Blake Snyder's, from his screenwriting book Save the Cat! This film teaches them by acting them out: a writer and a stray cat race the night to finish a script, and each beat of their story is the beat it teaches.",
+          ],
+        },
+        {
+          kind: "picture",
+          size: "phone",
+          picture: {
+            src: "ai-films/cosmic-zoom-phone.webp",
+            caption: "On a phone, the stage grows taller: the card above the picture, the caption below it.",
+            alt: "Cosmic Zoom on a phone: the DNA card at the top, the double helix in the middle, the caption below and the controls under the stage",
+          },
+        },
+      ],
+    },
+  ],
+};
+
 const all: Record<ToolSlug, Tool> = {
   "website-audit": websiteAudit,
   "practical-ai-guide": guide,
@@ -2426,6 +2560,7 @@ const all: Record<ToolSlug, Tool> = {
   "agentic-process": agenticProcess,
   "rare-find": rareFind,
   "gist-publisher": gistPublisher,
+  "ai-films": aiFilms,
 };
 
 export const tools: Tool[] = toolSlugs.map((s) => all[s]);

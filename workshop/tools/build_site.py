@@ -12,6 +12,7 @@ generated from scratch: every page on the site is a file already checked in.
   /tone-studio/                       the seven tone landing pages and the examples page that shows them all
   /web-sections/                      the section library, the post previews and the four sample sites (same paths as the repository's base/)
   /rare-find/                         the game, and how-it-was-made.html
+  /ai-films/                          the two example films, each on its own page: cosmic-zoom/ (the science film) and save-the-cat/ (the story film)
   /website-audit/                     the report template and the worked example report (same paths as the repository's base/)
   /reports/                           one explainer page per project
   /llms.txt                           the index for AI agents, from projects/practical-ai-guide/
@@ -116,6 +117,12 @@ copy("projects/website-audit/base/examples/bradley-academy-report.html", "websit
 copy("projects/rare-find/base/game.html", "rare-find/index.html")
 copy("docs/reports/rare-find.html", "rare-find/how-it-was-made.html")
 
+# AI Films: each example film on its own page, so a link opens the film alone and a viewer can share it
+FILMS = [("cosmic-zoom", "cosmic-zoom.html", "the science film: 38 steps from the Planck length to the observable universe"),
+         ("save-the-cat", "save-the-cat-meta-movie.html", "the story film: the fifteen story beats, acted out by a story that teaches them")]
+for slug, f, _ in FILMS:
+    copy(os.path.join("projects", "ai-films", "base", "examples", f), os.path.join("ai-films", slug, "index.html"))
+
 # One explainer page per project
 for f in sorted(os.listdir(os.path.join(ROOT, "docs", "reports"))):
     if f.endswith(".html"):
@@ -130,6 +137,11 @@ page("artifact-studio/index.html", "Artifact Studio: every example",
       ("Made by an AI from one prompt, unedited", [("try-it-keynote.html", "The page the try-it prompt made", "a scrolling keynote")] + sorted(examples)),
       ("One client lesson, made by the author from one source", lesson),
       ("Make your own", [(f"{REPO}/tree/main/projects/artifact-studio#try-it-now", "Copy the try-it prompt into your chatbot", "")])])
+
+page("ai-films/index.html", "AI Films: the example films",
+     "Short films and explainers made as one web page: animated scenes, captions, a narrator and music. Each film opens on its own page.",
+     [("The films", [(f"{slug}/", title(os.path.join("projects", "ai-films", "base", "examples", f)), note) for slug, f, note in FILMS]),
+      ("Make your own", [(f"{REPO}/tree/main/projects/ai-films#try-it-now", "Copy the try-it prompt into your chatbot", "")])])
 
 count = sum(len(fs) for _, _, fs in os.walk(OUT))
 print(f"site: {count} files -> {OUT}")

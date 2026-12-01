@@ -33,6 +33,20 @@
         "template",
         "workflow"
       ]
+    },
+    {
+      "name": "ai-films",
+      "source": "./projects/ai-films/skills/ai-films",
+      "description": "Makes a short film or explainer as one HTML page that plays in the browser: animated scenes, captions, device narration and music, with a checker for the page contract.",
+      "homepage": "https://github.com/bar181/practical-ai/tree/main/projects/ai-films",
+      "license": "Apache-2.0",
+      "keywords": [
+        "film",
+        "explainer",
+        "video",
+        "storytelling",
+        "html"
+      ]
     }
   ]
 }

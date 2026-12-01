@@ -28,7 +28,7 @@ function Screen({ shot, label, lit, playing }: { shot: Shot; label: string; lit?
       <figcaption>
         {/* With a live page, the name is the link to it: three captures side by side stay quiet. */}
         {shot.href
-          ? <a className="stage-name" href={pageHref(shot.href)} aria-label={`${label}: ${site.labels.openLive.toLowerCase()}`}>{label}</a>
+          ? <a className="stage-name" href={pageHref(shot.href)} aria-label={`${label}: ${site.labels.openLive.toLowerCase()}`} {...(shot.newTab ? { target: "_blank", rel: "noopener" } : {})}>{label}</a>
           : <strong>{label}</strong>}
       </figcaption>
     </figure>
@@ -73,7 +73,7 @@ export function Stage({ stage, tool }: { stage: StageContent; tool: string }) {
             <div className="stage-view" key={current.src}><Capture shot={current} playing={playing} /></div>
             <figcaption>
               {choices.length > 1 ? null : <strong>{current.name}</strong>}
-              {current.href ? <a href={pageHref(current.href)}>{site.labels.openLive}</a> : null}
+              {current.href ? <a href={pageHref(current.href)} {...(current.newTab ? { target: "_blank", rel: "noopener" } : {})}>{site.labels.openLive}</a> : null}
             </figcaption>
           </figure>
         )}

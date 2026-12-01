@@ -1135,3 +1135,43 @@ td { color: var(--ivory-dim); }
 .offer-line { display: block; height: 2px; margin: 0.25rem 0 1.5rem; background: linear-gradient(90deg, var(--brass), var(--crimson-hi) 70%, transparent); transform-origin: left; }
 /* The Tools page opening gets the same letterbox bars as the other openings */
 .tools-hero { position: relative; }
+
+/* Featured: one tool in the spotlight, before the opening scene of the tools page. The still is the
+   film's own first screen, framed like a cinema screen, and the whole picture opens the film in a new tab.
+   On a phone the words come first, then the screen; from 900 pixels they sit side by side. */
+.featured {
+  position: relative; overflow: hidden; padding-block: calc(var(--header-h) + 1.25rem) 2.5rem;
+  background: radial-gradient(60% 80% at 78% 45%, rgb(127 255 212 / 0.07), transparent 65%), linear-gradient(180deg, #07070b 0%, var(--velvet) 100%);
+  border-bottom: 1px solid var(--line);
+}
+.featured-grid { display: grid; gap: 1.5rem; align-items: center; }
+.featured-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin: 0 0 0.85rem; font: italic 500 var(--step-1)/1.2 var(--display); color: var(--brass); }
+.featured-badge { font: 700 0.75rem/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; padding: 0.45rem 0.7rem; border-radius: 999px; background: var(--brass); color: var(--velvet); }
+.featured-title { display: flex; align-items: center; gap: 0.65rem; font-size: var(--step-3); margin: 0 0 0.5rem; }
+.featured-title .glyph { width: 44px; height: 44px; }
+.featured-promise { font: 600 var(--step-1)/1.4 var(--body); color: var(--ivory); max-width: 36ch; margin-bottom: 0.6rem; }
+.featured-line { color: var(--ivory-dim); max-width: 48ch; }
+.featured .actions { margin-block: 1.25rem 0; }
+.featured-screen {
+  position: relative; display: block; border-radius: 14px; overflow: hidden; color: var(--ivory); text-decoration: none;
+  background: #05060a; border: 1px solid var(--line); box-shadow: 0 30px 80px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(127 255 212 / 0.06);
+  transition: border-color 300ms, box-shadow 300ms;
+}
+.featured-screen img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 700ms var(--ease); }
+.featured-screen:hover, .featured-screen:focus-visible { border-color: var(--brass); }
+.featured-screen:hover img, .featured-screen:focus-visible img { transform: scale(1.03); }
+.featured-frame { position: relative; display: block; overflow: hidden; }
+.featured-play { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.featured-play svg { width: 68px; height: 68px; padding: 6px 4px 6px 8px; border-radius: 50%; color: var(--velvet); background: rgb(244 235 221 / 0.9); box-shadow: 0 10px 40px rgb(0 0 0 / 0.5); transition: transform 300ms var(--ease); }
+.featured-screen:hover .featured-play svg, .featured-screen:focus-visible .featured-play svg { transform: scale(1.08); }
+.featured-caption { display: grid; gap: 0.15rem; padding: 0.8rem 1rem 0.95rem; background: #0a0a0f; border-top: 1px solid var(--line); font-size: 0.92rem; line-height: 1.45; }
+.featured-caption strong { font-size: 1rem; }
+.featured-caption span:not(.sr-only) { color: var(--ivory-dim); }
+@media (max-width: 559px) { .featured-play svg { width: 56px; height: 56px; } }
+@media (min-width: 900px) {
+  .featured { padding-block: calc(var(--header-h) + 2.25rem) 3.25rem; }
+  .featured-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 1rem + 3vw, 4.5rem); }
+}
+/* With a featured tool above it, the opening scene no longer sits under the header */
+.featured + .tools-hero { padding-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+@media (prefers-reduced-motion: reduce) { .featured-screen img, .featured-play svg { transition: none; } .featured-screen:hover img { transform: none; } }

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title id="t">How AI Films works</title>
+<desc id="d">Plays once. One: your topic or story, in one line, for example the water cycle for ten-year-olds. Two: it picks the shape, a journey along one line for an explainer or the story beats for a story, and writes six to twelve scenes. Three: one web page that plays like a film, with a moving picture, a caption, a narrator and music, and controls. At the bottom: you check the facts, then you share it.</desc>
+<style>
+.s{opacity:0;animation:in .7s ease-out forwards}
+.d1{animation-delay:1s}.d2{animation-delay:1.7s}.d3{animation-delay:2.4s}.d4{animation-delay:3.1s}.d5{animation-delay:3.8s}.d6{animation-delay:4.5s}.d7{animation-delay:5.2s}.d8{animation-delay:5.9s}.d9{animation-delay:6.8s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sun{animation:pulse 3s ease-in-out 6.2s 2;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.s{animation:none;opacity:1}.sun{animation:none}}
+.h{font-size:20px;font-weight:700;fill:#0c2340}.n{font-size:15px;font-weight:700;fill:#fff}
+.lab{font-size:12.5px;font-weight:700;fill:#0c2340}.v{font-size:12.5px;fill:#33415c}.ok{font-size:12px;font-weight:700;fill:#0f5e63}
+.cap{font-size:10px;fill:#fff}.k{font-size:8.5px;font-weight:700;fill:#7fffd4;letter-spacing:.08em}
+</style>
+<rect width="800" height="360" rx="18" fill="#f4f6fa"/>
+
+<g class="s"><circle cx="44" cy="44" r="16" fill="#0f5c63"/><text x="44" y="49.5" text-anchor="middle" class="n">1</text><text x="70" y="50" class="h">Your topic or story</text></g>
+<g class="s"><rect x="34" y="80" width="196" height="96" rx="14" fill="#fff" stroke="#c9d1de"/><path d="M60 176 l-6 16 22-16z" fill="#fff" stroke="#c9d1de"/><path d="M57 175h22" stroke="#fff" stroke-width="3"/>
+<text x="50" y="106" class="lab">About: the water cycle,</text><text x="50" y="124" class="lab">for ten-year-olds</text><text x="50" y="152" class="v">One message. No setup.</text></g>
+<text class="s d1" x="132" y="230" text-anchor="middle" font-size="13" fill="#33415c">or a story to tell</text>
+
+<path class="s d2" d="M242 128 h30" stroke="#8fa0ba" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+
+<g class="s d2"><circle cx="300" cy="44" r="16" fill="#0f5c63"/><text x="300" y="49.5" text-anchor="middle" class="n">2</text><text x="326" y="50" class="h">Shape, then scenes</text></g>
+<g class="s d3"><rect x="288" y="80" width="232" height="58" rx="12" fill="#fff" stroke="#c9d1de"/><text x="302" y="100" class="lab">Explainer: a journey on one line</text>
+<path d="M304 120 H500" stroke="#0f5c63" stroke-width="2"/><g fill="#0f5c63"><circle cx="310" cy="120" r="4"/><circle cx="350" cy="120" r="4"/><circle cx="390" cy="120" r="4"/><circle cx="430" cy="120" r="4"/><circle cx="470" cy="120" r="4"/></g><text x="390" y="134" text-anchor="middle" font-size="9" fill="#b4520a" font-weight="700">you are here</text></g>
+<g class="s d4"><rect x="288" y="146" width="232" height="58" rx="12" fill="#fff" stroke="#c9d1de"/><text x="302" y="166" class="lab">Story: the beats</text>
+<path d="M304 194 C330 190 340 176 365 178 S400 186 420 174 S455 198 470 196 S492 172 504 182" stroke="#a51c30" stroke-width="2" fill="none"/></g>
+<g class="s d5">
+<rect x="288" y="214" width="232" height="34" rx="6" fill="#1b2a3a"/>
+<g fill="#f4f6fa" opacity=".9"><rect x="296" y="217" width="6" height="4" rx="1"/><rect x="316" y="217" width="6" height="4" rx="1"/><rect x="336" y="217" width="6" height="4" rx="1"/><rect x="356" y="217" width="6" height="4" rx="1"/><rect x="376" y="217" width="6" height="4" rx="1"/><rect x="396" y="217" width="6" height="4" rx="1"/><rect x="416" y="217" width="6" height="4" rx="1"/><rect x="436" y="217" width="6" height="4" rx="1"/><rect x="456" y="217" width="6" height="4" rx="1"/><rect x="476" y="217" width="6" height="4" rx="1"/><rect x="496" y="217" width="6" height="4" rx="1"/>
+<rect x="296" y="241" width="6" height="4" rx="1"/><rect x="316" y="241" width="6" height="4" rx="1"/><rect x="336" y="241" width="6" height="4" rx="1"/><rect x="356" y="241" width="6" height="4" rx="1"/><rect x="376" y="241" width="6" height="4" rx="1"/><rect x="396" y="241" width="6" height="4" rx="1"/><rect x="416" y="241" width="6" height="4" rx="1"/><rect x="436" y="241" width="6" height="4" rx="1"/><rect x="456" y="241" width="6" height="4" rx="1"/><rect x="476" y="241" width="6" height="4" rx="1"/><rect x="496" y="241" width="6" height="4" rx="1"/></g>
+<g fill="#3a6ea5"><rect x="296" y="224" width="32" height="14" rx="2"/><rect x="333" y="224" width="32" height="14" rx="2" fill="#4f8a5b"/><rect x="370" y="224" width="32" height="14" rx="2" fill="#c98a2b"/><rect x="407" y="224" width="32" height="14" rx="2" fill="#7b4fa0"/><rect x="444" y="224" width="32" height="14" rx="2" fill="#a51c30"/><rect x="481" y="224" width="32" height="14" rx="2" fill="#2d8f8a"/></g></g>
+<text class="s d5" x="404" y="270" text-anchor="middle" font-size="13" fill="#33415c">Six to twelve scenes, each one a card</text>
+
+<path class="s d6" d="M530 128 h30" stroke="#8fa0ba" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+
+<g class="s d6"><circle cx="586" cy="44" r="16" fill="#0f5c63"/><text x="586" y="49.5" text-anchor="middle" class="n">3</text><text x="612" y="50" class="h">A film that plays</text></g>
+<g class="s d7"><rect x="572" y="80" width="200" height="113" rx="10" fill="#05060a"/>
+<g fill="#fff" opacity=".7"><circle cx="590" cy="96" r="1"/><circle cx="640" cy="90" r="1"/><circle cx="730" cy="100" r="1"/><circle cx="752" cy="150" r="1"/><circle cx="600" cy="160" r="1"/><circle cx="700" cy="88" r="1"/></g>
+<circle class="sun" cx="672" cy="132" r="26" fill="#3a7bd5"/><path d="M656 122c8-6 18-2 22 4s-4 10-10 8-14-6-12-12z" fill="#4f9a5b"/><path d="M676 146c6-4 14-2 16 2" stroke="#4f9a5b" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="580" y="88" width="62" height="30" rx="4" fill="#0b1220" stroke="#2b3654"/><text x="586" y="99" class="k">STAGE 3</text><text x="586" y="112" font-size="10" font-weight="700" fill="#e9eef7">Clouds</text>
+<rect x="596" y="170" width="152" height="16" rx="3" fill="#000" opacity=".8"/><text x="672" y="181.5" text-anchor="middle" class="cap">Water rises as invisible vapour</text></g>
+<g class="s d8"><rect x="572" y="200" width="44" height="22" rx="6" fill="#fff" stroke="#c9d1de"/><text x="594" y="215" text-anchor="middle" font-size="11" fill="#0c2340">Prev</text>
+<rect x="622" y="200" width="44" height="22" rx="6" fill="#1c3b3a"/><text x="644" y="215" text-anchor="middle" font-size="11" fill="#fff">Play</text>
+<rect x="672" y="200" width="44" height="22" rx="6" fill="#fff" stroke="#c9d1de"/><text x="694" y="215" text-anchor="middle" font-size="11" fill="#0c2340">Next</text>
+<text x="572" y="244" class="ok">Captions, a narrator, music</text><text x="572" y="262" class="v">One page. Plays offline.</text></g>
+
+<g class="s d9"><rect x="34" y="300" width="732" height="40" rx="12" fill="#e6f0ee"/><text x="400" y="325" text-anchor="middle" font-size="15" font-weight="700" fill="#0f5c63">You check the facts, then you share it.</text></g>
+</svg>

@@ -15,6 +15,7 @@ W, H, MAT = 640, 480, (36, 18, 26)          # the mat is the site's second velve
 # The picture or pictures each card is made from, in the project's _build/img/. More than one: phones on a mat.
 SOURCES = {
     "agentic-process": ["pilot-brief.webp"],
+    "ai-films": ["cosmic-zoom.webp"],
     "artifact-studio": ["before-plain-poster.webp", "scroll-lesson-poster.webp"],
     "decision-support": ["result.webp"],
     "document-to-action-brief": ["example-brief.webp"],

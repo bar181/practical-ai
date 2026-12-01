@@ -8,7 +8,8 @@ import type { Question, Tool } from "../content/types";
 import { Glyph } from "../components/Glyph";
 import { PromptCard } from "../components/PromptCard";
 import { SplitText } from "../components/SplitText";
-import { media } from "../lib/paths";
+import { media, pageHref } from "../lib/paths";
+import { pictureInfo } from "../lib/pictures";
 import { faqJsonLd, pageMeta } from "../lib/meta";
 import { Questions } from "../components/Questions";
 
@@ -28,12 +29,48 @@ export const meta: Route.MetaFunction = () =>
   [...pageMeta(site.labels.homeTitle, site.description, "/tools/"), ...faqJsonLd(faq)];
 
 /**
- * The Practical AI page. Every tool shows a picture of what it makes, so a visitor sees the output
+ * The Practical AI page. A featured tool comes first, with a still of what it makes that opens its live
+ * page in a new tab. Then every tool shows a picture of what it makes, so a visitor sees the output
  * before opening anything. Then one prompt to start with, and the idea in three short points.
  */
 export default function PracticalAI() {
+  const f = practical.featured;
+  const star = bySlug(f.slug);
+  const still = pictureInfo(f.picture.src);
   return (
     <>
+      {/* Featured: one tool in the spotlight, before the opening scene */}
+      <section className="featured" aria-labelledby="featured-h">
+        <div className="wrap featured-grid">
+          <div className="featured-copy">
+            <p className="featured-kicker" data-cine-after="0"><span className="featured-badge">{f.kicker}</span>{f.tag}</p>
+            <h2 id="featured-h" className="featured-title" data-cine-after="0"><Glyph slug={star.slug} /><span>{star.name}</span></h2>
+            <p className="featured-promise" data-cine-after="1">{star.promise}</p>
+            <p className="featured-line" data-cine-after="1">{f.text}</p>
+            <div className="actions" data-cine-after="2">
+              <a className="btn btn-light" href={pageHref(f.film.href)} target="_blank" rel="noopener">
+                {f.film.label}<span className="sr-only"> ({f.newTab})</span>
+              </a>
+              <Link className="btn btn-ghost" to={`/tools/${star.slug}`} viewTransition>{f.more}</Link>
+            </div>
+          </div>
+          {/* The still is the film's own first screen; the whole picture is a link to the film. */}
+          <a className="featured-screen" href={pageHref(f.film.href)} target="_blank" rel="noopener" data-cine-after="2">
+            <span className="featured-frame">
+              <img src={media(f.picture.src)} alt="" width={still.width} height={still.height} decoding="async" fetchPriority="high" />
+              <span className="featured-play" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M19 14l16 10-16 10z" fill="currentColor" /></svg>
+              </span>
+            </span>
+            <span className="featured-caption">
+              <strong>{f.picture.title}</strong>
+              <span>{f.picture.caption}</span>
+              <span className="sr-only"> ({f.newTab})</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
       {/* Opening scene: the promise, beside six things the tools made */}
       <section className="tools-hero" aria-labelledby="hero-h">
         <div className="letterbox top" data-letterbox aria-hidden="true" />

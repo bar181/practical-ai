@@ -34,6 +34,8 @@ const paths: Record<string, string> = {
   "practical-ai-guide": "M10 9h28a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H22l-8 7v-7h-4a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3zM20 16a4 4 0 1 1 6 3.4c-1.2.8-2 1.6-2 3.1M24 26v.5",
   // A page with an arrow leaving it: the guide, published
   "gist-publisher": "M10 6h18l8 8v28H10zM28 6v8h8M16 33l14-14M22 19h8v8",
+  // A clapperboard with a play mark: a film, made from one message
+  "ai-films": "M8 18h32v22H8zM8 18l2-8h32l-2 8M18 10l-2 8M28 10l-2 8M21 24.5l9 4.5-9 4.5z",
   // A cut gem
   "rare-find": "M14 10h20l8 10-18 20L6 20zM6 20h36M18 10l-4 10 10 20 10-20-4-10M14 20h20",
 };

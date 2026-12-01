@@ -143,7 +143,7 @@ function Overview({ t, prompt, guides, questions, levels }: { t: Tool; prompt: s
             <h3>{play ? site.labels.startPlay : site.labels.startPrompt}</h3>
             {play ? (
               <p className="actions">
-                {play.map((p, i) => <SmartLink key={p.href} href={p.href} className={i === 0 ? "btn btn-light" : "btn btn-ghost"}>{p.label}</SmartLink>)}
+                {play.map((p, i) => <SmartLink key={p.href} href={p.href} newTab={p.newTab} className={i === 0 ? "btn btn-light" : "btn btn-ghost"}>{p.label}</SmartLink>)}
               </p>
             ) : null}
             <PromptCard prompt={prompt} label={site.labels.copyPrompt} />
@@ -220,7 +220,7 @@ export function ToolPage({ t, prompt, guides, questions, levels = null }: { t: T
           <div className="tool-hero-actions" data-cine-after="2">
             <div className="actions">
               {play
-                ? <SmartLink href={play[0].href} className="btn btn-light">{play[0].label}</SmartLink>
+                ? <SmartLink href={play[0].href} newTab={play[0].newTab} className="btn btn-light">{play[0].label}</SmartLink>
                 : <CopyButton text={prompt} label={site.labels.copyPrompt} />}
               {levels
                 ? <a className="btn btn-ghost" href="#ways">{site.labels.seeWays}</a>

@@ -83,13 +83,28 @@ export const home = {
 };
 
 export const practical = {
+  // One tool in the spotlight, shown before the opening scene. Its film opens on its own page, in a new tab.
+  featured: {
+    slug: "ai-films",
+    kicker: "Featured",
+    tag: "New tool",
+    text: "Send one message with a topic or a story. Your chatbot makes a film that plays in your browser: animated scenes, captions, a narrator and music.",
+    picture: {
+      src: "ai-films/cosmic-zoom.webp",
+      title: "Cosmic Zoom: from quark to universe",
+      caption: "The science film: 38 steps from the Planck length to the edge of the observable universe, in one web page.",
+    },
+    film: { href: "/ai-films/cosmic-zoom/", label: "Watch the science film" },
+    more: "See AI Films",
+    newTab: "opens in a new tab",
+  },
   // Every tool, grouped by what the visitor needs. Each slug appears once.
   categories: {
-    heading: "Seventeen tools. One job each.",
+    heading: "Eighteen tools. One job each.",
     lead: "Each card shows what the tool makes. Open one to see it, then copy its prompt.",
     groups: [
       { id: "writing", name: "Writing and communication", slugs: ["meeting-notes-to-actions", "write-in-my-voice", "weekly-status-update", "tone-studio", "document-to-action-brief"] },
-      { id: "websites", name: "Websites, design and business productivity", slugs: ["artifact-studio", "web-sections", "site-studio", "website-audit", "rare-find"] },
+      { id: "websites", name: "Websites, design and business productivity", slugs: ["artifact-studio", "ai-films", "web-sections", "site-studio", "website-audit", "rare-find"] },
       { id: "research", name: "Research and agentic engineering", slugs: ["research-brief", "decision-support", "rubric-reviewer", "gist-publisher", "agentic-process", "learnings-database", "practical-ai-guide"] },
     ],
   },

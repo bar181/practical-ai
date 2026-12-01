@@ -2,9 +2,9 @@ import type { ToolSlug } from "./slugs";
 
 /**
  * A picture from the repository. `src` is relative to the site's media folder. With `href`, the picture
- * opens the live page it shows, and its caption names that page.
+ * opens the live page it shows, and its caption names that page. With `newTab`, that page opens in a new tab.
  */
-export type Picture = { src: string; alt: string; caption?: string; width?: number; height?: number; href?: string };
+export type Picture = { src: string; alt: string; caption?: string; width?: number; height?: number; href?: string; newTab?: boolean };
 
 export type Block =
   | { kind: "text"; heading?: string; paras: string[] }
@@ -66,8 +66,8 @@ export type Levels = { name: string; levels: Level[] };
 /** One Level 1 demonstration: the same artifact before and after, from a recorded run, and its live page. */
 export type Demo = { name: string; before: Shot; after: Shot; href?: string; caption?: string };
 
-/** One capture of what a tool makes: a real reply or a real page. `name` labels it on the page. */
-export type Shot = { name: string; src: string; alt: string; href?: string };
+/** One capture of what a tool makes: a real reply or a real page. `name` labels it on the page. `newTab` opens its live page in a new tab. */
+export type Shot = { name: string; src: string; alt: string; href?: string; newTab?: boolean };
 
 /**
  * What the first screen of a tool page shows: the tool's output, never a mood picture.
@@ -117,7 +117,7 @@ export type Tool = {
   /** The tools it works best with, for more advanced use: three at most. */
   pairs: { slug: ToolSlug; text: string }[];
   /** `check` is what to do with the result. `tested` says where it was tried. `play` replaces the prompt for a game. */
-  tryIt: { check: string; tested: string; play?: { href: string; label: string }[] };
+  tryIt: { check: string; tested: string; play?: { href: string; label: string; newTab?: boolean }[] };
   notDo: string[];
   status: { date: string; label: string; text: string };
   /** The project's folder on GitHub. */
