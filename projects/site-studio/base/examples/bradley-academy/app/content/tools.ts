@@ -2408,6 +2408,59 @@ const gistPublisher: Tool = {
   tabs: [],
 };
 
+const feedbackThemes: Tool = {
+  slug: "feedback-themes",
+  name: "Feedback themes",
+  promise: "Know what your customers are saying, counted, in their own words.",
+  sub: "For anyone with reviews, survey answers or tickets to read.",
+  cardLine: "A pile of comments in, counted themes and what is urgent out.",
+  who: "A shop owner with reviews, a teacher with course feedback, a support lead with tickets, or a developer with issues.",
+  analogy: "Think of it as a sorting office for comments: every letter read, put in the right pigeonhole and counted, with anything marked urgent handed straight to you.",
+  title: "Feedback themes: what customers say, counted",
+  description: "Paste your reviews, survey answers or tickets and get counted themes in your customers' own words, with anything urgent first. Free. Copy one prompt.",
+  stage: {
+    kind: "window",
+    caption: "A reply to the try-it prompt, on 26 invented plant shop reviews. Unedited.",
+    shots: [
+      {
+        name: "The themes",
+        src: "feedback-themes/result.webp",
+        alt: "Screenshot of a chat. The reply opens: 26 comments read, 2 need action today, the biggest theme is delivery took too long, 5 of 26, 19%. An Act today table lifts out a cat at the emergency vet and a customer charged twice. Below, a table of themes, each with a bar, its count and share, the mood, quotes with comment numbers and a next step.",
+      },
+    ],
+  },
+  how: {
+    src: "feedback-themes/hero.svg",
+    alt: "Played once: 26 invented plant shop reviews, numbered C1 to C26, become a reply. The headline: 26 comments read, 2 need action today, the biggest theme is delivery took too long, 5 of 26. A red Act today card lifts out a cat at the emergency vet and a customer charged twice. Themes with bars and a quote each follow, and the tally 5 + 4 + 3 + 2 + 2 + 2 + 2 + 2 + 2 + 2 = 26, every comment counted once.",
+  },
+  gets: [
+    { gain: "Saves time", title: "Every comment read", text: "Dozens of reviews or answers sorted and counted in one reply, not an afternoon." },
+    { gain: "Fewer mistakes", title: "Urgent comes first", text: "The one comment about an allergy, a double charge or someone's data is lifted to the top, however few said it." },
+    { gain: "Better quality", title: "Real counts, real words", text: "Every quote is copied from a numbered comment, and the tally adds up so you can check it." },
+  ],
+  pairs: [
+    { slug: "weekly-status-update", text: "Put the week's feedback in your team update." },
+    { slug: "write-in-my-voice", text: "Reply to the unhappy customers in your own voice." },
+    { slug: "rubric-reviewer", text: "Score a digest against a rubric written first." },
+  ],
+  tryIt: {
+    check: "Read every comment in Act today yourself before you act, and check a quote before you use it in public.",
+    tested: "Run by fresh AI sessions on invented reviews and survey answers. Not yet tried by a person, or in ChatGPT or Gemini.",
+  },
+  notDo: [
+    "Not a reply service. It drafts replies only when asked; you send them.",
+    "Not a judge of safety or law. Its urgent list is a prompt for you to look.",
+  ],
+  status: {
+    date: "1 December 2026",
+    label: "Draft",
+    text: "Built and reviewed by AI on 1 December 2026: fresh AI sessions ran it on three invented inputs, and a script checked every quote and count. Not yet tried by a person.",
+  },
+  readme: "https://github.com/bar181/practical-ai/tree/main/projects/feedback-themes",
+  skill: "skills/feedback-themes/SKILL.md",
+  tabs: [],
+};
+
 const all: Record<ToolSlug, Tool> = {
   "website-audit": websiteAudit,
   "practical-ai-guide": guide,
@@ -2426,6 +2479,7 @@ const all: Record<ToolSlug, Tool> = {
   "agentic-process": agenticProcess,
   "rare-find": rareFind,
   "gist-publisher": gistPublisher,
+  "feedback-themes": feedbackThemes,
 };
 
 export const tools: Tool[] = toolSlugs.map((s) => all[s]);

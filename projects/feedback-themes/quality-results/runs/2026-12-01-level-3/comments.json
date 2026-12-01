@@ -1,0 +1,86 @@
+{
+  "format": "feedback-themes/1",
+  "source": "GitHub issues, invented CLI tool (invented data)",
+  "comments": [
+    {
+      "id": "C1",
+      "text": "pip install works but running the command says 'not recognized'. PATH issue? Docs don't mention Windows at all."
+    },
+    {
+      "id": "C2",
+      "text": "The --format csv option saved me an hour this week. Thank you!"
+    },
+    {
+      "id": "C3",
+      "text": "Scanning a folder with 40k files takes over 6 minutes. 1.2 was much faster."
+    },
+    {
+      "id": "C4",
+      "text": "The README example uses --out but the flag is --output. Copy-paste fails."
+    },
+    {
+      "id": "C5",
+      "text": "With --verbose the tool prints my API key in plain text. Our CI uploads these logs to a public page. Please mask it."
+    },
+    {
+      "id": "C6",
+      "text": "Paths with spaces break on Windows unless I quote them twice."
+    },
+    {
+      "id": "C7",
+      "text": "Would love --format json for piping into jq."
+    },
+    {
+      "id": "C8",
+      "text": "Same job went from 40s to 3 minutes after upgrading. Rolled back to 1.2."
+    },
+    {
+      "id": "C9",
+      "text": "Replaced three shell scripts with this. Clean and fast (on small repos)."
+    },
+    {
+      "id": "C10",
+      "text": "Where does the config file live? Couldn't find it in the docs."
+    },
+    {
+      "id": "C11",
+      "text": "Traceback IndexError when a file is 0 bytes."
+    },
+    {
+      "id": "C12",
+      "text": "+1 for JSON output, CSV is awkward for nested data."
+    },
+    {
+      "id": "C13",
+      "text": "Corporate proxy blocks the download of the language pack on first run. Need an offline install option."
+    },
+    {
+      "id": "C14",
+      "text": "Takes 4 seconds to start even for --help."
+    },
+    {
+      "id": "C15",
+      "text": "Small thing but the colour output is really readable."
+    },
+    {
+      "id": "C16",
+      "text": "'recieve' in the getting started page."
+    },
+    {
+      "id": "C17",
+      "text": "In cmd.exe I see escape codes instead of colours."
+    },
+    {
+      "id": "C18",
+      "text": "If JSON is coming, YAML would be nice for configs."
+    },
+    {
+      "id": "C19",
+      "text": "Infinite loop and then RecursionError on a folder with a symlink to its parent."
+    },
+    {
+      "id": "C20",
+      "text": "Is the MIT licence fine for use inside a commercial product? Legal asked me to check."
+    }
+  ]
+}

@@ -18,6 +18,7 @@ SOURCES = {
     "artifact-studio": ["before-plain-poster.webp", "scroll-lesson-poster.webp"],
     "decision-support": ["result.webp"],
     "document-to-action-brief": ["example-brief.webp"],
+    "feedback-themes": ["result.webp"],
     "gist-publisher": ["result.webp"],
     "learnings-database": ["example-reply.webp"],
     "meeting-notes-to-actions": ["result.webp"],

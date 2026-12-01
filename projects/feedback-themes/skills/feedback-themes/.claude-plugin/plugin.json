@@ -1,0 +1,10 @@
+{
+  "name": "feedback-themes",
+  "description": "Turns reviews, survey answers and tickets into counted themes in the customers' own words, with anything urgent first, and checks every quote and count.",
+  "version": "0.1.0",
+  "author": { "name": "Bradley Ross", "url": "https://www.linkedin.com/in/bradaross/" },
+  "homepage": "https://github.com/bar181/practical-ai/tree/main/projects/feedback-themes",
+  "repository": "https://github.com/bar181/practical-ai",
+  "license": "Apache-2.0",
+  "keywords": ["feedback", "reviews", "survey", "themes", "checker"]
+}

@@ -13,6 +13,7 @@ export const toolSlugs = [
   "meeting-notes-to-actions",
   "write-in-my-voice",
   "weekly-status-update",
+  "feedback-themes",
   "research-brief",
   "decision-support",
   "rubric-reviewer",

@@ -1,0 +1,34 @@
+Find the themes in this feedback with Feedback themes:
+https://raw.githubusercontent.com/bar181/practical-ai/main/projects/feedback-themes/base/INSTANT.md
+Count them, quote people's own words, and
+put anything urgent first.
+
+The feedback (reviews, survey answers,
+tickets, as rough as it is):
+November reviews for our online plant shop, copied from the site
+★★★★★ Monstera arrived huge and healthy, better than the photos. - Priya
+★★ Took 11 days to arrive. The order page said 3-5 working days.
+★★★★★ Packaging was brilliant, every pot wrapped in paper not plastic
+★ Fiddle leaf fig arrived with half the leaves snapped off. Sent photos, no reply yet.
+★★★★ Lovely plants, delivery a bit slow though
+★★★★★ The care card that came with it is so useful, finally kept a calathea alive!
+★ I was charged twice for one order (two payments of £42.50 on my card statement). Emailed twice, nothing back. Will do a chargeback if I don't hear by Friday.
+★★★ Plant fine but the pot was cracked
+★★★★★ Fast delivery, 2 days, great condition
+★★ Waited nearly two weeks. No tracking updates after it left the warehouse.
+★★★★★ Best snake plant I've ever bought. Will order again.
+★ Bought the peace lily for my flat. Nothing on the listing said it is toxic to cats. My cat chewed a leaf and has been at the emergency vet overnight. Please put warnings on these.
+★★★★ Great selection of rare plants, prices a bit high
+★★★★★ Customer service sorted a wrong plant in a day, really kind - Tom
+★★ Pothos arrived with yellow leaves and soggy soil, smelled of rot
+★★★★★ Paper packaging, no plastic, plants perfect. This is how it should be done.
+★★★ Delivery was late but the plant was ok
+★★★★ Good plants, wish there was a cheaper delivery option, £6.99 for one small plant is a lot
+★★ Ordered a bundle for a gift, one of the three plants was missing and the gift note wasn't included
+★★★★★ My second order, both times perfect
+★ No reply to three emails about a damaged plant. Really poor.
+★★★★★ The care card QR code video helped me repot without killing it
+★★★ Nice plant, but 9 days for delivery is too long in 2026
+★★★★ Rubber plant was smaller than the listing photo suggested but healthy
+★★★★★ Arrived in two days, beautifully packed, and a handwritten thank you note!
+★★ Leaves broken on arrival, the box had been crushed
