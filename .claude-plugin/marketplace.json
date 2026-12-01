@@ -33,6 +33,20 @@
         "template",
         "workflow"
       ]
+    },
+    {
+      "name": "feedback-themes",
+      "source": "./projects/feedback-themes/skills/feedback-themes",
+      "description": "Turns reviews, survey answers and tickets into counted themes in the customers' own words, with anything urgent first. Includes a checker for every quote and count, a reply checker and a week-on-week comparison.",
+      "homepage": "https://github.com/bar181/practical-ai/tree/main/projects/feedback-themes",
+      "license": "Apache-2.0",
+      "keywords": [
+        "feedback",
+        "reviews",
+        "survey",
+        "themes",
+        "checker"
+      ]
     }
   ]
 }

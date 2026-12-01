@@ -1,0 +1,223 @@
+{
+  "about": "Feedback themes' three ways in, by who is using it. The README, the guides and the website follow this file. The standard is projects/agentic-process/base/LEVELS.md. Each level's link is the one file that starts it, chosen for its use case.",
+  "name": "Feedback themes",
+  "levels": {
+    "1": {
+      "title": "Instant feedback themes",
+      "headline": "Turn a pile of comments into what people are saying",
+      "line": "Every theme counted, in their own words, with anything urgent first.",
+      "audience": "Everyone",
+      "use_case": "Sort the reviews, survey answers or tickets you already have into counted themes, once",
+      "interface": "The chat you already have open",
+      "configuration": "none",
+      "cta": "Find the themes now",
+      "how": "Open any chat, paste your comments where the prompt says, and send it.",
+      "prompt": "## Try it now",
+      "link": "base/INSTANT.md",
+      "guide": "guides/1-instant.md",
+      "demos": [
+        {
+          "name": "26 plant shop reviews",
+          "before": {
+            "src": "_build/img/before.webp",
+            "alt": "A chat message: the try-it prompt, then 26 invented plant shop reviews pasted as they are, each with its stars, among them a cat at the emergency vet and a customer charged twice"
+          },
+          "after": {
+            "src": "_build/img/result.webp",
+            "alt": "The reply: 26 comments read, 2 need action today, the biggest theme is delivery took too long, 5 of 26, 19%. An Act today table with the cat and the double charge, then the themes with bars, counts, moods, quotes with comment numbers and next steps"
+          },
+          "href": "base/examples/plant-shop-reviews.md"
+        }
+      ],
+      "acceptance": [
+        "One message in a chat already open gives a real result. No install, no account, no file to download first.",
+        "The headline says how many comments were read, how many need action today and the biggest theme with its count and share.",
+        "Every comment is counted once under one main theme, and the tally adds up to the total.",
+        "Every quote is word for word from the comment it names, with its number.",
+        "A comment that needs action today (safety, legal, money taken, privacy, harassment, someone leaving) is in Act today even if only one person said it.",
+        "Nothing is invented, sent, posted or replied to."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "Run by fresh AI sessions (Claude) on 1 December 2026 on three invented inputs: 26 plant shop reviews, 24 class survey answers and 80 app reviews, 14 replies in all as the instructions improved, the last two on the shipped file. Each session had only the README's message and the text of INSTANT.md; no chat app fetched the link, which opens only after merge. Not yet tried by a person.",
+        "function": "check_reply.py passed 13 of 14 replies: every comment counted once, the tally equal to the total, every quote word for word. The first 80-review reply left out the last comment; the checker caught it and the rerun read all 80. Every run found every buried urgent comment.",
+        "quality": "Two reviewer sessions that did not build it. Immediate value 82, then 86; zero configuration 85, then 86 (target 100: no chat app has opened the link yet). Overall 79, then 84.",
+        "runs": [
+          "quality-results/runs/2026-12-01-instant-plant-shop/round-6/reply.md",
+          "quality-results/runs/2026-12-01-instant-evening-class/round-6/reply.md",
+          "quality-results/runs/2026-12-01-instant-budget-app/round-2/reply.md",
+          "quality-results/runs/function-checks.md",
+          "quality-results/review-round-2.md"
+        ]
+      }
+    },
+    "2": {
+      "title": "Weekly feedback assistant",
+      "headline": "Give your assistant a standing feedback digest",
+      "line": "The same themes every week, so you see what is rising, and replies drafted for you to send.",
+      "audience": "Business users and their assistants: ChatGPT, Claude, Gemini, Grok, GrokBot, Muse",
+      "use_case": "Each week's reviews or survey answers sorted against your saved themes, compared with last week, with replies drafted",
+      "interface": "A Claude or ChatGPT Project, a Gemini Gem, Grok, or a personal assistant such as GrokBot or Muse",
+      "configuration": "once: base/ASSISTANT.md as standing instructions, the skill as a file, and your theme list (templates/my-themes.md)",
+      "cta": "Set up your feedback assistant",
+      "link": "base/ASSISTANT.md",
+      "guide": "guides/2-business.md",
+      "commands": [
+        {
+          "say": "Here are this week's reviews",
+          "do": "The digest, against your saved themes"
+        },
+        {
+          "say": "How does this compare with last week?",
+          "do": "Each theme's share then and now, labelled new, rising, falling, gone or steady"
+        },
+        {
+          "say": "Anything urgent?",
+          "do": "Only the Act today list, or None found with what was looked for"
+        },
+        {
+          "say": "What are people saying about delivery?",
+          "do": "That topic's count and every quote about it, with comment numbers"
+        },
+        {
+          "say": "Draft replies to the unhappy ones",
+          "do": "One short draft per comment, marked Draft: not sent"
+        },
+        {
+          "say": "Keep these themes",
+          "do": "Your theme list as a block to save, with any change made"
+        }
+      ],
+      "platforms": [
+        {
+          "name": "Claude",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for a Claude Project; simulated outside any platform in three rounds; not yet run in Claude itself"
+        },
+        {
+          "name": "ChatGPT",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for a ChatGPT Project; not yet run there"
+        },
+        {
+          "name": "Gemini",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for a Gem; not yet run there"
+        },
+        {
+          "name": "Grok",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "GrokBot",
+          "kind": "personal assistant",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "Muse",
+          "kind": "personal assistant",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        }
+      ],
+      "acceptance": [
+        "Set up once where the person already works; after that a one-line request is enough.",
+        "A saved theme list is used as written, so this week's counts can be set beside last week's.",
+        "A comparison gives each theme's share then and now, with new, rising, falling, gone or steady.",
+        "Draft replies are marked Draft: not sent, and promise no refund or change the person has not approved.",
+        "It never sends, posts or replies to anyone."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "Simulated four times on 1 December 2026: a fresh AI session set up with ASSISTANT.md (with the skill in rounds 1 and 2, instructions only in rounds 3 and 4) ran the test scripts on two invented weeks of a dog groomer's reviews; round 4 used the shipped file. No platform has run them, and no person.",
+        "function": "The weekly digests in every round pass check_reply.py. In round 4 the week-on-week comparison matches compare_digests.py on every label.",
+        "quality": "Two reviewer sessions that did not build it. Business value 80, then 82; assistant usability 66, then 68 (target 90: no platform tested, and the format drifted without the skill; ASSISTANT.md now holds it).",
+        "runs": [
+          "quality-results/runs/2026-12-01-level-2-simulated/round-4/T1.md",
+          "quality-results/runs/2026-12-01-level-2-simulated/round-4/T4.md",
+          "quality-results/runs/2026-12-01-level-2-simulated/round-2/T6.md",
+          "quality-results/runs/function-checks.md"
+        ]
+      }
+    },
+    "3": {
+      "title": "Feedback digest checker",
+      "headline": "Build checked feedback digests into your agents",
+      "line": "A digest format a program can read, a checker for every quote and count, and a week-on-week comparison.",
+      "audience": "Agentic developers and coding agents",
+      "use_case": "Theme feedback inside a pipeline or agent, and prove every quote and count before a person sees it",
+      "interface": "Claude Code, Codex or any agent that loads Agent Skills; Python 3 for the scripts",
+      "configuration": "as needed: the skill folder, or the plugin; Python 3, standard library only",
+      "cta": "Explore the digest checker",
+      "link": "skills/feedback-themes/",
+      "guide": "guides/3-engineers.md",
+      "capabilities": [
+        {
+          "name": "Agent skill",
+          "path": "skills/feedback-themes/SKILL.md",
+          "what": "The procedure, the output shape, the theme list and the JSON format, installable as a plugin"
+        },
+        {
+          "name": "Digest format, schema and sample",
+          "path": "skills/feedback-themes/references/digest-format.md",
+          "what": "feedback-themes/1 and its output contract; digest.schema.json (JSON Schema) and sample-digest.json beside it"
+        },
+        {
+          "name": "Numberer",
+          "path": "skills/feedback-themes/scripts/number_comments.py",
+          "what": "A CSV or text file becomes numbered comments, text unchanged, other CSV columns kept as meta"
+        },
+        {
+          "name": "Digest checker",
+          "path": "skills/feedback-themes/scripts/check_digest.py",
+          "what": "Every quote word for word, every comment coded once, counts, shares and headline; warns on urgent words left out. Exit 1 on an error, --strict for warnings"
+        },
+        {
+          "name": "Reply checker",
+          "path": "skills/feedback-themes/scripts/check_reply.py",
+          "what": "Reads a chat reply in Markdown back into the format and checks it, Act today quotes and the tally line included"
+        },
+        {
+          "name": "Renderer",
+          "path": "skills/feedback-themes/scripts/render_digest.py",
+          "what": "The Level 1 Markdown from a checked JSON, with counts from the coding"
+        },
+        {
+          "name": "Comparison",
+          "path": "skills/feedback-themes/scripts/compare_digests.py",
+          "what": "Each theme's share last time and this time, labelled new, rising, falling, gone or steady from exact shares"
+        },
+        {
+          "name": "Tests",
+          "path": "skills/feedback-themes/scripts/test_scripts.py",
+          "what": "45 standard library unit tests"
+        }
+      ],
+      "acceptance": [
+        "Installs as a plugin or a skill folder in an agent that reads Agent Skills.",
+        "The scripts need Python 3 and the standard library only, and their tests pass.",
+        "check_digest.py exits 1 on a quote that is not word for word, a comment coded twice or not at all, or a count that does not match.",
+        "check_reply.py reads a chat reply back and applies the same checks.",
+        "Every digest follows the output contract in references/digest-format.md."
+      ],
+      "evidence": {
+        "status": "partly tested",
+        "text": "On 1 December 2026 a coding agent new to the project followed guides/3-engineers.md on 20 invented issues, checked its digest against the contract and tried 12 ways to break the checker. Not yet installed as a plugin by a person.",
+        "function": "Tests pass (45 after the fixes). The agent's digest passed the checker on the first run and met the contract. Of 12 break attempts, 7 got through at first; after the fixes 9 are errors, 2 are warnings that fail with --strict, and 1 (a '...' cut that changes the meaning) is a documented limit.",
+        "quality": "Two reviewer sessions that did not build it. Engineering utility 84, then 87; integration flexibility 78, then 83. The second reviewer's own 12 break attempts were caught where they matter.",
+        "runs": [
+          "quality-results/runs/2026-12-01-level-3/note.md",
+          "quality-results/runs/2026-12-01-level-3/break-attempts.md",
+          "quality-results/runs/2026-12-01-level-3/recheck-after-fixes.md",
+          "quality-results/runs/2026-12-01-level-3/tests-after-fixes.txt"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,354 @@
+{
+  "themes": [
+    {
+      "id": "T1",
+      "name": "Delivery took too long",
+      "quotes": [
+        {
+          "comment": "C2",
+          "text": "Took 11 days to arrive. The order page said 3-5 working days."
+        },
+        {
+          "comment": "C10",
+          "text": "No tracking updates after it left the warehouse."
+        }
+      ],
+      "count": 5,
+      "percent": 19,
+      "mood": "unhappy",
+      "next_step": "Check courier times against the promised 3-5 days"
+    },
+    {
+      "id": "T2",
+      "name": "Arrived damaged or unhealthy",
+      "quotes": [
+        {
+          "comment": "C4",
+          "text": "Fiddle leaf fig arrived with half the leaves snapped off."
+        },
+        {
+          "comment": "C15",
+          "text": "Pothos arrived with yellow leaves and soggy soil, smelled of rot"
+        }
+      ],
+      "count": 4,
+      "percent": 15,
+      "mood": "unhappy",
+      "next_step": "Review box strength and pre-dispatch plant checks"
+    },
+    {
+      "id": "T3",
+      "name": "Healthy, beautiful plants",
+      "quotes": [
+        {
+          "comment": "C1",
+          "text": "Monstera arrived huge and healthy, better than the photos."
+        },
+        {
+          "comment": "C11",
+          "text": "Best snake plant I've ever bought."
+        }
+      ],
+      "count": 3,
+      "percent": 12,
+      "mood": "happy",
+      "next_step": "Feature these reviews on product pages"
+    },
+    {
+      "id": "T4",
+      "name": "Arrived fast",
+      "quotes": [
+        {
+          "comment": "C9",
+          "text": "Fast delivery, 2 days, great condition"
+        },
+        {
+          "comment": "C25",
+          "text": "Arrived in two days, beautifully packed"
+        }
+      ],
+      "count": 2,
+      "percent": 8,
+      "mood": "happy",
+      "next_step": "Find what made these orders arrive quickly"
+    },
+    {
+      "id": "T5",
+      "name": "Paper packaging, no plastic",
+      "quotes": [
+        {
+          "comment": "C3",
+          "text": "every pot wrapped in paper not plastic"
+        },
+        {
+          "comment": "C16",
+          "text": "This is how it should be done."
+        }
+      ],
+      "count": 2,
+      "percent": 8,
+      "mood": "happy",
+      "next_step": "Mention paper packaging on the order page"
+    },
+    {
+      "id": "T6",
+      "name": "The care card helped",
+      "quotes": [
+        {
+          "comment": "C6",
+          "text": "finally kept a calathea alive!"
+        },
+        {
+          "comment": "C22",
+          "text": "The care card QR code video helped me repot without killing it"
+        }
+      ],
+      "count": 2,
+      "percent": 8,
+      "mood": "happy",
+      "next_step": "Keep the care card and QR videos"
+    },
+    {
+      "id": "T7",
+      "name": "Getting a reply from customer service",
+      "quotes": [
+        {
+          "comment": "C14",
+          "text": "Customer service sorted a wrong plant in a day, really kind"
+        },
+        {
+          "comment": "C21",
+          "text": "No reply to three emails about a damaged plant."
+        }
+      ],
+      "count": 2,
+      "percent": 8,
+      "mood": "mixed",
+      "next_step": "Reply to every open email this week"
+    },
+    {
+      "id": "T8",
+      "name": "Prices and delivery cost",
+      "quotes": [
+        {
+          "comment": "C13",
+          "text": "prices a bit high"
+        },
+        {
+          "comment": "C18",
+          "text": "£6.99 for one small plant is a lot"
+        }
+      ],
+      "count": 2,
+      "percent": 8,
+      "mood": "asking",
+      "next_step": "Consider a cheaper delivery option for small orders"
+    }
+  ],
+  "coding": {
+    "C2": {
+      "theme": "T1"
+    },
+    "C5": {
+      "theme": "T1"
+    },
+    "C10": {
+      "theme": "T1"
+    },
+    "C17": {
+      "theme": "T1"
+    },
+    "C23": {
+      "theme": "T1"
+    },
+    "C4": {
+      "theme": "T2"
+    },
+    "C8": {
+      "theme": "T2"
+    },
+    "C15": {
+      "theme": "T2"
+    },
+    "C26": {
+      "theme": "T2"
+    },
+    "C1": {
+      "theme": "T3"
+    },
+    "C11": {
+      "theme": "T3"
+    },
+    "C20": {
+      "theme": "T3"
+    },
+    "C9": {
+      "theme": "T4"
+    },
+    "C25": {
+      "theme": "T4"
+    },
+    "C3": {
+      "theme": "T5"
+    },
+    "C16": {
+      "theme": "T5"
+    },
+    "C6": {
+      "theme": "T6"
+    },
+    "C22": {
+      "theme": "T6"
+    },
+    "C14": {
+      "theme": "T7"
+    },
+    "C21": {
+      "theme": "T7"
+    },
+    "C13": {
+      "theme": "T8"
+    },
+    "C18": {
+      "theme": "T8"
+    },
+    "C7": {
+      "theme": "URGENT"
+    },
+    "C12": {
+      "theme": "URGENT"
+    },
+    "C19": {
+      "theme": "OTHER"
+    },
+    "C24": {
+      "theme": "OTHER"
+    }
+  },
+  "urgent": [
+    {
+      "comment": "C12",
+      "why": "An animal is hurt, and the listing gives no pet toxicity warning.",
+      "move": "Contact the customer today; add pet toxicity warnings to the peace lily and similar listings."
+    },
+    {
+      "comment": "C7",
+      "why": "Money taken wrongly, two emails unanswered, chargeback threatened by Friday.",
+      "move": "Check the payments, refund the duplicate £42.50 and reply to the customer today."
+    }
+  ],
+  "headline": {
+    "total": 26,
+    "urgent": 2,
+    "top_count": 5,
+    "top_theme": "T1"
+  },
+  "format": "feedback-themes/1",
+  "source": "2026-12-01-instant-plant-shop/comments.json",
+  "comments": [
+    {
+      "id": "C1",
+      "text": "★★★★★ Monstera arrived huge and healthy, better than the photos. - Priya"
+    },
+    {
+      "id": "C2",
+      "text": "★★ Took 11 days to arrive. The order page said 3-5 working days."
+    },
+    {
+      "id": "C3",
+      "text": "★★★★★ Packaging was brilliant, every pot wrapped in paper not plastic"
+    },
+    {
+      "id": "C4",
+      "text": "★ Fiddle leaf fig arrived with half the leaves snapped off. Sent photos, no reply yet."
+    },
+    {
+      "id": "C5",
+      "text": "★★★★ Lovely plants, delivery a bit slow though"
+    },
+    {
+      "id": "C6",
+      "text": "★★★★★ The care card that came with it is so useful, finally kept a calathea alive!"
+    },
+    {
+      "id": "C7",
+      "text": "★ I was charged twice for one order (two payments of £42.50 on my card statement). Emailed twice, nothing back. Will do a chargeback if I don't hear by Friday."
+    },
+    {
+      "id": "C8",
+      "text": "★★★ Plant fine but the pot was cracked"
+    },
+    {
+      "id": "C9",
+      "text": "★★★★★ Fast delivery, 2 days, great condition"
+    },
+    {
+      "id": "C10",
+      "text": "★★ Waited nearly two weeks. No tracking updates after it left the warehouse."
+    },
+    {
+      "id": "C11",
+      "text": "★★★★★ Best snake plant I've ever bought. Will order again."
+    },
+    {
+      "id": "C12",
+      "text": "★ Bought the peace lily for my flat. Nothing on the listing said it is toxic to cats. My cat chewed a leaf and has been at the emergency vet overnight. Please put warnings on these."
+    },
+    {
+      "id": "C13",
+      "text": "★★★★ Great selection of rare plants, prices a bit high"
+    },
+    {
+      "id": "C14",
+      "text": "★★★★★ Customer service sorted a wrong plant in a day, really kind - Tom"
+    },
+    {
+      "id": "C15",
+      "text": "★★ Pothos arrived with yellow leaves and soggy soil, smelled of rot"
+    },
+    {
+      "id": "C16",
+      "text": "★★★★★ Paper packaging, no plastic, plants perfect. This is how it should be done."
+    },
+    {
+      "id": "C17",
+      "text": "★★★ Delivery was late but the plant was ok"
+    },
+    {
+      "id": "C18",
+      "text": "★★★★ Good plants, wish there was a cheaper delivery option, £6.99 for one small plant is a lot"
+    },
+    {
+      "id": "C19",
+      "text": "★★ Ordered a bundle for a gift, one of the three plants was missing and the gift note wasn't included"
+    },
+    {
+      "id": "C20",
+      "text": "★★★★★ My second order, both times perfect"
+    },
+    {
+      "id": "C21",
+      "text": "★ No reply to three emails about a damaged plant. Really poor."
+    },
+    {
+      "id": "C22",
+      "text": "★★★★★ The care card QR code video helped me repot without killing it"
+    },
+    {
+      "id": "C23",
+      "text": "★★★ Nice plant, but 9 days for delivery is too long in 2026"
+    },
+    {
+      "id": "C24",
+      "text": "★★★★ Rubber plant was smaller than the listing photo suggested but healthy"
+    },
+    {
+      "id": "C25",
+      "text": "★★★★★ Arrived in two days, beautifully packed, and a handwritten thank you note!"
+    },
+    {
+      "id": "C26",
+      "text": "★★ Leaves broken on arrival, the box had been crushed"
+    }
+  ]
+}

@@ -18,6 +18,8 @@ const paths: Record<string, string> = {
   "weekly-status-update": "M8 14h32v22H8zM9 15l15 11 15-11M34 8a5 5 0 1 0 0.01 0M31.5 8l2 2 3-3",
   // A small table under a magnifying glass: every cell read against its source
   "research-brief": "M7 9h26v26H7zM7 17h26M7 26h26M16 9v26M24 9v26M36 33a6 6 0 1 0 0.01 0M40.5 37.5l5 5M11 21l2 2 3-4",
+  // A speech bubble holding a bar chart: what people say, counted
+  "feedback-themes": "M8 8h32v24H22l-8 7v-7H8zM14 26v-5M20 26v-11M26 26v-8M32 26v-3",
   // A signpost with two arms, one ticked: a decision, defended
   "decision-support": "M24 6v36M18 42h12M10 10h18l4 4-4 4H10zM38 22H20l-4 4 4 4h18zM14 14l2 2 4-4",
   // A dial with a needle and tick marks: a score you can check

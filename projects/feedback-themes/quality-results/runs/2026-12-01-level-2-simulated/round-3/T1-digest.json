@@ -1,0 +1,225 @@
+{
+  "themes": [
+    {
+      "id": "T1",
+      "name": "Booking and availability",
+      "quotes": [
+        {
+          "comment": "C2",
+          "text": "Couldn't get a Saturday slot for three weeks"
+        },
+        {
+          "comment": "C7",
+          "text": "The online booking page kept crashing on my phone"
+        }
+      ],
+      "count": 4,
+      "percent": 25,
+      "mood": "Negative",
+      "next_step": "Fix online booking and confirmation emails first."
+    },
+    {
+      "id": "T2",
+      "name": "Happy with the groom",
+      "quotes": [
+        {
+          "comment": "C5",
+          "text": "Great cut, fair price"
+        },
+        {
+          "comment": "C13",
+          "text": "Teddy smelled gorgeous for a week"
+        }
+      ],
+      "count": 4,
+      "percent": 25,
+      "mood": "Positive",
+      "next_step": "Keep standards; ask happy clients for reviews."
+    },
+    {
+      "id": "T3",
+      "name": "Gentle with dogs",
+      "quotes": [
+        {
+          "comment": "C1",
+          "text": "the groomer was so gentle with her"
+        },
+        {
+          "comment": "C16",
+          "text": "they took it slow"
+        }
+      ],
+      "count": 3,
+      "percent": 19,
+      "mood": "Positive",
+      "next_step": "Tell the team; keep the slow approach."
+    },
+    {
+      "id": "T4",
+      "name": "Price",
+      "quotes": [
+        {
+          "comment": "C9",
+          "text": "A bit pricey for a small dog"
+        },
+        {
+          "comment": "C15",
+          "text": "Prices went up by £8 without notice"
+        }
+      ],
+      "count": 2,
+      "percent": 13,
+      "mood": "Mixed",
+      "next_step": "Publish prices and give notice before rises."
+    },
+    {
+      "id": "T5",
+      "name": "Pick-up delays",
+      "quotes": [
+        {
+          "comment": "C10",
+          "text": "Waited 40 minutes past the pick-up time with no call"
+        },
+        {
+          "comment": "C14",
+          "text": "Pick-up was late again, second time this month"
+        }
+      ],
+      "count": 2,
+      "percent": 13,
+      "mood": "Negative",
+      "next_step": "Call owners whenever pick-up runs late."
+    }
+  ],
+  "coding": {
+    "C2": {
+      "theme": "T1"
+    },
+    "C4": {
+      "theme": "T1"
+    },
+    "C7": {
+      "theme": "T1"
+    },
+    "C12": {
+      "theme": "T1"
+    },
+    "C5": {
+      "theme": "T2"
+    },
+    "C8": {
+      "theme": "T2"
+    },
+    "C11": {
+      "theme": "T2"
+    },
+    "C13": {
+      "theme": "T2"
+    },
+    "C1": {
+      "theme": "T3"
+    },
+    "C3": {
+      "theme": "T3"
+    },
+    "C16": {
+      "theme": "T3"
+    },
+    "C9": {
+      "theme": "T4"
+    },
+    "C15": {
+      "theme": "T4"
+    },
+    "C10": {
+      "theme": "T5"
+    },
+    "C14": {
+      "theme": "T5"
+    },
+    "C6": {
+      "theme": "URGENT"
+    }
+  },
+  "urgent": [
+    {
+      "comment": "C6",
+      "why": "Safety: a dog was hurt and the owner was not told",
+      "move": "Call the owner today, ask how the dog is, find out what happened and who groomed her."
+    }
+  ],
+  "headline": {
+    "total": 16,
+    "urgent": 1,
+    "top_count": 4,
+    "top_theme": "T1"
+  },
+  "format": "feedback-themes/1",
+  "source": "2026-12-01-level-2-simulated/week-1-comments.json",
+  "comments": [
+    {
+      "id": "C1",
+      "text": "Bella looks amazing, the groomer was so gentle with her."
+    },
+    {
+      "id": "C2",
+      "text": "Couldn't get a Saturday slot for three weeks."
+    },
+    {
+      "id": "C3",
+      "text": "Lovely team, my anxious rescue actually wagged when we arrived."
+    },
+    {
+      "id": "C4",
+      "text": "Booked online but the confirmation email never came, turned up and they had no record."
+    },
+    {
+      "id": "C5",
+      "text": "Great cut, fair price."
+    },
+    {
+      "id": "C6",
+      "text": "My spaniel came home with a small cut on her ear that was still bleeding. Nobody mentioned it at pick-up."
+    },
+    {
+      "id": "C7",
+      "text": "The online booking page kept crashing on my phone."
+    },
+    {
+      "id": "C8",
+      "text": "Always a lovely job, been coming two years."
+    },
+    {
+      "id": "C9",
+      "text": "A bit pricey for a small dog but the result was perfect."
+    },
+    {
+      "id": "C10",
+      "text": "Waited 40 minutes past the pick-up time with no call."
+    },
+    {
+      "id": "C11",
+      "text": "The bandana and the photo they text you are such a nice touch."
+    },
+    {
+      "id": "C12",
+      "text": "Phone line always engaged, had to drive in to book."
+    },
+    {
+      "id": "C13",
+      "text": "Teddy smelled gorgeous for a week."
+    },
+    {
+      "id": "C14",
+      "text": "Pick-up was late again, second time this month."
+    },
+    {
+      "id": "C15",
+      "text": "Prices went up by £8 without notice."
+    },
+    {
+      "id": "C16",
+      "text": "Friendly, patient, my old boy is 14 and they took it slow."
+    }
+  ]
+}

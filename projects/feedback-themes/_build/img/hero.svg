@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
+<title id="t">Feedback themes: a pile of comments becomes what people are saying, counted, with anything urgent first</title>
+<desc id="d">Played once. On the left, 26 invented plant shop reviews, rough and unsorted, each numbered C1 to C26. On the right, the reply. The headline: 26 comments read, 2 need action today, the biggest theme is delivery took too long, 5 of 26, 19%. A red Act today card lifts out two single comments, counted once there: C12, a cat at the emergency vet after chewing a leaf, and C7, a customer charged twice who threatens a chargeback by Friday. Below, the themes with bars that grow and a quote each: delivery took too long 5, arrived damaged or unhealthy 4, healthy, beautiful plants 3, arrived fast 2, paper packaging 2, and 4 more rows. The tally: 5 + 4 + 3 + 2 + 2 + 2 + 2 + 2 + 2 + 2 = 26, every comment counted once. From a recorded run.</desc>
+<style>
+  .bg { fill: #f6f1e7 }
+  .card { fill: #ffffff; stroke: #d8cfbf; stroke-width: 2 }
+  .k { font: 700 13px system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .12em; fill: #7a6e5c }
+  .li { font: 500 14.5px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #3a3127 }
+  .id { font: 700 13px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; fill: #2f6f5e }
+  .st { font: 500 13px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #c0782b }
+  .h { font: 800 22px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1f1a14 }
+  .hs { font: 600 15px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #5a4f40 }
+  .ut { font: 700 14px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #ffffff; letter-spacing: .1em }
+  .uq { font: 600 14.5px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #3a1410 }
+  .tn { font: 700 15px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1f1a14 }
+  .tq { font: italic 500 13px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #6a5f50 }
+  .n { font: 800 15px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1f1a14 }
+  .tal { font: 700 15px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; fill: #2f6f5e }
+  .bad { fill: #b8473a } .good { fill: #2f6f5e }
+  .urg { fill: #fbe6e1; stroke: #b8473a; stroke-width: 2 }
+  .arrow { fill: none; stroke: #c0782b; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
+  @media (prefers-reduced-motion: no-preference) {
+    .in { opacity: 0; animation: in .6s cubic-bezier(.22,1,.36,1) forwards }
+    .grow { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: grow .9s cubic-bezier(.22,1,.36,1) forwards }
+    .a1 { animation-delay: .1s } .a2 { animation-delay: .8s } .a3 { animation-delay: 1.3s } .a4 { animation-delay: 1.9s }
+    .a5 { animation-delay: 2.5s } .a6 { animation-delay: 2.8s } .a7 { animation-delay: 3.1s } .a8 { animation-delay: 3.4s }
+    .a9 { animation-delay: 3.7s } .a10 { animation-delay: 4.3s }
+  }
+  @keyframes in { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+  @keyframes grow { to { transform: scaleX(1) } }
+</style>
+<rect class="bg" width="1200" height="560" rx="28"/>
+
+<!-- The input: rough reviews, numbered -->
+<g class="in a1">
+  <rect class="card" x="32" y="32" width="350" height="496" rx="18"/>
+  <text class="k" x="54" y="66">26 REVIEWS, AS PASTED</text>
+  <text class="li" x="54" y="102"><tspan class="id">C1</tspan><tspan class="st" dx="10">★★★★★</tspan><tspan dx="8">Monstera arrived huge…</tspan></text>
+  <text class="li" x="54" y="132"><tspan class="id">C2</tspan><tspan class="st" dx="10">★★</tspan><tspan dx="8">Took 11 days to arrive…</tspan></text>
+  <text class="li" x="54" y="162"><tspan class="id">C3</tspan><tspan class="st" dx="10">★★★★★</tspan><tspan dx="8">Packaging was brilliant…</tspan></text>
+  <text class="li" x="54" y="192"><tspan class="id">C4</tspan><tspan class="st" dx="10">★</tspan><tspan dx="8">Fiddle leaf fig arrived…</tspan></text>
+  <text class="li" x="54" y="222"><tspan class="id">C5</tspan><tspan class="st" dx="10">★★★★</tspan><tspan dx="8">delivery a bit slow…</tspan></text>
+  <text class="li" x="54" y="252"><tspan class="id">C6</tspan><tspan class="st" dx="10">★★★★★</tspan><tspan dx="8">The care card…</tspan></text>
+  <text class="li" x="54" y="282"><tspan class="id">C7</tspan><tspan class="st" dx="10">★</tspan><tspan dx="8">I was charged twice…</tspan></text>
+  <text class="li" x="54" y="312">…</text>
+  <text class="li" x="54" y="342"><tspan class="id">C12</tspan><tspan class="st" dx="10">★</tspan><tspan dx="8">Bought the peace lily…</tspan></text>
+  <text class="li" x="54" y="372">…</text>
+  <text class="li" x="54" y="402"><tspan class="id">C25</tspan><tspan class="st" dx="10">★★★★★</tspan><tspan dx="8">Arrived in two days…</tspan></text>
+  <text class="li" x="54" y="432"><tspan class="id">C26</tspan><tspan class="st" dx="10">★★</tspan><tspan dx="8">Leaves broken on arrival…</tspan></text>
+  <text class="hs" x="54" y="490">Rough and unsorted. Invented.</text>
+</g>
+
+<g class="in a2"><path class="arrow" d="M398 280h34M420 266l14 14-14 14"/></g>
+
+<!-- The reply -->
+<g class="in a3">
+  <text class="h" x="452" y="70">26 comments read. 2 need action today.</text>
+  <text class="hs" x="452" y="96">The biggest theme: Delivery took too long (5 of 26, 19%).</text>
+</g>
+
+<g class="in a4">
+  <rect class="urg" x="452" y="114" width="716" height="104" rx="14"/>
+  <rect class="bad" x="452" y="114" width="138" height="30" rx="14"/><rect class="bad" x="452" y="130" width="138" height="14"/>
+  <text class="ut" x="470" y="135">ACT TODAY</text>
+  <text class="id" x="472" y="170">C12</text><text class="uq" x="512" y="170">“My cat chewed a leaf and has been at the emergency vet overnight.”</text>
+  <text class="id" x="472" y="200">C7</text><text class="uq" x="512" y="200">“I was charged twice for one order” · a chargeback threatened by Friday</text>
+</g>
+
+<text class="k in a5" x="452" y="252">WHAT PEOPLE ARE SAYING</text>
+<g class="in a5">
+  <text class="tn" x="452" y="282">Delivery took too long</text>
+  <rect class="bad grow a5" x="760" y="268" width="300" height="18" rx="4"/><text class="n" x="1072" y="283">5 (19%)</text>
+  <text class="tq" x="452" y="301">“Took 11 days to arrive.” (C2)</text>
+</g>
+<g class="in a6">
+  <text class="tn" x="452" y="331">Arrived damaged or unhealthy</text>
+  <rect class="bad grow a6" x="760" y="317" width="240" height="18" rx="4"/><text class="n" x="1012" y="332">4 (15%)</text>
+  <text class="tq" x="452" y="350">“Fiddle leaf fig arrived with half the leaves snapped off.” (C4)</text>
+</g>
+<g class="in a7">
+  <text class="tn" x="452" y="380">Healthy, beautiful plants</text>
+  <rect class="good grow a7" x="760" y="366" width="180" height="18" rx="4"/><text class="n" x="952" y="381">3 (12%)</text>
+  <text class="tq" x="452" y="399">“Monstera arrived huge and healthy, better than the photos.” (C1)</text>
+</g>
+<g class="in a8">
+  <text class="tn" x="452" y="429">Arrived fast</text>
+  <rect class="good grow a8" x="760" y="415" width="120" height="18" rx="4"/><text class="n" x="892" y="430">2 (8%)</text>
+  <text class="tq" x="452" y="448">“Fast delivery, 2 days, great condition” (C9)</text>
+</g>
+<g class="in a9">
+  <text class="tn" x="452" y="478">Paper packaging, no plastic</text>
+  <rect class="good grow a9" x="760" y="464" width="120" height="18" rx="4"/><text class="n" x="892" y="479">2 (8%)</text>
+  <text class="hs" x="972" y="479">and 4 more rows</text>
+</g>
+<g class="in a10">
+  <text class="tal" x="452" y="520">5 + 4 + 3 + 2 + 2 + 2 + 2 + 2 + 2 + 2 = 26 ✓</text>
+  <text class="hs" x="884" y="520">Every comment counted once.</text>
+</g>
+</svg>

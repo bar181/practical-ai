@@ -1,0 +1,308 @@
+{
+  "themes": [
+    {
+      "id": "T1",
+      "name": "Too fast, and too long after a work day",
+      "quotes": [
+        {
+          "comment": "C2",
+          "text": "Week 3 onwards went too fast for me."
+        },
+        {
+          "comment": "C8",
+          "text": "I felt stupid asking the same question twice."
+        }
+      ],
+      "count": 5,
+      "percent": 21,
+      "mood": "unhappy",
+      "next_step": "Split pivot tables over two weeks; add breaks"
+    },
+    {
+      "id": "T2",
+      "name": "Best course, great value, keep it",
+      "quotes": [
+        {
+          "comment": "C7",
+          "text": "Honestly the best course I've done at the college."
+        },
+        {
+          "comment": "C19",
+          "text": "Fantastic value for £120."
+        }
+      ],
+      "count": 4,
+      "percent": 17,
+      "mood": "happy",
+      "next_step": "Offer an advanced follow-on course"
+    },
+    {
+      "id": "T3",
+      "name": "Record the sessions and share the files",
+      "quotes": [
+        {
+          "comment": "C5",
+          "text": "Please record the sessions."
+        },
+        {
+          "comment": "C9",
+          "text": "Could we have the files before class so we can follow along?"
+        }
+      ],
+      "count": 4,
+      "percent": 17,
+      "mood": "asking",
+      "next_step": "Share files before class, slides after"
+    },
+    {
+      "id": "T4",
+      "name": "The room is freezing",
+      "quotes": [
+        {
+          "comment": "C3",
+          "text": "The room is freezing after 8pm, I wore my coat every week."
+        }
+      ],
+      "count": 3,
+      "percent": 13,
+      "mood": "unhappy",
+      "next_step": "Report heating to facilities this week"
+    },
+    {
+      "id": "T5",
+      "name": "Real-looking examples and more practice",
+      "quotes": [
+        {
+          "comment": "C1",
+          "text": "Keep the worked examples with real-looking shop data, they made it click."
+        },
+        {
+          "comment": "C6",
+          "text": "More time to practise in class, less slides."
+        }
+      ],
+      "count": 3,
+      "percent": 13,
+      "mood": "mixed",
+      "next_step": "Add practice time using learners' own data"
+    },
+    {
+      "id": "T6",
+      "name": "Sam is a great teacher",
+      "quotes": [
+        {
+          "comment": "C4",
+          "text": "Sam is a great teacher, patient and funny."
+        },
+        {
+          "comment": "C14",
+          "text": "Sam explains things in plain English, no jargon."
+        }
+      ],
+      "count": 2,
+      "percent": 8,
+      "mood": "happy",
+      "next_step": "Tell Sam; keep plain-English teaching"
+    },
+    {
+      "id": "T7",
+      "name": "Comments about my accent from another student",
+      "quotes": [
+        {
+          "comment": "C10",
+          "text": "A man in the back row keeps making comments about my accent when I ask questions."
+        }
+      ],
+      "count": 1,
+      "percent": 4,
+      "mood": "unhappy",
+      "next_step": "Speak with the student privately today"
+    }
+  ],
+  "coding": {
+    "C2": {
+      "theme": "T1"
+    },
+    "C8": {
+      "theme": "T1"
+    },
+    "C15": {
+      "theme": "T1"
+    },
+    "C20": {
+      "theme": "T1"
+    },
+    "C22": {
+      "theme": "T1"
+    },
+    "C7": {
+      "theme": "T2"
+    },
+    "C11": {
+      "theme": "T2"
+    },
+    "C19": {
+      "theme": "T2"
+    },
+    "C21": {
+      "theme": "T2"
+    },
+    "C5": {
+      "theme": "T3"
+    },
+    "C9": {
+      "theme": "T3"
+    },
+    "C13": {
+      "theme": "T3"
+    },
+    "C23": {
+      "theme": "T3"
+    },
+    "C3": {
+      "theme": "T4"
+    },
+    "C12": {
+      "theme": "T4"
+    },
+    "C24": {
+      "theme": "T4"
+    },
+    "C1": {
+      "theme": "T5"
+    },
+    "C6": {
+      "theme": "T5"
+    },
+    "C16": {
+      "theme": "T5"
+    },
+    "C4": {
+      "theme": "T6"
+    },
+    "C14": {
+      "theme": "T6"
+    },
+    "C17": {
+      "theme": "OTHER"
+    },
+    "C18": {
+      "theme": "OTHER"
+    },
+    "C10": {
+      "theme": "T7"
+    }
+  },
+  "urgent": [
+    {
+      "comment": "C10",
+      "why": "Ongoing comments about someone's accent are harassment and may be discrimination. The student nearly left the course and says \"it is not ok\"."
+    }
+  ],
+  "headline": {
+    "total": 24,
+    "urgent": 1,
+    "top_count": 5,
+    "top_theme": "T1"
+  },
+  "format": "feedback-themes/1",
+  "source": "quality-results/runs/2026-12-01-instant-evening-class/comments.json",
+  "comments": [
+    {
+      "id": "C1",
+      "text": "1. Keep the worked examples with real-looking shop data, they made it click."
+    },
+    {
+      "id": "C2",
+      "text": "2. Week 3 onwards went too fast for me. Pivot tables in one evening was a lot."
+    },
+    {
+      "id": "C3",
+      "text": "3. The room is freezing after 8pm, I wore my coat every week."
+    },
+    {
+      "id": "C4",
+      "text": "4. Sam is a great teacher, patient and funny."
+    },
+    {
+      "id": "C5",
+      "text": "5. Please record the sessions. I missed week 5 for work and never caught up."
+    },
+    {
+      "id": "C6",
+      "text": "6. More time to practise in class, less slides."
+    },
+    {
+      "id": "C7",
+      "text": "7. Honestly the best course I've done at the college."
+    },
+    {
+      "id": "C8",
+      "text": "8. Too fast. I felt stupid asking the same question twice."
+    },
+    {
+      "id": "C9",
+      "text": "9. Could we have the files before class so we can follow along?"
+    },
+    {
+      "id": "C10",
+      "text": "10. A man in the back row keeps making comments about my accent when I ask questions. I nearly didn't come back after week 4. I don't want to make a fuss but it is not ok."
+    },
+    {
+      "id": "C11",
+      "text": "11. Loved the VLOOKUP week. Want an advanced course!"
+    },
+    {
+      "id": "C12",
+      "text": "12. The heating. Please."
+    },
+    {
+      "id": "C13",
+      "text": "13. Recordings would help, I have two kids and can't make every Tuesday."
+    },
+    {
+      "id": "C14",
+      "text": "14. Sam explains things in plain English, no jargon. Keep that."
+    },
+    {
+      "id": "C15",
+      "text": "15. Pace was fine for me but I can see others struggling."
+    },
+    {
+      "id": "C16",
+      "text": "16. More exercises with our own business data please, I run a cleaning company."
+    },
+    {
+      "id": "C17",
+      "text": "17. Parking at the college is a nightmare at 6.30."
+    },
+    {
+      "id": "C18",
+      "text": "18. The handouts had errors in week 6 (formula in step 4 was wrong), took me ages to work out."
+    },
+    {
+      "id": "C19",
+      "text": "19. Fantastic value for £120."
+    },
+    {
+      "id": "C20",
+      "text": "20. More breaks, 2.5 hours straight is long after a work day."
+    },
+    {
+      "id": "C21",
+      "text": "21. Keep the small group size."
+    },
+    {
+      "id": "C22",
+      "text": "22. Slow down after the break, everyone is tired."
+    },
+    {
+      "id": "C23",
+      "text": "23. Would love the slides sent out after each session."
+    },
+    {
+      "id": "C24",
+      "text": "24. Teacher was great, the room was cold, the coffee machine was broken all term."
+    }
+  ]
+}

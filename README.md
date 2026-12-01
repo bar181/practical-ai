@@ -4,12 +4,12 @@
 
 <p align="center"><b>Expert work from the AI you already use.</b></p>
 
-Practical AI is seventeen free, open-source tools for the jobs you repeat at work: meeting notes,
+Practical AI is eighteen free, open-source tools for the jobs you repeat at work: meeting notes,
 documents to act on, reports, websites, decisions and research. Each tool does one job. Try it in one
 message, keep it in your AI assistant for the work you repeat, or build it into your own systems.
 
 <p align="center">
-  <a href="#seventeen-tools-one-job-each"><img src="assets/images/btn-projects.svg" height="48" alt="See the tools"></a>
+  <a href="#eighteen-tools-one-job-each"><img src="assets/images/btn-projects.svg" height="48" alt="See the tools"></a>
   &nbsp;
   <a href="#not-sure-where-to-start"><img src="assets/images/btn-start.svg" height="48" alt="Get the starter prompt"></a>
 </p>
@@ -26,9 +26,10 @@ message, keep it in your AI assistant for the work you repeat, or build it into 
 
 <p align="center"><b>Are you an AI agent?</b> Start at <a href="AGENTS.md">AGENTS.md</a>, or the index of every tool, <a href="llms.txt"><code>llms.txt</code></a>. <b>Prefer a website?</b> <a href="https://bar181.github.io/practical-ai/tools/">Bradley Academy</a> shows every tool with live examples.</p>
 
-## Seventeen tools. One job each.
+## Eighteen tools. One job each.
 
-Each card shows what the tool makes. Open one to see it, then copy its prompt.
+Each card shows what the tool makes. Open one to see it, then copy its prompt. Feedback themes is a
+draft, built and reviewed by AI and not yet tried by a person.
 
 ### Writing and communication
 
@@ -54,6 +55,7 @@ Each card shows what the tool makes. Open one to see it, then copy its prompt.
 
 <p align="center">
   <a href="projects/research-brief/"><img src="assets/images/tiles/research-brief.svg" width="250" alt="Research brief with checked sources: Options in, one page out, every claim with its words."></a>
+  <a href="projects/feedback-themes/"><img src="assets/images/tiles/feedback-themes.svg" width="250" alt="Feedback themes, a draft: A pile of comments in, counted themes and what is urgent out."></a>
   <a href="projects/decision-support/"><img src="assets/images/tiles/decision-support.svg" width="250" alt="Decision support: A loose question in, one page out: the answer first, every source checked."></a>
   <a href="projects/rubric-reviewer/"><img src="assets/images/tiles/rubric-reviewer.svg" width="250" alt="Rubric reviewer: A rubric first, then a score out of 100 with proof for every line."></a>
   <a href="projects/gist-publisher/"><img src="assets/images/tiles/gist-publisher.svg" width="250" alt="Gist publisher: Your notes in, a draft gist and a release check out."></a>
@@ -105,7 +107,7 @@ this repository with `/plugin marketplace add bar181/practical-ai`, then
 
 ### What is Practical AI?
 
-Practical AI is seventeen free, open-source tools for jobs people repeat at work: meeting notes,
+Practical AI is eighteen free, open-source tools for jobs people repeat at work: meeting notes,
 documents to act on, reports, websites, decisions and research. Each tool starts as a prompt you paste
 into Claude, ChatGPT or Gemini, with a worked example and its test results. Bradley Ross built them
 from the courses he teaches.
@@ -178,7 +180,7 @@ Agentics Foundation. These tools come out of that teaching.
 
 | Folder | What it holds |
 | --- | --- |
-| [`projects/`](projects/) | The seventeen tools. Each folder works when copied on its own |
+| [`projects/`](projects/) | The eighteen tools (one a draft). Each folder works when copied on its own |
 | [`docs/`](docs/) | What is ready, the priority list, and an explainer page for some tools |
 | [`assets/images/`](assets/images/) | Images shared across the repository. This README's pictures are made from the website's words and pictures by [`make_readme_art.py`](workshop/tools/make_readme_art.py), so the two match |
 | [`workshop/`](workshop/) | How tools get built: plans, earlier drafts, skills and checking scripts. You do not need it to use a tool |
