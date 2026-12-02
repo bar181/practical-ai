@@ -15,7 +15,20 @@
       "prompt": "## Try it now",
       "link": "base/INSTANT.md",
       "guide": "guides/1-instant.md",
-      "demos": [],
+      "demos": [
+        {
+          "name": "A designer's week",
+          "before": {
+            "src": "_build/img/instant-designer-before.webp",
+            "alt": "Before: the message an invented freelance designer sends: a rough to-do list of twelve lines for three invented clients, a pitch on Friday at 11, a school pick-up most days, and a wish to finish by 3 on Fridays"
+          },
+          "after": {
+            "src": "_build/img/instant-designer-after.webp",
+            "alt": "After: the calendar the chat drew from that one message. Headline: 29.5 h of work in 29 h of free time; you are 0.5 h over; with 4.5 h kept spare, 5 h has to give. Monday to Friday as columns with musts in orange, fixed commitments in grey and spare as dashed gaps; Does not fit lists the tax estimate, the MOT, the software renewal and tidying files, each with a move; the arithmetic adds up to 29.5 h"
+          },
+          "caption": "One message, before and after, from a recorded run by an AI session playing a chat that can draw. Invented person and clients."
+        }
+      ],
       "acceptance": [
         "One message in a chat already open gives a real result. No install, no account, no file to download first.",
         "The bold headline states the hours of tasks against the free hours, the spare kept, and how many hours do not fit.",
@@ -25,14 +38,17 @@
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Run by fresh Claude sessions playing a chat app, three rounds on two invented inputs, 30 November 2026. No chat app has fetched the link yet (it resolves once merged to main), and no person has tried it.",
-        "function": "Round 3, on the current text: both replies kept every task, invented none, kept fixed commitments and given days in place; a separate session transcribed them into the plan format and the checker passed both (exit 0, also with --strict). Acceptance: 4 of 5 lines pass on each; the first (a real chat fetching the link) is not proven.",
-        "quality": "Reviewer agents that did not build it: 73/100 overall in round 1, 78 in round 2. Level 1 immediate value 70, then 81 of a 95 target: useful and honest, not yet striking; no run drew the calendar.",
+        "text": "Run by fresh Claude sessions playing a chat app: two inputs written by the builder (30 November, three rounds) and two written by a separate session that never saw the instructions (2 December, two rounds, in a chat that can draw). No chat app has fetched the link yet (it resolves once merged), and no person has tried it.",
+        "function": "2 December round 2, on the text as fixed after round 1, checked by a separate session: both replies keep every task (14 of 14, 12 of 12), invent none, keep given days and times, and pass the checker with --strict; the headline adds up; both drawn calendars match their replies and stack the days on a phone. Acceptance: 4 of 5 lines pass on each; the first (a real chat fetching the link) is not proven. The last polish (assumed fixed time marked, \"This rests on: ...\") came after round 2 and has not run.",
+        "quality": "Reviewer agents that did not build it: 73/100 overall in round 1, 78 in round 2, 83 in round 3, 85 in round 4. Level 1 immediate value 70, 81, 86, then 89 of a 95 target.",
         "runs": [
+          "quality-results/runs/2026-12-02-instant-designer",
+          "quality-results/runs/2026-12-02-instant-teacher",
+          "quality-results/runs/2026-12-02-function-check",
           "quality-results/runs/2026-11-30-instant-bakery",
           "quality-results/runs/2026-11-30-instant-developer",
-          "quality-results/runs/2026-11-30-function-check",
-          "quality-results/review-round-2.md"
+          "quality-results/review-round-3.md",
+          "quality-results/review-round-4.md"
         ]
       }
     },
@@ -43,11 +59,15 @@
       "audience": "Business users and their assistants: ChatGPT, Claude, Gemini, Grok, GrokBot, Muse",
       "use_case": "Plan every week from a saved set-up, replan in the middle of the week, and carry what is left into a Friday review",
       "interface": "A Claude or ChatGPT Project, a Gemini Gem, Grok, or a personal assistant such as GrokBot or Muse",
-      "configuration": "once: base/ASSISTANT.md as standing instructions, the skill as a file, and your set-up from templates/my-week.md",
+      "configuration": "once: base/ASSISTANT.md as standing instructions, the skill as a file, and your set-up, from templates/my-week.md or by saying \"set me up\"",
       "cta": "Set up your weekly planner",
       "link": "base/ASSISTANT.md",
       "guide": "guides/2-business.md",
       "commands": [
+        {
+          "say": "Set me up",
+          "do": "Asks for your hours, meetings and habits in one message, and gives back your set-up as one block to keep with the instructions"
+        },
         {
           "say": "Plan my week",
           "do": "The full plan from the to-do list and the saved set-up"
@@ -62,11 +82,15 @@
         },
         {
           "say": "Friday review",
-          "do": "Planned against done, the carry-over list, and one change to save for next week"
+          "do": "Planned against done, the carry-over list, one change to save, and a \"Next week starts with\" block for next week's chat"
         },
         {
           "say": "Remember: ...",
-          "do": "Updates the saved set-up and shows it"
+          "do": "Uses the change and shows the whole set-up as one block, to paste where the instructions live"
+        },
+        {
+          "say": "Plan next week",
+          "do": "Plans from what carried over and the set-up, then asks if anything is new"
         }
       ],
       "platforms": [
@@ -74,7 +98,7 @@
           "name": "Claude",
           "kind": "chatbot",
           "tested": "simulated",
-          "note": "An AI session (Claude) followed the test scripts outside the app, twice; not yet run in the Claude app"
+          "note": "An AI session (Claude) followed the test scripts outside the app, three times (T1 to T9 on 2 December); not yet run in the Claude app"
         },
         {
           "name": "ChatGPT",
@@ -116,12 +140,14 @@
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Simulated twice by a Claude session outside any app, 30 November 2026. Not run on any platform or by any person; the last clarifications to the skill are not re-run.",
-        "function": "Round 2, judged by a separate session against level-2-tests.md: 6 pass, 1 partial (T1 over-applied the estimate correction, since fixed), 0 fail.",
-        "quality": "Reviewer agents: practical business value 78 then 77, assistant usability 66 then 66, of a 90 target. The saved set-up and the carry-over into a new chat are not yet shown working.",
+        "text": "Simulated three times by Claude sessions outside any app, 30 November and 2 December 2026. Not run on any platform or by any person; the saved set-up and the carry-over are shown only as blocks to paste, not in a real assistant.",
+        "function": "Round 3, T1 to T9, judged by a separate session: 6 pass, 3 partial, 0 fail; arithmetic checked by hand with no errors; no fixed meeting moved, no task lost or invented, nothing sent, nothing claimed as saved. The two weakest (T2 moved more than it had to; T6 asked instead of planning) were fixed and replayed; the round 4 reviewer judged both a pass. T9 has not run with no set-up saved.",
+        "quality": "Reviewer agents: practical business value 78, 77, 82, then 85; assistant usability 66, 66, 72, then 73, of a 90 target.",
         "runs": [
+          "quality-results/runs/2026-12-02-level-2-simulated",
           "quality-results/runs/2026-11-30-level-2-simulated",
-          "quality-results/runs/2026-11-30-function-check/results.md"
+          "quality-results/review-round-3.md",
+          "quality-results/review-round-4.md"
         ]
       }
     },
@@ -148,34 +174,42 @@
           "what": "plan-my-week/1: one JSON object per week, with every field's rule"
         },
         {
+          "name": "JSON Schema",
+          "path": "skills/plan-my-week/references/plan-my-week-1.schema.json",
+          "what": "The plan format's shape for a validator in any language; the arithmetic stays with the checker"
+        },
+        {
           "name": "Plan checker",
           "path": "skills/plan-my-week/scripts/check_plan.py",
-          "what": "Checks overlaps, working hours, due days and times, and that every task's hours are accounted for; with --baseline, that no task was dropped and no estimate cut; reports free, planned, buffer and does-not-fit hours; exit 1 on any error"
+          "what": "Checks overlaps, working hours, due days and times, and that every task's hours are accounted for; with --baseline, that no task was dropped, added or cut and no deadline, fixed commitment or working hour was loosened; counts a replan from its point; with --strict, that the spare is kept in usable gaps; exit 1 on any error"
         },
         {
           "name": "Calendar export",
           "path": "skills/plan-my-week/scripts/plan_to_ics.py",
-          "what": "Turns the plan's blocks into an iCalendar file the person imports; sends nothing"
+          "what": "Turns the plan's blocks into an iCalendar file the person imports, with stable event IDs, SEQUENCE and cancelled events for a replan; sends nothing"
         },
         {
           "name": "Tests",
           "path": "skills/plan-my-week/scripts/test_scripts.py",
-          "what": "24 tests for both scripts, standard library only"
+          "what": "37 tests for both scripts and the schema, standard library only"
         }
       ],
       "acceptance": [
         "Installs as a plugin or a skill folder in an agent that reads Agent Skills.",
         "Gives what Level 2 does not: a plan format, a checker with exact behaviour and a calendar export, each usable alone.",
-        "check_plan.py exits 1 on any overlap, block outside working hours, block after its due day or time, or task whose hours do not add up; with --baseline, on a dropped task or a cut estimate.",
+        "check_plan.py exits 1 on any overlap, block outside working hours, block after its due day or time, or task whose hours do not add up; with --baseline, on a dropped, added or cut task or a loosened rule; with --strict, on too little usable spare.",
         "The scripts' tests pass with Python 3 and no packages."
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Run by a coding-agent session and two reviewer sessions, 30 November 2026. No person has run it; the plugin install and a calendar import were not tried.",
-        "function": "24 script tests pass. An agent followed the engineer guide: checker exit 0, calendar file valid, contract 8 of 8 (self-checked). It broke the checker 3 times in 5; the fixes catch all three, and a reviewer confirmed the new checks on broken plans of its own.",
-        "quality": "Reviewer agents: engineering utility 80 then 86, integration flexibility 76 then 79, of a 90 target.",
+        "text": "Run by two coding-agent sessions and three reviewer sessions, 30 November and 2 December 2026. No person has run it; the plugin install and a calendar import were not tried.",
+        "function": "37 script tests pass. On 2 December a fresh coding-agent session followed the engineer guide: plan and replan pass, schema valid, both calendar files parse, a replan cancels removed blocks and raises SEQUENCE, contract 9 of 9. It made 22 broken plans; the checker caught 8 cleanly, 2 with a crash, and missed 12. After fixes all 22 fail and the control passes, confirmed by the round 3 reviewer. Round 4 found four more holes, closed the same day with tests.",
+        "quality": "Reviewer agents: engineering utility 80, 86, 88, then 89; integration flexibility 76, 79, 85, then 85, of a 90 target.",
         "runs": [
-          "quality-results/runs/2026-11-30-level-3"
+          "quality-results/runs/2026-12-02-level-3",
+          "quality-results/runs/2026-11-30-level-3",
+          "quality-results/review-round-3.md",
+          "quality-results/review-round-4.md"
         ]
       }
     }

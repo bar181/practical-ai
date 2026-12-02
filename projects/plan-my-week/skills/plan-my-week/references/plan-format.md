@@ -30,11 +30,12 @@ a program.
 | `format` | Always `plan-my-week/1` |
 | `week_of` | The Monday of the week, `YYYY-MM-DD`. Used only for calendar dates |
 | `working_hours` | `default` applies Monday to Friday. Any day can be given as `[start, end]` or `null` for a day off. Saturday and Sunday are off unless given. One window per day: put a lunch break in `fixed` |
-| `buffer_share` | Optional. The share of free time to leave unplanned, from 0 to 1. The checker warns when less is left |
+| `buffer_share` | Optional. The share of free time to leave unplanned, from 0 to 1. The checker rounds it up to the half hour, as the skill does, and warns when less is left |
 | `fixed` | Commitments that do not move: `day` (`mon` to `sun`), `start`, `end` (24-hour `HH:MM`), `title`, and `assumed: true` if the planner assumed it (a lunch hour, the part of a day on call). Keep "(assumed)" out of the title: the title can go into a calendar |
 | `tasks` | Every task the person gave, once: a unique `id`, their `title` in their words, `hours` (a number above 0), `estimated` (true if the planner estimated it), `due` (`mon` to `sun`, `later`, or `null`), an optional `due_time` (`HH:MM` on the due day, for "Wednesday noon"), an optional `on` (`mon` to `sun`, for a task the person gave a day: "payroll Thursday"), an optional `days` (the days it can happen, when it needs someone who is only in some days: `["tue", "thu"]`) and `must` (true if it has to happen this week) |
 | `blocks` | Planned work: `day`, `start`, `end`, `task` (an id from `tasks`). Buffer time is left empty, never written as a block |
 | `events` | Optional. Things with a day but no time ("demo Thursday"): `day` and `title`. Not counted against free hours |
+| `from` | Optional, for a replan: `{"day": "wed", "time": "10:00"}`, the point it starts from. Free hours and the spare are counted from here. Blocks that started before it are the past: with `--baseline` each must stay as it was, or end at the point if it was still running |
 | `does_not_fit` | Hours of a task that are not planned this week: `task`, `hours`, `move` (`next week`, `cut`, `hand off`, `drop` or `ask`) and an optional `note` |
 
 ## What the checker enforces
@@ -50,21 +51,37 @@ in `tasks` itself, adds up. So compare the first plan's tasks with the person's 
 pass that plan as `--baseline` on every later round: a fix can then neither drop a task nor shrink
 an estimate.
 
-The checker treats the minimum spare (`buffer_share`) as a warning, or as an error with `--strict`;
-the skill rounds the spare up to the half hour, so a plan made by the skill clears it. `week_of`
+The checker treats the minimum spare (`buffer_share` of the free hours, rounded up to the half hour
+as the skill rounds it: 15% of 26 h is 3.9 h, so 4 h) as a warning, or as an error with `--strict`.
+Only gaps of half an hour or more count toward it: a quarter hour between two blocks is no time for
+a surprise. The summary reports both `buffer` and `usable_buffer`. With `--strict`, a plan with no
+`buffer_share` is an error. `week_of`
 must be a Monday. With `--baseline`, a task that is not in the baseline is an error too: a fix must
 not invent work. When the person adds a task, make a new baseline.
 
 The calendar export gives each event an ID made of the week, the task and its block number, so a
 replan's file updates the events it moved instead of adding copies, as long as the blocks keep
-their order.
+their order. Each event carries a `SEQUENCE` (0, or 1 for a replan; set it with `--sequence`), and
+`--previous EARLIER.json` writes each of the earlier plan's events that the replan no longer has as
+cancelled.
 
-Not yet in the format: a replan's "from now" point. Check a replan as a new plan for the rest of the week.
+A JSON Schema for the shape is in [`plan-my-week-1.schema.json`](plan-my-week-1.schema.json), for a
+validator in any language. It checks fields and types only; the arithmetic is the checker's.
+
+With `--baseline`, the checker also stops a fix from changing a task's title, `due`, `due_time`,
+`on`, `days` or `must`, and, when the baseline is a whole plan, from removing or moving a fixed
+commitment, changing the working hours or lowering `buffer_share`. A replan that adds what came up
+names the new task ids, and the title of any fixed commitment the person reported, with `--new`
+(`--new t11,"Incident call"`), and sets `from`. Unknown fields are a warning, so a typo
+such as `due_tme` is not silently ignored. With no `buffer_share`, the spare is not checked, and the
+checker says so.
 
 ```sh
 python3 scripts/check_plan.py plan.json          # a summary, then warnings and errors; exit 1 on any error
 python3 scripts/check_plan.py plan.json --json   # {"ok", "errors", "warnings", "summary"}
 python3 scripts/check_plan.py plan.json --baseline first-plan.json   # also: no task dropped, added or cut
 python3 scripts/check_plan.py plan.json --strict  # too little spare is an error, not a warning
+python3 scripts/check_plan.py replan.json --strict --baseline plan.json --new t11   # a replan with "from" set
 python3 scripts/plan_to_ics.py plan.json > week.ics   # the blocks as a calendar file the person imports
+python3 scripts/plan_to_ics.py replan.json --previous plan.json > update.ics   # moved blocks updated, removed ones cancelled
 ```

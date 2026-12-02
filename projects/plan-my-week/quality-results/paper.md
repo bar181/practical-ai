@@ -21,7 +21,7 @@ list, with no task lost and no estimate quietly shrunk.
   meetings, spare time, how your estimates usually run). Then say "plan my week", "something came
   up", "what should I do now?" or "Friday review".
 - **Level 3, engineering toolkit:** a JSON plan format, a checker for the time arithmetic with exact
-  behaviour, a calendar file export and 24 tests. An agent writes the plan; a script checks it
+  behaviour, a JSON Schema, a calendar file export and 37 tests. An agent writes the plan; a script checks it
   before a person sees it.
 
 ## Value for business people
@@ -51,16 +51,19 @@ person gave a task, and blocks on days when a needed person is absent. With `--s
 spare time is an error.
 
 The weak point of any "generate, check, fix" loop is the fix: a model told that the week does not
-add up can delete a task or cut an estimate, and the arithmetic then passes. The checker's
-`--baseline` option closes that route. Pass the first plan, once its tasks have been compared with
-the person's list, and any later plan that drops a task, adds one or lowers an estimate fails. This
-gap was found by a coding-agent session that tried to break the checker, not by the builder.
+add up can delete a task, cut an estimate, drop a meeting or stretch the working day, and the
+arithmetic then passes. The checker's `--baseline` option closes those routes. Pass the first plan,
+once its tasks have been compared with the person's list, and a later plan fails if it drops, adds
+or cuts a task, loosens a deadline or a given day, moves a fixed commitment, changes the hours or
+lowers the spare. A replan names what came up with `--new` and sets a `from` point: free time and
+spare then count from that point, and a block that already started must stay as it was. With
+`--strict`, the spare must sit in gaps of half an hour or more. Most of these guards exist because a
+coding-agent session that did not build the tool broke the checker 12 times in 22 attempts.
 
-The calendar export gives each event an ID built from the week, the task and its block number, so a
-replan's file updates the events it moved instead of adding copies. Everything runs on Python 3 with
-the standard library, and the skill is in the open Agent Skills layout, so it installs as a Claude
-Code plugin or as a folder in any agent that reads skills. It composes with the repository's other
-tools: meeting actions in, a weekly status update out on Friday.
+The calendar export gives each event an ID built from the week, the task and its block number, and
+a `SEQUENCE`, so a replan's file updates the events it moved; with `--previous`, it writes the
+blocks a replan removed as cancelled. Everything runs on Python 3 with the standard library, and the
+skill installs as a Claude Code plugin or as a folder in any agent that reads skills. It composes with other tools: meeting actions in, a status update out.
 
 ## How it works
 
@@ -83,58 +86,62 @@ hidden: a task gone, an estimate shrunk, or a block on top of a meeting.
 
 ## Evidence
 
-All of this was run on 30 November 2026 by AI sessions, on inputs the builder invented. No person
+Everything was run by AI sessions on 30 November and 2 December 2026, on invented inputs. No person
 has tried any level.
 
 **Structure.** The repository's project checker passes, and the link checker finds no broken links.
 
-**Function, Level 1.** Three rounds on two inputs, a bakery owner and a software developer. Each run
-was a fresh Claude session playing a chat app, given only the message and `INSTANT.md` as the
-content of the link. In the last round, a separate reviewer session transcribed both replies into
-the plan format and ran the checker. Both passed with no errors, also under `--strict`. Every task
-was present once, none was invented, and fixed commitments and given days stayed where the person
-put them. Four of the five acceptance lines passed for each reply. The fifth, a real chat app
-fetching the link, is not proven: the link points to the main branch, where the folder appears only
-after merge.
+**Function, Level 1.** Five rounds in all, each by a fresh Claude session playing a chat app, given
+only the message and `INSTANT.md` as the content of the link. Three rounds used two inputs the
+builder wrote. Two used inputs written by a separate session that never saw the instructions, a
+teacher and a freelance designer, in a chat that can draw, so each run also drew the week as a
+calendar. A separate session checked every reply with the checker. In the last round both replies kept every task (14 of 14 and 12 of 12),
+invented none, kept given days and times, passed under `--strict`, and added up by hand; both
+calendars matched their replies and stacked the days on a phone. Four of five acceptance lines
+passed for each. The fifth, a real chat app fetching the link, is not proven: the link points to
+the main branch, where the folder appears only after merge.
 
-**Function, Level 2.** Simulated twice by a Claude session outside any app, set up with the standing
-instructions, the skill and a saved set-up, running seven test scripts. A separate session judged
-the second round: 6 passed, 1 partly (an estimate correction over-applied, since fixed in the skill),
-none failed. No real Project or assistant has run them.
+**Function, Level 2.** Simulated three times by Claude sessions outside any app, set up with the
+standing instructions, the skill and a saved set-up. The last run covered nine test scripts,
+including a carry-over pasted into a new chat and "set me up". A separate session judged it: 6
+passed, 3 partly, none failed, with no arithmetic errors, no meeting moved and nothing claimed as
+saved. The two weakest were fixed and replayed, and a reviewer judged both a pass. No real Project
+or assistant has run them.
 
-**Function, Level 3.** The tests pass. A coding-agent session followed the engineer guide and
-produced a plan the checker passed. It then built five broken plans and the checker caught two. The
-three it missed (a task deleted from the list, an estimate cut in the list, a block after a noon
-deadline) led to `--baseline` and `due_time`; all three are now caught.
+**Function, Level 3.** 37 tests pass. A fresh coding-agent session followed the engineer guide on a
+new week, with a replan and a calendar update, and all of it was correct. Of its 22 broken plans,
+the checker first caught 10. After the fixes all 22 fail and a correct control passes; a reviewer
+re-ran them and agreed.
 
-**Quality.** Two reviewer sessions that did not build the tool scored it against the repository's
-level rubric. The first gave 73 out of 100. The second, after changes, gave 78:
+**Quality.** Four reviewer sessions that did not build the tool scored it against the repository's
+level rubric:
 
-| Criterion | Target | Round 1 | Round 2 |
-| --- | --- | --- | --- |
-| Level 1: immediate value | 95 | 70 | 81 |
-| Level 1: zero configuration | 100 | 75 | 80 |
-| Level 2: practical business value | 90 | 78 | 77 |
-| Level 2: personal assistant usability | 90 | 66 | 66 |
-| Level 3: engineering utility | 90 | 80 | 86 |
-| Level 3: integration flexibility | 90 | 76 | 79 |
-| Differentiation between levels | 95 | 84 | 85 |
-| Consistency with the tool's purpose | 95 | 72 | 75 |
+| Criterion | Target | R1 | R2 | R3 | R4 |
+| --- | --- | --- | --- | --- | --- |
+| Level 1: immediate value | 95 | 70 | 81 | 86 | 89 |
+| Level 1: zero configuration | 100 | 75 | 80 | 83 | 83 |
+| Level 2: practical business value | 90 | 78 | 77 | 82 | 85 |
+| Level 2: personal assistant usability | 90 | 66 | 66 | 72 | 73 |
+| Level 3: engineering utility | 90 | 80 | 86 | 88 | 89 |
+| Level 3: integration flexibility | 90 | 76 | 79 | 85 | 85 |
+| Differentiation between levels | 95 | 84 | 85 | 88 | 90 |
+| Consistency with the tool's purpose | 95 | 72 | 75 | 79 | 86 |
+| Overall | | 73 | 78 | 83 | 85 |
 
-Every criterion is below its target. The reviewers judged Level 3 to deliver distinct value, Level 1
-to deliver it on two inputs but not yet strikingly, and Level 2 only partly, because it has only
-been simulated.
+Every criterion is still below its target. Levels 1 and 3 deliver distinct value the reviewers
+could see; Level 2 only in simulation.
 
 ## Limits and later steps
 
 - No person, no real chat app and no assistant platform has run it. That is the next step: the
   Level 1 prompt in two chat apps after merge, and the Level 2 test scripts in a real Project.
-- Every input was invented by the builder. Inputs from real weeks are needed.
-- No run has drawn the optional calendar picture in a chat that can draw.
-- The format holds one working window a day, and has no "from now" point for a replan.
-- The calendar export has no update sequence and does not cancel removed blocks.
-- The estimates are the chatbot's guesses until the person corrects them; the checker checks
-  arithmetic, not judgement.
+- Every input was written by an AI session. Inputs from real weeks are needed.
+- The last small changes to the Level 1 instructions have not been run.
+- The format holds one working window a day. Times carry no time zone.
+- No calendar app has imported the export, so whether an app applies an update or a cancellation
+  on import is unknown.
+- Estimates are guesses until the person corrects them; the checker checks arithmetic, not
+  judgement.
 
 ## Try it
 

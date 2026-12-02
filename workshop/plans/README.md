@@ -27,7 +27,7 @@ chatbot they already use.
 | Customer issue helper | A late order or refund handled from your one-page policy | Idea |
 | Weekly status update | A week of rough notes becomes a short update, with last week's risks and promises kept in view | **Built, draft, not yet tried by a person:** [project](../../projects/weekly-status-update/). Built by the daily builder without a separate plan |
 | Summarise a document | A report or contract in a fixed, checkable shape | Idea, partly covered by the document to action brief |
-| Plan my week (scheduling and calendar planning) | A to-do list and fixed commitments become a time-blocked week, with the hours of work against the free hours and what does not fit named | **Draft, built and reviewed by AI on 30 November 2026; not yet tried by a person:** [project](../../projects/plan-my-week/) · [landscape review](plan-my-week/LANDSCAPE.md) |
+| Plan my week (scheduling and calendar planning) | A to-do list and fixed commitments become a time-blocked week, with the hours of work against the free hours and what does not fit named | **Draft, built by AI on 30 November 2026 and reviewed by AI on 30 November and 2 December 2026; not yet tried by a person:** [project](../../projects/plan-my-week/) · [landscape review](plan-my-week/LANDSCAPE.md) |
 | Brainstorming partner | Options generated, then sorted against your criteria | Idea |
 
 ## 2. Agentic projects

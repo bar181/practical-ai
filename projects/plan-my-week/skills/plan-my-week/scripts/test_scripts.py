@@ -7,7 +7,9 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from check_plan import check  # noqa: E402
+import json  # noqa: E402
+
+from check_plan import check, min_spare  # noqa: E402
 from plan_to_ics import to_ics  # noqa: E402
 
 PLAN = {
@@ -162,6 +164,117 @@ class CheckPlan(unittest.TestCase):
         q["does_not_fit"].append({"task": "t4", "hours": 1, "move": "drop"})
         self.assertTrue(any("'t4'" in e and "was added" in e for e in check(q, baseline=PLAN)[0]))
 
+    def test_spare_rounds_up_to_the_half_hour_as_the_skill_does(self):
+        self.assertEqual(min_spare(26 * 60, 0.15), 240)  # 3.9 h -> 4 h
+        self.assertEqual(min_spare(32.5 * 60, 0.15), 300)  # 4.875 h -> 5 h
+        self.assertEqual(min_spare(20 * 60, 0.15), 180)  # exactly 3 h stays 3 h
+        p = copy.deepcopy(PLAN)  # 32.5 h free; 76% asks 24.7 h, which rounds up to 25 h
+        p["buffer_share"] = 0.76
+        p["blocks"][2]["end"] = "14:40"
+        p["tasks"][1]["hours"] = 100 / 60  # 24.83 h left: above the raw share, below the rounded one
+        self.assertEqual(self.errors(p), [])
+        self.assertTrue(any("25 h" in e for e in check(p, strict=True)[0]))
+        self.assertEqual(check(p)[2]["week"]["min_buffer"], 25)
+
+    def test_bad_shapes_are_errors_not_crashes(self):
+        for key, value in (("tasks", {"t1": {}}), ("blocks", [None]), ("fixed", "Mon 10-11")):
+            p = copy.deepcopy(PLAN)
+            p[key] = value
+            self.assertTrue(any(key in e for e in self.errors(p)), key)
+        for bad in (float("nan"), float("inf"), True):
+            p = copy.deepcopy(PLAN)
+            p["tasks"][1]["hours"] = bad
+            self.assertTrue(any("hours must be a number" in e for e in self.errors(p)), bad)
+
+    def test_unknown_fields_and_missing_share_warn(self):
+        p = copy.deepcopy(PLAN)
+        p["tasks"][0]["due_tme"] = "12:00"
+        del p["buffer_share"]
+        warnings = check(p)[1]
+        self.assertTrue(any("due_tme" in w for w in warnings))
+        self.assertTrue(any("no buffer_share" in w for w in warnings))
+
+    def test_baseline_guards_rules_fixed_hours_and_share(self):
+        changes = [
+            lambda p: p["tasks"][0].update(due="later"),
+            lambda p: p["tasks"][0].update(must=False),
+            lambda p: p["tasks"][1].update(title="Something else"),
+            lambda p: p["fixed"].pop(0),
+            lambda p: p["working_hours"].update(fri=["09:00", "17:00"]),
+            lambda p: p.update(buffer_share=0.05),
+        ]
+        for change in changes:
+            p = copy.deepcopy(PLAN)
+            change(p)
+            self.assertTrue(check(p, baseline=PLAN)[0], p)
+
+    def test_replan_adds_a_named_task_and_counts_from_its_point(self):
+        p = copy.deepcopy(PLAN)
+        p["from"] = {"day": "wed", "time": "09:00"}
+        p["tasks"].append({"id": "t4", "title": "Urgent fix (invented)", "hours": 2})
+        p["blocks"].append({"day": "wed", "start": "09:00", "end": "11:00", "task": "t4"})
+        self.assertTrue(any("was added" in e for e in check(p, baseline=PLAN)[0]))
+        errors, _, summary = check(p, baseline=PLAN, new=["t4"])
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["week"]["free"], 6.5 + 8 + 4)  # Wednesday on, not the whole week
+        self.assertEqual(summary["week"]["planned"], 2 + 3)
+
+    def test_replan_cannot_invent_a_meeting(self):
+        p = copy.deepcopy(PLAN)
+        p["fixed"].append({"day": "thu", "start": "15:00", "end": "16:00", "title": "Surprise call (invented)"})
+        self.assertTrue(any("must not invent a meeting" in e for e in check(p, baseline=PLAN)[0]))
+        self.assertEqual(check(p, baseline=PLAN, new=["Surprise call (invented)"])[0], [])
+        self.assertTrue(any('no "from"' in w for w in check(p, baseline=PLAN, new=["Surprise call (invented)"])[1]))
+        p["fixed"].append({"day": "fri", "start": "09:00", "end": "10:00", "title": "Surprise call (invented)"})
+        self.assertTrue(any("must not invent a meeting" in e for e in check(p, baseline=PLAN, new=["Surprise call (invented)"])[0]))
+
+    def test_baseline_keeps_the_week_and_its_events_and_strict_needs_spare(self):
+        base = copy.deepcopy(PLAN)
+        base["events"] = [{"day": "thu", "title": "Demo (invented)"}]
+        p = copy.deepcopy(base)
+        p["events"] = []
+        self.assertTrue(any("Demo (invented)" in e for e in check(p, baseline=base)[0]))
+        p = copy.deepcopy(base)
+        p["week_of"] = "2026-12-14"
+        self.assertTrue(any("same week" in e for e in check(p, baseline=base)[0]))
+        p = copy.deepcopy(PLAN)
+        p["buffer_share"] = 0
+        self.assertEqual(self.errors(p), [])
+        self.assertTrue(any("keeps no spare" in e for e in check(p, strict=True)[0]))
+
+    def test_replan_cannot_rewrite_the_past(self):
+        p = copy.deepcopy(PLAN)
+        p["from"] = {"day": "wed", "time": "09:00"}
+        p["blocks"][1]["start"] = "09:30"  # Tuesday's block, already done, quietly shortened
+        p["does_not_fit"].append({"task": "t1", "hours": 0.5, "move": "next week"})
+        self.assertTrue(any("the past cannot be replanned" in e for e in check(p, baseline=PLAN)[0]))
+        self.assertTrue(any("is gone" in e for e in check(p, baseline=PLAN)[0]))
+        q = copy.deepcopy(PLAN)
+        q["from"] = "wednesday"
+        self.assertTrue(any("from must be" in e for e in self.errors(q)))
+
+    def test_slivers_of_spare_do_not_count(self):
+        times = (("09:00", "10:00"), ("10:15", "11:15"), ("11:30", "12:30"), ("12:45", "13:45"), ("14:00", "15:00"), ("15:15", "16:15"))
+        p = {
+            "format": "plan-my-week/1", "week_of": "2026-12-07", "buffer_share": 0.25,
+            "working_hours": {"default": None, "mon": ["09:00", "17:00"]},
+            "tasks": [{"id": "t1", "title": "Invented work", "hours": 6}],
+            "blocks": [{"day": "mon", "start": a, "end": b, "task": "t1"} for a, b in times],
+        }  # 8 h free, 2 h asked; 2 h left, but 1.25 h of it is quarter-hour slivers
+        errors, warnings, summary = check(p)
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["week"]["usable_buffer"], 0.75)
+        self.assertTrue(any("gaps of half an hour" in w for w in warnings))
+        self.assertTrue(any("gaps of half an hour" in e for e in check(p, strict=True)[0]))
+        p["fixed"] = [{"day": "mon", "start": "19:00", "end": "20:00", "title": "Gym (invented)"}]
+        self.assertEqual(check(p)[2]["week"]["usable_buffer"], 0.75)  # outside the day: no extra gap
+
+    def test_strict_needs_a_share(self):
+        p = copy.deepcopy(PLAN)
+        del p["buffer_share"]
+        self.assertEqual(self.errors(p), [])
+        self.assertTrue(any("no buffer_share" in e for e in check(p, strict=True)[0]))
+
     def test_overlapping_fixed_commitments_count_once(self):
         p = copy.deepcopy(PLAN)
         p["fixed"].append({"day": "mon", "start": "10:30", "end": "11:30", "title": "Overlapping call"})
@@ -205,6 +318,47 @@ class ToIcs(unittest.TestCase):
         p["week_of"] = "2026-12-08"
         with self.assertRaises(ValueError):
             to_ics(p)
+
+    def test_replan_cancels_removed_blocks_and_raises_sequence(self):
+        p = copy.deepcopy(PLAN)
+        del p["blocks"][3]  # the price list block is gone in the replan
+        p["does_not_fit"][0]["hours"] = 6
+        ics = to_ics(p, stamp="20261206T120000Z", previous=PLAN)
+        self.assertEqual(ics.count("BEGIN:VEVENT"), 4)
+        self.assertEqual(ics.count("STATUS:CANCELLED"), 1)
+        self.assertIn("UID:2026-12-07-t3-1@plan-my-week", ics)
+        self.assertNotIn("SEQUENCE:0", ics)
+        self.assertIn("SEQUENCE:1", ics)
+        self.assertIn("SEQUENCE:0", to_ics(PLAN, stamp="20261206T120000Z"))
+        self.assertIn("SEQUENCE:3", to_ics(p, stamp="20261206T120000Z", sequence=3, previous=PLAN))
+        other = copy.deepcopy(PLAN)
+        other["week_of"] = "2026-12-14"
+        with self.assertRaises(ValueError):
+            to_ics(p, previous=other)
+
+
+class Schema(unittest.TestCase):
+    SCHEMA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "references", "plan-my-week-1.schema.json")
+
+    def test_schema_loads_and_names_every_top_level_field(self):
+        with open(self.SCHEMA, encoding="utf-8") as fh:
+            schema = json.load(fh)
+        self.assertEqual(schema["properties"]["format"]["const"], "plan-my-week/1")
+        self.assertTrue(set(PLAN) <= set(schema["properties"]))
+        self.assertEqual(set(schema["$defs"]["day"]["enum"]), {"mon", "tue", "wed", "thu", "fri", "sat", "sun"})
+
+    def test_sample_plan_validates_when_jsonschema_is_installed(self):
+        try:
+            import jsonschema
+        except ImportError:
+            self.skipTest("jsonschema is not installed; the scripts themselves need no packages")
+        with open(self.SCHEMA, encoding="utf-8") as fh:
+            schema = json.load(fh)
+        jsonschema.validate(PLAN, schema)
+        bad = copy.deepcopy(PLAN)
+        bad["does_not_fit"][0]["move"] = "later"
+        with self.assertRaises(jsonschema.ValidationError):
+            jsonschema.validate(bad, schema)
 
 
 if __name__ == "__main__":

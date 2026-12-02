@@ -13,9 +13,10 @@
 1. Paste [`ASSISTANT.md`](../base/ASSISTANT.md) into a Claude or ChatGPT Project, a Gemini Gem, Grok,
    or a personal assistant's standing instructions, and add the skill,
    [`SKILL.md`](../skills/plan-my-week/SKILL.md), as a file or knowledge if it takes files.
-2. Fill in [`templates/my-week.md`](../templates/my-week.md): your hours, your fixed weekly meetings,
-   your best focus time, the spare you keep, and how your estimates usually run. Paste it into the
-   same place, or into the first chat and say "remember this".
+2. Say "set me up" and answer its one message of questions, or fill in
+   [`templates/my-week.md`](../templates/my-week.md) yourself: your hours, your fixed weekly meetings,
+   your best focus time, the spare you keep, and how your estimates usually run. You get back one
+   block, "My week set-up". Paste it into the same place as the instructions.
 
 After that, this is enough:
 
@@ -27,12 +28,26 @@ Plan my week. To do: [your list, as rough as it is]
 
 | You say | It does |
 | --- | --- |
+| Set me up | Asks for your hours, meetings and habits in one message, and gives back your set-up as one block |
 | Plan my week | The full plan from your list and your saved set-up |
 | Something came up: ... | Keeps what is done and your fixed meetings, replans from now, and shows only what moved |
 | What should I do now? | The current or next block, the one after, and today's spare |
-| Friday review | Planned against done, what carries over, and one change worth saving |
-| Plan next week | Starts from what carried over, and asks once if anything is new |
-| Remember: ... | Updates your set-up and shows it |
+| Friday review | Planned against done, what carries over, one change worth saving, and a "Next week starts with" block |
+| Plan next week | Plans from what carried over, then asks if anything is new |
+| Remember: ... | Uses the change and shows your whole set-up as one block, for you to paste where the instructions live |
+
+## Where your set-up and carry-over live
+
+Two blocks carry your week from one chat to the next. The assistant writes both; you keep them.
+
+| Block | Comes from | Keep it |
+| --- | --- | --- |
+| My week set-up | "Set me up" or "Remember: ..." | With the instructions: in the Project's or Gem's instructions or files, or a personal assistant's settings |
+| Next week starts with | "Friday review" | Paste it as the first message of next week's chat, then say "plan next week" |
+
+Some assistants also remember things between chats by themselves. The assistant is told never to
+say "saved" unless a new chat will see it. To check, open a new chat and ask "what is my week
+set-up?". If it does not know, paste the block.
 
 ## Where it is tested
 
@@ -64,7 +79,7 @@ Plan my week. To do: board report for Rosa due Thursday (about 4 hours), Fernhil
 
 It uses your saved hours and meetings, applies your estimate correction and shows both figures, and
 tells you first how many hours of work you have against how many are free.
-[A simulated run](../quality-results/runs/2026-11-30-level-2-simulated/round-2/T1.md); the people and
+[A simulated run](../quality-results/runs/2026-12-02-level-2-simulated/T1.md); the people and
 the client are invented.
 
 ## Midweek: something came up
@@ -74,7 +89,7 @@ Something came up: it's Tuesday 11:00, the client needs an urgent fix today, abo
 ```
 
 Only what has to move moves. Your meetings stay. Anything that no longer fits is listed with a
-message you could send. [A simulated run](../quality-results/runs/2026-11-30-level-2-simulated/round-2/T2.md).
+message you could send. [A simulated run](../quality-results/runs/2026-12-02-level-2-simulated/round-2/T2.md).
 
 ## Any time: what now
 
@@ -82,7 +97,7 @@ message you could send. [A simulated run](../quality-results/runs/2026-11-30-lev
 What should I do now?
 ```
 
-One answer, not a new plan. [A simulated run](../quality-results/runs/2026-11-30-level-2-simulated/round-2/T3.md).
+One answer, not a new plan. [A simulated run](../quality-results/runs/2026-12-02-level-2-simulated/T3.md).
 
 ## Friday: review and carry over
 
@@ -92,7 +107,7 @@ Friday review. Done: board report, the client fix, expenses. Not done: the rest.
 
 What got done against what was planned, the carry-over list, and one change your own numbers
 support. It saves the change only if you say yes.
-[A simulated run](../quality-results/runs/2026-11-30-level-2-simulated/round-2/T4.md).
+[A simulated run](../quality-results/runs/2026-12-02-level-2-simulated/T4.md).
 
 ---
 

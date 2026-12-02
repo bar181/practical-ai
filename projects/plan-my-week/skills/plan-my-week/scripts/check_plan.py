@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_plan.py PLAN.json [--json] [--strict] [--baseline EARLIER.json]: check a week plan's time arithmetic, and say what fits.
+"""check_plan.py PLAN.json [--json] [--strict] [--baseline EARLIER.json [--new ID,ID]]: check a week plan's time arithmetic, and say what fits.
 
 A week plan is the JSON format in references/plan-format.md ("format": "plan-my-week/1"). This script
 does the part a language model gets wrong: the hours. It checks that
@@ -15,11 +15,19 @@ does the part a language model gets wrong: the hours. It checks that
   - "week_of" is a Monday,
   - every "does not fit" entry says what happens to it (next week, cut, hand off, drop or ask),
   - with --baseline EARLIER.json (the first plan, or the task list as the person confirmed it): no
-    task from the baseline is missing, no estimate is lower than it was there, and no task was added,
+    task from the baseline is missing, no estimate is lower than it was there, no task's title, due
+    day, due time, given day, allowed days or must was changed, no task was added (except the ids
+    named with --new, for a replan that adds what came up), and, when the baseline is a whole plan,
+    no fixed commitment, working hours or buffer_share was removed, moved or loosened,
+  - with "from" (a replan's point, {"day": "wed", "time": "10:00"}): free, planned and spare are
+    counted from that point on, and with --baseline no block before it differs from the baseline,
 
 and it reports, day by day and for the week, the free hours, the planned hours, the hours left as
 buffer and the hours that do not fit. Warnings (not errors): a task marked "must" or due this week
-that does not fit, and a buffer smaller than the plan's own "buffer_share" (an error with --strict).
+that does not fit, a field the format does not know (a typo such as "due_tme"), a plan with no
+"buffer_share" (the spare is then not checked; an error with --strict), spare that is there only
+as slivers under half an hour (an error with --strict), and a buffer smaller than the plan's own "buffer_share" of the free time, rounded
+up to the half hour as the skill rounds it (an error with --strict).
 
 What it cannot know: a task that was never written into "tasks" in the first place. Compare the
 task list with the person's own list once, then pass that version as --baseline on every later
@@ -29,6 +37,7 @@ Exit code 0 when there are no errors, 1 when there are, 2 when the file cannot b
 Python 3.8 or later, standard library only. Nothing is sent anywhere.
 """
 import json
+import math
 import re
 import sys
 
@@ -37,6 +46,40 @@ MOVES = ("next week", "cut", "hand off", "drop", "ask")
 FORMAT = "plan-my-week/1"
 TIME = re.compile(r"^([01]\d|2[0-3]):([0-5]\d)$")
 EPS = 0.01
+KNOWN = {
+    "plan": {"format", "week_of", "working_hours", "buffer_share", "fixed", "tasks", "blocks", "events", "does_not_fit", "from"},
+    "tasks": {"id", "title", "hours", "estimated", "due", "due_time", "on", "days", "must"},
+    "fixed": {"day", "start", "end", "title", "assumed"},
+    "blocks": {"day", "start", "end", "task", "kind"},
+    "events": {"day", "title"},
+    "does_not_fit": {"task", "hours", "move", "note"},
+}
+RULES = ("title", "due", "due_time", "on", "days", "must")
+
+
+def number(x):
+    """A real number: not a bool, not NaN, not infinite."""
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def items(plan, key, errors, warnings):
+    """plan[key] as a list of objects. Anything else is an error, never a crash."""
+    value = plan.get(key)
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        errors.append(f"{key} must be a list (got {type(value).__name__})")
+        return []
+    out = []
+    for i, item in enumerate(value):
+        if not isinstance(item, dict):
+            errors.append(f"{key}[{i}] must be an object (got {json.dumps(item)})")
+            continue
+        unknown = sorted(set(item) - KNOWN[key])
+        if unknown:
+            warnings.append(f"{key}[{i}]: unknown field(s) {', '.join(unknown)}, ignored. A typo? The format is in references/plan-format.md")
+        out.append((i, item))
+    return out
 
 
 def minutes(value, where, errors):
@@ -96,12 +139,16 @@ def hours(mins):
     return round(mins / 60, 2)
 
 
-def check(plan, baseline=None, strict=False):
+def check(plan, baseline=None, strict=False, new=None):
     """Returns (errors, warnings, summary). Pure: reads the plan, changes nothing.
-    baseline: an earlier plan, or {"tasks": [...]}, whose tasks must all still be here at no fewer hours."""
+    baseline: an earlier plan, or {"tasks": [...]}, whose tasks must all still be here at no fewer
+    hours and with the same rules. new: task ids a replan may add (what came up)."""
     errors, warnings = [], []
     if not isinstance(plan, dict):
         return ["the plan is not a JSON object"], [], {}
+    unknown = sorted(set(plan) - KNOWN["plan"])
+    if unknown:
+        warnings.append(f"unknown top-level field(s) {', '.join(unknown)}, ignored")
     if plan.get("format") != FORMAT:
         errors.append(f"format is '{plan.get('format')}', expected '{FORMAT}'")
     work = working_hours(plan, errors)
@@ -112,19 +159,26 @@ def check(plan, baseline=None, strict=False):
             errors.append(f"week_of {week_of} is not a Monday")
     except ValueError:
         errors.append(f"week_of '{week_of}' is not a date (YYYY-MM-DD)")
-    for i, ev in enumerate(plan.get("events") or []):
+    point = None
+    if plan.get("from") is not None:
+        f = plan["from"]
+        if isinstance(f, dict) and f.get("day") in DAYS and isinstance(f.get("time"), str) and TIME.match(f["time"]):
+            point = (DAYS.index(f["day"]), minutes(f["time"], "from", errors))
+        else:
+            errors.append('from must be {"day": "mon".."sun", "time": "HH:MM"}: the point a replan starts from')
+    for i, ev in items(plan, "events", errors, warnings):
         if ev.get("day") not in DAYS or not ev.get("title"):
             errors.append(f"events[{i}]: an event with no time needs a day ({', '.join(DAYS)}) and a title")
 
     tasks = {}
-    for i, t in enumerate(plan.get("tasks") or []):
+    for i, t in items(plan, "tasks", errors, warnings):
         where = f"tasks[{i}]"
         tid = t.get("id")
-        if not tid or tid in tasks:
+        if not isinstance(tid, str) or not tid or tid in tasks:
             errors.append(f"{where}: needs an id that no other task has (got '{tid}')")
             continue
         h = t.get("hours")
-        if not isinstance(h, (int, float)) or h <= 0:
+        if not number(h) or h <= 0:
             errors.append(f"{where} ({tid}): hours must be a number above 0 (got '{h}')")
             continue
         due = t.get("due")
@@ -144,13 +198,13 @@ def check(plan, baseline=None, strict=False):
         errors.append("tasks is empty: a plan needs at least one task")
 
     fixed = []
-    for i, f in enumerate(plan.get("fixed") or []):
+    for i, f in items(plan, "fixed", errors, warnings):
         s = span(f, f"fixed[{i}] '{f.get('title', '')}'", errors)
         if s:
             fixed.append((s, f.get("title", "")))
 
     blocks, scheduled = [], {tid: 0 for tid in tasks}
-    for i, b in enumerate(plan.get("blocks") or []):
+    for i, b in items(plan, "blocks", errors, warnings):
         label = b.get("task") or b.get("kind", "?")
         where = f"blocks[{i}] {b.get('day')} {b.get('start')}-{b.get('end')} ({label})"
         s = span(b, where, errors)
@@ -161,7 +215,7 @@ def check(plan, baseline=None, strict=False):
             errors.append(f"{where}: leave buffer time empty; do not add it as a block")
             continue
         tid = b.get("task")
-        if tid not in tasks:
+        if not isinstance(tid, str) or tid not in tasks:
             errors.append(f"{where}: task '{tid}' is not in tasks")
             continue
         hrs = work[day]
@@ -172,7 +226,7 @@ def check(plan, baseline=None, strict=False):
         for (fd, fs, fe), title in fixed:
             if fd == day and overlap((start, end), (fs, fe)):
                 errors.append(f"{where}: overlaps the fixed commitment '{title}' ({hhmm(fs)}-{hhmm(fe)})")
-        for (od, os_, oe), owhere in blocks:
+        for (od, os_, oe), owhere, _ in blocks:
             if od == day and overlap((start, end), (os_, oe)):
                 errors.append(f"{where}: overlaps {owhere}")
         due = tasks[tid].get("due")
@@ -187,18 +241,18 @@ def check(plan, baseline=None, strict=False):
             errors.append(f"{where}: is on {day}, but '{tid}' can only happen on {', '.join(allowed)}")
         if tasks[tid].get("on") in DAYS and day != tasks[tid]["on"]:
             errors.append(f"{where}: is on {day}, but '{tid}' was given {tasks[tid]['on']}")
-        blocks.append(((day, start, end), where))
+        blocks.append(((day, start, end), where, tid))
         scheduled[tid] += end - start
 
     moved = {tid: 0.0 for tid in tasks}
-    for i, d in enumerate(plan.get("does_not_fit") or []):
+    for i, d in items(plan, "does_not_fit", errors, warnings):
         tid = d.get("task")
         where = f"does_not_fit[{i}] ({tid})"
-        if tid not in tasks:
+        if not isinstance(tid, str) or tid not in tasks:
             errors.append(f"{where}: task '{tid}' is not in tasks")
             continue
         h = d.get("hours")
-        if not isinstance(h, (int, float)) or h <= 0:
+        if not number(h) or h <= 0:
             errors.append(f"{where}: hours must be a number above 0")
             continue
         if d.get("move") not in MOVES:
@@ -215,29 +269,32 @@ def check(plan, baseline=None, strict=False):
             errors.append(f"task '{tid}' ({t.get('title', '')}): {t['hours']:g} h estimated, but {hours(scheduled[tid]):g} h scheduled and {moved[tid]:g} h listed as not fitting")
 
     if baseline is not None:
-        base_ids = {b.get("id") for b in (baseline.get("tasks") if isinstance(baseline, dict) else None) or []}
-        for tid, t in tasks.items():
-            if tid not in base_ids:
-                errors.append(f"task '{tid}' ({t.get('title', '')}) is not in the baseline: a task was added. If the person added it, make a new baseline")
-        for b in (baseline.get("tasks") if isinstance(baseline, dict) else None) or []:
-            bid, bh = b.get("id"), b.get("hours")
-            if bid not in tasks:
-                errors.append(f"task '{bid}' ({b.get('title', '')}) is in the baseline but not in this plan: a task was dropped")
-            elif isinstance(bh, (int, float)) and tasks[bid]["hours"] + EPS < bh:
-                errors.append(f"task '{bid}' ({b.get('title', '')}): {tasks[bid]['hours']:g} h here, {bh:g} h in the baseline: an estimate was cut")
+        compare_baseline(plan, baseline, tasks, blocks, point, new or (), errors)
+        if new and not point:
+            warnings.append('--new names added work but the plan has no "from": a replan without a point can rewrite blocks already done')
 
-    days, total = [], {"working": 0, "fixed": 0, "free": 0, "planned": 0}
+    days, total = [], {"working": 0, "fixed": 0, "free": 0, "planned": 0, "usable": 0}
     for day in DAYS:
         hrs = work[day]
         if hrs is None:
             continue
+        if point and point[1] is not None:  # a replan counts only the time from its point on
+            if DAYS.index(day) < point[0]:
+                continue
+            if DAYS.index(day) == point[0]:
+                if point[1] >= hrs[1]:
+                    continue
+                hrs = (max(hrs[0], point[1]), hrs[1])
         w = hrs[1] - hrs[0]
         busy = sorted((fs, fe) for (fd, fs, fe), _ in fixed if fd == day)
         f = covered(busy, hrs)
-        p = sum(e - s for (d, s, e), _ in blocks if d == day)
+        p = sum(overlap((s, e), hrs) for (d, s, e), _, _ in blocks if d == day)
+        taken = sorted(busy + [(s, e) for (d, s, e), _, _ in blocks if d == day])
+        u = usable_gaps(taken, hrs)
         free = w - f
         days.append({"day": day, "working": hours(w), "fixed": hours(f), "free": hours(free), "planned": hours(p), "buffer": hours(free - p)})
-        for k, v in (("working", w), ("fixed", f), ("free", free), ("planned", p)):
+        days[-1]["usable_buffer"] = hours(u)
+        for k, v in (("working", w), ("fixed", f), ("free", free), ("planned", p), ("usable", u)):
             total[k] += v
     workload = round(sum(t["hours"] for t in tasks.values()), 2)
     not_fit = round(sum(moved.values()), 2)
@@ -248,16 +305,128 @@ def check(plan, baseline=None, strict=False):
             "free": hours(total["free"]),
             "planned": hours(total["planned"]),
             "buffer": hours(total["free"] - total["planned"]),
+            "usable_buffer": hours(total["usable"]),
             "does_not_fit": not_fit,
         },
     }
+    if point:
+        summary["week"]["from"] = plan["from"]
     share = plan.get("buffer_share")
-    if isinstance(share, (int, float)) and total["free"] > 0:
-        left = (total["free"] - total["planned"]) / total["free"]
-        if left + EPS < share:
-            msg = f"buffer is {left:.0%} of free time; the plan asks for at least {share:.0%}. Move another block to 'does not fit'"
+    if share is None:
+        (errors if strict else warnings).append("no buffer_share: the spare is not checked. The skill keeps 0.15")
+    elif not number(share) or not 0 <= share <= 1:
+        errors.append(f"buffer_share must be a number from 0 to 1 (got {share!r})")
+    elif share == 0:
+        (errors if strict else warnings).append("buffer_share is 0: the plan keeps no spare for surprises. The skill keeps 0.15")
+    elif total["free"] > 0:
+        need = min_spare(total["free"], share)
+        left = total["free"] - total["planned"]
+        summary["week"]["min_buffer"] = hours(need)
+        if left < need:
+            msg = (f"buffer is {hours(left):g} h; the plan asks for {share:.0%} of {hours(total['free']):g} h free, "
+                   f"rounded up to the half hour: {hours(need):g} h. Move another block to 'does not fit'")
+            (errors if strict else warnings).append(msg)
+        elif total["usable"] < need:
+            msg = (f"buffer is {hours(left):g} h, but only {hours(total['usable']):g} h of it is in gaps of half an hour "
+                   f"or more; the plan needs {hours(need):g} h. Join the slivers into longer gaps, or move another block")
             (errors if strict else warnings).append(msg)
     return errors, warnings, summary
+
+
+def compare_baseline(plan, baseline, tasks, blocks, point, new, errors):
+    """What a fix or a replan must not change. The baseline is an earlier plan, or {"tasks": [...]}."""
+    if not isinstance(baseline, dict) or not isinstance(baseline.get("tasks"), list):
+        errors.append("the baseline has no tasks list: pass the first plan, or {\"tasks\": [...]}")
+        return
+    base = {b.get("id"): b for b in baseline["tasks"] if isinstance(b, dict)}
+    for tid, t in tasks.items():
+        if tid not in base and tid not in new:
+            errors.append(f"task '{tid}' ({t.get('title', '')}) is not in the baseline: a task was added. "
+                          "If the person added it, name it with --new (a replan) or make a new baseline")
+    for bid, b in base.items():
+        bh = b.get("hours")
+        if bid not in tasks:
+            errors.append(f"task '{bid}' ({b.get('title', '')}) is in the baseline but not in this plan: a task was dropped")
+            continue
+        if number(bh) and tasks[bid]["hours"] + EPS < bh:
+            errors.append(f"task '{bid}' ({b.get('title', '')}): {tasks[bid]['hours']:g} h here, {bh:g} h in the baseline: an estimate was cut")
+        for rule in RULES:
+            if b.get(rule) != tasks[bid].get(rule):
+                errors.append(f"task '{bid}': {rule} is {json.dumps(tasks[bid].get(rule))} here, "
+                              f"{json.dumps(b.get(rule))} in the baseline: only the person changes a task's {rule}")
+    if "format" not in baseline:
+        return  # a task list only: nothing more to compare
+    key = lambda f: (f.get("day"), f.get("start"), f.get("end"), f.get("title"))
+    have = {key(f) for f in plan.get("fixed") or [] if isinstance(f, dict)}
+    was = {key(f) for f in baseline.get("fixed") or [] if isinstance(f, dict)}
+    named = list(new)  # each title named with --new admits one new commitment, not any number
+    for f in plan.get("fixed") or []:
+        if isinstance(f, dict) and key(f) not in was and f.get("title") in named:
+            named.remove(f.get("title"))
+        elif isinstance(f, dict) and key(f) not in was:
+            errors.append(f"the fixed commitment '{f.get('title', '')}' ({f.get('day')} {f.get('start')}-{f.get('end')}) "
+                          "is not in the baseline: a fix must not invent a meeting. If the person reported it, name its title with --new")
+    for f in baseline.get("fixed") or []:
+        if isinstance(f, dict) and key(f) not in have:
+            errors.append(f"the fixed commitment '{f.get('title', '')}' ({f.get('day')} {f.get('start')}-{f.get('end')}) "
+                          "is in the baseline but not here: fixed commitments never move")
+    if plan.get("week_of") != baseline.get("week_of"):
+        errors.append(f"week_of is {plan.get('week_of')} here, {baseline.get('week_of')} in the baseline: a replan is for the same week")
+    ev = lambda p: sorted((e.get("day"), e.get("title")) for e in p.get("events") or [] if isinstance(e, dict))
+    for day, title in sorted(set(ev(baseline)) - set(ev(plan))):
+        errors.append(f"the event '{title}' ({day}) is in the baseline but not here: a fix must not drop a deadline the person gave")
+    if plan.get("working_hours") != baseline.get("working_hours"):
+        errors.append("working_hours differ from the baseline: only the person changes their hours")
+    bs, ps = baseline.get("buffer_share"), plan.get("buffer_share")
+    if number(bs) and (not number(ps) or ps + 1e-9 < bs):
+        errors.append(f"buffer_share is {ps!r} here, {bs:g} in the baseline: the spare was cut")
+    if point and point[1] is not None:
+        # Blocks that started before the replan point are the past: each stays as it was, or, if it
+        # was still running at the point, ends at the point (done up to now). Nothing else.
+        before = lambda d, s: (DAYS.index(d), s) < point
+        cut = lambda d, e: d == DAYS[point[0]] and e > point[1]
+        old = {}
+        for b in baseline.get("blocks") or []:
+            if isinstance(b, dict) and b.get("day") in DAYS and all(isinstance(b.get(k), str) and TIME.match(b[k]) for k in ("start", "end")):
+                st, en = (int(b[k][:2]) * 60 + int(b[k][3:]) for k in ("start", "end"))
+                if before(b["day"], st):
+                    old[(b["day"], st, b.get("task"))] = en
+        seen = set()
+        for (d, s, e), where, tid in blocks:
+            if not before(d, s):
+                continue
+            en = old.get((d, s, tid))
+            if en is not None and (e == en or (cut(d, en) and e == point[1])):
+                seen.add((d, s, tid))
+                continue
+            errors.append(f"{where}: starts before the replan point ({plan['from'].get('day')} {plan['from'].get('time')}) "
+                          "and is not the baseline's block, or that block cut at the point: the past cannot be replanned")
+        for d, s, tid in sorted(set(old) - seen, key=lambda x: (DAYS.index(x[0]), x[1])):
+            errors.append(f"the block {d} {hhmm(s)}-{hhmm(old[(d, s, tid)])} ({tid}) started before the replan point and is gone: "
+                          "a block that started counts as done (up to the point); keep it")
+
+
+def usable_gaps(taken, hrs, least=30):
+    """Minutes of the working window left free in gaps of at least `least` minutes. A quarter hour
+    between two blocks is not time anyone can use for a surprise."""
+    total, cursor = 0, hrs[0]
+    for s, e in taken:
+        s, e = max(s, hrs[0]), min(e, hrs[1])
+        if e <= s:
+            continue  # outside the working window: the gym at 19:00 is no gap in the day
+        if s > cursor and s - cursor >= least:
+            total += s - cursor
+        cursor = max(cursor, e)
+    if hrs[1] - cursor >= least:
+        total += hrs[1] - cursor
+    return total
+
+
+def min_spare(free_minutes, share):
+    """The least spare the plan must keep, in minutes: the share of free time rounded up to the half
+    hour, as the skill keeps it (step 6). 15% of 26 h is 3.9 h, so 4 h."""
+    raw = free_minutes * share
+    return -(-int(round(raw * 100)) // 3000) * 30  # ceiling to 30 minutes, without float drift
 
 
 def covered(busy, hrs):
@@ -286,6 +455,11 @@ def main(argv):
         i = argv.index("--baseline")
         baseline_path = argv[i + 1] if i + 1 < len(argv) else ""
         argv = argv[:i] + argv[i + 2:]
+    new = []
+    if "--new" in argv:
+        i = argv.index("--new")
+        new = [x for x in (argv[i + 1] if i + 1 < len(argv) else "").split(",") if x]
+        argv = argv[:i] + argv[i + 2:]
     args = [a for a in argv if not a.startswith("--")]
     if len(args) != 1:
         print(__doc__.strip().splitlines()[0], file=sys.stderr)
@@ -293,7 +467,7 @@ def main(argv):
     try:
         with open(args[0], encoding="utf-8") as fh:
             plan = json.load(fh)
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, RecursionError) as e:
         print(f"cannot read {args[0]}: {e}", file=sys.stderr)
         return 2
     baseline = None
@@ -304,7 +478,7 @@ def main(argv):
         except (OSError, ValueError) as e:
             print(f"cannot read the baseline {baseline_path}: {e}", file=sys.stderr)
             return 2
-    errors, warnings, summary = check(plan, baseline, strict="--strict" in argv)
+    errors, warnings, summary = check(plan, baseline, strict="--strict" in argv, new=new)
     if "--json" in argv:
         print(json.dumps({"ok": not errors, "errors": errors, "warnings": warnings, "summary": summary}, indent=2))
     else:

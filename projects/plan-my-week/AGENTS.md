@@ -36,14 +36,17 @@ Every plan, in this order:
 4. "Must do this week": up to three tasks, each with its day.
 5. The week: one table row per working day, columns Day, Morning, Afternoon; blocks with times;
    fixed commitments in italics marked "(fixed)"; untimed events in one line under it.
-6. The arithmetic: Day, Free, Planned, Spare, with a total row; the headline's figures are these totals rounded to the half hour.
+6. The arithmetic: Day, Free, Planned, Spare, with a total row; the headline's free hours are this
+   total rounded to the half hour (a quarter rounds up), and N is worked out from the rounded figures.
 7. "Start here": the first block.
-8. Notes: assumptions marked "(assumed)", estimates marked "est.", what to check.
+8. Notes: assumptions marked "(assumed)", each task's hours with estimates marked "est.", what to check.
 9. For an agent or a program: the plan as `plan-my-week/1` JSON, which `check_plan.py` passes with exit 0.
 
 Invariants a program can check: every task appears once, planned or under "Does not fit", and its
 hours add up to its estimate; no block overlaps a fixed commitment or another block; no block falls
-outside working hours, after its task's due day and time, or off the day a task was given.
+outside working hours, after its task's due day and time, or off the day a task was given; the
+spare kept is at least the share of free hours, rounded up to the half hour, in gaps of half an
+hour or more.
 
 ## Rules that never bend
 

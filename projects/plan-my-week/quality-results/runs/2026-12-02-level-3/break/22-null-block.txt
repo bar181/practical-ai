@@ -1,0 +1,13 @@
+$ check_plan.py break/22-null-block.json --baseline plan.json --strict
+Traceback (most recent call last):
+  File "/home/claude/practical-ai/projects/plan-my-week/quality-results/runs/2026-12-02-level-3/../../../skills/plan-my-week/scripts/check_plan.py", line 336, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/claude/practical-ai/projects/plan-my-week/quality-results/runs/2026-12-02-level-3/../../../skills/plan-my-week/scripts/check_plan.py", line 318, in main
+    errors, warnings, summary = check(plan, baseline, strict="--strict" in argv)
+                                ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/practical-ai/projects/plan-my-week/quality-results/runs/2026-12-02-level-3/../../../skills/plan-my-week/scripts/check_plan.py", line 155, in check
+    label = b.get("task") or b.get("kind", "?")
+            ^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+exit=1

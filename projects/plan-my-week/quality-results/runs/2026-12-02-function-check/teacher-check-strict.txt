@@ -1,0 +1,8 @@
+22.5 h of tasks, 17 h free. 14 h planned, 3 h left as buffer, 8.5 h do not fit.
+day  free  planned  buffer
+mon  4.25        4    0.25
+tue  3.25        3    0.25
+wed     2        2       0
+thu  4.25      3.5    0.75
+fri  3.25      1.5    1.75
+ok

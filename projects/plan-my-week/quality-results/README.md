@@ -4,9 +4,9 @@ What has been checked for each level, who ran it, and where the raw evidence is.
 is edited after the run that made it. Each level's summary is also in `_build/site.json` under
 `evidence`, which the README's status and the website show. Every input is invented.
 
-**In one line:** built, run and reviewed by AI sessions on 30 November 2026. No person has tried any
-level, and no chat app has fetched the Level 1 link (it points to `main`, where the folder appears
-only once the pull request is merged).
+**In one line:** built by AI on 30 November 2026, run and reviewed by AI sessions on 30 November and
+2 December 2026. No person has tried any level, and no chat app has fetched the Level 1 link (it
+points to `main`, where the folder appears only once the pull request is merged).
 
 ## Each level, in three layers
 
@@ -15,9 +15,9 @@ A structural pass is not a functional pass, and a functional pass is not a quali
 
 | Level | Structure | Function: what ran, who ran it, what the checks found | Quality: who judged it, and the verdict | Raw evidence |
 | --- | --- | --- | --- | --- |
-| 1 | `check_project.py`: layout ok | Three rounds on two invented inputs (a bakery owner, a developer), each by a fresh Claude subagent playing a chat app, given only the message and `INSTANT.md` as the link's content. Rounds 1 and 2: every task kept, none invented, every fixed commitment where the person put it; a separate session transcribed the round 2 replies into the plan format and the checker passed both (exit 0). Round 2 broke one rule (payroll moved off its given day) and showed the headline's spare two ways. Round 3, on the current text, checked by the second reviewer: both replies pass the checker (exit 0, also with `--strict`), every task kept, payroll on its given day, 4 of 5 acceptance lines on each (the first, a real chat fetching the link, is not proven) ([round 3 check](runs/2026-11-30-function-check/round-3/results.md)) | Round 1 review: 73/100 overall, Level 1 "partly": useful, not yet striking ([`review-round-1.md`](review-round-1.md)). The first screen was reworked (verdict, "does not fit" first, the estimate that matters most). Round 2 review: 78/100 overall, Level 1 "yes on two inputs, not yet striking" ([`review-round-2.md`](review-round-2.md)) | [`runs/2026-11-30-instant-bakery/`](runs/2026-11-30-instant-bakery/), [`runs/2026-11-30-instant-developer/`](runs/2026-11-30-instant-developer/), [`runs/2026-11-30-function-check/`](runs/2026-11-30-function-check/) |
-| 2 | Layout ok; commands and platforms in `_build/site.json` | Simulated twice: a fresh Claude subagent, outside any app, set up with `ASSISTANT.md`, `SKILL.md` and the saved set-up, ran T1 to T7. Round 2 (it saw no pass criteria), judged by a separate session: 6 pass, 1 partial (T1 over-applied the estimate correction, since fixed in `SKILL.md`), 0 fail. Not re-run after that fix | Both reviews: Level 2 "partly": right commands, simulated only, saved set-up and carry-over not shown surviving a new chat | [`runs/2026-11-30-level-2-simulated/`](runs/2026-11-30-level-2-simulated/), [`level-2-tests.md`](level-2-tests.md) |
-| 3 | Layout ok; capabilities' paths exist; the skill is in `marketplace.json` | 24 script tests pass. A coding-agent session followed the engineer guide: plan and JSON agreed, checker exit 0, calendar file valid, output contract 8 of 8 (self-checked). It broke the checker 3 times in 5 (a task deleted from the list, an estimate cut in the list, a block after a noon deadline); `--baseline`, `due_time`, `on`, `days`, `--strict` and stable event IDs were added, and all three are now caught ([`recheck-after-fixes.md`](runs/2026-11-30-level-3/recheck-after-fixes.md)) | Both reviews: Level 3 "yes": each part works alone | [`runs/2026-11-30-level-3/`](runs/2026-11-30-level-3/) |
+| 1 | `check_project.py`: layout ok | **30 November:** three rounds on two inputs the builder wrote (a bakery owner, a developer), each by a fresh Claude subagent playing a chat app, given only the message and `INSTANT.md` as the link's content; round 3 passed the checker with `--strict` and kept every task. **2 December:** two inputs written by a separate session that never saw the instructions (a teacher, a designer), run twice by fresh sessions playing a chat that can draw, so each run also drew the week as a calendar (laptop and phone captures saved). Round 1 kept every task, but a separate check found the designer's headline did not add up, the teacher's phone calendar hid Thursday and Friday, and some spare was quarter-hour slivers. The instructions were fixed and round 2 re-ran on them: both replies keep every task (14 of 14, 12 of 12), invent none, keep given days and times, pass the checker with `--strict`, add up by hand, and both calendars match their replies and stack the days on a phone. 4 of 5 acceptance lines pass on each; the first (a real chat fetching the link) is not proven ([round 1 check](runs/2026-12-02-function-check/results.md), [round 2 check](runs/2026-12-02-function-check/round-2/results.md)) | Round 1 review 73/100, round 2 78, round 3 83. Round 3 (on the round 1 calendars): Level 1 "yes", the designer's calendar "the striking first screen that earlier rounds lacked". Round 4 (on round 2): 89 of 95 for immediate value; the latest polish to the text (assumed fixed time marked, "This rests on: ...") came after round 2 and has not run at Level 1 ([`review-round-3.md`](review-round-3.md)) | [`runs/2026-12-02-instant-designer/`](runs/2026-12-02-instant-designer/), [`runs/2026-12-02-instant-teacher/`](runs/2026-12-02-instant-teacher/), [`runs/2026-12-02-function-check/`](runs/2026-12-02-function-check/), and the 30 November runs |
+| 2 | Layout ok; commands and platforms in `_build/site.json` | Simulated three times by fresh Claude subagents outside any app, set up with `ASSISTANT.md`, `SKILL.md` and the saved set-up, seeing no pass criteria. **2 December, T1 to T9** (T8, the carry-over pasted into a new chat, and T9, "set me up", are new), judged by a separate session: 6 pass, 3 partial, 0 fail; no arithmetic error; no fixed meeting moved, no task lost or invented, nothing sent, nothing claimed as saved ([`judgement.md`](runs/2026-12-02-level-2-simulated/judgement.md)). The replan and "plan next week" rules were then changed, and T2 and T6 replayed ([`round-2/`](runs/2026-12-02-level-2-simulated/round-2/)); the round 4 reviewer judged both a pass. T9 ran with a set-up already saved, not as written | Round 3: practical business value 82, assistant usability 72; round 4: 85 and 73. Honest about memory now ("a new chat will not see it"), but the saved set-up and the carry-over are only shown as blocks to paste, never in a real assistant | [`runs/2026-12-02-level-2-simulated/`](runs/2026-12-02-level-2-simulated/), [`runs/2026-11-30-level-2-simulated/`](runs/2026-11-30-level-2-simulated/), [`level-2-tests.md`](level-2-tests.md) |
+| 3 | Layout ok; capabilities' paths exist; the skill is in `marketplace.json` | 37 script tests pass (the schema test with `jsonschema` installed). **2 December:** a fresh coding-agent session followed the engineer guide on a new invented week: plan, replan, schema, both calendar files and a cancelled event on replan all correct, contract 9 of 9. It wrote 22 broken plans; the checker caught 8 cleanly, crashed on 2 and missed 12 (a deleted meeting, stretched hours, a loosened deadline, a demoted must, a typo'd field, NaN hours, a replan that rewrote the past, and more). The builder then hardened the checker (a stricter `--baseline`, `--new`, a replan point `from`, unknown-field warnings, no crashes, spare counted only in gaps of half an hour); all 22 now fail and the control passes ([`recheck-after-fixes.md`](runs/2026-12-02-level-3/recheck-after-fixes.md), by the builder; the round 3 reviewer re-ran them and agreed) | Round 3: engineering utility 88, integration flexibility 85; round 4: 89 and 85. Level 3 "yes". Round 4 found four more holes (a title named with `--new` admitting many meetings, a spare share of 0, a changed `week_of`, a dropped event); all four were then closed, with tests | [`runs/2026-12-02-level-3/`](runs/2026-12-02-level-3/), [`runs/2026-11-30-level-3/`](runs/2026-11-30-level-3/) |
 
 ## Level 2 on each platform
 
@@ -26,7 +26,7 @@ platform; "simulated" means an AI session followed the same instructions outside
 
 | Platform | Kind | Tested | Who, when, which scripts |
 | --- | --- | --- | --- |
-| Claude | Chatbot | simulated | A Claude subagent outside the app, T1 to T7, twice, 30 November 2026 |
+| Claude | Chatbot | simulated | Claude subagents outside the app: T1 to T7 twice on 30 November, T1 to T9 on 2 December |
 | ChatGPT | Chatbot | not tested | |
 | Gemini | Chatbot | not tested | |
 | Grok | Chatbot | not tested | |
@@ -38,31 +38,34 @@ The test scripts: [`level-2-tests.md`](level-2-tests.md).
 ## The rubric
 
 Scored by reviewer agents that did not build it, with evidence for each line, in
-[`review-round-1.md`](review-round-1.md) and [`review-round-2.md`](review-round-2.md).
+[`review-round-1.md`](review-round-1.md), [`review-round-2.md`](review-round-2.md), [`review-round-3.md`](review-round-3.md) and
+[`review-round-4.md`](review-round-4.md).
 
-| Criterion | Target | Round 1 | Round 2 |
-| --- | --- | --- | --- |
-| Level 1: immediate value | 95 | 70 | 81 |
-| Level 1: zero configuration | 100 | 75 | 80 |
-| Level 2: practical business value | 90 | 78 | 77 |
-| Level 2: personal assistant usability | 90 | 66 | 66 |
-| Level 3: engineering utility | 90 | 80 | 86 |
-| Level 3: integration flexibility | 90 | 76 | 79 |
-| Differentiation between levels | 95 | 84 | 85 |
-| Consistency with the tool's purpose | 95 | 72 | 75 |
-| Overall | | 73 | 78 |
+| Criterion | Target | Round 1 | Round 2 | Round 3 | Round 4 |
+| --- | --- | --- | --- | --- | --- |
+| Level 1: immediate value | 95 | 70 | 81 | 86 | 89 |
+| Level 1: zero configuration | 100 | 75 | 80 | 83 | 83 |
+| Level 2: practical business value | 90 | 78 | 77 | 82 | 85 |
+| Level 2: personal assistant usability | 90 | 66 | 66 | 72 | 73 |
+| Level 3: engineering utility | 90 | 80 | 86 | 88 | 89 |
+| Level 3: integration flexibility | 90 | 76 | 79 | 85 | 85 |
+| Differentiation between levels | 95 | 84 | 85 | 88 | 90 |
+| Consistency with the tool's purpose | 95 | 72 | 75 | 79 | 86 |
+| Overall | | 73 | 78 | 83 | 85 |
 
-Every criterion is still below its target, most by more than 10 points, so the pull request is a
-draft. The largest gaps need what no AI session can supply: a person, a real chat app fetching the
-link after merge, and Level 2 run in a real Project.
+No criterion meets its target yet, and two are still more than 10 points short (zero configuration
+and assistant usability), so the pull request
+stays a draft. The largest gaps need what no AI session can supply: a person, a real chat app
+fetching the link after merge, and Level 2 run in a real Project.
 
 ## Not yet checked
 
 - Any person, on any level.
-- Any chat app fetching the Level 1 link, and the optional calendar drawing in a chat that can draw.
-- Level 2 in a real Claude or ChatGPT Project, Gemini, Grok, GrokBot or Muse; the saved set-up and
-  the carry-over surviving into a new chat.
-- The last clarifications to `SKILL.md` and `ASSISTANT.md` (rounding, meetings keeping their
-  length, saving only on yes) in a Level 2 run.
-- Importing the calendar file into a calendar app.
-- Inputs not written by the builder.
+- Any chat app fetching the Level 1 link (it resolves only after merge).
+- Level 2 in a real Claude or ChatGPT Project, Gemini, Grok, GrokBot or Muse; whether the set-up and
+  the pasted carry-over reach a new chat there.
+- T9 run with no set-up saved; T3 and T4 after the new T2.
+- Level 1 on the last polish to `INSTANT.md` (assumed fixed time marked, "This rests on: ...").
+- Importing the calendar files into a calendar app, including whether an app applies a cancelled
+  event or a raised `SEQUENCE` on import.
+- The last checker changes (after round 4) are covered by the script tests only.
