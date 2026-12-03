@@ -108,6 +108,22 @@ class CheckPlan(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertTrue(any("Write the December newsletter" in w for w in warnings))
 
+    def test_musts_go_in_first(self):
+        # A must due Wednesday goes to "does not fit" while a non-must takes Tuesday: an error with --strict.
+        p = copy.deepcopy(PLAN)
+        p["blocks"] = [b for b in p["blocks"] if b["task"] != "t1"]
+        p["does_not_fit"].append({"task": "t1", "hours": 3, "move": "next week"})
+        self.assertEqual(self.errors(p), [])
+        strict = check(p, strict=True)[0]
+        self.assertTrue(any("musts go in first" in e and "Supplier invoices" in e for e in strict), strict)
+        # The non-must after the must's due day took no time the must could use.
+        p["blocks"] = [dict(b, day="thu", start="13:00", end="14:30") if b["task"] == "t2" else b for b in p["blocks"]]
+        self.assertFalse(any("musts go in first" in e for e in check(p, strict=True)[0]))
+        # A task the person gave a day of its own ("payroll Tuesday") is not a swap the plan could make.
+        p["blocks"] = [dict(b, day="tue", start="13:00", end="14:30") if b["task"] == "t2" else b for b in p["blocks"]]
+        p["tasks"][1]["on"] = "tue"
+        self.assertFalse(any("musts go in first" in e for e in check(p, strict=True)[0]))
+
     def test_buffer_below_share_warns(self):
         p = copy.deepcopy(PLAN)
         p["buffer_share"] = 0.9

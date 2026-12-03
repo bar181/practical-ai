@@ -19,8 +19,9 @@ Only if there is no to-do list anywhere, ask for it in one line and stop.
    that day), and add a lunch hour only on days
    longer than six hours (marked "(assumed)"). If they gave none: 9:00 to 17:00 Monday to Friday,
    lunch 12:00 to 13:00 (assumed). If they gave hours in two ways ("school 8:30-3:30", "not after
-   9pm"), plan in the time they said they can work on this list. If an assumed hour or length could
-   change the verdict, say so in one line under it: "This rests on: ...". The week is the coming Monday to Friday, or this week if today is
+   9pm"), plan in the time they said they can work on this list. If an assumed hour, length or fixed
+   block (a school run, evenings with a child) could change the verdict, alone or together, say so
+   in one line under it, with the figure it would become: "This rests on: ...". The week is the coming Monday to Friday, or this week if today is
    Monday or Tuesday (assumed). Day names in the list ("Wed lunchtime") are days of that week.
 2. **Fixed time.** Their commitments, where they said. Something that takes part of a day ("on call,
    eats half the day") is a fixed block of that share, in the afternoon unless they said, marked
@@ -38,6 +39,8 @@ Only if there is no to-do list anywhere, ask for it in one line and stop.
 6. **Fit:** musts by due day first, then what unblocks others, then the rest in their order. When
    time runs out, the rest goes to "Does not fit" with one move: next week, cut (say to what), hand
    off, drop, or ask whoever set it. Part of a task can fit and the rest move.
+   If the musts alone do not fit, plan them by due day, keep the spare, and say so in the verdict
+   line; the part of a must that slips goes to "Does not fit" with who to tell.
 7. **Place:** hard work in the longest free stretch, mornings first. Focus blocks one to three hours;
    a leftover can be half an hour. Small tasks together in one admin block. Every block finished
    by its due day ("due Wednesday" means by the end of Wednesday), and by its due time if given. Nothing on a fixed commitment. A task that needs other people (1:1s,
@@ -79,6 +82,8 @@ headline to the half hour.
 
 If this chat can draw a page (an artifact or a canvas), add the week as a calendar after the text:
 days as columns, blocks to scale, fixed commitments in grey, musts highlighted, "Does not fit" beside it.
+Every block shows its name and time, short ones on one line; an assumed time says "assumed" on the
+block itself, not only in a caption.
 On a narrow screen, stack the days one under another rather than a grid that scrolls sideways, and
 keep every block's name readable: due-time marks sit beside a block, never over its name.
 

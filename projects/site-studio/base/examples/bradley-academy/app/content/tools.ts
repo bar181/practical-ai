@@ -1837,9 +1837,9 @@ const planMyWeek: Tool = {
     "Not the decider. It suggests what to drop or hand off; you choose.",
   ],
   status: {
-    date: "30 November 2026",
+    date: "3 December 2026",
     label: "Draft",
-    text: "Built and reviewed by AI on 30 November 2026. Two reviews by separate Claude sessions scored it 73 and then 78 out of 100 against the level standard, on invented inputs. Not yet tried by a person, in a chat app, or in ChatGPT or Gemini.",
+    text: "Built by AI on 30 November 2026 and reviewed by AI on 30 November, 2 December and 3 December 2026, on invented inputs. Five reviews by separate Claude sessions scored it against the level standard. Not yet tried by a person, in a chat app, or in ChatGPT or Gemini.",
   },
   readme: "https://github.com/bar181/practical-ai/tree/main/projects/plan-my-week",
   skill: "skills/plan-my-week/SKILL.md",
@@ -1852,8 +1852,8 @@ const planMyWeek: Tool = {
         {
           kind: "text",
           paras: [
-            "Level 1 ran three rounds on two invented inputs, a bakery owner and a developer. In the last round both replies kept every task, invented none, and passed the plan checker when another session transcribed them.",
-            "Level 2 was simulated twice outside any app: 6 of 7 test scripts passed and 1 partly. Level 3 has 24 script tests, and a coding agent that tried to break the checker found three gaps, now closed.",
+            "Level 1 ran on four invented weeks: a bakery owner and a developer written by the builder, and a teacher and a designer written by a session that never saw the instructions. In the last round on each, every task was kept, none was invented, and the plan checker passed when another session transcribed the reply. The same message can give a different verdict on another run, so the reply says what its numbers rest on.",
+            "Level 2 was simulated outside any app on three days, with all nine test scripts, including setting up from nothing in a new chat. Level 3 has 38 script tests, and coding agents that tried to break the checker found the holes now closed.",
           ],
         },
       ],

@@ -34,9 +34,11 @@ Afternoon); the arithmetic day by day; where to start; and notes on what it assu
 in 26 hours of free time. The verdict: it only fits if nothing goes wrong, so 1 hour moves.
 
 In a chat that can draw a page (an artifact or a canvas), it also draws the week as a calendar.
-See [a designer's week, drawn](../quality-results/runs/2026-12-02-instant-designer/round-2/calendar-laptop.png)
-from [one message](../quality-results/runs/2026-12-02-instant-designer/message.txt), recorded by an AI
-session playing the chat. The person and clients are invented.
+See [a designer's week, drawn](../quality-results/runs/2026-12-03-instant-designer/round-2/calendar-laptop.png)
+from [one message](../quality-results/runs/2026-12-03-instant-designer/message.txt), and
+[a teacher's](../quality-results/runs/2026-12-03-instant-teacher/round-2/calendar-laptop.png) from
+[another](../quality-results/runs/2026-12-03-instant-teacher/message.txt), each recorded by an AI
+session playing the chat. The people and clients are invented.
 
 ## Check before you use it
 

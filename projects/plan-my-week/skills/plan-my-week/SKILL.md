@@ -31,8 +31,9 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    13:00 (assumed). The week is the coming Monday to Friday, or this week if today is Monday or
    Tuesday (assumed). Planning part-way through a day starts from now. If they gave hours in two
    ways ("school 8:30-3:30", "not after 9pm"), plan in the time they said they can work on this
-   list. If an assumed hour or length could change the verdict, say so in one line under it: "This
-   rests on: ...". Day names in their list are days of the week being planned.
+   list. If an assumed hour, length or fixed block (a school run, evenings with a child) could change
+   the verdict, alone or together, say so in one line under it, with the figure it would become:
+   "This rests on: ...". Day names in their list are days of the week being planned.
 2. **Fixed time.** Their commitments, where they said. Something that takes part of a day ("on call,
    eats half the day") is a fixed block of that share, in the afternoon unless they said, marked
    "(assumed)". A commitment with a start but no length gets the usual length for it, marked
@@ -57,6 +58,8 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    rest in their order. When the time runs out, every remaining hour goes to "Does not fit" with one
    move: **next week**, **cut** (name the smaller version), **hand off** (to someone they named, else
    "someone"), **drop**, or **ask** (ask whoever set it). Part of a task can fit and the rest move.
+   If the musts alone do not fit, plan them by due day, keep the spare, and say so in the verdict
+   line; the part of a must that slips goes to "Does not fit" with who to tell.
 8. **Place the blocks.** Hard or long work in the longest free stretch of the day, mornings unless
    they said otherwise. Focus blocks one to three hours; a leftover can be half an hour. Small tasks
    together in one admin block. Every block finished by its due day ("due Wednesday" means by the end of

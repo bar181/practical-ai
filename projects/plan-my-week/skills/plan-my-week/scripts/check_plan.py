@@ -13,6 +13,9 @@ does the part a language model gets wrong: the hours. It checks that
   - every block for a task with "on" (a task the person gave a day, "payroll Thursday") is on that day,
     and every block for a task with "days" (when someone else is there: "Jess is in Tue and Thu") is on one of them,
   - "week_of" is a Monday,
+  - musts go in first: a must (marked "must", or due a day this week) that does not fit, while a
+    task that is not a must, with no due day and no day of its own, is planned on or before the
+    must's due day, is a warning (an error with --strict),
   - every "does not fit" entry says what happens to it (next week, cut, hand off, drop or ask),
   - with --baseline EARLIER.json (the first plan, or the task list as the person confirmed it): no
     task from the baseline is missing, no estimate is lower than it was there, no task's title, due
@@ -267,6 +270,21 @@ def check(plan, baseline=None, strict=False, new=None):
         got = hours(scheduled[tid]) + moved[tid]
         if abs(got - t["hours"]) > EPS:
             errors.append(f"task '{tid}' ({t.get('title', '')}): {t['hours']:g} h estimated, but {hours(scheduled[tid]):g} h scheduled and {moved[tid]:g} h listed as not fitting")
+
+    # Musts first (the skill's fit order): a must that does not fit while a task that is not a must,
+    # has no due day this week and no day of its own takes time on or before the must's due day.
+    def must_like(t):
+        return bool(t.get("must")) or t.get("due") in DAYS or t.get("on") in DAYS or bool(t.get("days"))
+    for tid, t in tasks.items():
+        if not (t.get("must") or t.get("due") in DAYS) or moved[tid] <= EPS:
+            continue
+        last = DAYS.index(t["due"]) if t.get("due") in DAYS else len(DAYS) - 1
+        took = sorted({tasks[o].get("title", o) for (day, _, _), _, o in blocks
+                       if o != tid and not must_like(tasks[o]) and DAYS.index(day) <= last})
+        if took:
+            (errors if strict else warnings).append(
+                f"'{t.get('title', tid)}' is a must and {moved[tid]:g} h of it does not fit, while "
+                f"{', '.join(repr(x) for x in took)} (not a must, no due day) is planned in time it could have had: musts go in first")
 
     if baseline is not None:
         compare_baseline(plan, baseline, tasks, blocks, point, new or (), errors)
