@@ -124,6 +124,20 @@ class CheckPlan(unittest.TestCase):
         p["tasks"][1]["on"] = "tue"
         self.assertFalse(any("musts go in first" in e for e in check(p, strict=True)[0]))
 
+    def test_musts_first_counts_only_time_the_must_could_use(self):
+        p = copy.deepcopy(PLAN)
+        p["blocks"] = [b for b in p["blocks"] if b["task"] != "t1"]
+        p["does_not_fit"].append({"task": "t1", "hours": 3, "move": "next week"})
+        # Due Tuesday 12:00: the invoices on Tuesday 13:00 to 14:30 come after it, so they took nothing.
+        p["tasks"][0].update(due="tue", due_time="12:00")
+        self.assertFalse(any("musts go in first" in e for e in check(p, strict=True)[0]))
+        # Due Tuesday 17:00: the same block is time the must could have had.
+        p["tasks"][0]["due_time"] = "17:00"
+        self.assertTrue(any("musts go in first" in e for e in check(p, strict=True)[0]))
+        # A replan from Tuesday 15:00: the invoices are done and cannot move, so they are not blamed.
+        p["from"] = {"day": "tue", "time": "15:00"}
+        self.assertFalse(any("musts go in first" in e for e in check(p, strict=True)[0]))
+
     def test_buffer_below_share_warns(self):
         p = copy.deepcopy(PLAN)
         p["buffer_share"] = 0.9

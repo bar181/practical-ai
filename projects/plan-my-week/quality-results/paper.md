@@ -21,7 +21,7 @@ list, with no task lost and no estimate quietly shrunk.
   meetings, spare time, how your estimates usually run). Then say "plan my week", "something came
   up", "what should I do now?" or "Friday review".
 - **Level 3, engineering toolkit:** a JSON plan format, a checker for the time arithmetic with exact
-  behaviour, a JSON Schema, a calendar file export and 37 tests. An agent writes the plan; a script checks it
+  behaviour, a JSON Schema, a calendar file export and 39 tests. An agent writes the plan; a script checks it
   before a person sees it.
 
 ## Value for business people
@@ -86,60 +86,60 @@ hidden: a task gone, an estimate shrunk, or a block on top of a meeting.
 
 ## Evidence
 
-Everything was run by AI sessions on 30 November and 2 December 2026, on invented inputs. No person
-has tried any level.
+Everything was run by AI sessions on 30 November, 2 December and 3 December 2026, on invented
+inputs. No person has tried any level.
 
 **Structure.** The repository's project checker passes, and the link checker finds no broken links.
 
-**Function, Level 1.** Five rounds in all, each by a fresh Claude session playing a chat app, given
-only the message and `INSTANT.md` as the content of the link. Three rounds used two inputs the
-builder wrote. Two used inputs written by a separate session that never saw the instructions, a
-teacher and a freelance designer, in a chat that can draw, so each run also drew the week as a
-calendar. A separate session checked every reply with the checker. In the last round both replies kept every task (14 of 14 and 12 of 12),
-invented none, kept given days and times, passed under `--strict`, and added up by hand; both
-calendars matched their replies and stacked the days on a phone. Four of five acceptance lines
-passed for each. The fifth, a real chat app fetching the link, is not proven: the link points to
-the main branch, where the folder appears only after merge.
+**Function, Level 1.** Seven rounds, each by a fresh Claude session playing a chat app, given only
+the message and `INSTANT.md` as the content of the link. Three used inputs the builder wrote. Four
+used two inputs written by a separate session that never saw the instructions, a teacher and a
+freelance designer, in a chat that can draw, so each run also drew the week as a calendar. A
+separate session checked every reply with the checker. In the last round, on the text as it now
+stands, both replies kept every task (12 of 12 and 14 of 14), invented none, kept given days and
+times, passed under `--strict`, and added up by hand. Each said what its verdict rests on, with the
+figure each assumption would change it to. The fifth acceptance line, a real chat app fetching the
+link, is not proven: the link points to the main branch, where the folder appears only after merge.
 
-**Function, Level 2.** Simulated three times by Claude sessions outside any app, set up with the
-standing instructions, the skill and a saved set-up. The last run covered nine test scripts,
-including a carry-over pasted into a new chat and "set me up". A separate session judged it: 6
-passed, 3 partly, none failed, with no arithmetic errors, no meeting moved and nothing claimed as
-saved. The two weakest were fixed and replayed, and a reviewer judged both a pass. No real Project
-or assistant has run them.
+**Function, Level 2.** Simulated by Claude sessions outside any app on three days, set up with the
+standing instructions and the skill. All nine test scripts ran, including a carry-over pasted into
+a new chat, and "set me up" in a new chat with nothing saved. No meeting was moved, no arithmetic
+error was found, and nothing was claimed as saved. No real Project or assistant has run them.
 
-**Function, Level 3.** 37 tests pass. A fresh coding-agent session followed the engineer guide on a
-new week, with a replan and a calendar update, and all of it was correct. Of its 22 broken plans,
-the checker first caught 10. After the fixes all 22 fail and a correct control passes; a reviewer
-re-ran them and agreed.
+**Function, Level 3.** 39 tests pass. Coding-agent sessions followed the engineer guide, with a
+replan and a calendar update, and wrote broken plans to find holes. All but two small holes were
+closed with tests. The last two fixes are backed by their tests only.
 
-**Quality.** Four reviewer sessions that did not build the tool scored it against the repository's
+**Quality.** Five reviewer sessions that did not build the tool scored it against the repository's
 level rubric:
 
-| Criterion | Target | R1 | R2 | R3 | R4 |
-| --- | --- | --- | --- | --- | --- |
-| Level 1: immediate value | 95 | 70 | 81 | 86 | 89 |
-| Level 1: zero configuration | 100 | 75 | 80 | 83 | 83 |
-| Level 2: practical business value | 90 | 78 | 77 | 82 | 85 |
-| Level 2: personal assistant usability | 90 | 66 | 66 | 72 | 73 |
-| Level 3: engineering utility | 90 | 80 | 86 | 88 | 89 |
-| Level 3: integration flexibility | 90 | 76 | 79 | 85 | 85 |
-| Differentiation between levels | 95 | 84 | 85 | 88 | 90 |
-| Consistency with the tool's purpose | 95 | 72 | 75 | 79 | 86 |
-| Overall | | 73 | 78 | 83 | 85 |
+| Criterion | Target | R1 | R3 | R5 |
+| --- | --- | --- | --- | --- |
+| Level 1: immediate value | 95 | 70 | 86 | 90 |
+| Level 1: zero configuration | 100 | 75 | 83 | 83 |
+| Level 2: practical business value | 90 | 78 | 82 | 86 |
+| Level 2: personal assistant usability | 90 | 66 | 72 | 75 |
+| Level 3: engineering utility | 90 | 80 | 88 | 89 |
+| Level 3: integration flexibility | 90 | 76 | 85 | 85 |
+| Differentiation between levels | 95 | 84 | 88 | 90 |
+| Consistency with the tool's purpose | 95 | 72 | 79 | 88 |
+| Overall | | 73 | 83 | 86 |
 
-Every criterion is still below its target. Levels 1 and 3 deliver distinct value the reviewers
-could see; Level 2 only in simulation.
+Every criterion is still below its target. The last reviewer judged that all three levels deliver
+distinct value, Level 2 only in simulation.
 
 ## Limits and later steps
 
 - No person, no real chat app and no assistant platform has run it. That is the next step: the
   Level 1 prompt in two chat apps after merge, and the Level 2 test scripts in a real Project.
+- The verdict moves between runs. Four runs of the designer's message gave 2.5 h over, 0.5 h over,
+  "fits" and 3 h over, as the model's estimates and assumed times changed. The "This rests on" line
+  names the assumptions, but the spread has not been measured on one text.
 - Every input was written by an AI session. Inputs from real weeks are needed.
-- The last small changes to the Level 1 instructions have not been run.
-- The format holds one working window a day. Times carry no time zone.
-- No calendar app has imported the export, so whether an app applies an update or a cancellation
-  on import is unknown.
+- The format holds one working window a day. Times carry no time zone. No calendar app has imported
+  the export.
+- Two checker holes are open: a must can be pushed out of a week with room, and a spare share
+  near zero passes.
 - Estimates are guesses until the person corrects them; the checker checks arithmetic, not
   judgement.
 

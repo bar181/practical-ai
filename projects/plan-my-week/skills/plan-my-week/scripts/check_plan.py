@@ -14,8 +14,9 @@ does the part a language model gets wrong: the hours. It checks that
     and every block for a task with "days" (when someone else is there: "Jess is in Tue and Thu") is on one of them,
   - "week_of" is a Monday,
   - musts go in first: a must (marked "must", or due a day this week) that does not fit, while a
-    task that is not a must, with no due day and no day of its own, is planned on or before the
-    must's due day, is a warning (an error with --strict),
+    task that is not a must, with no due day and no day of its own, has a block that ends by the
+    must's due day and time (and, in a replan, starts after the point), is a warning (an error
+    with --strict),
   - every "does not fit" entry says what happens to it (next week, cut, hand off, drop or ask),
   - with --baseline EARLIER.json (the first plan, or the task list as the person confirmed it): no
     task from the baseline is missing, no estimate is lower than it was there, no task's title, due
@@ -279,8 +280,15 @@ def check(plan, baseline=None, strict=False, new=None):
         if not (t.get("must") or t.get("due") in DAYS) or moved[tid] <= EPS:
             continue
         last = DAYS.index(t["due"]) if t.get("due") in DAYS else len(DAYS) - 1
-        took = sorted({tasks[o].get("title", o) for (day, _, _), _, o in blocks
-                       if o != tid and not must_like(tasks[o]) and DAYS.index(day) <= last})
+        by = 24 * 60
+        if t.get("due") in DAYS and isinstance(t.get("due_time"), str) and TIME.match(t["due_time"]):
+            by = minutes(t["due_time"], "", [])
+        # Only time the must could still have used: a block that ends by the must's due day and time,
+        # and, in a replan, starts at or after the point (blocks before it are done and cannot move).
+        could = lambda day, start, end: (DAYS.index(day), end) <= (last, by) and \
+            not (point and point[1] is not None and (DAYS.index(day), start) < point)
+        took = sorted({tasks[o].get("title", o) for (day, start, end), _, o in blocks
+                       if o != tid and not must_like(tasks[o]) and could(day, start, end)})
         if took:
             (errors if strict else warnings).append(
                 f"'{t.get('title', tid)}' is a must and {moved[tid]:g} h of it does not fit, while "

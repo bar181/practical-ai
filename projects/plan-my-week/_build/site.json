@@ -24,9 +24,9 @@
           },
           "after": {
             "src": "_build/img/instant-designer-after.webp",
-            "alt": "After: the calendar the chat drew from that one message. Headline: 29.5 h of work in 29 h of free time; you are 0.5 h over; with 4.5 h kept spare, 5 h has to give. Monday to Friday as columns with musts in orange, fixed commitments in grey and spare as dashed gaps; Does not fit lists the tax estimate, the MOT, the software renewal and tidying files, each with a move; the arithmetic adds up to 29.5 h"
+            "alt": "After: the calendar the chat drew from that one message. Headline: 32 h of work, 29 h of free time, 3 h over before any spare, 4.5 h kept spare, 7.5 h does not fit. Even the musts do not all fit: the last hour of the Fernside newsletter slips to Monday. A line says what this rests on: working 15:45 to 17:00 after pick-up and a full lunch hour, both assumed; without the after-school time the week is 6.5 h over, with a 30-minute lunch 1 h over. Monday to Friday as columns, every block with its time, musts in orange, fixed commitments in grey marked assumed where they are, spare as dashed gaps, due times in red. Does not fit lists the newsletter's last hour with a message to the client, the tax estimate, the portfolio fix, the MOT and tidying files, each with a move"
           },
-          "caption": "One message, before and after, from a recorded run by an AI session playing a chat that can draw. Invented person and clients."
+          "caption": "One message, before and after, from a recorded run on 3 December 2026 by an AI session playing a chat that can draw. Another run of the same message gave a different verdict, which is why the reply says what it rests on. Invented person and clients."
         }
       ],
       "acceptance": [
@@ -40,7 +40,7 @@
         "status": "partly tested",
         "text": "Run by fresh Claude sessions playing a chat app: two inputs written by the builder (30 November, three rounds) and two written by a separate session that never saw the instructions (2 and 3 December, two rounds each, in a chat that can draw). No chat app has fetched the link yet (it resolves once merged), and no person has tried it.",
         "function": "3 December round 2, on the text as it stands, checked by a separate session: both replies keep every task (12 of 12, 14 of 14), invent none, keep given days and times, and pass the checker with --strict; the headline and the \"This rests on\" figures add up; assumed times are marked on the calendar blocks and every block shows its time; both calendars stack on a phone. Limits found: the same designer message gave \"fits\" in round 1 and \"3 h over\" in round 2, because the model's estimates and assumptions moved, and the teacher's assumed timetable ends lessons at 15:00 against the 3:30 the person gave. Acceptance: 4 of 5 lines pass on each; the first (a real chat fetching the link) is not proven.",
-        "quality": "Reviewer agents that did not build it: 73/100 overall in round 1, 78 in round 2, 83 in round 3, 85 in round 4. Level 1 immediate value 70, 81, 86, then 89 of a 95 target.",
+        "quality": "Reviewer agents that did not build it: 73/100 overall in round 1, 78, 83, 85, then 86 in round 5. Level 1 immediate value 70, 81, 86, 89, then 90 of a 95 target. Round 5: Level 1 delivers distinct value; the headline number moves between runs of the same message.",
         "runs": [
           "quality-results/runs/2026-12-03-instant-designer",
           "quality-results/runs/2026-12-03-instant-teacher",
@@ -51,7 +51,8 @@
           "quality-results/runs/2026-11-30-instant-bakery",
           "quality-results/runs/2026-11-30-instant-developer",
           "quality-results/review-round-3.md",
-          "quality-results/review-round-4.md"
+          "quality-results/review-round-4.md",
+          "quality-results/review-round-5.md"
         ]
       }
     },
@@ -145,13 +146,14 @@
         "status": "partly tested",
         "text": "Simulated by Claude sessions outside any app on 30 November, 2 December and 3 December 2026. Not run on any platform or by any person; the saved set-up and the carry-over are shown only as blocks to paste, not in a real assistant.",
         "function": "Round 3, T1 to T9, judged by a separate session: 6 pass, 3 partial, 0 fail; arithmetic checked by hand with no errors; no fixed meeting moved, no task lost or invented, nothing sent, nothing claimed as saved. The two weakest (T2 moved more than it had to; T6 asked instead of planning) were fixed and replayed; the round 4 reviewer judged both a pass. On 3 December T9 ran as written, in a new chat with no set-up saved: one message asking for the whole set-up, then one \"My week set-up\" block, where to keep it, and no claim that it was saved.",
-        "quality": "Reviewer agents: practical business value 78, 77, 82, then 85; assistant usability 66, 66, 72, then 73, of a 90 target.",
+        "quality": "Reviewer agents: practical business value 78, 77, 82, 85, then 86; assistant usability 66, 66, 72, 73, then 75, of a 90 target. Round 5: distinct value, in simulation only.",
         "runs": [
           "quality-results/runs/2026-12-03-level-2-simulated",
           "quality-results/runs/2026-12-02-level-2-simulated",
           "quality-results/runs/2026-11-30-level-2-simulated",
           "quality-results/review-round-3.md",
-          "quality-results/review-round-4.md"
+          "quality-results/review-round-4.md",
+          "quality-results/review-round-5.md"
         ]
       }
     },
@@ -195,7 +197,7 @@
         {
           "name": "Tests",
           "path": "skills/plan-my-week/scripts/test_scripts.py",
-          "what": "38 tests for both scripts and the schema, standard library only"
+          "what": "39 tests for both scripts and the schema, standard library only"
         }
       ],
       "acceptance": [
@@ -207,13 +209,14 @@
       "evidence": {
         "status": "partly tested",
         "text": "Run by two coding-agent sessions and three reviewer sessions, 30 November and 2 December 2026. No person has run it; the plugin install and a calendar import were not tried.",
-        "function": "38 script tests pass. On 2 December a fresh coding-agent session followed the engineer guide: plan and replan pass, schema valid, both calendar files parse, a replan cancels removed blocks and raises SEQUENCE, contract 9 of 9. It made 22 broken plans; the checker caught 8 cleanly, 2 with a crash, and missed 12. After fixes all 22 fail and the control passes, confirmed by the round 3 reviewer. Round 4 found four more holes, closed the same day with tests, and a fifth (a must moved past its due day while a non-must took its time) was closed on 3 December: an error under --strict.",
-        "quality": "Reviewer agents: engineering utility 80, 86, 88, then 89; integration flexibility 76, 79, 85, then 85, of a 90 target.",
+        "function": "39 script tests pass. On 2 December a fresh coding-agent session followed the engineer guide: plan and replan pass, schema valid, both calendar files parse, a replan cancels removed blocks and raises SEQUENCE, contract 9 of 9. It made 22 broken plans; the checker caught 8 cleanly, 2 with a crash, and missed 12. After fixes all 22 fail and the control passes, confirmed by the round 3 reviewer. Round 4 found four more holes, closed the same day with tests, and a fifth (a must moved past its due day while a non-must took its time) was closed on 3 December: an error under --strict. The round 5 reviewer found that rule fired falsely on a correct replan and after a must's due time; both were fixed the same day, with a test. Two small holes stay open: a must pushed out of a week with room, and a spare share near zero.",
+        "quality": "Reviewer agents: engineering utility 80, 86, 88, 89, then 89; integration flexibility 76, 79, 85, 85, then 85, of a 90 target.",
         "runs": [
           "quality-results/runs/2026-12-02-level-3",
           "quality-results/runs/2026-11-30-level-3",
           "quality-results/review-round-3.md",
-          "quality-results/review-round-4.md"
+          "quality-results/review-round-4.md",
+          "quality-results/review-round-5.md"
         ]
       }
     }

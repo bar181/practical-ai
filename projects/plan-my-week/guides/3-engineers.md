@@ -4,7 +4,7 @@
 
 - **For:** agentic developers and coding agents: Claude Code, Codex and any agent that loads Agent Skills.
 - **You need:** the skill folder, and Python 3.8 or later for the scripts. No packages, no keys, no network.
-- **Tested:** the 38 script tests pass, and agent sessions followed this guide on invented weeks and tried to break the checker. See [the evidence](../quality-results/README.md). No person has run it yet, and no calendar app has imported its file.
+- **Tested:** the 39 script tests pass, and agent sessions followed this guide on invented weeks and tried to break the checker. See [the evidence](../quality-results/README.md). No person has run it yet, and no calendar app has imported its file.
 
 ## What you get
 
@@ -15,7 +15,7 @@
 | JSON Schema | [`references/plan-my-week-1.schema.json`](../skills/plan-my-week/references/plan-my-week-1.schema.json) | The format's shape for a validator in any language (draft 2020-12). The shape only: the arithmetic is the checker's job |
 | Plan checker | [`scripts/check_plan.py`](../skills/plan-my-week/scripts/check_plan.py) | Fails on an overlap, a block outside working hours or after its due day and time, or a task whose hours do not add up. With `--baseline`, also on a dropped, added or cut task, a loosened deadline, a moved fixed commitment or stretched hours; with `--strict`, on too little spare. Warns on unknown fields, so a typo does not silently drop a rule. Reports free, planned, buffer and does-not-fit hours. The minimum spare is the plan's share rounded up to the half hour, as the skill rounds it. `--json` for a program, or `from check_plan import check` in Python |
 | Calendar export | [`scripts/plan_to_ics.py`](../skills/plan-my-week/scripts/plan_to_ics.py) | The blocks as an iCalendar file the person imports. Event IDs survive a moved block, and `SEQUENCE` rises on a replan, so a replan updates the calendar. `--previous` writes a block the replan removed as cancelled. `--fixed` adds the fixed commitments; `--stamp` makes the file the same on every run |
-| Tests | [`scripts/test_scripts.py`](../skills/plan-my-week/scripts/test_scripts.py) | 38 tests for both scripts and the schema (the schema test runs only if `jsonschema` is installed) |
+| Tests | [`scripts/test_scripts.py`](../skills/plan-my-week/scripts/test_scripts.py) | 39 tests for both scripts and the schema (the schema test runs only if `jsonschema` is installed) |
 
 Each part works alone. The checker is useful without the skill: point it at a plan any program or
 model wrote in the format.

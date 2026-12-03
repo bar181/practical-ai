@@ -1853,7 +1853,7 @@ const planMyWeek: Tool = {
           kind: "text",
           paras: [
             "Level 1 ran on four invented weeks: a bakery owner and a developer written by the builder, and a teacher and a designer written by a session that never saw the instructions. In the last round on each, every task was kept, none was invented, and the plan checker passed when another session transcribed the reply. The same message can give a different verdict on another run, so the reply says what its numbers rest on.",
-            "Level 2 was simulated outside any app on three days, with all nine test scripts, including setting up from nothing in a new chat. Level 3 has 38 script tests, and coding agents that tried to break the checker found the holes now closed.",
+            "Level 2 was simulated outside any app on three days, with all nine test scripts, including setting up from nothing in a new chat. Level 3 has 39 script tests. Coding agents and reviewers that tried to break the checker found holes; all but two small ones are closed.",
           ],
         },
       ],
