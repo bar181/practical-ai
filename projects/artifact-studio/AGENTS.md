@@ -37,7 +37,7 @@ Take the first of these that you can do.
 | You can | Do this |
 | --- | --- |
 | Load skills | Load [`skills/artifact-studio/SKILL.md`](skills/artifact-studio/SKILL.md) and follow it. It is the whole procedure, with reference cards it reads when needed |
-| Call MCP tools, and the `artifact-studio` server is connected | Call `studio_overview`, then `recommend`. [`mcp/README.md`](mcp/README.md) lists every tool |
+| Call MCP tools, and the `artifact-studio` server is connected | Call `studio_overview`, then `recommend`. To redesign an existing page, call `get_instant_kit`, then check with `check_preservation` and `check_contract`. [`mcp/README.md`](mcp/README.md) lists every tool |
 | Neither | Read [`base/AI-INSTRUCTIONS.md`](base/AI-INSTRUCTIONS.md). It is the same procedure in one file |
 | Redesign something that already exists, in any of the above | Follow [`base/INSTANT.md`](base/INSTANT.md): keep every word, picture and working part, and make the change obvious with the kit. If you can run code, check the result with `skills/artifact-studio/scripts/check_preservation.py` and `check_contract.py` |
 
@@ -147,5 +147,9 @@ the two master pages, `showcase.html` and `components.html`, and the files in `b
   MCP tools alone. Both worked and both reported friction; the logs are in
   [`quality-results/runs/`](quality-results/runs/). Read `friction.md` there before you trust a rule
   that looks odd.
+- Level 1 ran in fresh AI sessions on three invented artifacts in three rounds on 30 November
+  2026, scored by a separate AI reviewer; Level 2 ran only in a simulated assistant. Claude, ChatGPT,
+  Gemini, Grok, GrokBot and Muse are not tested until a person runs the scripts in
+  [`quality-results/level-2-tests.md`](quality-results/level-2-tests.md). No person has tried any level.
 - The MCP server has not been tried inside a desktop assistant, and it is not hosted. The two master
   pages and the worked examples are published to GitHub Pages by `.github/workflows/pages.yml`.

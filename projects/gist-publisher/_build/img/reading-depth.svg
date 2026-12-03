@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" width="480" height="560" role="img" aria-labelledby="gd-t gd-d"><title id="gd-t">Four reading depths</title><desc id="gd-d">Played once. Design targets, not measurements. 15 seconds, discover: the title, the value sentence and the quick reference. 60 seconds, try: the starter prompt. 3 minutes, understand: the concept, how it works and the example. 10 minutes, implement and trust: setup, the For agents section, the evidence and the limits. A bar under each row grows longer as the reader goes deeper. Stop at any depth and still have something useful.</desc><style>
+svg{--bg:#ffffff;--card:#f6f7f9;--line:#d9dee6;--ink:#0f1720;--muted:#4b5563;--acc:#6d28d9;--accbg:#f1ecff;--pass:#067647;--passbg:#ecfdf3;--onacc:#ffffff}
+@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--muted:#9da7b3;--acc:#a78bfa;--accbg:#231a3d;--pass:#47cd89;--passbg:#0f2a1c;--onacc:#0d1117}}
+.bg{fill:var(--bg);stroke:var(--line)}.card{fill:var(--card);stroke:var(--line);stroke-width:1.5}.accard{fill:var(--accbg);stroke:var(--acc);stroke-width:2.5}.passcard{fill:var(--passbg);stroke:var(--pass);stroke-width:2.5}
+.t{font:18px system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.h{font-weight:700;font-size:20px}.big{font-weight:800;font-size:23px}.m{fill:var(--muted)}.c{text-anchor:middle}.r{text-anchor:end}
+.acc{fill:var(--acc);font-weight:700}.pass{fill:var(--pass);font-weight:700}.onacc{fill:var(--onacc);font-weight:800}
+.chip{fill:var(--bg);stroke:var(--line);stroke-width:1.5}.dot{fill:var(--acc)}.chev{fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bar{fill:var(--acc);transform-box:fill-box;transform-origin:left center}.tick{fill:none;stroke:var(--pass);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.tag{fill:none;stroke:var(--acc);stroke-width:1.5;stroke-dasharray:4 3}
+.a{opacity:0;animation:in .5s ease-out forwards}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grow{animation:grow .8s ease-out both}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.a,.grow{animation:none;opacity:1}}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="479" height="559" rx="16"/>
+<text class="t big" x="24" y="42">Four reading depths</text>
+<text class="t m" x="24" y="70">Design targets, not measurements</text>
+<g class="a" style="animation-delay:0.3s"><rect class="card" x="24" y="90" width="432" height="92" rx="12"/><rect x="40" y="106" width="84" height="44" rx="10" fill="var(--acc)"/><text class="t onacc c" x="82" y="135" style="font-size:19px">15 s</text><text class="t h" x="140" y="124">Discover</text><text class="t m" x="140" y="150">Title, value, quick reference</text></g><rect class="bar grow" style="animation-delay:0.6s" x="40" y="162" width="70" height="8" rx="4"/>
+<g class="a" style="animation-delay:1.0s"><rect class="card" x="24" y="194" width="432" height="92" rx="12"/><rect x="40" y="210" width="84" height="44" rx="10" fill="var(--acc)"/><text class="t onacc c" x="82" y="239" style="font-size:19px">60 s</text><text class="t h" x="140" y="228">Try</text><text class="t m" x="140" y="254">The starter prompt</text></g><rect class="bar grow" style="animation-delay:1.3s" x="40" y="266" width="150" height="8" rx="4"/>
+<g class="a" style="animation-delay:1.7s"><rect class="card" x="24" y="298" width="432" height="92" rx="12"/><rect x="40" y="314" width="84" height="44" rx="10" fill="var(--acc)"/><text class="t onacc c" x="82" y="343" style="font-size:19px">3 min</text><text class="t h" x="140" y="332">Understand</text><text class="t m" x="140" y="358">Concept, how it works, example</text></g><rect class="bar grow" style="animation-delay:2.0s" x="40" y="370" width="260" height="8" rx="4"/>
+<g class="a" style="animation-delay:2.4s"><rect class="card" x="24" y="402" width="432" height="92" rx="12"/><rect x="40" y="418" width="84" height="44" rx="10" fill="var(--acc)"/><text class="t onacc c" x="82" y="447" style="font-size:19px">10 min</text><text class="t h" x="140" y="436">Implement and trust</text><text class="t m" x="140" y="462">Setup, agents, evidence, limits</text></g><rect class="bar grow" style="animation-delay:2.7s" x="40" y="474" width="400" height="8" rx="4"/>
+<text class="t m c a" style="animation-delay:3.4s" x="240" y="530">Stop at any depth and still have something useful.</text>
+</svg>

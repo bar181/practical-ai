@@ -136,7 +136,7 @@ Point your agent at [AGENTS.md](AGENTS.md) in this folder. It says which file to
 ## Status
 
 **24 November 2026: in use.** The worked example, [Bradley Academy](https://bar181.github.io/practical-ai/),
-is live on GitHub Pages and lists all sixteen Practical AI tools. It was built and checked by Claude
+is live on GitHub Pages and lists every Practical AI tool. It was built and checked by Claude
 at phone and desktop width. The 20 November version had six rounds of independent agent review (UX
 86, art direction 73); the site has been rebuilt since and not rescored.
 People other than the author use the project, from business owners to agentic developers (reported

@@ -111,8 +111,8 @@ Invent no facts, mark every gap, and run the pre-ship check before you show me.
 
 ## Connect the MCP server
 
-The server lets an agent browse the library, get a scored recommendation and pull starter code by
-itself. It runs on your own computer and nothing is hosted. From the folder that holds your clone:
+The server lets an agent browse the library, get a scored recommendation, pull starter code and
+the instant kit, and check a redesign with both checkers, by itself. It runs on your own computer and nothing is hosted. From the folder that holds your clone:
 
 ```sh
 cd practical-ai/projects/artifact-studio

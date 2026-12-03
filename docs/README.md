@@ -1,13 +1,13 @@
 # Practical AI: what is ready, and what comes next
 
-A one-page summary for anyone deciding where to start. Updated 24 November 2026.
+A one-page summary for anyone deciding where to start. Updated 30 November 2026.
 
 ## What is ready
 
-Seventeen projects are built, one of them a draft waiting for review. Eleven are in use by people other than the author, from business owners
+Eighteen projects are built, one of them a draft waiting for review. Eleven are in use by people other than the author, from business owners
 to agentic developers (reported by Bradley, 22 November 2026). Artifact Studio, Agentic Process,
 Document to action brief and Rare Find have been in user testing since 18 November 2026. Results are
-not recorded here yet. Research brief with checked sources, Website audit and Decision support are new, tested by their author only. Rubric reviewer and Weekly status update are drafts built and reviewed by AI, not yet tried by a person; Plan my week is a new draft of the same kind. Three are described below; the rest follow in the
+not recorded here yet. Research brief with checked sources, Website audit and Decision support are new, tested by their author only. Rubric reviewer, Weekly status update and Gist publisher are drafts built and reviewed by AI, not yet tried by a person; Plan my week is a new draft of the same kind. Three are described below; the rest follow in the
 lists. Artifact Studio, Agentic Process, the Learnings database and Rare Find each have an explainer
 page in [`reports/`](reports/) (download the HTML file and open it in a browser).
 
@@ -18,17 +18,18 @@ a visionary keynote or a lesson to teach from, but most people do not know to as
 puts them on a menu, so one sentence turns rough notes into a professional page fitted to the
 reader.
 
-**How you use it:** paste one prompt with your notes, read the page that comes back, check the
-numbers against your notes, and share it. Then ask for the same notes as a deck or a social picture in
-one sentence. For the words in a tone, use Tone Studio first; for the sections of a site, Web
-Sections.
+**How you use it:** three ways. Paste one message to redesign something your chatbot already made,
+with every word and picture kept. Keep it in your assistant for the reports and pages you repeat.
+Or build its skill, checkers and effects kit into your own agents. Check the numbers before you
+share. For the words in a tone, use Tone Studio first; for the sections of a site, Web Sections.
 
 **Use cases:** a monthly report for a business partner, a deck for a team meeting, a cinematic launch
 page, a page that opens with your own photo.
 
 **Where it stands:** in user testing since 18 November 2026; results are not in yet. Built and
-checked by its author, with 22 runs by fresh AI sessions. Tried
-only in Claude so far. [Open the project](../projects/artifact-studio/) ·
+checked by its author, with 22 runs by fresh AI sessions. On 30 November 2026 it gained its three
+ways to use it: the instant experience ran in fresh AI sessions on three invented artifacts, and the
+assistant capability only in a simulated assistant. Tried only in Claude so far. [Open the project](../projects/artifact-studio/) ·
 [the explainer page](reports/artifact-studio.html) ·
 [the showcase](https://bar181.github.io/practical-ai/artifact-studio/showcase.html) and [the components](https://bar181.github.io/practical-ai/artifact-studio/components.html), live ·
 [the evidence](../projects/artifact-studio/quality-results/README.md).
@@ -53,7 +54,9 @@ log of lessons learned, meeting notes into actions.
 **Where it stands:** in user testing since 18 November 2026; results are not in yet. In one blind
 pilot, a tool built with Agentic Process scored 93/100. The
 direct-build version scored 73/100 on the same brief. That was one build task, one unseen notice
-and one blind reviewer. [Open the project](../projects/agentic-process/) ·
+and one blind reviewer. Since 30 November 2026 it is also the template for new projects: the builder
+skill, the project template, and guides to publishing a gist and to the visuals GitHub shows.
+[Open the project](../projects/agentic-process/) ·
 [the explainer page](reports/agentic-process.html) ·
 [the evidence](../projects/agentic-process/quality-results/README.md).
 
@@ -92,7 +95,7 @@ Jobs you already do, done faster with the chatbot you have. Each is one file and
 | 9 | **Decision support** | Work a decision through to a one-page brief: options with "do nothing", the evidence against, risks with controls, every source checked | **New, tested by its author only:** [project](../projects/decision-support/) |
 | 10 | **Quote a job** | Prepare a first quote from your price sheet and a customer request, with the arithmetic shown | Early draft |
 | 11 | **Weekly status update** | Turn a week of rough notes into a short update the reader can act on, and keep last week's risks and promises in view | **Draft, built and reviewed by AI, not yet tried by a person:** [project](../projects/weekly-status-update/) |
-| 12 | **Plan my week** | Turn a to-do list and the week's meetings into a week that fits, with your hours of work against your free hours and what does not fit named | **Draft, built by AI on 30 November 2026 and reviewed by AI on 30 November and 2 December 2026; not yet tried by a person:** [project](../projects/plan-my-week/) |
+| 12 | **Plan my week** | Turn a to-do list and the week's meetings into a week that fits, with your hours of work against your free hours and what does not fit named | **Draft, built by AI on 30 November 2026 and reviewed by AI on 30 November, 2 December and 3 December 2026; not yet tried by a person:** [project](../projects/plan-my-week/) |
 
 ### For people who build with agents
 
@@ -106,7 +109,7 @@ Support tools that make every other tool better. Each starts with a version a pe
 | 4 | **Estimate to proposal** | Combine a request, notes and past jobs into a draft estimate and proposal | Early draft |
 | 5 | **Recurring research brief** | Compare this week's evidence with last week's and surface what changed | Early draft |
 | 6 | **Source and link checker** | Check that every cited link still says what the document claims | Plan |
-| 7 | **Rubric reviewer** | Score a piece of work against a rubric written in advance, with evidence for each line | **Draft, built and reviewed by AI, not yet tried by a person:** [project](../projects/rubric-reviewer/) · [idea file](../projects/rubric-reviewer/level-2-files/gist/rubric-review.md) |
+| 7 | **Rubric reviewer** | Score a piece of work against a rubric written in advance, with evidence for each line | **Draft, built and reviewed by AI, not yet tried by a person:** [project](../projects/rubric-reviewer/) · [idea file](../projects/rubric-reviewer/level-2-files/gist/rubric-review.md) · [gist](https://gist.github.com/bar181/373e1311af16b49dbed2eb1668070a7b) |
 | 8 | **Core memory** | Keep policies, facts and pointers you ask to be kept, and find them with their source | Plan |
 | 9 | **Connections hub** | Read a meeting or an email thread and propose what is worth keeping, for you to accept | Plan |
 | 10 | **Daily builder** | Take one approved item from this list through Agentic Process and hand back a reviewable change | Plan |
@@ -126,6 +129,7 @@ Support tools that make every other tool better. Each starts with a version a pe
 | **Site Studio** | Publish a website, from a shared page to your own domain: share an artifact (Level 1), GitHub Pages, your own domain or Vercel (Level 2), Cloudflare, Google Cloud and Supabase (Level 3). Worked example: Bradley Academy, with every tool on this list | **In use:** the cinematic site was built by Claude, 20 Nov 2026 (six review rounds: UX 86, art direction 73). The publish lesson for Levels 1 to 3 was written 22 Nov 2026 from provider documentation; not yet followed by anyone. [Project](../projects/site-studio/) · [plan](../workshop/plans/site-studio/README.md) |
 | **Practical AI guide** | Agentic office hours: ask your AI about any tool or Bradley's work, and get the answer with the file it came from. An index for AI agents (`llms.txt`) and a skill; a chat window on the site is planned | **In use:** three test questions passed, 22 Nov 2026. [Project](../projects/practical-ai-guide/) · [plan](../workshop/plans/practical-ai-guide/README.md) |
 | **Website audit** | A score out of 100 for any website, from a chatbot page to a company site: the message, search and AI search, speed, phones, trust, security, links and measurement, with five fixes and a core context card | **New, tested by its author only:** run on this repository's site, 71 of 100, 22 Nov 2026. [Project](../projects/website-audit/) · [plan](../workshop/plans/website-audit/README.md) |
+| **Gist publisher** | A public guide to making a gist people can try within a minute and AI agents can follow: one order for every gist, a starter prompt that works with no links, a section for agents, and eight checks before publishing | **Written and reviewed with AI, not yet tried by other people:** [project](../projects/gist-publisher/) · [the gist](../projects/gist-publisher/level-2-files/gist/gist-best-practices.md) |
 
 The full list of ideas, sorted into everyday tasks, agent tools and hybrid projects, is in
 [the plans](../workshop/plans/README.md).
@@ -140,7 +144,7 @@ review. None has been tried by a person yet.
 | --- | --- | --- | --- |
 | [Rubric reviewer](../projects/rubric-reviewer/) | Scores any piece of work out of 100 against a rubric written before the work was read, with the work's own words as evidence for every line | Both | Promoted to `projects/` on 24 November 2026; not yet tried by a person |
 | [Weekly status update](../projects/weekly-status-update/) | Turns a week of rough notes into a short update the reader can act on, and keeps last week's risks and promises from disappearing | Both | Promoted to `projects/` on 24 November 2026; not yet tried by a person |
-| [Plan my week](../projects/plan-my-week/) | Turns a to-do list and fixed commitments into a time-blocked week, states the hours of work against the free hours, and names what does not fit; a checker for the plan's arithmetic | Both | Draft, built by AI on 30 November 2026 and reviewed by AI on 30 November and 2 December 2026; not yet tried by a person |
+| [Plan my week](../projects/plan-my-week/) | Turns a to-do list and fixed commitments into a time-blocked week, states the hours of work against the free hours, and names what does not fit; a checker for the plan's arithmetic | Both | Draft, built by AI on 30 November 2026 and reviewed by AI on 30 November, 2 December and 3 December 2026; not yet tried by a person |
 
 ## How the order is chosen
 

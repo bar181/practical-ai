@@ -26,6 +26,7 @@ the missing piece.
 | Score a piece of work out of 100 against a rubric, with evidence, or write the rubric first | [`projects/rubric-reviewer/AGENTS.md`](projects/rubric-reviewer/AGENTS.md) |
 | Log a lesson, find the rules before work, or keep a learnings log | [`projects/learnings-database/AGENTS.md`](projects/learnings-database/AGENTS.md) |
 | Answer questions about the tools or Bradley's work, or change the index for AI agents (`llms.txt`) | [`projects/practical-ai-guide/AGENTS.md`](projects/practical-ai-guide/AGENTS.md) |
+| Turn a project into a public gist, check a gist against the publishing standard, or publish one | [`projects/gist-publisher/AGENTS.md`](projects/gist-publisher/AGENTS.md) |
 | Play or change the Rare Find game | [`projects/rare-find/AGENTS.md`](projects/rare-find/AGENTS.md) |
 | Build a new tool or a project like these, or improve one; publish its paper as a gist | [`projects/agentic-process/AGENTS.md`](projects/agentic-process/AGENTS.md): the builder skill, the process, the project template, the gist template, and which visuals render in a README and a gist |
 | Understand what the repository holds | [`README.md`](README.md) |
@@ -37,9 +38,9 @@ the missing piece.
 
 | Folder | Holds |
 | --- | --- |
-| `projects/<name>/` | A finished project: `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE`, `base/`, `quality-results/README.md` (its evidence) and `_build/`. Its own images live in `_build/img/` so the folder works when copied alone. **The final layout** (Artifact Studio has it; the other fifteen are on [the to-do list](workshop/plans/project-format/README.md#to-do)): `guides/` for the three levels (`1-instant.md`, `2-business.md`, `3-engineers.md`), `_build/site.json` for the level metadata the README, the guides and the website follow, `skills/<name>/` for the skill in the Agent Skills layout, `templates/` for files a person fills in, `mcp/` for a server, and a short README that opens on the result. **The earlier layout** (the other fifteen, until each is moved): `level-2-files/` and `level-3-files/`. Never move `base/`: prompts in use link into it. Move a project only when the owner asks for it |
+| `projects/<name>/` | A finished project: `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE`, `base/`, `quality-results/README.md` (its evidence) and `_build/`. Its own images live in `_build/img/` so the folder works when copied alone. **The final layout** (Artifact Studio and Agentic Process have it; the other fifteen are on [the to-do list](workshop/plans/project-format/README.md#to-do)): `guides/` for the three levels (`1-instant.md`, `2-business.md`, `3-engineers.md`), `_build/site.json` for the level metadata the README, the guides and the website follow, `skills/<name>/` for the skill in the Agent Skills layout, `templates/` for files a person fills in, `mcp/` for a server, and a short README that opens on the result. **The earlier layout** (the other fifteen, until each is moved): `level-2-files/` and `level-3-files/`. Never move `base/`: prompts in use link into it. Move a project only when the owner asks for it |
 | `.claude-plugin/marketplace.json` | One entry for each skill in a `skills/` folder, so `/plugin install <name>@practical-ai` and the open skills installer find it. `check_project.py` fails when a skill is missing from it |
-| `assets/images/` | Images shared across the repository |
+| `assets/images/` | Images shared across the repository. The root README's pictures (the title card, the statement, the buttons and one tile per tool) are made from the website's words, glyphs and card pictures by `workshop/tools/make_readme_art.py`: change the website, then run it. Never edit them by hand |
 | `docs/` | `README.md` (the projects and the priority list) and `reports/` (one explainer page per project) |
 | `workshop/` | Plans, earlier drafts, skills and checking scripts |
 

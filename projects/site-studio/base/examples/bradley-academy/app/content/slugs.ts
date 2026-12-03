@@ -23,6 +23,7 @@ export const toolSlugs = [
   "rare-find",
   // For builders
   "agentic-process",
+  "gist-publisher",
 ] as const;
 
 export type ToolSlug = (typeof toolSlugs)[number];

@@ -126,8 +126,8 @@ every line, so posts can be compared week to week.
 rubrics as project files. In ChatGPT or Gemini, use a Project or a Gem. In a coding agent, run the
 review in a separate session or sub-agent that has only the skill, the rubric and the work.
 Want the idea in one file to share or hand to an agent? Read
-[the idea file](level-2-files/gist/rubric-review.md): the pattern, a worked example in two
-rounds, and set-up steps for business users and for agentic developers.
+[the idea file](level-2-files/gist/rubric-review.md), also a [public gist](https://gist.github.com/bar181/373e1311af16b49dbed2eb1668070a7b): the pattern, a
+worked example in two rounds, and set-up steps for business users and for agentic developers.
 
 **Level 3: not built.** A later step would run the review on each pull request or each new draft,
 in a separate agent session, and post the score for a person to read. It earns its place only once
@@ -228,7 +228,8 @@ scored its output 87, 89 and 90 out of 100 on invented inputs with planted traps
 [The evidence](quality-results/README.md) and [a short technical paper](quality-results/paper.md).
 **30 November 2026:** a standard social media post rubric was added and run on one invented post in
 two rounds by fresh sessions on two different Claude models ([the trial](quality-results/social-rubric-trial/README.md)),
-and [an idea file](level-2-files/gist/rubric-review.md) was written for a public gist.
+and [an idea file](level-2-files/gist/rubric-review.md) was written and published as a
+[public gist](https://gist.github.com/bar181/373e1311af16b49dbed2eb1668070a7b).
 **Not yet tried:** by a person, in ChatGPT or Gemini, on real work, or for consistency between two
 fresh chats beyond that one trial. The worked example was made before the latest revision. Every firm, person and figure
 in the examples is invented.

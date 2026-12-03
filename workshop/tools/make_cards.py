@@ -4,6 +4,7 @@ For each project below it writes projects/<name>/_build/img/card.webp, 640 by 48
 shows it on the tools page and the home page, so a visitor sees a tool's output before opening it.
 A wide capture fills the card. A tall capture shows its top. Phone captures stand side by side on a mat.
 Run it from the repository root after a source picture changes:  python3 workshop/tools/make_cards.py
+Name projects to make only theirs:  python3 workshop/tools/make_cards.py gist-publisher
 Needs Pillow.
 """
 import os, sys
@@ -17,8 +18,10 @@ SOURCES = {
     "artifact-studio": ["before-plain-poster.webp", "scroll-lesson-poster.webp"],
     "decision-support": ["result.webp"],
     "document-to-action-brief": ["example-brief.webp"],
+    "gist-publisher": ["result.webp"],
     "learnings-database": ["example-reply.webp"],
     "meeting-notes-to-actions": ["result.webp"],
+    "plan-my-week": ["instant-designer-after.webp"],
     "practical-ai-guide": ["result.webp"],
     "rare-find": ["store-1-today.webp", "store-2-result.webp", "store-3-scorecard.webp"],
     "research-brief": ["result.webp"],
@@ -61,7 +64,13 @@ def card(pictures):
 
 
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "projects")
+only = sys.argv[1:]
+unknown = [n for n in only if n not in SOURCES]
+if unknown:
+    sys.exit("No card source for: " + ", ".join(unknown))
 for name, files in sorted(SOURCES.items()):
+    if only and name not in only:
+        continue
     folder = os.path.join(root, name, "_build", "img")
     missing = [f for f in files if not os.path.exists(os.path.join(folder, f))]
     if missing:

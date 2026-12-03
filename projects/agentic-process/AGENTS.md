@@ -31,7 +31,7 @@ People start at the [README](README.md) and the [guides](guides/).
 | --- | --- |
 | The procedure | [`skills/agentic-process/SKILL.md`](skills/agentic-process/SKILL.md). An exact copy stays at `level-2-files/agentic-process/SKILL.md`, because prompts in use link there; `check_project.py` keeps the two the same |
 | The project template | [`base/template/`](base/template/): README with three ways first, guides per level, skill, `base/INSTANT.md`, `base/ASSISTANT.md`, evidence page and `_build/site.json` |
-| The paper for a gist, and its picture | [`templates/gist-paper.md`](templates/gist-paper.md), [`templates/gist-visual.svg`](templates/gist-visual.svg); the steps are in [`guides/gists.md`](guides/gists.md) |
+| The paper for a gist, and its picture | [`templates/gist-paper.md`](templates/gist-paper.md), [`templates/gist-visual.svg`](templates/gist-visual.svg); the steps are in [`guides/gists.md`](guides/gists.md). For a gist people try and agents follow, also [Gist publisher](../gist-publisher/AGENTS.md) and its standard |
 | What renders in a README and a gist | [`guides/visuals.md`](guides/visuals.md): documented, not documented, and a working example of each |
 | What to check before building, and how to write the plan | `workshop/skills/landscape-review/` and `workshop/skills/plan-writer/` at the repository root |
 | What earlier runs taught the builder | [`quality-results/README.md`](quality-results/README.md) |
