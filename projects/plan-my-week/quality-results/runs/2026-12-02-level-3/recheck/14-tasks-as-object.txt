@@ -1,0 +1,35 @@
+0 h of tasks, 28.25 h free. 0 h planned, 28.25 h left as buffer, 0 h do not fit.
+day  free  planned  buffer
+mon  6.25        0    6.25
+tue  6.25        0    6.25
+wed  6.25        0    6.25
+thu  6.25        0    6.25
+fri  3.25        0    3.25
+error: tasks must be a list (got dict)
+error: tasks is empty: a plan needs at least one task
+error: blocks[0] mon 09:15-12:15 (t1): task 't1' is not in tasks
+error: blocks[1] mon 15:00-17:00 (t3): task 't3' is not in tasks
+error: blocks[2] tue 09:15-10:15 (t1): task 't1' is not in tasks
+error: blocks[3] tue 13:30-15:30 (t5): task 't5' is not in tasks
+error: blocks[4] tue 15:30-17:30 (t2): task 't2' is not in tasks
+error: blocks[5] wed 09:15-12:15 (t4): task 't4' is not in tasks
+error: blocks[6] wed 13:30-15:00 (t2): task 't2' is not in tasks
+error: blocks[7] wed 16:00-17:30 (t6): task 't6' is not in tasks
+error: blocks[8] thu 11:00-12:30 (t7): task 't7' is not in tasks
+error: blocks[9] thu 13:30-16:00 (t2): task 't2' is not in tasks
+error: blocks[10] thu 16:00-17:30 (t6): task 't6' is not in tasks
+error: blocks[11] fri 09:15-10:15 (t9): task 't9' is not in tasks
+error: blocks[12] fri 11:30-12:30 (t8): task 't8' is not in tasks
+error: does_not_fit[0] (t8): task 't8' is not in tasks
+error: does_not_fit[1] (t10): task 't10' is not in tasks
+error: task 't1' (Q1 headcount plan for the director) is in the baseline but not in this plan: a task was dropped
+error: task 't2' (Performance review write-ups for three reports) is in the baseline but not in this plan: a task was dropped
+error: task 't3' (Review the database migration pull request) is in the baseline but not in this plan: a task was dropped
+error: task 't4' (Postmortem for last week's outage) is in the baseline but not in this plan: a task was dropped
+error: task 't5' (Onboarding session with the new contractor) is in the baseline but not in this plan: a task was dropped
+error: task 't6' (Update the on-call runbook) is in the baseline but not in this plan: a task was dropped
+error: task 't7' (Comment on the monitoring contract renewal) is in the baseline but not in this plan: a task was dropped
+error: task 't8' (Q1 roadmap draft) is in the baseline but not in this plan: a task was dropped
+error: task 't9' (Expense approvals and timesheets) is in the baseline but not in this plan: a task was dropped
+error: task 't10' (Clean up the team backlog) is in the baseline but not in this plan: a task was dropped
+27 error(s)

@@ -1,0 +1,41 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2026-11-30",
+  "working_hours": { "default": ["08:30", "16:30"], "fri": ["08:30", "13:00"] },
+  "buffer_share": 0.15,
+  "fixed": [
+    { "day": "mon", "start": "12:00", "end": "12:30", "title": "Lunch" },
+    { "day": "tue", "start": "12:00", "end": "12:30", "title": "Lunch" },
+    { "day": "wed", "start": "12:00", "end": "12:30", "title": "Lunch" },
+    { "day": "thu", "start": "12:00", "end": "12:30", "title": "Lunch" },
+    { "day": "fri", "start": "12:00", "end": "12:30", "title": "Lunch" },
+    { "day": "mon", "start": "09:00", "end": "10:00", "title": "Team meeting" },
+    { "day": "wed", "start": "15:00", "end": "16:00", "title": "Client call" }
+  ],
+  "tasks": [
+    { "id": "t1", "title": "Board report for Rosa", "hours": 5, "estimated": false, "due": "thu", "must": true },
+    { "id": "t2", "title": "Fernhill proposal revisions", "hours": 4, "estimated": true, "due": null, "must": true },
+    { "id": "t3", "title": "Hire interviews x3", "hours": 4.5, "estimated": false, "due": null, "must": false },
+    { "id": "t4", "title": "Expenses", "hours": 1.5, "estimated": true, "due": null, "must": false },
+    { "id": "t5", "title": "Update the project tracker", "hours": 1, "estimated": true, "due": null, "must": false },
+    { "id": "t6", "title": "Read the new safety policy", "hours": 1.5, "estimated": true, "due": null, "must": false },
+    { "id": "t7", "title": "Plan the January offsite", "hours": 4, "estimated": true, "due": null, "must": false },
+    { "id": "t8", "title": "Fix the shared drive folders", "hours": 2.5, "estimated": true, "due": null, "must": false }
+  ],
+  "blocks": [
+    { "day": "mon", "start": "10:00", "end": "12:00", "task": "t1" },
+    { "day": "mon", "start": "12:30", "end": "14:00", "task": "t3" },
+    { "day": "mon", "start": "14:00", "end": "15:30", "task": "t6" },
+    { "day": "tue", "start": "08:30", "end": "11:30", "task": "t1" },
+    { "day": "tue", "start": "12:30", "end": "14:00", "task": "t4" },
+    { "day": "tue", "start": "14:00", "end": "15:00", "task": "t5" },
+    { "day": "wed", "start": "08:30", "end": "12:00", "task": "t2" },
+    { "day": "wed", "start": "12:30", "end": "13:00", "task": "t2" },
+    { "day": "wed", "start": "13:00", "end": "14:30", "task": "t3" },
+    { "day": "thu", "start": "08:30", "end": "12:00", "task": "t7" },
+    { "day": "thu", "start": "12:30", "end": "13:00", "task": "t7" },
+    { "day": "thu", "start": "13:00", "end": "14:30", "task": "t3" },
+    { "day": "fri", "start": "08:30", "end": "11:00", "task": "t8" }
+  ],
+  "does_not_fit": []
+}

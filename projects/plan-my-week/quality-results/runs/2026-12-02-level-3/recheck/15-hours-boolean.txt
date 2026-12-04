@@ -1,0 +1,11 @@
+32.5 h of tasks, 28.25 h free. 22.5 h planned, 5.75 h left as buffer, 10 h do not fit.
+day  free  planned  buffer
+mon  6.25        5    1.25
+tue  6.25        5    1.25
+wed  6.25        6    0.25
+thu  6.25      5.5    0.75
+fri  3.25        1    2.25
+error: tasks[8] (t9): hours must be a number above 0 (got 'True')
+error: blocks[11] fri 09:15-10:15 (t9): task 't9' is not in tasks
+error: task 't9' (Expense approvals and timesheets) is in the baseline but not in this plan: a task was dropped
+3 error(s)

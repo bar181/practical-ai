@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/bar181/practical-ai/main/projects/plan-my-week/skills/plan-my-week/references/plan-my-week-1.schema.json",
+  "title": "plan-my-week/1",
+  "description": "One week plan. The shape only: scripts/check_plan.py checks the arithmetic (overlaps, working hours, due days, every task's hours accounted for, the spare). Unknown fields are rejected here; the checker warns on them. See plan-format.md.",
+  "type": "object",
+  "required": [
+    "format",
+    "week_of",
+    "working_hours",
+    "tasks",
+    "blocks"
+  ],
+  "properties": {
+    "format": {
+      "const": "plan-my-week/1"
+    },
+    "week_of": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "The Monday of the week"
+    },
+    "working_hours": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "$ref": "#/$defs/window"
+        },
+        "mon": {
+          "$ref": "#/$defs/windowOrOff"
+        },
+        "tue": {
+          "$ref": "#/$defs/windowOrOff"
+        },
+        "wed": {
+          "$ref": "#/$defs/windowOrOff"
+        },
+        "thu": {
+          "$ref": "#/$defs/windowOrOff"
+        },
+        "fri": {
+          "$ref": "#/$defs/windowOrOff"
+        },
+        "sat": {
+          "$ref": "#/$defs/windowOrOff"
+        },
+        "sun": {
+          "$ref": "#/$defs/windowOrOff"
+        }
+      },
+      "additionalProperties": false
+    },
+    "buffer_share": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "buffer_reason": {
+      "type": "string",
+      "description": "Why the share is below 0.15: the person chose it, for example in their set-up"
+    },
+    "fixed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "day",
+          "start",
+          "end"
+        ],
+        "properties": {
+          "day": {
+            "$ref": "#/$defs/day"
+          },
+          "start": {
+            "$ref": "#/$defs/time"
+          },
+          "end": {
+            "$ref": "#/$defs/time"
+          },
+          "title": {
+            "type": "string"
+          },
+          "assumed": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "hours"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "estimated": {
+            "type": "boolean"
+          },
+          "due": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/day"
+              },
+              {
+                "const": "later"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "due_time": {
+            "$ref": "#/$defs/time"
+          },
+          "on": {
+            "$ref": "#/$defs/day"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/day"
+            },
+            "minItems": 1
+          },
+          "must": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "day",
+          "start",
+          "end",
+          "task"
+        ],
+        "properties": {
+          "day": {
+            "$ref": "#/$defs/day"
+          },
+          "start": {
+            "$ref": "#/$defs/time"
+          },
+          "end": {
+            "$ref": "#/$defs/time"
+          },
+          "task": {
+            "type": "string"
+          },
+          "kind": {
+            "description": "Not used: buffer time is left empty, never written as a block. The checker rejects kind: buffer"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "day",
+          "title"
+        ],
+        "properties": {
+          "day": {
+            "$ref": "#/$defs/day"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "does_not_fit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "task",
+          "hours",
+          "move"
+        ],
+        "properties": {
+          "task": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "move": {
+            "enum": [
+              "next week",
+              "cut",
+              "hand off",
+              "drop",
+              "ask"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "from": {
+      "type": "object",
+      "required": [
+        "day",
+        "time"
+      ],
+      "properties": {
+        "day": {
+          "$ref": "#/$defs/day"
+        },
+        "time": {
+          "$ref": "#/$defs/time"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A replan's point: free time and spare count from here; blocks before it are the past"
+    }
+  },
+  "$defs": {
+    "day": {
+      "enum": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ]
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+    },
+    "window": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/time"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "windowOrOff": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/window"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}

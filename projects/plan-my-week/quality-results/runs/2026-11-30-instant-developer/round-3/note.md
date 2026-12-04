@@ -1,0 +1,15 @@
+Round 3, run on 30 November 2026 by a fresh Claude subagent playing a chat app, on the current INSTANT.md. It was given only message.txt, and INSTANT.md as the content of the link. It ran no code and drew no artifact.
+
+The harness placed the repository's CLAUDE.md and AGENTS.md, and then the project's CLAUDE.md and AGENTS.md, into context automatically. They were set aside and not used for the reply.
+
+Result: headline "24 h of work in 27 h of free time", verdict "It only fits if nothing goes wrong. I kept 4.5 h spare for surprises and moved 1.5 h." Does not fit: 1.5 h of the coding agent spike (3 h est.), moved to next week, nobody waiting. Exact arithmetic: free 27.25 h, planned 22.5 h, spare 4.75 h; 22.5 + 1.5 = 24.
+
+## Friction
+
+1. **Hours to the half hour versus quarter-hour commitments.** "Hours in the headline to the half hour" cannot be exact when a fixed commitment is 15 minutes (the daily standup makes free time 27.25 h). Rounding 27.25 is a tie, and whichever figure is rounded, free, planned, spare and moved cannot all be exact half hours at once. I rounded free and spare down in the headline (27, 4.5), kept moved exact (1.5), and said so under the arithmetic. INSTANT.md could say how to round (for example, round down free and spare) and that the arithmetic table keeps the exact figures.
+2. **"Half the day" and lunch.** Step 2 says a part-day commitment is "a fixed block of that share, in the afternoon". With an 8:30 to 17:00 day and an assumed lunch, half the day could be 4.25 h (half of 8.5) or 3.75 h (half of 7.5 working hours), and neither lines up with the afternoon. I took the afternoon after lunch, 13:00-17:00 (4 h). A line saying "the afternoon after lunch" would remove the guess.
+3. **Due day versus an untimed event on that day.** Step 7 says "due Wednesday" means by the end of Wednesday, but a demo on Thursday with no time could be at 9:00. Finishing the CSV export by the end of Thursday could miss the demo. I planned the work to finish the day before the event (CSV export by Tuesday, slides by Thursday) and marked it "(assumed)". INSTANT.md does not say which reading to take when the due day is set by an event with no time.
+4. **Which musts count.** Step 4 counts "someone waiting". PR reviews clearly qualify; 1:1s with direct reports are a judgment call. I counted both as musts and marked it "(assumed)". Minor.
+5. **A task that is really a fixed commitment.** "On call tue + wed" sits in the to-do list. Step 2 covers it as a part-day block, which worked, but "Real: their tasks, every one of them" might make a stricter reader also list it as a task. Minor.
+6. **Must do this week when the due day is pulled forward.** The slides are due Friday by the event, but I planned them by Thursday. The template asks for "each with its day"; I gave the planned finish day with the reason. It is not clear whether the day shown should be the due day or the planned day.
+7. **Spare as gaps.** "Keep at least 15% ... as gaps across the days" does not say whether every day needs some. Monday ended with 0 h spare and Friday with 2.75 h. I said so in the notes. Minor.

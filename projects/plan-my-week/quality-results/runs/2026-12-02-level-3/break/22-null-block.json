@@ -1,0 +1,294 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2026-12-07",
+  "working_hours": {
+    "default": [
+      "09:00",
+      "17:30"
+    ],
+    "fri": [
+      "09:00",
+      "13:00"
+    ]
+  },
+  "buffer_share": 0.15,
+  "fixed": [
+    {
+      "day": "mon",
+      "start": "09:00",
+      "end": "09:15",
+      "title": "Team standup"
+    },
+    {
+      "day": "tue",
+      "start": "09:00",
+      "end": "09:15",
+      "title": "Team standup"
+    },
+    {
+      "day": "wed",
+      "start": "09:00",
+      "end": "09:15",
+      "title": "Team standup"
+    },
+    {
+      "day": "thu",
+      "start": "09:00",
+      "end": "09:15",
+      "title": "Team standup"
+    },
+    {
+      "day": "fri",
+      "start": "09:00",
+      "end": "09:15",
+      "title": "Team standup"
+    },
+    {
+      "day": "mon",
+      "start": "12:30",
+      "end": "13:30",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "tue",
+      "start": "12:30",
+      "end": "13:30",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "wed",
+      "start": "12:30",
+      "end": "13:30",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "thu",
+      "start": "12:30",
+      "end": "13:30",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "mon",
+      "start": "14:00",
+      "end": "15:00",
+      "title": "Sprint planning"
+    },
+    {
+      "day": "tue",
+      "start": "11:00",
+      "end": "12:00",
+      "title": "1:1 with my manager"
+    },
+    {
+      "day": "wed",
+      "start": "15:00",
+      "end": "16:00",
+      "title": "Architecture review"
+    },
+    {
+      "day": "thu",
+      "start": "10:00",
+      "end": "11:00",
+      "title": "Product sync"
+    },
+    {
+      "day": "fri",
+      "start": "11:00",
+      "end": "11:30",
+      "title": "Sprint demo"
+    }
+  ],
+  "events": [
+    {
+      "day": "thu",
+      "title": "Release freeze starts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Q1 headcount plan for the director",
+      "hours": 4,
+      "estimated": true,
+      "due": "wed",
+      "due_time": "12:00",
+      "must": true
+    },
+    {
+      "id": "t2",
+      "title": "Performance review write-ups for three reports",
+      "hours": 6,
+      "estimated": true,
+      "due": "fri",
+      "must": true
+    },
+    {
+      "id": "t3",
+      "title": "Review the database migration pull request",
+      "hours": 2,
+      "estimated": true,
+      "due": "tue",
+      "must": true
+    },
+    {
+      "id": "t4",
+      "title": "Postmortem for last week's outage",
+      "hours": 3,
+      "estimated": true,
+      "due": "thu",
+      "must": true
+    },
+    {
+      "id": "t5",
+      "title": "Onboarding session with the new contractor",
+      "hours": 2,
+      "estimated": false,
+      "due": null,
+      "days": [
+        "tue",
+        "thu"
+      ],
+      "must": true
+    },
+    {
+      "id": "t6",
+      "title": "Update the on-call runbook",
+      "hours": 3,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t7",
+      "title": "Comment on the monitoring contract renewal",
+      "hours": 1.5,
+      "estimated": true,
+      "due": "fri",
+      "must": true
+    },
+    {
+      "id": "t8",
+      "title": "Q1 roadmap draft",
+      "hours": 8,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t9",
+      "title": "Expense approvals and timesheets",
+      "hours": 1,
+      "estimated": true,
+      "due": "fri",
+      "on": "fri",
+      "must": true
+    },
+    {
+      "id": "t10",
+      "title": "Clean up the team backlog",
+      "hours": 3,
+      "estimated": true,
+      "due": null,
+      "must": false
+    }
+  ],
+  "blocks": [
+    {
+      "day": "mon",
+      "start": "09:15",
+      "end": "12:15",
+      "task": "t1"
+    },
+    {
+      "day": "mon",
+      "start": "15:00",
+      "end": "17:00",
+      "task": "t3"
+    },
+    {
+      "day": "tue",
+      "start": "09:15",
+      "end": "10:15",
+      "task": "t1"
+    },
+    {
+      "day": "tue",
+      "start": "13:30",
+      "end": "15:30",
+      "task": "t5"
+    },
+    {
+      "day": "tue",
+      "start": "15:30",
+      "end": "17:30",
+      "task": "t2"
+    },
+    {
+      "day": "wed",
+      "start": "09:15",
+      "end": "12:15",
+      "task": "t4"
+    },
+    {
+      "day": "wed",
+      "start": "13:30",
+      "end": "15:00",
+      "task": "t2"
+    },
+    {
+      "day": "wed",
+      "start": "16:00",
+      "end": "17:30",
+      "task": "t6"
+    },
+    {
+      "day": "thu",
+      "start": "11:00",
+      "end": "12:30",
+      "task": "t7"
+    },
+    {
+      "day": "thu",
+      "start": "13:30",
+      "end": "16:00",
+      "task": "t2"
+    },
+    {
+      "day": "thu",
+      "start": "16:00",
+      "end": "17:30",
+      "task": "t6"
+    },
+    {
+      "day": "fri",
+      "start": "09:15",
+      "end": "10:15",
+      "task": "t9"
+    },
+    {
+      "day": "fri",
+      "start": "11:30",
+      "end": "12:30",
+      "task": "t8"
+    },
+    null
+  ],
+  "does_not_fit": [
+    {
+      "task": "t8",
+      "hours": 7,
+      "move": "next week",
+      "note": "Start the rest on Monday; nobody is waiting on it this week"
+    },
+    {
+      "task": "t10",
+      "hours": 3,
+      "move": "next week",
+      "note": "Or hand off to whoever runs the next backlog grooming"
+    }
+  ]
+}

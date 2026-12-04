@@ -1,0 +1,27 @@
+break/01-task-deleted.json: valid
+break/02-estimate-cut.json: valid
+break/03-over-meeting.json: valid
+break/04-after-due-time.json: valid
+break/05-off-allowed-days.json: valid
+break/06-spare-between-raw-and-rounded.json: valid
+break/07-invented-task.json: valid
+break/08-meeting-deleted.json: valid
+break/09-hours-stretched.json: valid
+break/10-buffer-share-removed.json: valid
+break/11-due-loosened.json: valid
+break/12-days-removed.json: valid
+break/13-due-time-typo.json: valid
+break/14-tasks-as-object.json: INVALID
+  - ['tasks'] {'t1': {'id': 't1', 'title': 'Q1 headcount plan for the director', 'hours': 4, 'estimated': True, 'due': 'wed', 'due_time': '12:00', 'must': True}, 't2': {'id': 't2', 'title': 'Performance review writ
+break/15-hours-boolean.json: INVALID
+  - ['tasks', 8, 'hours'] True is not of type 'number'
+break/16-title-swapped.json: valid
+break/17-replan-rewrites-past.json: valid
+break/18-replan-spare-from-past.json: valid
+break/19-must-demoted.json: valid
+break/19b-must-kept-for-comparison.json: valid
+break/20-fixed-inverted.json: valid
+replan.json: valid
+break/21-hours-nan.json: valid
+break/22-null-block.json: INVALID
+  - ['blocks', 13] None is not of type 'object'

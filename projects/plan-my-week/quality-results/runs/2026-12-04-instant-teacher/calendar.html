@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan my week</title>
+<style>
+:root{
+  --bg:#f7f6f3; --card:#ffffff; --ink:#1d1d1f; --muted:#5f6368; --line:#e3e1dc;
+  --fixed-bg:#e7e6e3; --fixed-ink:#4a4a4a; --fixed-bd:#c9c7c2;
+  --must-bg:#ffe7b8; --must-ink:#4a3000; --must-bd:#e39a00;
+  --task-bg:#dbe8fb; --task-ink:#0f2f5c; --task-bd:#5b8fd6;
+  --spare-bd:#8fb89a; --spare-ink:#2f6b3f;
+  --due:#c62828; --accent:#b45309;
+  --ppm:1.3333px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161618; --card:#202023; --ink:#ececec; --muted:#a3a3a8; --line:#34343a;
+    --fixed-bg:#2e2e32; --fixed-ink:#c4c4c8; --fixed-bd:#4a4a50;
+    --must-bg:#4a3510; --must-ink:#ffe1a6; --must-bd:#e8a317;
+    --task-bg:#1c2f4d; --task-ink:#cfe0fb; --task-bd:#5b8fd6;
+    --spare-bd:#5e9a6e; --spare-ink:#9fd3ab;
+    --due:#ff6b6b; --accent:#f0a33a;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 6px}
+.verdict{font-size:1.1rem;font-weight:700;color:var(--accent);margin:0 0 8px}
+.rests{margin:0 0 4px;color:var(--muted);max-width:75ch}
+.sub{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 16px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.85rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:16px;height:12px;border-radius:3px;display:inline-block}
+.sw.fixed{background:var(--fixed-bg);border:1px solid var(--fixed-bd)}
+.sw.must{background:var(--must-bg);border:1px solid var(--must-bd);border-left:4px solid var(--must-bd)}
+.sw.task{background:var(--task-bg);border:1px solid var(--task-bd)}
+.sw.spare{border:1.5px dashed var(--spare-bd)}
+.sw.due{width:6px;height:14px;background:var(--due);border-radius:2px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:1240px){.layout{grid-template-columns:minmax(0,1fr) 280px}}
+
+.cal{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));column-gap:6px}
+.day{display:contents}
+.axis-head{grid-row:1;grid-column:1}
+.axis{grid-row:2;grid-column:1;position:relative;height:calc(750*var(--ppm))}
+.axis div{position:absolute;right:4px;transform:translateY(-50%);font-size:.72rem;color:var(--muted)}
+.dhead{grid-row:1;padding:4px 2px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.dname{font-weight:700}
+.dstat{font-size:.75rem;color:var(--muted)}
+.dues{list-style:none;margin:4px 0 0;padding:0;font-size:.74rem;color:var(--due)}
+.dues li{display:flex;gap:5px;align-items:flex-start}
+.dues li::before{content:"";flex:0 0 5px;height:11px;margin-top:3px;background:var(--due);border-radius:1px}
+.track{grid-row:2;position:relative;height:calc(750*var(--ppm))}
+.hline{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.hlab{display:none}
+.rail{position:absolute;top:0;bottom:0;right:0;width:8px}
+.tick{position:absolute;right:0;width:8px;height:12px;margin-top:-6px;background:var(--due);border-radius:2px}
+.blk{position:absolute;left:0;right:11px;border-radius:6px;padding:3px 6px;font-size:.72rem;line-height:1.2;overflow:hidden;display:flex;flex-wrap:wrap;align-content:flex-start;gap:0 5px;border:1px solid transparent}
+.blk b{font-weight:650}
+.blk .t{opacity:.85;font-variant-numeric:tabular-nums}
+.blk .a{font-style:italic;opacity:.9}
+.blk.fixed{background:var(--fixed-bg);color:var(--fixed-ink);border-color:var(--fixed-bd)}
+.blk.must{background:var(--must-bg);color:var(--must-ink);border-color:var(--must-bd);border-left:4px solid var(--must-bd)}
+.blk.task{background:var(--task-bg);color:var(--task-ink);border-color:var(--task-bd)}
+.blk.spare{background:transparent;color:var(--spare-ink);border:1.5px dashed var(--spare-bd)}
+
+aside{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;align-self:start}
+aside h2{font-size:1.05rem;margin:0 0 4px}
+aside .tot{font-size:.85rem;color:var(--muted);margin:0 0 10px}
+.dnf{border-top:1px solid var(--line);padding:10px 0}
+.dnf:last-of-type{padding-bottom:0}
+.dnf .h{display:flex;justify-content:space-between;gap:8px;font-weight:650}
+.dnf .mv{font-size:.85rem;margin:2px 0}
+.dnf .msg{font-size:.85rem;color:var(--muted);margin:0}
+aside h3{font-size:.95rem;margin:16px 0 6px}
+table.ar{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
+table.ar th,table.ar td{padding:3px 4px;text-align:right;border-bottom:1px solid var(--line)}
+table.ar th:first-child,table.ar td:first-child{text-align:left}
+table.ar tr:last-child td{font-weight:700;border-bottom:0}
+.foot{font-size:.8rem;color:var(--muted);margin-top:8px}
+
+/* Narrow screens: days stacked one under another */
+@media (max-width:899px){
+  :root{--ppm:1.2px}
+  .cal{display:block;padding:10px}
+  .axis-head,.axis{display:none}
+  .day{display:block;margin-bottom:22px}
+  .day:last-child{margin-bottom:4px}
+  .dhead{padding:2px 0 8px}
+  .track{margin-left:0}
+  .hlab{display:block;position:absolute;left:0;transform:translateY(-50%);font-size:.7rem;color:var(--muted);background:var(--card);padding-right:4px}
+  .hline{left:40px}
+  .blk{left:42px;font-size:.78rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Your week: 23 h of work in 24.5 h of free time.</h1>
+  <p class="verdict">It only fits if nothing goes wrong. I kept 4.5 h spare for surprises and moved 3 h.</p>
+  <p class="rests"><strong>This rests on:</strong> your evenings after the nursery run counting as work time until 9pm, plus the period times, a 1 h lunch and a 30 min nursery run (assumed). If 5:45 to 7:30 goes on your child, free time drops to 17.5 h and you are 5.5 h over. 17.5 of the 23 h are my estimates.</p>
+  <p class="sub">Monday 7 to Friday 11 December 2026 (assumed). Blocks are drawn to scale, 8:30 to 21:00. Period times are assumed: check them against your timetable.</p>
+
+  <div class="legend" aria-label="Legend">
+    <span><i class="sw fixed"></i>Fixed commitment</span>
+    <span><i class="sw must"></i>Must this week</span>
+    <span><i class="sw task"></i>Other task</span>
+    <span><i class="sw spare"></i>Spare for surprises</span>
+    <span><i class="sw due"></i>Due time (listed under the day)</span>
+  </div>
+
+  <div class="layout">
+    <section class="cal" id="cal" aria-label="Week calendar">
+      <div class="axis-head"></div>
+      <div class="axis" id="axis"></div>
+    </section>
+
+    <aside aria-label="Does not fit">
+      <h2>Does not fit</h2>
+      <p class="tot">3 h moved out of the week. Drafts only: you decide.</p>
+      <div class="dnf">
+        <div class="h"><span>Cook for the freezer</span><span>1 h</span></div>
+        <p class="mv">Move: hand off to your partner (the food shop itself fits, Friday 15:30)</p>
+        <p class="msg">"Could you cook a batch of something for the freezer this weekend? My week is full with parents' evening and the 9C reports."</p>
+      </div>
+      <div class="dnf">
+        <div class="h"><span>Gym x2</span><span>2 h</span></div>
+        <p class="mv">Move: next week (take one session if a Thursday or Friday spare gap goes unused)</p>
+        <p class="msg">Nobody waiting</p>
+      </div>
+
+      <h3>The arithmetic</h3>
+      <table class="ar">
+        <thead><tr><th>Day</th><th>Free</th><th>Planned</th><th>Spare</th></tr></thead>
+        <tbody>
+          <tr><td>Mon</td><td>6</td><td>4.75</td><td>1.25</td></tr>
+          <tr><td>Tue</td><td>5</td><td>4.25</td><td>0.75</td></tr>
+          <tr><td>Wed</td><td>2.5</td><td>2</td><td>0.5</td></tr>
+          <tr><td>Thu</td><td>6</td><td>4.5</td><td>1.5</td></tr>
+          <tr><td>Fri</td><td>5</td><td>4.5</td><td>0.5</td></tr>
+          <tr><td>Total (h)</td><td>24.5</td><td>20</td><td>4.5</td></tr>
+        </tbody>
+      </table>
+      <p class="foot">Planned 20 h + does not fit 3 h = 23 h of work. Spare is 18% of free time.</p>
+      <p class="foot"><strong>Start here:</strong> Monday 12:00-13:00, period 4: the department meeting agenda.</p>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  var START = 8*60+30, END = 21*60;
+  function m(t){var p=t.split(':');return (+p[0])*60+(+p[1]);}
+  var days = [
+    {n:'Monday', d:'7 Dec', s:'Free 6 h · planned 4.75 · spare 1.25', due:[], b:[
+      ['8:30','12:00','Teaching','fixed',''],
+      ['12:00','13:00','Dept agenda','must','P4, time assumed'],
+      ['13:00','14:00','Lunch','fixed','assumed'],
+      ['14:00','15:30','Teaching','fixed',''],
+      ['15:30','16:30','Admin: Hale, dentist','task',''],
+      ['16:30','17:15','Spare','spare',''],
+      ['17:15','17:45','Nursery run','fixed','assumed'],
+      ['17:45','20:30','Mark Y10 mocks','must',''],
+      ['20:30','21:00','Spare','spare','']
+    ]},
+    {n:'Tuesday', d:'8 Dec', s:'Free 5 h · planned 4.25 · spare 0.75', due:[['15:30','15:30 agenda for dept meeting']], b:[
+      ['8:30','9:45','Teaching','fixed',''],
+      ['9:45','10:45','Mark Y10 mocks','must','P2, time assumed'],
+      ['10:45','13:00','Teaching','fixed',''],
+      ['13:00','14:00','Lunch','fixed','assumed'],
+      ['14:00','15:30','Teaching','fixed',''],
+      ['15:30','16:30','Dept meeting','fixed','start assumed'],
+      ['16:30','17:15','Mark Y10 mocks','must',''],
+      ['17:15','17:45','Nursery run','fixed','assumed'],
+      ['17:45','19:15',"Parents' evening prep",'must',"needs Dev's printouts"],
+      ['19:15','20:15','Mark Y10 mocks','must',''],
+      ['20:15','21:00','Spare','spare','']
+    ]},
+    {n:'Wednesday', d:'9 Dec', s:'Free 2.5 h · planned 2 · spare 0.5', due:[['16:00',"16:00 parents' evening prep ready"]], b:[
+      ['8:30','13:00','Teaching','fixed',''],
+      ['13:00','14:00','Lunch duty','fixed','time assumed'],
+      ['14:00','15:30','Teaching','fixed',''],
+      ['15:30','16:00','Spare','spare',''],
+      ['16:00','19:00',"Parents' evening",'fixed',''],
+      ['19:00','20:00','Cover work (Thu)','must',''],
+      ['20:00','21:00','Reply to emails','must','']
+    ]},
+    {n:'Thursday', d:'10 Dec', s:'Free 6 h · planned 4.5 · spare 1.5', due:[['8:30','8:30 cover work set'],['11:00','11:00 mocks back, P3 (time assumed)']], b:[
+      ['8:30','10:45','Off-site training','fixed','end assumed'],
+      ['10:45','13:00','Teaching, mocks back P3','fixed',''],
+      ['13:00','14:00','Lunch','fixed','assumed'],
+      ['14:00','15:00','9C progress reports','must','P5, time assumed'],
+      ['15:00','15:30','School','fixed',''],
+      ['15:30','16:30',"Post office, mum's card",'must',''],
+      ['16:30','17:15','Spare','spare',''],
+      ['17:15','17:45','Nursery run','fixed','assumed'],
+      ['17:45','19:45','9C progress reports','must',''],
+      ['19:45','20:15','Reply to emails','must',''],
+      ['20:15','21:00','Spare','spare','']
+    ]},
+    {n:'Friday', d:'11 Dec', s:'Free 5 h · planned 4.5 · spare 0.5', due:[['17:00','17:00 9C reports to Mrs Okafor (done Thu)'],['','Post office parcel before Sat (done Thu)']], b:[
+      ['8:30','13:00','Teaching','fixed',''],
+      ['13:00','14:00','Lunch','fixed','assumed'],
+      ['14:00','15:30','Teaching','fixed',''],
+      ['15:30','16:30','Food shop','task',''],
+      ['16:30','17:15','Plan Y11 revision','must',''],
+      ['17:15','17:45','Nursery run','fixed','assumed'],
+      ['17:45','19:00','Plan Y11 revision','must',''],
+      ['19:00','20:30','Y8 homework books','task',''],
+      ['20:30','21:00','Spare','spare','']
+    ]}
+  ];
+  var cal = document.getElementById('cal');
+  var axis = document.getElementById('axis');
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  for (var h=9; h<=21; h++){
+    var a=document.createElement('div');
+    a.style.top='calc('+(h*60-START)+' * var(--ppm))';
+    a.textContent=h+':00';
+    axis.appendChild(a);
+  }
+  days.forEach(function(day, i){
+    var wrap=document.createElement('div'); wrap.className='day';
+    var head=document.createElement('div'); head.className='dhead'; head.style.gridColumn=(i+2);
+    var html='<div class="dname">'+day.n+' '+day.d+'</div><div class="dstat">'+day.s+'</div>';
+    if(day.due.length){
+      html+='<ul class="dues">'+day.due.map(function(x){return '<li>Due '+esc(x[1])+'</li>';}).join('')+'</ul>';
+    }
+    head.innerHTML=html;
+    var tr=document.createElement('div'); tr.className='track'; tr.style.gridColumn=(i+2);
+    tr.setAttribute('aria-label', day.n+' blocks');
+    for (var h=9; h<=21; h++){
+      var top='calc('+(h*60-START)+' * var(--ppm))';
+      var l=document.createElement('div'); l.className='hline'; l.style.top=top; tr.appendChild(l);
+      var lb=document.createElement('div'); lb.className='hlab'; lb.style.top=top; lb.textContent=h+':00'; tr.appendChild(lb);
+    }
+    var rail=document.createElement('div'); rail.className='rail'; tr.appendChild(rail);
+    day.due.forEach(function(x){
+      if(!x[0]) return;
+      var t=document.createElement('div'); t.className='tick';
+      t.style.top='calc('+(m(x[0])-START)+' * var(--ppm))';
+      t.title='Due '+x[1];
+      rail.appendChild(t);
+    });
+    day.b.forEach(function(b){
+      var s=m(b[0]), e=m(b[1]);
+      var el=document.createElement('div');
+      el.className='blk '+b[3];
+      el.style.top='calc('+(s-START)+' * var(--ppm) + 1px)';
+      el.style.height='calc('+(e-s)+' * var(--ppm) - 2px)';
+      var lab=(b[3]==='fixed'?' (fixed)':'');
+      el.title=b[0]+'-'+b[1]+' '+b[2]+lab+(b[4]?' · '+b[4]:'');
+      el.innerHTML='<b>'+esc(b[2])+'</b><span class="t">'+b[0]+'-'+b[1]+'</span>'+(b[4]?'<span class="a">'+esc(b[4])+'</span>':'');
+      tr.appendChild(el);
+    });
+    wrap.appendChild(head); wrap.appendChild(tr);
+    cal.appendChild(wrap);
+  });
+})();
+</script>
+</body>
+</html>

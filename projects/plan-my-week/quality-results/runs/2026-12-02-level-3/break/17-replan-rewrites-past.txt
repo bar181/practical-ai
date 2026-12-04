@@ -1,0 +1,12 @@
+$ check_plan.py break/17-replan-rewrites-past.json --baseline baseline-replan.json --strict
+37.5 h of tasks, 28.25 h free. 22 h planned, 6.25 h left as buffer, 15.5 h do not fit.
+day  free  planned  buffer
+mon  6.25        6    0.25
+tue  6.25        6    0.25
+wed  6.25     6.25       0
+thu  6.25     1.75     4.5
+fri  3.25        2    1.25
+warning: 'Comment on the monitoring contract renewal' is marked must and 1.5 h of it does not fit: tell whoever expects it before fri
+ok
+exit=0
+

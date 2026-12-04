@@ -1,0 +1,20 @@
+Plan my week with Plan my week:
+https://raw.githubusercontent.com/bar181/practical-ai/main/projects/plan-my-week/base/INSTANT.md
+Show me my hours of work against my hours
+free, my week blocked out, and what does
+not fit.
+
+My to-do list (as rough as it is):
+finish CSV export (ticket 482) - demo to product Thursday
+review 3 PRs (Ana x2, Tom)
+orders table migration
+on call tue + wed, usually eats half the day
+update onboarding doc, new hire starts next Monday
+spike: let a coding agent write the API tests?
+1:1s with my two reports
+flaky checkout test
+slides for Friday tech talk (20 min)
+
+My fixed commitments and hours (optional):
+standup every day 9:30-9:45, sprint planning Mon 2-3,
+I work 8:30 to 5
