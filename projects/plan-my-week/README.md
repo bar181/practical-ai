@@ -106,7 +106,7 @@ until you correct them. It does not know your real calendar unless you paste it.
 
 ## Status
 
-Draft, built by AI on 30 November 2026 and reviewed by AI on 30 November, 2 December and 3 December 2026; not yet tried by a person. All example content
+Draft, built by AI on 30 November 2026 and reviewed by AI on 30 November and 2, 3 and 4 December 2026; not yet tried by a person. All example content
 is invented. [What was checked, and what was not](quality-results/README.md).
 
 Made by **Bradley Ross**. Part of [Practical AI](https://github.com/bar181/practical-ai). Free under [Apache 2.0](LICENSE).

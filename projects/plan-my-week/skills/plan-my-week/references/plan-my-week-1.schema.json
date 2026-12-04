@@ -55,6 +55,10 @@
       "minimum": 0,
       "maximum": 1
     },
+    "buffer_reason": {
+      "type": "string",
+      "description": "Why the share is below 0.15: the person chose it, for example in their set-up"
+    },
     "fixed": {
       "type": "array",
       "items": {

@@ -31,13 +31,19 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    13:00 (assumed). The week is the coming Monday to Friday, or this week if today is Monday or
    Tuesday (assumed). Planning part-way through a day starts from now. If they gave hours in two
    ways ("school 8:30-3:30", "not after 9pm"), plan in the time they said they can work on this
-   list. If an assumed hour, length or fixed block (a school run, evenings with a child) could change
-   the verdict, alone or together, say so in one line under it, with the figure it would become:
-   "This rests on: ...". Day names in their list are days of the week being planned.
+   list. If they gave only some hours (a Friday finish, no start), the rest is 9:00 to 17:00
+   (assumed). An assumed time never shortens a time they gave: if they said "school 8:30-3:30",
+   nothing of school ends before 3:30. Time they offered only "if desperate" is not free time. If an
+   assumed hour, length or fixed block (a school run, evenings with a child), that offered time, or
+   your own estimates could change the verdict, alone or together, say so in one line under it, with
+   the figure it would become, and how many of the hours of work are your estimates: "This rests
+   on: ... 19 of the 32 h are my estimates." The assumption that moves the verdict most always
+   goes first, with its figure. Day names in their list are days of the week being planned.
 2. **Fixed time.** Their commitments, where they said. Something that takes part of a day ("on call,
    eats half the day") is a fixed block of that share, in the afternoon unless they said, marked
-   "(assumed)". A commitment with a start but no length gets the usual length for it, marked
-   "(assumed)". An event with a day but no time ("demo Thursday") makes that day a due day; show it
+   "(assumed)". A commitment with a start but no length gets a set length, marked "(assumed)": a
+   school or nursery run 30 minutes, a call or meeting one hour, anything else the usual length.
+   Work carries on after it unless they said otherwise. An event with a day but no time ("demo Thursday") makes that day a due day; show it
    under the week table and do not count it against free hours. A task given a day ("payroll
    Thursday") is planned on that day.
 3. **List the tasks.** One line each, in their words. Split a task only when they gave two jobs in
@@ -49,7 +55,8 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    length. Never shrink an estimate to make the week fit.
 5. **Mark the musts.** A task is a must if it is due this week, someone is waiting on it, or they
    said so. A must you inferred is marked "(assumed)". Note each due day, and the time if they gave one ("Wednesday noon").
-6. **Free and spare.** Free hours per day: working hours minus fixed time. Keep at least 15% of the
+6. **Free and spare.** Free hours per day: working hours minus fixed time. Lunch and fixed time
+   are never spare. Keep at least 15% of the
    week's free hours spare for surprises (or their saved share), rounded up to the half hour, as
    gaps across the days of at least half an hour each (quarter-hour slivers do not count), some
    before the first deadline. Free minus spare is the time you can plan. If everything fits, say so:
@@ -128,6 +135,25 @@ Two blocks carry the week from one chat to the next: "My week set-up" (working h
 weekly commitments, best focus time, the spare share, any estimate correction they agreed to, who
 waits on their work) and "Next week starts with" (the carry-over from Friday). Use what is saved
 without being asked; change it only when they say so.
+
+Write the set-up in this layout, the same labels as the template a person fills in
+(`templates/my-week.md`), so it reads the same in any assistant. Leave out a line they did not
+answer, and keep their words. The example is invented:
+
+```text
+My week set-up
+Working hours: Monday to Friday, 9:00 to 17:00
+Days that differ: Wednesday 9:00 to 17:00, at home
+Lunch or breaks: 12:00 to 13:00 every day
+Fixed every week: Monday 10:00 to 11:00, team meeting; Thursday 15:00 to 15:30, school pick-up
+My best focus time: mornings
+Keep unplanned: 15% of my free time
+My estimates: writing takes about double; other work as estimated
+Who I report to, or who waits on my work: Sam (manager), the clients
+```
+
+An estimate correction can apply to one kind of task ("writing takes double"): apply it only to
+that kind, and show both figures.
 
 Never say "saved" unless you really can keep notes that a new chat will see. If you can, save the
 block and say where. If you cannot, or you are not sure, say so once and tell them where it will

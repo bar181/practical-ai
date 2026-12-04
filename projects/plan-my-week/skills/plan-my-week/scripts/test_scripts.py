@@ -138,6 +138,39 @@ class CheckPlan(unittest.TestCase):
         p["from"] = {"day": "tue", "time": "15:00"}
         self.assertFalse(any("musts go in first" in e for e in check(p, strict=True)[0]))
 
+    def test_a_must_cannot_slip_from_an_empty_week(self):
+        # Review round 5, break K3: a must goes to "does not fit" while the week before its due day
+        # sits empty, and no non-must took its place. The spare is a floor, not a ceiling.
+        p = copy.deepcopy(PLAN)
+        p["blocks"] = [b for b in p["blocks"] if b["task"] != "t1"]
+        p["does_not_fit"].append({"task": "t1", "hours": 3, "move": "next week"})
+        p["blocks"] = [b for b in p["blocks"] if b["task"] != "t2"]
+        p["does_not_fit"].append({"task": "t2", "hours": 1.5, "move": "next week"})
+        self.assertFalse(any("plan the must into it" in e for e in self.errors(p)))
+        self.assertTrue(any("plan the must into it" in w for w in check(p)[1]))
+        self.assertTrue(any("plan the must into it" in e for e in check(p, strict=True)[0]))
+        # Due Monday 9:20: only 20 minutes come before it, too short to use, so nothing was left empty.
+        p["tasks"][0].update(due="mon", due_time="09:20")
+        self.assertFalse(any("plan the must into it" in e for e in check(p, strict=True)[0]))
+        # Due Monday 9:30: a half-hour gap before it is room the must could have had.
+        p["tasks"][0]["due_time"] = "09:30"
+        self.assertTrue(any("plan the must into it" in e for e in check(p, strict=True)[0]))
+        # A must that can only happen on Thursday, due Wednesday, has no room before it at all.
+        p["tasks"][0].update(due="wed", due_time=None, days=["thu"])
+        self.assertFalse(any("plan the must into it" in e for e in check(p, strict=True)[0]))
+
+    def test_a_small_share_needs_a_reason(self):
+        # Review round 5, break K5: a share of 0.01 kept the spare check quiet.
+        p = copy.deepcopy(PLAN)
+        p["buffer_share"] = 0.01
+        self.assertTrue(any("below the skill's 0.15" in w for w in check(p)[1]))
+        self.assertTrue(any("below the skill's 0.15" in e for e in check(p, strict=True)[0]))
+        p["buffer_reason"] = "The set-up says keep 10%"
+        self.assertFalse(any("below the skill's" in e for e in check(p, strict=True)[0]))
+        p["buffer_share"] = 0.15
+        del p["buffer_reason"]
+        self.assertEqual(check(p, strict=True)[0], [])
+
     def test_buffer_below_share_warns(self):
         p = copy.deepcopy(PLAN)
         p["buffer_share"] = 0.9

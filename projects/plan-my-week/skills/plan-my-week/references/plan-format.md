@@ -31,6 +31,7 @@ a program.
 | `week_of` | The Monday of the week, `YYYY-MM-DD`. Used only for calendar dates |
 | `working_hours` | `default` applies Monday to Friday. Any day can be given as `[start, end]` or `null` for a day off. Saturday and Sunday are off unless given. One window per day: put a lunch break in `fixed` |
 | `buffer_share` | Optional. The share of free time to leave unplanned, from 0 to 1. The checker rounds it up to the half hour, as the skill does, and warns when less is left |
+| `buffer_reason` | Optional. Why `buffer_share` is below the skill's 0.15, in a few words: "the set-up says 10%". A smaller share is the person's choice, never the planner's |
 | `fixed` | Commitments that do not move: `day` (`mon` to `sun`), `start`, `end` (24-hour `HH:MM`), `title`, and `assumed: true` if the planner assumed it (a lunch hour, the part of a day on call). Keep "(assumed)" out of the title: the title can go into a calendar |
 | `tasks` | Every task the person gave, once: a unique `id`, their `title` in their words, `hours` (a number above 0), `estimated` (true if the planner estimated it), `due` (`mon` to `sun`, `later`, or `null`), an optional `due_time` (`HH:MM` on the due day, for "Wednesday noon"), an optional `on` (`mon` to `sun`, for a task the person gave a day: "payroll Thursday"), an optional `days` (the days it can happen, when it needs someone who is only in some days: `["tue", "thu"]`) and `must` (true if it has to happen this week) |
 | `blocks` | Planned work: `day`, `start`, `end`, `task` (an id from `tasks`). Buffer time is left empty, never written as a block |
@@ -44,7 +45,11 @@ For every task, scheduled hours plus `does_not_fit` hours equal its `hours`. Not
 estimate is quietly shrunk to make the week fit. Blocks sit inside working hours, never overlap a
 fixed commitment or each other, and never fall after their task's due day (or, with `due_time`,
 end after that time on the due day). A task with `on` is planned on that day only. A `must` task, or one due
-this week, that does not fit is a warning: the person has someone to tell.
+this week, that does not fit is a warning: the person has someone to tell. With `--strict` it is an
+error when the plan could have kept it: a task that is not a must, with no due day, takes time the
+must could have used ("musts go in first"), or the usable spare before the must's due day and time
+is more than the plan's minimum spare by half an hour or more ("plan the must into it"). The spare
+is a floor, not a place to leave a must out of an empty week.
 
 The checker only knows the tasks in the file. A task never written into `tasks`, or an estimate cut
 in `tasks` itself, adds up. So compare the first plan's tasks with the person's own list once, then
@@ -55,7 +60,7 @@ The checker treats the minimum spare (`buffer_share` of the free hours, rounded 
 as the skill rounds it: 15% of 26 h is 3.9 h, so 4 h) as a warning, or as an error with `--strict`.
 Only gaps of half an hour or more count toward it: a quarter hour between two blocks is no time for
 a surprise. The summary reports both `buffer` and `usable_buffer`. With `--strict`, a plan with no
-`buffer_share` is an error. `week_of`
+`buffer_share` is an error, and so is a share above 0 but below 0.15 with no `buffer_reason`. `week_of`
 must be a Monday. With `--baseline`, a task that is not in the baseline is an error too: a fix must
 not invent work. When the person adds a task, make a new baseline.
 

@@ -17,6 +17,10 @@ does the part a language model gets wrong: the hours. It checks that
     task that is not a must, with no due day and no day of its own, has a block that ends by the
     must's due day and time (and, in a replan, starts after the point), is a warning (an error
     with --strict),
+  - no room left empty: a must that does not fit, while the usable spare before its due day and
+    time (on its allowed days, in gaps of half an hour or more) is more than the plan's minimum
+    spare by half an hour or more, is a warning (an error with --strict): the spare is a floor,
+    not a place to park a must,
   - every "does not fit" entry says what happens to it (next week, cut, hand off, drop or ask),
   - with --baseline EARLIER.json (the first plan, or the task list as the person confirmed it): no
     task from the baseline is missing, no estimate is lower than it was there, no task's title, due
@@ -29,7 +33,9 @@ does the part a language model gets wrong: the hours. It checks that
 and it reports, day by day and for the week, the free hours, the planned hours, the hours left as
 buffer and the hours that do not fit. Warnings (not errors): a task marked "must" or due this week
 that does not fit, a field the format does not know (a typo such as "due_tme"), a plan with no
-"buffer_share" (the spare is then not checked; an error with --strict), spare that is there only
+"buffer_share" (the spare is then not checked; an error with --strict), a "buffer_share" above 0 but
+below the skill's 0.15 with no "buffer_reason" saying the person chose it (an error with
+--strict), spare that is there only
 as slivers under half an hour (an error with --strict), and a buffer smaller than the plan's own "buffer_share" of the free time, rounded
 up to the half hour as the skill rounds it (an error with --strict).
 
@@ -50,8 +56,9 @@ MOVES = ("next week", "cut", "hand off", "drop", "ask")
 FORMAT = "plan-my-week/1"
 TIME = re.compile(r"^([01]\d|2[0-3]):([0-5]\d)$")
 EPS = 0.01
+SKILL_SHARE = 0.15  # the spare the skill keeps unless the person chose another share
 KNOWN = {
-    "plan": {"format", "week_of", "working_hours", "buffer_share", "fixed", "tasks", "blocks", "events", "does_not_fit", "from"},
+    "plan": {"format", "week_of", "working_hours", "buffer_share", "buffer_reason", "fixed", "tasks", "blocks", "events", "does_not_fit", "from"},
     "tasks": {"id", "title", "hours", "estimated", "due", "due_time", "on", "days", "must"},
     "fixed": {"day", "start", "end", "title", "assumed"},
     "blocks": {"day", "start", "end", "task", "kind"},
@@ -299,7 +306,7 @@ def check(plan, baseline=None, strict=False, new=None):
         if new and not point:
             warnings.append('--new names added work but the plan has no "from": a replan without a point can rewrite blocks already done')
 
-    days, total = [], {"working": 0, "fixed": 0, "free": 0, "planned": 0, "usable": 0}
+    days, total, windows = [], {"working": 0, "fixed": 0, "free": 0, "planned": 0, "usable": 0}, {}
     for day in DAYS:
         hrs = work[day]
         if hrs is None:
@@ -317,6 +324,7 @@ def check(plan, baseline=None, strict=False, new=None):
         p = sum(overlap((s, e), hrs) for (d, s, e), _, _ in blocks if d == day)
         taken = sorted(busy + [(s, e) for (d, s, e), _, _ in blocks if d == day])
         u = usable_gaps(taken, hrs)
+        windows[day] = (hrs, taken)
         free = w - f
         days.append({"day": day, "working": hours(w), "fixed": hours(f), "free": hours(free), "planned": hours(p), "buffer": hours(free - p)})
         days[-1]["usable_buffer"] = hours(u)
@@ -344,7 +352,11 @@ def check(plan, baseline=None, strict=False, new=None):
         errors.append(f"buffer_share must be a number from 0 to 1 (got {share!r})")
     elif share == 0:
         (errors if strict else warnings).append("buffer_share is 0: the plan keeps no spare for surprises. The skill keeps 0.15")
-    elif total["free"] > 0:
+    if number(share) and 0 < share < SKILL_SHARE - EPS and not (isinstance(plan.get("buffer_reason"), str) and plan["buffer_reason"].strip()):
+        (errors if strict else warnings).append(
+            f"buffer_share is {share:g}, below the skill's {SKILL_SHARE:g}, with no buffer_reason: "
+            "a smaller share is the person's choice; record it (\"buffer_reason\": \"set-up says 10%\")")
+    if number(share) and 0 < share <= 1 and total["free"] > 0:
         need = min_spare(total["free"], share)
         left = total["free"] - total["planned"]
         summary["week"]["min_buffer"] = hours(need)
@@ -356,6 +368,32 @@ def check(plan, baseline=None, strict=False, new=None):
             msg = (f"buffer is {hours(left):g} h, but only {hours(total['usable']):g} h of it is in gaps of half an hour "
                    f"or more; the plan needs {hours(need):g} h. Join the slivers into longer gaps, or move another block")
             (errors if strict else warnings).append(msg)
+        # Room left empty (break K3): a must slips while usable spare before its due point is more
+        # than the plan's minimum by half an hour or more. The spare floor is not a ceiling.
+        room_week = total["usable"] - need
+        for tid, t in tasks.items():
+            if not (t.get("must") or t.get("due") in DAYS) or moved[tid] <= EPS or room_week < 30:
+                continue
+            last = DAYS.index(t["due"]) if t.get("due") in DAYS else len(DAYS) - 1
+            by = minutes(t["due_time"], "", []) if t.get("due") in DAYS and isinstance(t.get("due_time"), str) \
+                and TIME.match(t["due_time"]) else 24 * 60
+            allowed = t.get("days") if isinstance(t.get("days"), list) and t.get("days") else DAYS
+            if t.get("on") in DAYS:
+                allowed = [t["on"]]
+            before = 0
+            for day, (hrs, taken) in windows.items():
+                i = DAYS.index(day)
+                if i > last or day not in allowed:
+                    continue
+                for gs, ge in gap_list(taken, hrs):
+                    ge = min(ge, by) if i == last else ge
+                    if ge - gs >= 30:
+                        before += ge - gs
+            room = min(room_week, before)
+            if room >= 30:
+                (errors if strict else warnings).append(
+                    f"'{t.get('title', tid)}' is a must and {moved[tid]:g} h of it does not fit, while {hours(room):g} h "
+                    f"of usable spare before it is due is left beyond the {hours(need):g} h minimum the plan keeps: plan the must into it")
     return errors, warnings, summary
 
 
@@ -432,20 +470,25 @@ def compare_baseline(plan, baseline, tasks, blocks, point, new, errors):
                           "a block that started counts as done (up to the point); keep it")
 
 
-def usable_gaps(taken, hrs, least=30):
-    """Minutes of the working window left free in gaps of at least `least` minutes. A quarter hour
-    between two blocks is not time anyone can use for a surprise."""
-    total, cursor = 0, hrs[0]
+def gap_list(taken, hrs, least=30):
+    """The gaps of at least `least` minutes left in the working window, as (start, end) minutes."""
+    gaps, cursor = [], hrs[0]
     for s, e in taken:
         s, e = max(s, hrs[0]), min(e, hrs[1])
         if e <= s:
             continue  # outside the working window: the gym at 19:00 is no gap in the day
         if s > cursor and s - cursor >= least:
-            total += s - cursor
+            gaps.append((cursor, s))
         cursor = max(cursor, e)
     if hrs[1] - cursor >= least:
-        total += hrs[1] - cursor
-    return total
+        gaps.append((cursor, hrs[1]))
+    return gaps
+
+
+def usable_gaps(taken, hrs, least=30):
+    """Minutes of the working window left free in gaps of at least `least` minutes. A quarter hour
+    between two blocks is not time anyone can use for a surprise."""
+    return sum(e - s for s, e in gap_list(taken, hrs, least))
 
 
 def min_spare(free_minutes, share):

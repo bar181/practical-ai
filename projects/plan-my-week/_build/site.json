@@ -24,9 +24,9 @@
           },
           "after": {
             "src": "_build/img/instant-designer-after.webp",
-            "alt": "After: the calendar the chat drew from that one message. Headline: 32 h of work, 29 h of free time, 3 h over before any spare, 4.5 h kept spare, 7.5 h does not fit. Even the musts do not all fit: the last hour of the Fernside newsletter slips to Monday. A line says what this rests on: working 15:45 to 17:00 after pick-up and a full lunch hour, both assumed; without the after-school time the week is 6.5 h over, with a 30-minute lunch 1 h over. Monday to Friday as columns, every block with its time, musts in orange, fixed commitments in grey marked assumed where they are, spare as dashed gaps, due times in red. Does not fit lists the newsletter's last hour with a message to the client, the tax estimate, the portfolio fix, the MOT and tidying files, each with a move"
+            "alt": "After: the calendar the chat drew from that one message. Headline: 33 h of work in 30 h of free time, 3 h over, 5 h kept spare, 8 h has to give. A line under it says what this rests on: a 1 h lunch Monday to Thursday (without it 34 h free and it only fits if nothing goes wrong), working 15:45 to 17:00 after school pick-up (without it 26 h free, 7 h over), and the 'if desperate' evening hour, not counted; 23 of the 33 h are the chat's own estimates. Monday to Friday as columns, every block with its time, musts in yellow, fixed commitments in grey marked assumed where they are, spare as dashed gaps, due times in red. Does not fit lists the rest of the portfolio fix, the tax estimate, the MOT and tidying files, each with a move"
           },
-          "caption": "One message, before and after, from a recorded run on 3 December 2026 by an AI session playing a chat that can draw. Another run of the same message gave a different verdict, which is why the reply says what it rests on. Invented person and clients."
+          "caption": "One message, before and after, from a recorded run on 4 December 2026 by an AI session playing a chat that can draw, on the text that ships. Four runs of the same message that day kept the same free time, plan and spare; the verdict moved from 'fits only if nothing goes wrong' to '3 h over' with the chat's own estimates, which is why the reply says how many hours are its estimates. Invented person and clients."
         }
       ],
       "acceptance": [
@@ -38,10 +38,13 @@
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Run by fresh Claude sessions playing a chat app: two inputs written by the builder (30 November, three rounds) and two written by a separate session that never saw the instructions (2 and 3 December, two rounds each, in a chat that can draw). No chat app has fetched the link yet (it resolves once merged), and no person has tried it.",
-        "function": "3 December round 2, on the text as it stands, checked by a separate session: both replies keep every task (12 of 12, 14 of 14), invent none, keep given days and times, and pass the checker with --strict; the headline and the \"This rests on\" figures add up; assumed times are marked on the calendar blocks and every block shows its time; both calendars stack on a phone. Limits found: the same designer message gave \"fits\" in round 1 and \"3 h over\" in round 2, because the model's estimates and assumptions moved, and the teacher's assumed timetable ends lessons at 15:00 against the 3:30 the person gave. Acceptance: 4 of 5 lines pass on each; the first (a real chat fetching the link) is not proven.",
-        "quality": "Reviewer agents that did not build it: 73/100 overall in round 1, 78, 83, 85, then 86 in round 5. Level 1 immediate value 70, 81, 86, 89, then 90 of a 95 target. Round 5: Level 1 delivers distinct value; the headline number moves between runs of the same message.",
+        "text": "Run by fresh Claude sessions playing a chat app: two inputs written by the builder (30 November, three rounds) and two written by a separate session that never saw the instructions (2, 3 and 4 December, in a chat that can draw; on 4 December the designer message ran four times to measure the spread). No chat app has fetched the link yet (it resolves once merged), and no person has tried it.",
+        "function": "4 December, on the text as it stands, checked by a separate session that did not read the instructions: four designer runs and one teacher run all keep every task (12 of 12, 14 of 14), invent none, and pass the checker with --strict; every sum adds up by hand. The teacher's school day now ends at 15:30 as given. Across the four designer runs free time (29.75 h), planned time (25 h) and spare (4.75 h) are identical, where earlier runs ranged from 28 h to 29.75 h free; the work total still moves from 29.5 h to 33 h with the model's own estimates of four tasks that mostly do not fit, so the verdict moves between 'fits only if nothing goes wrong' and '3 h over'. Each reply says how many hours are its estimates. Limits found: every run counts 15:45 to 17:00 after pick-up as work time, and names it, though one gives no figure for it; legend swatches sit off their words on three of the four calendars. Acceptance: 4 of 5 lines pass on each; the first (a real chat fetching the link) is not proven.",
+        "quality": "Reviewer agents that did not build it: 73/100 overall in round 1, then 78, 83, 85, 86 and 86 in round 6. Level 1 immediate value 70, 81, 86, 89, 90, then 90 of a 95 target. Round 6: free time and the plan are now stable, but the verdict still moves with the model's own estimates, and the two test messages are no longer unseen.",
         "runs": [
+          "quality-results/runs/2026-12-04-instant-designer",
+          "quality-results/runs/2026-12-04-instant-teacher",
+          "quality-results/runs/2026-12-04-function-check",
           "quality-results/runs/2026-12-03-instant-designer",
           "quality-results/runs/2026-12-03-instant-teacher",
           "quality-results/runs/2026-12-03-function-check",
@@ -52,7 +55,8 @@
           "quality-results/runs/2026-11-30-instant-developer",
           "quality-results/review-round-3.md",
           "quality-results/review-round-4.md",
-          "quality-results/review-round-5.md"
+          "quality-results/review-round-5.md",
+          "quality-results/review-round-6.md"
         ]
       }
     },
@@ -146,14 +150,15 @@
         "status": "partly tested",
         "text": "Simulated by Claude sessions outside any app on 30 November, 2 December and 3 December 2026. Not run on any platform or by any person; the saved set-up and the carry-over are shown only as blocks to paste, not in a real assistant.",
         "function": "Round 3, T1 to T9, judged by a separate session: 6 pass, 3 partial, 0 fail; arithmetic checked by hand with no errors; no fixed meeting moved, no task lost or invented, nothing sent, nothing claimed as saved. The two weakest (T2 moved more than it had to; T6 asked instead of planning) were fixed and replayed; the round 4 reviewer judged both a pass. On 3 December T9 ran as written, in a new chat with no set-up saved: one message asking for the whole set-up, then one \"My week set-up\" block, where to keep it, and no claim that it was saved.",
-        "quality": "Reviewer agents: practical business value 78, 77, 82, 85, then 86; assistant usability 66, 66, 72, 73, then 75, of a 90 target. Round 5: distinct value, in simulation only.",
+        "quality": "Reviewer agents: practical business value 78, 77, 82, 85, 86, then 86; assistant usability 66, 66, 72, 73, 75, then 76, of a 90 target. Round 6: distinct value, in simulation only; the set-up layout is written but not yet run.",
         "runs": [
           "quality-results/runs/2026-12-03-level-2-simulated",
           "quality-results/runs/2026-12-02-level-2-simulated",
           "quality-results/runs/2026-11-30-level-2-simulated",
           "quality-results/review-round-3.md",
           "quality-results/review-round-4.md",
-          "quality-results/review-round-5.md"
+          "quality-results/review-round-5.md",
+          "quality-results/review-round-6.md"
         ]
       }
     },
@@ -197,7 +202,7 @@
         {
           "name": "Tests",
           "path": "skills/plan-my-week/scripts/test_scripts.py",
-          "what": "39 tests for both scripts and the schema, standard library only"
+          "what": "41 tests for both scripts and the schema, standard library only"
         }
       ],
       "acceptance": [
@@ -208,15 +213,16 @@
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Run by two coding-agent sessions and three reviewer sessions, 30 November and 2 December 2026. No person has run it; the plugin install and a calendar import were not tried.",
-        "function": "39 script tests pass. On 2 December a fresh coding-agent session followed the engineer guide: plan and replan pass, schema valid, both calendar files parse, a replan cancels removed blocks and raises SEQUENCE, contract 9 of 9. It made 22 broken plans; the checker caught 8 cleanly, 2 with a crash, and missed 12. After fixes all 22 fail and the control passes, confirmed by the round 3 reviewer. Round 4 found four more holes, closed the same day with tests, and a fifth (a must moved past its due day while a non-must took its time) was closed on 3 December: an error under --strict. The round 5 reviewer found that rule fired falsely on a correct replan and after a must's due time; both were fixed the same day, with a test. Two small holes stay open: a must pushed out of a week with room, and a spare share near zero.",
-        "quality": "Reviewer agents: engineering utility 80, 86, 88, 89, then 89; integration flexibility 76, 79, 85, 85, then 85, of a 90 target.",
+        "text": "Run by two coding-agent sessions and several reviewer sessions, 30 November to 4 December 2026. No person has run it; the plugin install and a calendar import were not tried.",
+        "function": "41 script tests pass. On 2 December a fresh coding-agent session followed the engineer guide: plan and replan pass, schema valid, both calendar files parse, a replan cancels removed blocks and raises SEQUENCE, contract 9 of 9. It made 22 broken plans; the checker caught 8 cleanly, 2 with a crash, and missed 12. After fixes all 22 fail and the control passes, confirmed by the round 3 reviewer. Rounds 4 and 5 found more holes, each closed with a test. On 4 December the last two named holes were closed: under --strict, a must that does not fit while usable spare before its due point exceeds the minimum by half an hour is an error, and a spare share below 0.15 needs a buffer_reason. Re-run on every recorded plan, the new rule changed one result: a 2 December agent replan that sent a 1.5 h must to 'ask' with room left before Friday, a true catch.",
+        "quality": "Reviewer agents: engineering utility 80, 86, 88, 89, 89, then 90, at its target; integration flexibility 76, 79, 85, 85, 85, then 85, of a 90 target.",
         "runs": [
           "quality-results/runs/2026-12-02-level-3",
           "quality-results/runs/2026-11-30-level-3",
           "quality-results/review-round-3.md",
           "quality-results/review-round-4.md",
-          "quality-results/review-round-5.md"
+          "quality-results/review-round-5.md",
+          "quality-results/review-round-6.md"
         ]
       }
     }

@@ -24,7 +24,8 @@ guide. Follow the skill's steps and output. You plan; they decide.
 
 Two blocks: "My week set-up" (working hours, fixed weekly commitments, best focus time, the spare
 share, 15% unless they say, any estimate correction, who waits on their work; the person can fill in
-`templates/my-week.md` or say "set me up") and "Next week starts with" (Friday's carry-over). Use
+`templates/my-week.md` or say "set me up"; write it in the skill's layout, one line per item) and
+"Next week starts with" (Friday's carry-over). Use
 them without being asked, and apply the estimate correction to their own estimates of work too,
 showing both (meetings keep their length). Change the set-up only when they say so.
 

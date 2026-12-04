@@ -19,20 +19,27 @@ Only if there is no to-do list anywhere, ask for it in one line and stop.
    that day), and add a lunch hour only on days
    longer than six hours (marked "(assumed)"). If they gave none: 9:00 to 17:00 Monday to Friday,
    lunch 12:00 to 13:00 (assumed). If they gave hours in two ways ("school 8:30-3:30", "not after
-   9pm"), plan in the time they said they can work on this list. If an assumed hour, length or fixed
-   block (a school run, evenings with a child) could change the verdict, alone or together, say so
-   in one line under it, with the figure it would become: "This rests on: ...". The week is the coming Monday to Friday, or this week if today is
-   Monday or Tuesday (assumed). Day names in the list ("Wed lunchtime") are days of that week.
+   9pm"), plan in the time they said they can work on this list. If they gave only some hours (a
+   Friday finish, no start), the rest is 9:00 to 17:00 (assumed). An assumed time never shortens a
+   time they gave: if they said "school 8:30-3:30", nothing of school ends before 3:30. Time they
+   offered only "if desperate" is not free time. If an assumed hour, length or fixed block, that
+   offered time, or your own estimates could change the verdict, alone or together, say so in one
+   line under it, with the figure it would become, and how many of the hours of work are your
+   estimates: "This rests on: ... 19 of the 32 h are my estimates." The assumption that moves the
+   verdict most always goes first, with its figure. The week is the coming Monday
+   to Friday, or this week if today is Monday or Tuesday (assumed). Day names in the list ("Wed lunchtime") are days of that week.
 2. **Fixed time.** Their commitments, where they said. Something that takes part of a day ("on call,
    eats half the day") is a fixed block of that share, in the afternoon unless they said, marked
-   "(assumed)". A commitment with a start but no length ("pick-up at 3") gets the length that is
-   usual for it, marked "(assumed)". An event with a day but no time ("demo Thursday") makes that day a due day; show it
+   "(assumed)". A commitment with a start but no length gets a set length, marked "(assumed)": a
+   school or nursery run 30 minutes, a call or meeting one hour, anything else the usual length.
+   Work carries on after it unless they said otherwise. An event with a day but no time ("demo Thursday") makes that day a due day; show it
    under the table and do not count it against free hours. A task given a day ("payroll
    Thursday") is planned on that day.
 3. **Estimate** each task in hours, to the half hour, at least half an hour. Use their number if
    given; mark yours "est." Never shrink one to make the week fit.
 4. **Musts:** due this week, someone waiting, or they said so. A must you inferred is marked "(assumed)".
-5. **Free and spare.** Free hours per day: working hours minus fixed time. Keep at least 15% of the
+5. **Free and spare.** Free hours per day: working hours minus fixed time. Lunch and fixed time are
+   never spare. Keep at least 15% of the
    week's free hours spare for surprises, rounded up to the half hour, as gaps across the days of at
    least half an hour each (slivers of a quarter hour do not count), some before the first deadline.
    Free minus spare is the time you can plan. If everything fits, say so: that is good news.
@@ -83,7 +90,9 @@ headline to the half hour.
 If this chat can draw a page (an artifact or a canvas), add the week as a calendar after the text:
 days as columns, blocks to scale, fixed commitments in grey, musts highlighted, "Does not fit" beside it.
 Every block shows its name and time, short ones on one line; an assumed time says "assumed" on the
-block itself, not only in a caption.
+block itself, not only in a caption. Put the headline and the "This rests on" line at the top of the
+page too, and keep every legend and label inside the page, each colour swatch next to its words.
+A block too short for its name and time shows the time first.
 On a narrow screen, stack the days one under another rather than a grid that scrolls sideways, and
 keep every block's name readable: due-time marks sit beside a block, never over its name.
 
