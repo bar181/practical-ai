@@ -21,7 +21,7 @@ list, with no task lost and no estimate quietly shrunk.
   meetings, spare time, how your estimates usually run). Then say "plan my week", "something came
   up", "what should I do now?" or "Friday review".
 - **Level 3, engineering toolkit:** a JSON plan format, a checker for the time arithmetic with exact
-  behaviour, a JSON Schema, a calendar file export and 41 tests. An agent writes the plan; a script checks it
+  behaviour, a JSON Schema, a calendar file export and 46 tests. An agent writes the plan; a script checks it
   before a person sees it.
 
 ## Value for business people
@@ -83,66 +83,62 @@ hidden: a task gone, an estimate shrunk, or a block on top of a meeting.
 
 ## Evidence
 
-Everything was run by AI sessions on 30 November and 2, 3 and 4 December 2026, on invented
-inputs. No person has tried any level.
+Everything was run by AI sessions between 30 November and 7 December 2026, on invented inputs. No
+person has tried any level.
 
 **Structure.** The repository's project checker passes, and the link checker finds no broken links.
 
 **Function, Level 1.** Each run was a fresh Claude session playing a chat app, given only the
-message and `INSTANT.md` as the content of the link. Three rounds used inputs the builder wrote.
-The rest used two inputs written by a separate session before it saw the instructions, a teacher
-and a freelance designer, in a chat that can draw, so each run also drew the week as a calendar. A
-separate session checked every reply with the checker. On 4 December the designer message ran four
-times and the teacher message once. All five kept every task, invented none, passed under
-`--strict`, added up by hand, and said what the verdict rests on, with figures. The fifth acceptance line, a real chat app fetching the
-link, is not proven: the link points to the main branch, where the folder appears only after merge.
+message and `INSTANT.md` as the content of the link. Inputs came from the builder at first, then
+from separate sessions that never saw the instructions: a teacher, a designer, and, once the review
+found the text had come to quote those two, a property manager and an HR generalist written by
+sessions that could read no files. A separate session checked each reply with the checker. On 7
+December every run kept every task, invented none, passed under `--strict` and added up by hand.
+The property manager week ran four times and gave the same free time (31.5 h) and the same verdict
+each time; the work moved by an hour with the model's estimates. The fifth acceptance line, a real
+chat app fetching the link, is not proven: the link resolves only after merge.
 
-**Function, Level 2.** Simulated by Claude sessions outside any app on three days, set up with the
-standing instructions and the skill. All nine test scripts ran, including a pasted carry-over and
-"set me up" in a new chat. No meeting was moved, no arithmetic error was found, and nothing was
-claimed as saved. No real Project or assistant has run them.
+**Function, Level 2.** Simulated by Claude sessions outside any app on four days, set up with the
+standing instructions, the skill and a saved set-up. All nine test scripts have run; on 7 December
+T1 to T6 ran again as one week and a reviewer judged all six a pass. Nothing was claimed as saved.
+No real Project or assistant has run them.
 
-**Function, Level 3.** 41 tests pass. Coding-agent sessions followed the engineer guide, with a
-replan and a calendar update, and wrote broken plans to find holes. Each hole they named was closed
-with a test. The newest rule, that a must cannot be left out while usable spare sits empty before
-its due point, caught one real fault when re-run on every recorded plan: an earlier agent replan
-that sent a must to "ask" with room left. The last fixes are backed by their tests only.
+**Function, Level 3.** 46 tests pass. Coding-agent and reviewer sessions followed the engineer guide
+and wrote broken plans to find holes; each hole they named was closed with a test. On 7 December the
+reviewer broke the newest rules with 19 plans and found three holes, closed the same day.
 
-**Quality.** Six reviewer sessions that did not build the tool scored it against the repository's
+**Quality.** Seven reviewer sessions that did not build the tool scored it against the repository's
 level rubric:
 
-| Criterion | Target | R1 | R3 | R6 |
+| Criterion | Target | R1 | R4 | R7 |
 | --- | --- | --- | --- | --- |
-| Level 1: immediate value | 95 | 70 | 86 | 90 |
+| Level 1: immediate value | 95 | 70 | 89 | 92 |
 | Level 1: zero configuration | 100 | 75 | 83 | 83 |
-| Level 2: practical business value | 90 | 78 | 82 | 86 |
-| Level 2: personal assistant usability | 90 | 66 | 72 | 76 |
-| Level 3: engineering utility | 90 | 80 | 88 | 90 |
+| Level 2: practical business value | 90 | 78 | 85 | 88 |
+| Level 2: personal assistant usability | 90 | 66 | 73 | 77 |
+| Level 3: engineering utility | 90 | 80 | 89 | 90 |
 | Level 3: integration flexibility | 90 | 76 | 85 | 85 |
-| Differentiation between levels | 95 | 84 | 88 | 90 |
-| Consistency with the tool's purpose | 95 | 72 | 79 | 89 |
-| Overall | | 73 | 83 | 86 |
+| Differentiation between levels | 95 | 84 | 90 | 90 |
+| Consistency with the tool's purpose | 95 | 72 | 86 | 90 |
+| Overall | | 73 | 85 | 87 |
 
-One criterion, engineering utility, meets its target; the rest are below. The last reviewer judged that all three levels deliver
-distinct value, Level 2 only in simulation.
+One criterion, engineering utility, meets its target. The last reviewer judged that all three levels
+deliver distinct value, Level 2 only in simulation.
 
 ## Limits and later steps
 
 - No person, no real chat app and no assistant platform has run it. That is the next step: the
-  Level 1 prompt in two chat apps after merge, and the Level 2 test scripts in a real Project.
-- The verdict moves between runs. Four runs of one message on one text kept the same free time
-  (29.75 h), plan and spare, but the model's estimates put the work at 29.5 h to 33 h, so the verdict
-  ranged from "fits only if nothing goes wrong" to "3 h over". The plan is stable; the headline
-  number is not yet one to quote.
-- Time just after a child's pick-up counts as work unless the person says otherwise. The reply says
-  so, with the figure, but the verdict rests on the hopeful reading.
-- Every input was written by AI, and the two test messages are now quoted in the instructions. A
-  week written by a session that never saw the text, then real weeks, come next.
-- The format holds one working window a day. Times carry no time zone. No calendar app has imported
-  the export.
-- Three small checker gaps are open: a must due later can take an earlier must's time, a non-must
-  can be left out of an empty week, and a person's own hand-off of a must fails `--strict`.
-- The checker checks arithmetic, not judgement.
+  Level 1 prompt in two chat apps after merge, and the Level 2 scripts in a real Project.
+- The verdict rests on the model's estimates. On a week near the line between two verdicts, the
+  same message gave verdicts from "fits only if nothing goes wrong" to "3 h over". Every reply says
+  how many hours are its estimates; correcting them is the person's job.
+- What the plan contains still moves between runs, even when the verdict holds.
+- The last two rules (lunch at a desk, a task waiting on someone else) have run once or not at all.
+- Every input was written by AI. Real weeks come next.
+- The format holds one working window a day, times carry no time zone, and no calendar app has
+  imported the export.
+- The checker checks arithmetic and order, not judgement. It cannot tell whether the person or the
+  planner chose a move.
 
 ## Try it
 

@@ -4,6 +4,15 @@ One JSON object per week. Write it when an agent or a program needs the plan, th
 `scripts/check_plan.py` on it. People read the Markdown plan in `SKILL.md`; this is the same plan for
 a program.
 
+## Contents
+
+- [An example](#an-example)
+- [The fields](#the-fields)
+- [What the checker enforces](#what-the-checker-enforces)
+- [Running the checker](#running-the-checker)
+
+## An example
+
 ```json
 {
   "format": "plan-my-week/1",
@@ -24,6 +33,8 @@ a program.
   ]
 }
 ```
+
+## The fields
 
 | Field | Rule |
 | --- | --- |
@@ -57,7 +68,10 @@ error when the plan could have kept it:
 The last rule holds for other work too, once the room holds a real block: work that is not a must
 and slips while the week keeps an hour or more of usable spare beyond the minimum before it is due
 (or all of what slipped, if that is under an hour) is a warning (an error with `--strict`). The spare is a floor, not a place to leave work out of an empty week. A move the person
-chose (`"person_chose": true`) is theirs, so none of these rules counts it.
+chose (`"person_chose": true`) is theirs, so none of these rules counts it. With `--baseline`, a fix
+or replan may not add `person_chose` to a task the baseline did not mark (name the task with `--new`
+if the person made the move since). A task given a day, or one whose `days` all fall on or before a
+must's due day, had nowhere later to go, so it is not counted as taking the must's time.
 
 The checker only knows the tasks in the file. A task never written into `tasks`, or an estimate cut
 in `tasks` itself, adds up. So compare the first plan's tasks with the person's own list once, then
@@ -88,6 +102,8 @@ names the new task ids, and the title of any fixed commitment the person reporte
 (`--new t11,"Incident call"`), and sets `from`. Unknown fields are a warning, so a typo
 such as `due_tme` is not silently ignored. With no `buffer_share`, the spare is not checked, and the
 checker says so.
+
+## Running the checker
 
 ```sh
 python3 scripts/check_plan.py plan.json          # a summary, then warnings and errors; exit 1 on any error

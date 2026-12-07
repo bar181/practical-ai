@@ -1,0 +1,301 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2026-12-07",
+  "working_hours": {
+    "default": [
+      "08:30",
+      "17:00"
+    ],
+    "wed": [
+      "06:00",
+      "15:00"
+    ],
+    "fri": [
+      "08:30",
+      "13:00"
+    ]
+  },
+  "buffer_share": 0.15,
+  "fixed": [
+    {
+      "day": "mon",
+      "start": "10:00",
+      "end": "11:00",
+      "title": "HR team meeting"
+    },
+    {
+      "day": "tue",
+      "start": "09:30",
+      "end": "12:00",
+      "title": "Interview panel x2"
+    },
+    {
+      "day": "wed",
+      "start": "06:00",
+      "end": "07:30",
+      "title": "Consultation briefing"
+    },
+    {
+      "day": "wed",
+      "start": "07:30",
+      "end": "08:30",
+      "title": "Drive to head office",
+      "assumed": true
+    },
+    {
+      "day": "thu",
+      "start": "14:00",
+      "end": "15:00",
+      "title": "Solicitor call"
+    },
+    {
+      "day": "mon",
+      "start": "12:30",
+      "end": "13:30",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "tue",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "wed",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "thu",
+      "start": "13:00",
+      "end": "14:00",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "fri",
+      "start": "12:30",
+      "end": "13:00",
+      "title": "Lunch",
+      "assumed": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Disciplinary hearing pack (D. Okonkwo)",
+      "hours": 4,
+      "estimated": false,
+      "due": "wed",
+      "due_time": "12:00",
+      "must": true
+    },
+    {
+      "id": "t2",
+      "title": "Return to work interviews",
+      "hours": 3,
+      "estimated": false,
+      "due": null,
+      "days": [
+        "tue",
+        "thu"
+      ],
+      "must": true
+    },
+    {
+      "id": "t3",
+      "title": "Payroll changes to Fenwick Payroll Bureau",
+      "hours": 2,
+      "estimated": false,
+      "due": "thu",
+      "due_time": "15:00",
+      "must": true
+    },
+    {
+      "id": "t4",
+      "title": "Flexible working policy draft",
+      "hours": 4,
+      "estimated": true,
+      "due": "later",
+      "must": false
+    },
+    {
+      "id": "t5",
+      "title": "Reference requests x4",
+      "hours": 2,
+      "estimated": true,
+      "due": null,
+      "must": true
+    },
+    {
+      "id": "t6",
+      "title": "Xmas party dietary list and seating",
+      "hours": 1,
+      "estimated": true,
+      "due": "thu",
+      "must": true
+    },
+    {
+      "id": "t7",
+      "title": "Probation review chases",
+      "hours": 0.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t8",
+      "title": "Absence stats",
+      "hours": 3,
+      "estimated": false,
+      "due": "fri",
+      "due_time": "12:00",
+      "must": true
+    },
+    {
+      "id": "t9",
+      "title": "Union rep's email",
+      "hours": 1.5,
+      "estimated": true,
+      "due": null,
+      "must": true
+    },
+    {
+      "id": "t10",
+      "title": "Car MOT",
+      "hours": 1,
+      "estimated": false,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t11",
+      "title": "Mum's prescription",
+      "hours": 0.5,
+      "estimated": true,
+      "due": "wed",
+      "must": true
+    },
+    {
+      "id": "t12",
+      "title": "Book flu jab",
+      "hours": 0.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    }
+  ],
+  "blocks": [
+    {
+      "day": "mon",
+      "start": "08:30",
+      "end": "10:00",
+      "task": "t9"
+    },
+    {
+      "day": "mon",
+      "start": "11:00",
+      "end": "12:00",
+      "task": "t1"
+    },
+    {
+      "day": "mon",
+      "start": "13:30",
+      "end": "15:30",
+      "task": "t5"
+    },
+    {
+      "day": "mon",
+      "start": "15:30",
+      "end": "16:30",
+      "task": "t6"
+    },
+    {
+      "day": "mon",
+      "start": "16:30",
+      "end": "17:00",
+      "task": "t11"
+    },
+    {
+      "day": "tue",
+      "start": "08:30",
+      "end": "09:00",
+      "task": "t7"
+    },
+    {
+      "day": "tue",
+      "start": "09:00",
+      "end": "09:30",
+      "task": "t12"
+    },
+    {
+      "day": "tue",
+      "start": "13:00",
+      "end": "15:00",
+      "task": "t1"
+    },
+    {
+      "day": "tue",
+      "start": "15:00",
+      "end": "16:30",
+      "task": "t2"
+    },
+    {
+      "day": "wed",
+      "start": "08:30",
+      "end": "09:30",
+      "task": "t1"
+    },
+    {
+      "day": "wed",
+      "start": "10:00",
+      "end": "12:00",
+      "task": "t3"
+    },
+    {
+      "day": "wed",
+      "start": "13:00",
+      "end": "14:00",
+      "task": "t10"
+    },
+    {
+      "day": "thu",
+      "start": "08:30",
+      "end": "11:30",
+      "task": "t8"
+    },
+    {
+      "day": "thu",
+      "start": "11:30",
+      "end": "13:00",
+      "task": "t2"
+    },
+    {
+      "day": "thu",
+      "start": "15:00",
+      "end": "16:30",
+      "task": "t4"
+    },
+    {
+      "day": "fri",
+      "start": "08:30",
+      "end": "11:00",
+      "task": "t4"
+    }
+  ],
+  "events": [
+    {
+      "day": "mon",
+      "title": "Gareth sends the CCTV timeline and investigation notes"
+    },
+    {
+      "day": "thu",
+      "title": "Christmas party, 18:00 till late"
+    }
+  ],
+  "does_not_fit": []
+}

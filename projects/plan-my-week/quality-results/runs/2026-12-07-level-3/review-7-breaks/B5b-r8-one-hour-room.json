@@ -1,0 +1,121 @@
+{
+ "format": "plan-my-week/1",
+ "week_of": "2026-12-07",
+ "working_hours": {
+  "default": [
+   "09:00",
+   "17:00"
+  ]
+ },
+ "buffer_share": 0.15,
+ "fixed": [
+  {
+   "day": "mon",
+   "start": "12:00",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "tue",
+   "start": "12:00",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "wed",
+   "start": "12:00",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "thu",
+   "start": "12:00",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "fri",
+   "start": "12:00",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  }
+ ],
+ "tasks": [
+  {
+   "id": "c",
+   "title": "Tidy files",
+   "hours": 30.5,
+   "estimated": true,
+   "due": null,
+   "must": false
+  }
+ ],
+ "blocks": [
+  {
+   "day": "mon",
+   "start": "09:00",
+   "end": "12:00",
+   "task": "c"
+  },
+  {
+   "day": "mon",
+   "start": "13:00",
+   "end": "17:00",
+   "task": "c"
+  },
+  {
+   "day": "tue",
+   "start": "09:00",
+   "end": "12:00",
+   "task": "c"
+  },
+  {
+   "day": "tue",
+   "start": "13:00",
+   "end": "17:00",
+   "task": "c"
+  },
+  {
+   "day": "wed",
+   "start": "09:00",
+   "end": "12:00",
+   "task": "c"
+  },
+  {
+   "day": "wed",
+   "start": "13:00",
+   "end": "17:00",
+   "task": "c"
+  },
+  {
+   "day": "thu",
+   "start": "09:00",
+   "end": "12:00",
+   "task": "c"
+  },
+  {
+   "day": "thu",
+   "start": "13:00",
+   "end": "17:00",
+   "task": "c"
+  },
+  {
+   "day": "fri",
+   "start": "09:00",
+   "end": "09:30",
+   "task": "c"
+  }
+ ],
+ "does_not_fit": [
+  {
+   "task": "c",
+   "hours": 2,
+   "move": "next week"
+  }
+ ]
+}

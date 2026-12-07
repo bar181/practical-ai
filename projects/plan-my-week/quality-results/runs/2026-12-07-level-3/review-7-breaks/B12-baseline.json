@@ -1,0 +1,79 @@
+{
+ "format": "plan-my-week/1",
+ "week_of": "2026-12-07",
+ "working_hours": {
+  "default": [
+   "09:00",
+   "17:00"
+  ]
+ },
+ "buffer_share": 0.15,
+ "fixed": [
+  {
+   "day": "mon",
+   "start": "12:00",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "tue",
+   "start": "12:00",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "wed",
+   "start": "12:00",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "thu",
+   "start": "12:00",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "fri",
+   "start": "12:00",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  }
+ ],
+ "tasks": [
+  {
+   "id": "a",
+   "title": "Tender",
+   "hours": 10,
+   "estimated": true,
+   "due": "wed",
+   "must": true
+  }
+ ],
+ "blocks": [
+  {
+   "day": "mon",
+   "start": "09:00",
+   "end": "12:00",
+   "task": "a"
+  },
+  {
+   "day": "mon",
+   "start": "13:00",
+   "end": "17:00",
+   "task": "a"
+  },
+  {
+   "day": "tue",
+   "start": "09:00",
+   "end": "12:00",
+   "task": "a"
+  }
+ ],
+ "does_not_fit": []
+}

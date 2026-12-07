@@ -17,8 +17,8 @@ does the part a language model gets wrong: the hours. It checks that
     task that is not a must, with no due day and no day of its own, has a block that ends by the
     must's due day and time (and, in a replan, starts after the point), is a warning (an error
     with --strict),
-  - musts by due point: a must that does not fit, while a must due later (with no day of its own)
-    has a block that ends by the first must's due day and time, on a day the first must could use,
+  - musts by due point: a must that does not fit, while a must due later (free to go after the
+    first must's due day) has a block that ends by the first must's due day and time, on a day the first must could use,
     is a warning (an error with --strict),
   - no room left empty: a task that does not fit, while the usable spare before its due day and
     time (on its allowed days, in gaps of half an hour or more) is more than the plan's minimum
@@ -26,7 +26,8 @@ does the part a language model gets wrong: the hours. It checks that
     if that is less), is a warning (an error with --strict): the spare is a floor, not a place to
     park work,
   - a move the person chose ("person_chose": true on a does_not_fit entry: "Sam does payroll this
-    week") is theirs: the three rules above do not count it,
+    week") is theirs: the three rules above do not count it, and with --baseline a fix or replan
+    may not add one the baseline did not have (unless the task is named with --new),
   - every "does not fit" entry says what happens to it (next week, cut, hand off, drop or ask),
   - with --baseline EARLIER.json (the first plan, or the task list as the person confirmed it): no
     task from the baseline is missing, no estimate is lower than it was there, no task's title, due
@@ -294,8 +295,14 @@ def check(plan, baseline=None, strict=False, new=None):
     # Musts first (the skill's fit order): a must that does not fit while a task that is not a must,
     # has no due day this week and no day of its own takes time on or before the must's due day.
     # Then musts by due point (break R6): a must due later may not take an earlier must's time.
-    def must_like(t):
-        return bool(t.get("must")) or t.get("due") in DAYS or t.get("on") in DAYS or bool(t.get("days"))
+    def could_go_later(o, last):
+        """Could task o have been placed after day `last`? Not if it was given a day, or if every
+        day it can happen on is on or before `last` (a list of all five weekdays is no excuse)."""
+        if o.get("on") in DAYS:
+            return False
+        if isinstance(o.get("days"), list) and o["days"]:
+            return any(d in DAYS and DAYS.index(d) > last for d in o["days"])
+        return True
     for tid, t in tasks.items():
         if not is_must(t) or slipped[tid] <= EPS:
             continue
@@ -305,14 +312,14 @@ def check(plan, baseline=None, strict=False, new=None):
         could = lambda day, start, end: (DAYS.index(day), end) <= (last, by) and \
             not (point and point[1] is not None and (DAYS.index(day), start) < point)
         took = sorted({tasks[o].get("title", o) for (day, start, end), _, o in blocks
-                       if o != tid and not must_like(tasks[o]) and could(day, start, end)})
+                       if o != tid and not is_must(tasks[o]) and could_go_later(tasks[o], last) and could(day, start, end)})
         if took:
             (errors if strict else warnings).append(
                 f"'{t.get('title', tid)}' is a must and {slipped[tid]:g} h of it does not fit, while "
-                f"{', '.join(repr(x) for x in took)} (not a must, no due day) is planned in time it could have had: musts go in first")
+                f"{', '.join(repr(x) for x in took)} (not a must, and free to go later) is planned in time it could have had: musts go in first")
         ok_days = allowed_days(t)
         later = sorted({tasks[o].get("title", o) for (day, start, end), _, o in blocks
-                        if o != tid and is_must(tasks[o]) and tasks[o].get("on") not in DAYS and not tasks[o].get("days")
+                        if o != tid and is_must(tasks[o]) and could_go_later(tasks[o], last)
                         and due_point(tasks[o]) > (last, by) and day in ok_days and could(day, start, end)})
         if later:
             (errors if strict else warnings).append(
@@ -393,7 +400,8 @@ def check(plan, baseline=None, strict=False, new=None):
             if slipped[tid] <= EPS or room_week < 30:
                 continue
             last, by = due_point(t)
-            last = min(last, len(DAYS) - 1)
+            if last >= len(DAYS):  # no due day this week: all of Sunday counts
+                last, by = len(DAYS) - 1, 24 * 60
             ok_days = allowed_days(t)
             before = 0
             for day, (hrs, taken) in windows.items():
@@ -440,6 +448,13 @@ def compare_baseline(plan, baseline, tasks, blocks, point, new, errors):
             if b.get(rule) != tasks[bid].get(rule):
                 errors.append(f"task '{bid}': {rule} is {json.dumps(tasks[bid].get(rule))} here, "
                               f"{json.dumps(b.get(rule))} in the baseline: only the person changes a task's {rule}")
+    # A move the person chose is theirs: a fix or a replan may not add one (break B12).
+    was_chosen = {d.get("task") for d in baseline.get("does_not_fit") or []
+                  if isinstance(d, dict) and d.get("person_chose") is True}
+    for i, d in enumerate(plan.get("does_not_fit") or []):
+        if isinstance(d, dict) and d.get("person_chose") is True and d.get("task") not in was_chosen and d.get("task") not in new:
+            errors.append(f"does_not_fit[{i}] ({d.get('task')}): person_chose is not in the baseline: only the person chooses a move. "
+                          "If they did, record it in a new baseline, or name the task with --new")
     if "format" not in baseline:
         return  # a task list only: nothing more to compare
     key = lambda f: (f.get("day"), f.get("start"), f.get("end"), f.get("title"))

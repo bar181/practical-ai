@@ -23,6 +23,7 @@ test_overlapping_fixed_commitments_count_once (__main__.CheckPlan.test_overlappi
 test_replan_adds_a_named_task_and_counts_from_its_point (__main__.CheckPlan.test_replan_adds_a_named_task_and_counts_from_its_point) ... ok
 test_replan_cannot_invent_a_meeting (__main__.CheckPlan.test_replan_cannot_invent_a_meeting) ... ok
 test_replan_cannot_rewrite_the_past (__main__.CheckPlan.test_replan_cannot_rewrite_the_past) ... ok
+test_round_7_breaks (__main__.CheckPlan.test_round_7_breaks) ... ok
 test_slivers_of_spare_do_not_count (__main__.CheckPlan.test_slivers_of_spare_do_not_count) ... ok
 test_spare_rounds_up_to_the_half_hour_as_the_skill_does (__main__.CheckPlan.test_spare_rounds_up_to_the_half_hour_as_the_skill_does) ... ok
 test_strict_needs_a_share (__main__.CheckPlan.test_strict_needs_a_share) ... ok
@@ -45,6 +46,6 @@ test_same_input_same_file (__main__.ToIcs.test_same_input_same_file) ... ok
 test_week_of_must_be_monday (__main__.ToIcs.test_week_of_must_be_monday) ... ok
 
 ----------------------------------------------------------------------
-Ran 45 tests in 0.139s
+Ran 46 tests in 0.079s
 
 OK
