@@ -1,0 +1,359 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2026-12-07",
+  "working_hours": {
+    "default": [
+      "08:30",
+      "17:30"
+    ],
+    "wed": [
+      "08:30",
+      "15:00"
+    ],
+    "thu": [
+      "10:00",
+      "17:30"
+    ],
+    "fri": [
+      "08:30",
+      "16:00"
+    ]
+  },
+  "buffer_share": 0.15,
+  "fixed": [
+    {
+      "day": "mon",
+      "start": "09:30",
+      "end": "10:30",
+      "title": "Team meeting"
+    },
+    {
+      "day": "tue",
+      "start": "08:00",
+      "end": "12:00",
+      "title": "Fire alarm service, Hollins Court (let the contractor in)"
+    },
+    {
+      "day": "wed",
+      "start": "16:00",
+      "end": "17:00",
+      "title": "Physio",
+      "assumed": true
+    },
+    {
+      "day": "thu",
+      "start": "14:00",
+      "end": "15:00",
+      "title": "1:1 with Priya"
+    },
+    {
+      "day": "thu",
+      "start": "18:45",
+      "end": "20:30",
+      "title": "Residents association AGM, Hollins Court"
+    },
+    {
+      "day": "mon",
+      "start": "12:30",
+      "end": "13:00",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "tue",
+      "start": "12:00",
+      "end": "12:30",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "wed",
+      "start": "12:30",
+      "end": "13:00",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "thu",
+      "start": "13:00",
+      "end": "13:30",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "fri",
+      "start": "12:30",
+      "end": "13:00",
+      "title": "Lunch",
+      "assumed": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Quarterly service charge statements for Hollins Court",
+      "hours": 4,
+      "estimated": false,
+      "due": "thu",
+      "must": true,
+      "due_time": "17:00"
+    },
+    {
+      "id": "t2",
+      "title": "Damp complaint flat 6B Weaver St: book contractor, call tenant back",
+      "hours": 0.5,
+      "estimated": false,
+      "due": null,
+      "must": true
+    },
+    {
+      "id": "t3a",
+      "title": "Inspection visit: Arden Rd",
+      "hours": 1.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t3b",
+      "title": "Inspection visit: Weaver St",
+      "hours": 1.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t3c",
+      "title": "Inspection visit: Linfield Mews",
+      "hours": 2,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t4",
+      "title": "End of tenancy check out 22 Copse Lane",
+      "hours": 1,
+      "estimated": false,
+      "due": "thu",
+      "must": true,
+      "due_time": "12:00",
+      "days": [
+        "wed",
+        "thu"
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Write up inspection reports",
+      "hours": 1.5,
+      "estimated": false,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t6",
+      "title": "Renewal letters for the 4 Jan leases",
+      "hours": 1,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t7",
+      "title": "Chase 3 rent arrears, formal letter for the 2-month one",
+      "hours": 1.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t8",
+      "title": "Budget for next year for Greyhollow Estates portfolio",
+      "hours": 8.5,
+      "estimated": true,
+      "due": "fri",
+      "must": true
+    },
+    {
+      "id": "t9",
+      "title": "Reply to the board email about the bin store",
+      "hours": 0.5,
+      "estimated": true,
+      "due": null,
+      "must": true
+    },
+    {
+      "id": "t10",
+      "title": "Prep for Team 1:1 with Priya",
+      "hours": 0.5,
+      "estimated": false,
+      "due": "thu",
+      "must": true,
+      "due_time": "14:00"
+    },
+    {
+      "id": "t11",
+      "title": "Update the compliance tracker (gas certs, EICRs)",
+      "hours": 2,
+      "estimated": false,
+      "due": null,
+      "must": true
+    },
+    {
+      "id": "t12",
+      "title": "Car MOT: book it and drop it off",
+      "hours": 0.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t13",
+      "title": "Pick up dry cleaning",
+      "hours": 0.5,
+      "estimated": true,
+      "due": "fri",
+      "must": true,
+      "due_time": "17:30"
+    },
+    {
+      "id": "t14",
+      "title": "Mum's birthday present, post",
+      "hours": 1,
+      "estimated": true,
+      "due": "wed",
+      "must": true
+    }
+  ],
+  "blocks": [
+    {
+      "day": "mon",
+      "start": "08:30",
+      "end": "09:00",
+      "task": "t2"
+    },
+    {
+      "day": "mon",
+      "start": "09:00",
+      "end": "09:30",
+      "task": "t9"
+    },
+    {
+      "day": "mon",
+      "start": "10:30",
+      "end": "12:30",
+      "task": "t11"
+    },
+    {
+      "day": "mon",
+      "start": "13:00",
+      "end": "16:00",
+      "task": "t8"
+    },
+    {
+      "day": "mon",
+      "start": "16:30",
+      "end": "17:30",
+      "task": "t14"
+    },
+    {
+      "day": "tue",
+      "start": "13:30",
+      "end": "15:00",
+      "task": "t3a"
+    },
+    {
+      "day": "tue",
+      "start": "15:00",
+      "end": "17:00",
+      "task": "t3c"
+    },
+    {
+      "day": "tue",
+      "start": "17:00",
+      "end": "17:30",
+      "task": "t5"
+    },
+    {
+      "day": "wed",
+      "start": "08:30",
+      "end": "11:00",
+      "task": "t1"
+    },
+    {
+      "day": "wed",
+      "start": "11:00",
+      "end": "12:30",
+      "task": "t3b"
+    },
+    {
+      "day": "wed",
+      "start": "13:00",
+      "end": "13:30",
+      "task": "t5"
+    },
+    {
+      "day": "wed",
+      "start": "13:30",
+      "end": "14:00",
+      "task": "t10"
+    },
+    {
+      "day": "thu",
+      "start": "10:00",
+      "end": "11:00",
+      "task": "t4"
+    },
+    {
+      "day": "thu",
+      "start": "11:00",
+      "end": "12:30",
+      "task": "t1"
+    },
+    {
+      "day": "thu",
+      "start": "12:30",
+      "end": "13:00",
+      "task": "t5"
+    },
+    {
+      "day": "thu",
+      "start": "15:00",
+      "end": "16:30",
+      "task": "t7"
+    },
+    {
+      "day": "fri",
+      "start": "08:30",
+      "end": "11:30",
+      "task": "t8"
+    },
+    {
+      "day": "fri",
+      "start": "13:00",
+      "end": "15:30",
+      "task": "t8"
+    },
+    {
+      "day": "fri",
+      "start": "15:30",
+      "end": "16:00",
+      "task": "t13"
+    }
+  ],
+  "does_not_fit": [
+    {
+      "task": "t6",
+      "hours": 1,
+      "move": "next week",
+      "note": "Once the rents are confirmed (ask Mr Okonjo-Pike)"
+    },
+    {
+      "task": "t12",
+      "hours": 0.5,
+      "move": "next week",
+      "note": "Booking call could use Thursday's spare"
+    }
+  ]
+}

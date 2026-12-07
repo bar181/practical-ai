@@ -34,14 +34,15 @@ Afternoon); the arithmetic day by day; where to start; and notes on what it assu
 in 26 hours of free time. The verdict: it only fits if nothing goes wrong, so 1 hour moves.
 
 In a chat that can draw a page (an artifact or a canvas), it also draws the week as a calendar.
-See [a designer's week, drawn](../quality-results/runs/2026-12-04-instant-designer/round-2/calendar-laptop.png)
-from [one message](../quality-results/runs/2026-12-04-instant-designer/message.txt), and
-[a teacher's](../quality-results/runs/2026-12-04-instant-teacher/calendar-laptop.png) from
-[another](../quality-results/runs/2026-12-04-instant-teacher/message.txt), each recorded by an AI
-session playing the chat. The same designer message, run four times, gave the same free time and
-the same planned week, but a verdict from "fits only if nothing goes wrong" to "3 h over", because
-the chat's own estimates moved: correct the hours marked "est." and the verdict is yours. The people
-and clients are invented.
+See [a property manager's week, drawn](../quality-results/runs/2026-12-07-instant-property-manager/round-2/calendar-laptop.png)
+from [one message](../quality-results/runs/2026-12-07-instant-property-manager/message.txt), and
+[a designer's](../quality-results/runs/2026-12-07-instant-designer/calendar-laptop.png) from
+[another](../quality-results/runs/2026-12-07-instant-designer/message.txt), each recorded by an AI
+session playing the chat. The property manager's message, written by a session that never saw the
+instructions, ran four times and gave the same free time and the same verdict each time; the work
+moved by an hour with the chat's own estimates. A week close to the line can still change verdict
+on those estimates: correct the hours marked "est." and the verdict is yours. The people and firms
+are invented.
 
 ## Check before you use it
 

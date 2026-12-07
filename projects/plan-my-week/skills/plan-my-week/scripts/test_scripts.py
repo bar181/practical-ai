@@ -33,7 +33,8 @@ PLAN = {
         {"day": "tue", "start": "13:00", "end": "14:30", "task": "t2"},
         {"day": "thu", "start": "09:00", "end": "12:00", "task": "t3"},
     ],
-    "does_not_fit": [{"task": "t3", "hours": 3, "move": "next week", "note": "Start the rest on Monday"}],
+    "does_not_fit": [{"task": "t3", "hours": 3, "move": "next week", "person_chose": True,
+                      "note": "The person said: the rest waits for the new supplier prices next week"}],
 }
 
 
@@ -158,6 +159,77 @@ class CheckPlan(unittest.TestCase):
         # A must that can only happen on Thursday, due Wednesday, has no room before it at all.
         p["tasks"][0].update(due="wed", due_time=None, days=["thu"])
         self.assertFalse(any("plan the must into it" in e for e in check(p, strict=True)[0]))
+
+    def test_musts_go_in_by_due_day(self):
+        # Review round 6, break R6: a must due Friday takes Monday and Tuesday while a must due
+        # Wednesday slips. Done by due day, the Wednesday must would fit.
+        p = copy.deepcopy(PLAN)
+        p["tasks"] = [
+            {"id": "a", "title": "Tender (invented)", "hours": 14, "estimated": True, "due": "wed", "must": True},
+            {"id": "b", "title": "Year-end accounts (invented)", "hours": 6, "estimated": True, "due": "fri", "must": True},
+        ]
+        p["fixed"] = []
+        p["working_hours"] = {"default": ["09:00", "17:00"]}
+        p["blocks"] = [
+            {"day": "mon", "start": "09:00", "end": "15:00", "task": "b"},
+            {"day": "tue", "start": "09:00", "end": "17:00", "task": "a"},
+            {"day": "wed", "start": "09:00", "end": "13:00", "task": "a"},
+        ]
+        p["does_not_fit"] = [{"task": "a", "hours": 2, "move": "ask"}]
+        msg = "musts go in by due day"
+        self.assertTrue(any(msg in w for w in check(p)[1]))
+        self.assertTrue(any(msg in e for e in check(p, strict=True)[0]))
+        # The later must is given Monday ("on"): its block is where the person put it, not a choice.
+        p["tasks"][1]["on"] = "mon"
+        self.assertFalse(any(msg in e for e in check(p, strict=True)[0]))
+        # Or the earlier must can only happen on Tuesday and Wednesday: Monday was never its time.
+        del p["tasks"][1]["on"]
+        p["tasks"][0]["days"] = ["tue", "wed"]
+        self.assertFalse(any(msg in e for e in check(p, strict=True)[0]))
+
+    def test_work_cannot_slip_from_an_empty_week_and_the_person_may_choose_a_move(self):
+        # Review round 6, break R8: a task that is not a must slips while the week sits empty.
+        p = copy.deepcopy(PLAN)
+        del p["does_not_fit"][0]["person_chose"]
+        self.assertTrue(any("plan it in" in w for w in check(p)[1]))
+        self.assertTrue(any("plan it in" in e for e in check(p, strict=True)[0]))
+        # But half an hour of room beyond the minimum is no place for 2 h of work that is not a must.
+        p = copy.deepcopy(PLAN)
+        p["working_hours"] = {"default": ["09:00", "10:00"]}
+        p["fixed"], p["tasks"] = [], [{"id": "g", "title": "Gym", "hours": 5, "estimated": True, "due": None}]
+        p["blocks"] = [{"day": d, "start": "09:00", "end": "09:30", "task": "g"} for d in ("mon", "tue")]
+        p["does_not_fit"] = [{"task": "g", "hours": 4, "move": "next week"}]
+        # 5 h free, 1 h planned, 4 h spare, 1 h minimum: 3 h of room, so it counts.
+        self.assertTrue(any("plan it in" in e for e in check(p, strict=True)[0]))
+        p["blocks"] += [{"day": d, "start": "09:00", "end": "09:30", "task": "g"} for d in ("wed", "thu", "fri")]
+        p["blocks"] += [{"day": "mon", "start": "09:30", "end": "10:00", "task": "g"},
+                        {"day": "tue", "start": "09:30", "end": "10:00", "task": "g"}]
+        p["does_not_fit"][0]["hours"] = 1.5
+        # 3.5 h planned, 1.5 h spare, 1 h minimum: half an hour of room, under the hour 1.5 h of gym needs.
+        self.assertFalse(any("plan it in" in e for e in check(p, strict=True)[0]))
+        # Break R9: the person hands a must to someone else. Their decision passes.
+        p = copy.deepcopy(PLAN)
+        p["blocks"] = [b for b in p["blocks"] if b["task"] != "t1"]
+        p["does_not_fit"].append({"task": "t1", "hours": 3, "move": "hand off", "person_chose": True,
+                                  "note": "The person said Sam writes it this month"})
+        self.assertEqual(check(p, strict=True)[0], [])
+        p["does_not_fit"][-1]["person_chose"] = "yes"
+        self.assertTrue(any("person_chose must be true or false" in e for e in check(p)[0]))
+
+    def test_the_empty_room_message_adds_up(self):
+        # Review round 6: the message printed the excess as if it were the total. Now it gives the
+        # week's usable spare, the excess over the minimum, and the part before the due point.
+        p = copy.deepcopy(PLAN)
+        p["blocks"] = [b for b in p["blocks"] if b["task"] != "t1"]
+        p["does_not_fit"].append({"task": "t1", "hours": 3, "move": "next week"})
+        msg = [e for e in check(p, strict=True)[0] if "plan the must into it" in e][0]
+        self.assertIn("the week keeps 28 h of usable spare, 23 h more than the 5 h minimum", msg)
+
+    def test_a_share_just_under_the_skills_needs_a_reason(self):
+        # Review round 6, break R7a: 0.145 slipped under the old tolerance.
+        p = copy.deepcopy(PLAN)
+        p["buffer_share"] = 0.145
+        self.assertTrue(any("below the skill's 0.15" in e for e in check(p, strict=True)[0]))
 
     def test_a_small_share_needs_a_reason(self):
         # Review round 5, break K5: a share of 0.01 kept the spare check quiet.

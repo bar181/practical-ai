@@ -1,0 +1,50 @@
+test_a_must_cannot_slip_from_an_empty_week (__main__.CheckPlan.test_a_must_cannot_slip_from_an_empty_week) ... ok
+test_a_share_just_under_the_skills_needs_a_reason (__main__.CheckPlan.test_a_share_just_under_the_skills_needs_a_reason) ... ok
+test_a_small_share_needs_a_reason (__main__.CheckPlan.test_a_small_share_needs_a_reason) ... ok
+test_bad_shapes_are_errors_not_crashes (__main__.CheckPlan.test_bad_shapes_are_errors_not_crashes) ... ok
+test_bad_time (__main__.CheckPlan.test_bad_time) ... ok
+test_baseline_catches_a_dropped_task_and_a_cut_estimate (__main__.CheckPlan.test_baseline_catches_a_dropped_task_and_a_cut_estimate) ... ok
+test_baseline_guards_rules_fixed_hours_and_share (__main__.CheckPlan.test_baseline_guards_rules_fixed_hours_and_share) ... ok
+test_baseline_keeps_the_week_and_its_events_and_strict_needs_spare (__main__.CheckPlan.test_baseline_keeps_the_week_and_its_events_and_strict_needs_spare) ... ok
+test_block_after_due_day (__main__.CheckPlan.test_block_after_due_day) ... ok
+test_buffer_below_share_warns (__main__.CheckPlan.test_buffer_below_share_warns) ... ok
+test_buffer_blocks_are_rejected (__main__.CheckPlan.test_buffer_blocks_are_rejected) ... ok
+test_days_someone_is_available (__main__.CheckPlan.test_days_someone_is_available) ... ok
+test_due_time_on_the_due_day (__main__.CheckPlan.test_due_time_on_the_due_day) ... ok
+test_lost_task_is_caught (__main__.CheckPlan.test_lost_task_is_caught) ... ok
+test_must_task_that_does_not_fit_warns (__main__.CheckPlan.test_must_task_that_does_not_fit_warns) ... ok
+test_musts_first_counts_only_time_the_must_could_use (__main__.CheckPlan.test_musts_first_counts_only_time_the_must_could_use) ... ok
+test_musts_go_in_by_due_day (__main__.CheckPlan.test_musts_go_in_by_due_day) ... ok
+test_musts_go_in_first (__main__.CheckPlan.test_musts_go_in_first) ... ok
+test_outside_working_hours (__main__.CheckPlan.test_outside_working_hours) ... ok
+test_overlap_between_blocks (__main__.CheckPlan.test_overlap_between_blocks) ... ok
+test_overlap_with_fixed_commitment (__main__.CheckPlan.test_overlap_with_fixed_commitment) ... ok
+test_overlapping_fixed_commitments_count_once (__main__.CheckPlan.test_overlapping_fixed_commitments_count_once) ... ok
+test_replan_adds_a_named_task_and_counts_from_its_point (__main__.CheckPlan.test_replan_adds_a_named_task_and_counts_from_its_point) ... ok
+test_replan_cannot_invent_a_meeting (__main__.CheckPlan.test_replan_cannot_invent_a_meeting) ... ok
+test_replan_cannot_rewrite_the_past (__main__.CheckPlan.test_replan_cannot_rewrite_the_past) ... ok
+test_slivers_of_spare_do_not_count (__main__.CheckPlan.test_slivers_of_spare_do_not_count) ... ok
+test_spare_rounds_up_to_the_half_hour_as_the_skill_does (__main__.CheckPlan.test_spare_rounds_up_to_the_half_hour_as_the_skill_does) ... ok
+test_strict_needs_a_share (__main__.CheckPlan.test_strict_needs_a_share) ... ok
+test_strict_spare_and_monday_and_added_task (__main__.CheckPlan.test_strict_spare_and_monday_and_added_task) ... ok
+test_task_given_a_day_stays_on_it (__main__.CheckPlan.test_task_given_a_day_stays_on_it) ... ok
+test_the_empty_room_message_adds_up (__main__.CheckPlan.test_the_empty_room_message_adds_up) ... ok
+test_unknown_fields_and_missing_share_warn (__main__.CheckPlan.test_unknown_fields_and_missing_share_warn) ... ok
+test_unknown_task_and_bad_move (__main__.CheckPlan.test_unknown_task_and_bad_move) ... ok
+test_valid_plan_passes_and_adds_up (__main__.CheckPlan.test_valid_plan_passes_and_adds_up) ... ok
+test_weekend_is_off_unless_given (__main__.CheckPlan.test_weekend_is_off_unless_given) ... ok
+test_work_cannot_slip_from_an_empty_week_and_the_person_may_choose_a_move (__main__.CheckPlan.test_work_cannot_slip_from_an_empty_week_and_the_person_may_choose_a_move) ... ok
+test_sample_plan_validates_when_jsonschema_is_installed (__main__.Schema.test_sample_plan_validates_when_jsonschema_is_installed) ... ok
+test_schema_loads_and_names_every_top_level_field (__main__.Schema.test_schema_loads_and_names_every_top_level_field) ... ok
+test_blocks_become_events_on_the_right_dates (__main__.ToIcs.test_blocks_become_events_on_the_right_dates) ... ok
+test_event_ids_survive_a_moved_block (__main__.ToIcs.test_event_ids_survive_a_moved_block) ... ok
+test_fixed_included_on_request_and_escaped (__main__.ToIcs.test_fixed_included_on_request_and_escaped) ... ok
+test_long_lines_fold (__main__.ToIcs.test_long_lines_fold) ... ok
+test_replan_cancels_removed_blocks_and_raises_sequence (__main__.ToIcs.test_replan_cancels_removed_blocks_and_raises_sequence) ... ok
+test_same_input_same_file (__main__.ToIcs.test_same_input_same_file) ... ok
+test_week_of_must_be_monday (__main__.ToIcs.test_week_of_must_be_monday) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.139s
+
+OK

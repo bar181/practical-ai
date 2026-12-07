@@ -17,10 +17,16 @@ does the part a language model gets wrong: the hours. It checks that
     task that is not a must, with no due day and no day of its own, has a block that ends by the
     must's due day and time (and, in a replan, starts after the point), is a warning (an error
     with --strict),
-  - no room left empty: a must that does not fit, while the usable spare before its due day and
+  - musts by due point: a must that does not fit, while a must due later (with no day of its own)
+    has a block that ends by the first must's due day and time, on a day the first must could use,
+    is a warning (an error with --strict),
+  - no room left empty: a task that does not fit, while the usable spare before its due day and
     time (on its allowed days, in gaps of half an hour or more) is more than the plan's minimum
-    spare by half an hour or more, is a warning (an error with --strict): the spare is a floor,
-    not a place to park a must,
+    spare by half an hour or more for a must (for other work, by an hour, or by all of what slipped
+    if that is less), is a warning (an error with --strict): the spare is a floor, not a place to
+    park work,
+  - a move the person chose ("person_chose": true on a does_not_fit entry: "Sam does payroll this
+    week") is theirs: the three rules above do not count it,
   - every "does not fit" entry says what happens to it (next week, cut, hand off, drop or ask),
   - with --baseline EARLIER.json (the first plan, or the task list as the person confirmed it): no
     task from the baseline is missing, no estimate is lower than it was there, no task's title, due
@@ -34,7 +40,7 @@ and it reports, day by day and for the week, the free hours, the planned hours, 
 buffer and the hours that do not fit. Warnings (not errors): a task marked "must" or due this week
 that does not fit, a field the format does not know (a typo such as "due_tme"), a plan with no
 "buffer_share" (the spare is then not checked; an error with --strict), a "buffer_share" above 0 but
-below the skill's 0.15 with no "buffer_reason" saying the person chose it (an error with
+below the skill's 0.15 (even by a little) with no "buffer_reason" saying the person chose it (an error with
 --strict), spare that is there only
 as slivers under half an hour (an error with --strict), and a buffer smaller than the plan's own "buffer_share" of the free time, rounded
 up to the half hour as the skill rounds it (an error with --strict).
@@ -63,7 +69,7 @@ KNOWN = {
     "fixed": {"day", "start", "end", "title", "assumed"},
     "blocks": {"day", "start", "end", "task", "kind"},
     "events": {"day", "title"},
-    "does_not_fit": {"task", "hours", "move", "note"},
+    "does_not_fit": {"task", "hours", "move", "note", "person_chose"},
 }
 RULES = ("title", "due", "due_time", "on", "days", "must")
 
@@ -256,6 +262,7 @@ def check(plan, baseline=None, strict=False, new=None):
         scheduled[tid] += end - start
 
     moved = {tid: 0.0 for tid in tasks}
+    slipped = {tid: 0.0 for tid in tasks}  # moved by the planner, not by the person's own choice
     for i, d in items(plan, "does_not_fit", errors, warnings):
         tid = d.get("task")
         where = f"does_not_fit[{i}] ({tid})"
@@ -269,6 +276,11 @@ def check(plan, baseline=None, strict=False, new=None):
         if d.get("move") not in MOVES:
             errors.append(f"{where}: move '{d.get('move')}' is not one of: {', '.join(MOVES)}")
         moved[tid] += h
+        chose = d.get("person_chose")
+        if chose is not None and not isinstance(chose, bool):
+            errors.append(f"{where}: person_chose must be true or false (got {chose!r})")
+        elif chose is not True:
+            slipped[tid] += h
         t = tasks[tid]
         if t.get("must") or t.get("due") in DAYS:
             why = "is marked must" if t.get("must") else f"is due {t.get('due')}"
@@ -281,15 +293,13 @@ def check(plan, baseline=None, strict=False, new=None):
 
     # Musts first (the skill's fit order): a must that does not fit while a task that is not a must,
     # has no due day this week and no day of its own takes time on or before the must's due day.
+    # Then musts by due point (break R6): a must due later may not take an earlier must's time.
     def must_like(t):
         return bool(t.get("must")) or t.get("due") in DAYS or t.get("on") in DAYS or bool(t.get("days"))
     for tid, t in tasks.items():
-        if not (t.get("must") or t.get("due") in DAYS) or moved[tid] <= EPS:
+        if not is_must(t) or slipped[tid] <= EPS:
             continue
-        last = DAYS.index(t["due"]) if t.get("due") in DAYS else len(DAYS) - 1
-        by = 24 * 60
-        if t.get("due") in DAYS and isinstance(t.get("due_time"), str) and TIME.match(t["due_time"]):
-            by = minutes(t["due_time"], "", [])
+        last, by = due_point(t)
         # Only time the must could still have used: a block that ends by the must's due day and time,
         # and, in a replan, starts at or after the point (blocks before it are done and cannot move).
         could = lambda day, start, end: (DAYS.index(day), end) <= (last, by) and \
@@ -298,8 +308,16 @@ def check(plan, baseline=None, strict=False, new=None):
                        if o != tid and not must_like(tasks[o]) and could(day, start, end)})
         if took:
             (errors if strict else warnings).append(
-                f"'{t.get('title', tid)}' is a must and {moved[tid]:g} h of it does not fit, while "
+                f"'{t.get('title', tid)}' is a must and {slipped[tid]:g} h of it does not fit, while "
                 f"{', '.join(repr(x) for x in took)} (not a must, no due day) is planned in time it could have had: musts go in first")
+        ok_days = allowed_days(t)
+        later = sorted({tasks[o].get("title", o) for (day, start, end), _, o in blocks
+                        if o != tid and is_must(tasks[o]) and tasks[o].get("on") not in DAYS and not tasks[o].get("days")
+                        and due_point(tasks[o]) > (last, by) and day in ok_days and could(day, start, end)})
+        if later:
+            (errors if strict else warnings).append(
+                f"'{t.get('title', tid)}' is a must and {slipped[tid]:g} h of it does not fit, while "
+                f"{', '.join(repr(x) for x in later)} (a must due later) is planned in time it could have had: musts go in by due day")
 
     if baseline is not None:
         compare_baseline(plan, baseline, tasks, blocks, point, new or (), errors)
@@ -352,7 +370,7 @@ def check(plan, baseline=None, strict=False, new=None):
         errors.append(f"buffer_share must be a number from 0 to 1 (got {share!r})")
     elif share == 0:
         (errors if strict else warnings).append("buffer_share is 0: the plan keeps no spare for surprises. The skill keeps 0.15")
-    if number(share) and 0 < share < SKILL_SHARE - EPS and not (isinstance(plan.get("buffer_reason"), str) and plan["buffer_reason"].strip()):
+    if number(share) and 0 < share < SKILL_SHARE - 1e-9 and not (isinstance(plan.get("buffer_reason"), str) and plan["buffer_reason"].strip()):
         (errors if strict else warnings).append(
             f"buffer_share is {share:g}, below the skill's {SKILL_SHARE:g}, with no buffer_reason: "
             "a smaller share is the person's choice; record it (\"buffer_reason\": \"set-up says 10%\")")
@@ -368,32 +386,36 @@ def check(plan, baseline=None, strict=False, new=None):
             msg = (f"buffer is {hours(left):g} h, but only {hours(total['usable']):g} h of it is in gaps of half an hour "
                    f"or more; the plan needs {hours(need):g} h. Join the slivers into longer gaps, or move another block")
             (errors if strict else warnings).append(msg)
-        # Room left empty (break K3): a must slips while usable spare before its due point is more
-        # than the plan's minimum by half an hour or more. The spare floor is not a ceiling.
+        # Room left empty (breaks K3 and R8): work slips while usable spare before its due point is
+        # more than the plan's minimum by half an hour or more. The spare floor is not a ceiling.
         room_week = total["usable"] - need
         for tid, t in tasks.items():
-            if not (t.get("must") or t.get("due") in DAYS) or moved[tid] <= EPS or room_week < 30:
+            if slipped[tid] <= EPS or room_week < 30:
                 continue
-            last = DAYS.index(t["due"]) if t.get("due") in DAYS else len(DAYS) - 1
-            by = minutes(t["due_time"], "", []) if t.get("due") in DAYS and isinstance(t.get("due_time"), str) \
-                and TIME.match(t["due_time"]) else 24 * 60
-            allowed = t.get("days") if isinstance(t.get("days"), list) and t.get("days") else DAYS
-            if t.get("on") in DAYS:
-                allowed = [t["on"]]
+            last, by = due_point(t)
+            last = min(last, len(DAYS) - 1)
+            ok_days = allowed_days(t)
             before = 0
             for day, (hrs, taken) in windows.items():
                 i = DAYS.index(day)
-                if i > last or day not in allowed:
+                if i > last or day not in ok_days:
                     continue
                 for gs, ge in gap_list(taken, hrs):
                     ge = min(ge, by) if i == last else ge
                     if ge - gs >= 30:
                         before += ge - gs
             room = min(room_week, before)
-            if room >= 30:
+            # A must counts from half an hour. Work that is not a must counts only when the room holds a
+            # real block: an hour, or all of what slipped if that is less. Half an hour of a gym session is no plan.
+            least = 30 if is_must(t) else max(30, min(60, round(slipped[tid] * 60)))
+            if room >= least:
+                kind = "is a must" if is_must(t) else "is not a must"
+                fix = "plan the must into it" if is_must(t) else \
+                    'plan it in, or mark the move "person_chose": true if the person chose it'
                 (errors if strict else warnings).append(
-                    f"'{t.get('title', tid)}' is a must and {moved[tid]:g} h of it does not fit, while {hours(room):g} h "
-                    f"of usable spare before it is due is left beyond the {hours(need):g} h minimum the plan keeps: plan the must into it")
+                    f"'{t.get('title', tid)}' {kind} and {slipped[tid]:g} h of it does not fit, while the week keeps "
+                    f"{hours(total['usable']):g} h of usable spare, {hours(room_week):g} h more than the {hours(need):g} h minimum, "
+                    f"and {hours(before):g} h of it comes before it is due: {fix}")
     return errors, warnings, summary
 
 
@@ -468,6 +490,31 @@ def compare_baseline(plan, baseline, tasks, blocks, point, new, errors):
         for d, s, tid in sorted(set(old) - seen, key=lambda x: (DAYS.index(x[0]), x[1])):
             errors.append(f"the block {d} {hhmm(s)}-{hhmm(old[(d, s, tid)])} ({tid}) started before the replan point and is gone: "
                           "a block that started counts as done (up to the point); keep it")
+
+
+def is_must(t):
+    """A must: marked so, or due a day this week."""
+    return bool(t.get("must")) or t.get("due") in DAYS
+
+
+def due_point(t):
+    """(day index, minute) by which a task must be done; a task with no due day this week is due
+    after Sunday, so any must with a due day comes before it."""
+    if t.get("due") in DAYS:
+        by = 24 * 60
+        if isinstance(t.get("due_time"), str) and TIME.match(t["due_time"]):
+            by = int(t["due_time"][:2]) * 60 + int(t["due_time"][3:])
+        return DAYS.index(t["due"]), by
+    return len(DAYS), 0
+
+
+def allowed_days(t):
+    """The days a task can happen on: its given day, its allowed days, or any day."""
+    if t.get("on") in DAYS:
+        return [t["on"]]
+    if isinstance(t.get("days"), list) and t["days"]:
+        return t["days"]
+    return list(DAYS)
 
 
 def gap_list(taken, hrs, least=30):

@@ -1837,9 +1837,9 @@ const planMyWeek: Tool = {
     "Not the decider. It suggests what to drop or hand off; you choose.",
   ],
   status: {
-    date: "4 December 2026",
+    date: "7 December 2026",
     label: "Draft",
-    text: "Built by AI on 30 November 2026 and reviewed by AI on 30 November and 2, 3 and 4 December 2026, on invented inputs. Six reviews by separate Claude sessions scored it against the level standard. Not yet tried by a person, in a chat app, or in ChatGPT or Gemini.",
+    text: "Built by AI on 30 November 2026 and reviewed by AI on 30 November and 2, 3, 4 and 7 December 2026, on invented inputs. Seven reviews by separate Claude sessions scored it against the level standard. Not yet tried by a person, in a chat app, or in ChatGPT or Gemini.",
   },
   readme: "https://github.com/bar181/practical-ai/tree/main/projects/plan-my-week",
   skill: "skills/plan-my-week/SKILL.md",

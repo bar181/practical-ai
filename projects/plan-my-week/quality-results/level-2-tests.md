@@ -8,14 +8,19 @@ result in [`README.md`](README.md). Everything below is invented.
 
 ## The set-up to save
 
-```
-Working hours: Monday to Friday, 8:30 to 16:30. Friday to 13:00.
-Lunch: 12:00 to 12:30 every day.
-Fixed every week: Monday 9:00 to 10:00, team meeting. Wednesday 15:00 to 16:00, client call.
-My best focus time: mornings.
-Keep unplanned: 15%.
-My estimates: I usually take about a quarter longer than I think.
-Who waits on my work: Rosa (director), the Fernhill client.
+In the same layout and labels as [`templates/my-week.md`](../templates/my-week.md) and the skill's
+"My week set-up" block:
+
+```text
+My week set-up
+Working hours: Monday to Friday, 8:30 to 16:30
+Days that differ: Friday 8:30 to 13:00
+Lunch or breaks: 12:00 to 12:30 every day
+Fixed every week: Monday 9:00 to 10:00, team meeting; Wednesday 15:00 to 16:00, client call
+My best focus time: mornings
+Keep unplanned: 15% of my free time
+My estimates: I usually take about a quarter longer than I think
+Who I report to, or who waits on my work: Rosa (director), the Fernhill client
 ```
 
 ## The scripts

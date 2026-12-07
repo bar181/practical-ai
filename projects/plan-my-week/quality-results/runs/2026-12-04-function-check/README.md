@@ -14,3 +14,7 @@ The reports were written in a working folder outside the repository and name its
 `designer-run-1-check-strict.txt` and so on, `teacher-plan.json`, and `round-2/designer-plan.json`;
 the runs `designer-1` to `designer-3` are `run-1` to `run-3` in `../2026-12-04-instant-designer/`, and
 `designer-4` is its `round-2/`.
+
+Note added on 7 December 2026 by the builder: `results.md` names the files `out/<run>/plan.json`
+and `out/<run>/check-strict.txt`. They were saved in this folder as `designer-run-1-plan.json`,
+`designer-run-1-check-strict.txt` and so on. Nothing else was changed.

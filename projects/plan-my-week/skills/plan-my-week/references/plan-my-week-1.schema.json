@@ -222,6 +222,10 @@
           },
           "note": {
             "type": "string"
+          },
+          "person_chose": {
+            "type": "boolean",
+            "description": "True when the person chose this move themselves (\"Sam does payroll this week\"). The checker's musts and empty-room rules do not count it. Never set it for a move the planner chose."
           }
         },
         "additionalProperties": false

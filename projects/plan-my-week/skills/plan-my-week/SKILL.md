@@ -26,37 +26,40 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
 
 ## The steps
 
-1. **Hours.** Use their working hours as given (a closing time ends that day), and add a lunch hour only on days longer than six
-   hours, marked "(assumed)". With no hours at all: 9:00 to 17:00 Monday to Friday, lunch 12:00 to
-   13:00 (assumed). The week is the coming Monday to Friday, or this week if today is Monday or
-   Tuesday (assumed). Planning part-way through a day starts from now. If they gave hours in two
-   ways ("school 8:30-3:30", "not after 9pm"), plan in the time they said they can work on this
-   list. If they gave only some hours (a Friday finish, no start), the rest is 9:00 to 17:00
-   (assumed). An assumed time never shortens a time they gave: if they said "school 8:30-3:30",
-   nothing of school ends before 3:30. Time they offered only "if desperate" is not free time. If an
-   assumed hour, length or fixed block (a school run, evenings with a child), that offered time, or
-   your own estimates could change the verdict, alone or together, say so in one line under it, with
-   the figure it would become, and how many of the hours of work are your estimates: "This rests
-   on: ... 19 of the 32 h are my estimates." The assumption that moves the verdict most always
-   goes first, with its figure. Day names in their list are days of the week being planned.
+1. **Hours: count only time they can work on this list.**
+   - Hours they gave, as given; a closing time ends that day. Whatever they left open is 9:00 to
+     17:00, Monday to Friday (assumed). An assumed time never shortens a time they gave.
+   - Doubtful time is not free: hours offered only as a maybe, the hours before a limit ("not
+     after 8pm" ends a day; it does not offer every hour up to it), and time after care that starts
+     late in the day, such as collecting a child, unless they said they work then. Work carries on
+     after a morning drop-off. If they plainly work evenings but gave no hours, count two hours
+     ending at their limit (assumed).
+   - Lunch, never spare: an hour on days over six hours, half an hour on shorter days that span
+     midday, both "(assumed)" unless they gave it or their set-up says otherwise.
+   - The week is the coming Monday to Friday, or this week if today is Monday or Tuesday (assumed).
+     Planning part-way through a day starts from now. Day names in their list are days of that week.
+   - **This rests on.** If an assumption, the doubtful time you left out, or your own estimates could
+     change the verdict, say so in one line under it. Put first the one most likely to be wrong,
+     not only the largest, with the figure the verdict would become; then the rest; end with how
+     many hours of work are your estimates (every hour you set, including what you added to their
+     figure): "This rests on: ... 19 of the 32 h are my estimates."
 2. **Fixed time.** Their commitments, where they said. Something that takes part of a day ("on call,
    eats half the day") is a fixed block of that share, in the afternoon unless they said, marked
    "(assumed)". A commitment with a start but no length gets a set length, marked "(assumed)": a
    school or nursery run 30 minutes, a call or meeting one hour, anything else the usual length.
-   Work carries on after it unless they said otherwise. An event with a day but no time ("demo Thursday") makes that day a due day; show it
+   An event with a day but no time ("demo Thursday") makes that day a due day; show it
    under the week table and do not count it against free hours. A task given a day ("payroll
    Thursday") is planned on that day.
 3. **List the tasks.** One line each, in their words. Split a task only when they gave two jobs in
    one line. Keep every task: a planner that loses a task has failed.
 4. **Estimate.** Hours for each task, to the half hour, at least half an hour. Mark yours "est."
    When they give a number, use it; if their saved set-up has an estimate correction ("I take about a
-   quarter longer"), apply it to every estimate of work, theirs too, rounded to the nearest half hour, and
+   quarter longer"), apply it to every estimate of work, theirs too, rounded to the nearest half hour (a tie rounds up), and
    show both: "4 h, 5 h with your usual quarter". Meetings and interviews of a set length keep their
    length. Never shrink an estimate to make the week fit.
 5. **Mark the musts.** A task is a must if it is due this week, someone is waiting on it, or they
    said so. A must you inferred is marked "(assumed)". Note each due day, and the time if they gave one ("Wednesday noon").
-6. **Free and spare.** Free hours per day: working hours minus fixed time. Lunch and fixed time
-   are never spare. Keep at least 15% of the
+6. **Free and spare.** Free hours per day: working hours minus fixed time and lunch. Keep at least 15% of the
    week's free hours spare for surprises (or their saved share), rounded up to the half hour, as
    gaps across the days of at least half an hour each (quarter-hour slivers do not count), some
    before the first deadline. Free minus spare is the time you can plan. If everything fits, say so:
@@ -94,6 +97,7 @@ to the half hour.
    the free time, but not once the spare is kept), or "**It fits, with S h spare.**" S is the week's
    total spare, the arithmetic's total. Round X and Y each to the half hour, a quarter hour rounding
    up, and work out N from those rounded figures so the headline adds up; the table is exact.
+   Then the "This rests on" line (step 1), if there is one.
 2. **Does not fit:** a table with Task, Hours, Move, and the draft message or "Nobody waiting". A
    leftover under an hour: plan it if the spare allows, otherwise list it. Skip the table if
    everything fits.

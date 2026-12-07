@@ -37,7 +37,7 @@ a program.
 | `blocks` | Planned work: `day`, `start`, `end`, `task` (an id from `tasks`). Buffer time is left empty, never written as a block |
 | `events` | Optional. Things with a day but no time ("demo Thursday"): `day` and `title`. Not counted against free hours |
 | `from` | Optional, for a replan: `{"day": "wed", "time": "10:00"}`, the point it starts from. Free hours and the spare are counted from here. Blocks that started before it are the past: with `--baseline` each must stay as it was, or end at the point if it was still running |
-| `does_not_fit` | Hours of a task that are not planned this week: `task`, `hours`, `move` (`next week`, `cut`, `hand off`, `drop` or `ask`) and an optional `note` |
+| `does_not_fit` | Hours of a task that are not planned this week: `task`, `hours`, `move` (`next week`, `cut`, `hand off`, `drop` or `ask`), an optional `note`, and an optional `person_chose` (true when the person chose this move themselves: "Sam does payroll this week". Never set it for a move the planner chose) |
 
 ## What the checker enforces
 
@@ -46,10 +46,18 @@ estimate is quietly shrunk to make the week fit. Blocks sit inside working hours
 fixed commitment or each other, and never fall after their task's due day (or, with `due_time`,
 end after that time on the due day). A task with `on` is planned on that day only. A `must` task, or one due
 this week, that does not fit is a warning: the person has someone to tell. With `--strict` it is an
-error when the plan could have kept it: a task that is not a must, with no due day, takes time the
-must could have used ("musts go in first"), or the usable spare before the must's due day and time
-is more than the plan's minimum spare by half an hour or more ("plan the must into it"). The spare
-is a floor, not a place to leave a must out of an empty week.
+error when the plan could have kept it:
+
+- a task that is not a must, with no due day, takes time the must could have used ("musts go in first");
+- a must due later, with no day of its own, takes time before the first must's due point, on a day
+  the first must could use ("musts go in by due day");
+- the usable spare before the must's due day and time is more than the plan's minimum spare by half
+  an hour or more ("plan the must into it").
+
+The last rule holds for other work too, once the room holds a real block: work that is not a must
+and slips while the week keeps an hour or more of usable spare beyond the minimum before it is due
+(or all of what slipped, if that is under an hour) is a warning (an error with `--strict`). The spare is a floor, not a place to leave work out of an empty week. A move the person
+chose (`"person_chose": true`) is theirs, so none of these rules counts it.
 
 The checker only knows the tasks in the file. A task never written into `tasks`, or an estimate cut
 in `tasks` itself, adds up. So compare the first plan's tasks with the person's own list once, then
@@ -60,7 +68,7 @@ The checker treats the minimum spare (`buffer_share` of the free hours, rounded 
 as the skill rounds it: 15% of 26 h is 3.9 h, so 4 h) as a warning, or as an error with `--strict`.
 Only gaps of half an hour or more count toward it: a quarter hour between two blocks is no time for
 a surprise. The summary reports both `buffer` and `usable_buffer`. With `--strict`, a plan with no
-`buffer_share` is an error, and so is a share above 0 but below 0.15 with no `buffer_reason`. `week_of`
+`buffer_share` is an error, and so is a share above 0 but below 0.15, by any amount, with no `buffer_reason`. `week_of`
 must be a Monday. With `--baseline`, a task that is not in the baseline is an error too: a fix must
 not invent work. When the person adds a task, make a new baseline.
 
