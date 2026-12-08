@@ -39,7 +39,8 @@ does the part a language model gets wrong: the hours. It checks that
 
 and it reports, day by day and for the week, the free hours, the planned hours, the hours left as
 buffer and the hours that do not fit. Warnings (not errors): a task marked "must" or due this week
-that does not fit, a field the format does not know (a typo such as "due_tme"), a plan with no
+that does not fit, a field or a key in "working_hours" or "from" the format does not know (a typo
+such as "due_tme" or "weds"; an error with --strict, as the schema rejects it), a plan with no
 "buffer_share" (the spare is then not checked; an error with --strict), a "buffer_share" above 0 but
 below the skill's 0.15 (even by a little) with no "buffer_reason" saying the person chose it (an error with
 --strict), spare that is there only
@@ -80,8 +81,9 @@ def number(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
 
-def items(plan, key, errors, warnings):
-    """plan[key] as a list of objects. Anything else is an error, never a crash."""
+def items(plan, key, errors, warnings, strict=False):
+    """plan[key] as a list of objects. Anything else is an error, never a crash. A field the format
+    does not know is a warning, or an error with --strict, as the schema rejects it."""
     value = plan.get(key)
     if value is None:
         return []
@@ -95,7 +97,7 @@ def items(plan, key, errors, warnings):
             continue
         unknown = sorted(set(item) - KNOWN[key])
         if unknown:
-            warnings.append(f"{key}[{i}]: unknown field(s) {', '.join(unknown)}, ignored. A typo? The format is in references/plan-format.md")
+            (errors if strict else warnings).append(f"{key}[{i}]: unknown field(s) {', '.join(unknown)}, ignored. A typo? The format is in references/plan-format.md")
         out.append((i, item))
     return out
 
@@ -166,10 +168,16 @@ def check(plan, baseline=None, strict=False, new=None):
         return ["the plan is not a JSON object"], [], {}
     unknown = sorted(set(plan) - KNOWN["plan"])
     if unknown:
-        warnings.append(f"unknown top-level field(s) {', '.join(unknown)}, ignored")
+        (errors if strict else warnings).append(f"unknown top-level field(s) {', '.join(unknown)}, ignored")
     if plan.get("format") != FORMAT:
         errors.append(f"format is '{plan.get('format')}', expected '{FORMAT}'")
     work = working_hours(plan, errors)
+    for key, allowed in (("working_hours", set(DAYS) | {"default"}), ("from", {"day", "time"})):
+        inner = plan.get(key)
+        odd = sorted(set(inner) - allowed) if isinstance(inner, dict) else []
+        if odd:  # "weds" would silently leave Wednesday on the default hours
+            (errors if strict else warnings).append(
+                f"{key}: unknown key(s) {', '.join(odd)}, ignored. Use {', '.join(sorted(allowed))}")
     week_of = plan.get("week_of")
     try:
         import datetime
@@ -184,12 +192,12 @@ def check(plan, baseline=None, strict=False, new=None):
             point = (DAYS.index(f["day"]), minutes(f["time"], "from", errors))
         else:
             errors.append('from must be {"day": "mon".."sun", "time": "HH:MM"}: the point a replan starts from')
-    for i, ev in items(plan, "events", errors, warnings):
+    for i, ev in items(plan, "events", errors, warnings, strict):
         if ev.get("day") not in DAYS or not ev.get("title"):
             errors.append(f"events[{i}]: an event with no time needs a day ({', '.join(DAYS)}) and a title")
 
     tasks = {}
-    for i, t in items(plan, "tasks", errors, warnings):
+    for i, t in items(plan, "tasks", errors, warnings, strict):
         where = f"tasks[{i}]"
         tid = t.get("id")
         if not isinstance(tid, str) or not tid or tid in tasks:
@@ -216,13 +224,13 @@ def check(plan, baseline=None, strict=False, new=None):
         errors.append("tasks is empty: a plan needs at least one task")
 
     fixed = []
-    for i, f in items(plan, "fixed", errors, warnings):
+    for i, f in items(plan, "fixed", errors, warnings, strict):
         s = span(f, f"fixed[{i}] '{f.get('title', '')}'", errors)
         if s:
             fixed.append((s, f.get("title", "")))
 
     blocks, scheduled = [], {tid: 0 for tid in tasks}
-    for i, b in items(plan, "blocks", errors, warnings):
+    for i, b in items(plan, "blocks", errors, warnings, strict):
         label = b.get("task") or b.get("kind", "?")
         where = f"blocks[{i}] {b.get('day')} {b.get('start')}-{b.get('end')} ({label})"
         s = span(b, where, errors)
@@ -264,7 +272,7 @@ def check(plan, baseline=None, strict=False, new=None):
 
     moved = {tid: 0.0 for tid in tasks}
     slipped = {tid: 0.0 for tid in tasks}  # moved by the planner, not by the person's own choice
-    for i, d in items(plan, "does_not_fit", errors, warnings):
+    for i, d in items(plan, "does_not_fit", errors, warnings, strict):
         tid = d.get("task")
         where = f"does_not_fit[{i}] ({tid})"
         if not isinstance(tid, str) or tid not in tasks:

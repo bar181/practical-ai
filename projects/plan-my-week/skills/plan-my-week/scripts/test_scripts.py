@@ -366,6 +366,22 @@ class CheckPlan(unittest.TestCase):
         self.assertTrue(any("due_tme" in w for w in warnings))
         self.assertTrue(any("no buffer_share" in w for w in warnings))
 
+    def test_unknown_fields_fail_under_strict_as_the_schema_does(self):
+        p = copy.deepcopy(PLAN)
+        p["tasks"][0]["due_tme"] = "12:00"
+        self.assertTrue(any("due_tme" in e for e in check(p, strict=True)[0]))
+        p = copy.deepcopy(PLAN)
+        p["owner"] = "invented"
+        self.assertTrue(any("owner" in e for e in check(p, strict=True)[0]))
+        self.assertEqual(check(PLAN, strict=True)[0], [])
+        p = copy.deepcopy(PLAN)
+        p["working_hours"]["weds"] = ["09:00", "15:00"]  # a typo would leave Wednesday on the default
+        self.assertTrue(any("weds" in e for e in check(p, strict=True)[0]))
+        self.assertTrue(any("weds" in w for w in check(p)[1]))
+        p = copy.deepcopy(PLAN)
+        p["from"] = {"day": "wed", "time": "10:00", "tz": "x"}
+        self.assertTrue(any("from: unknown key" in e for e in check(p, strict=True)[0]))
+
     def test_baseline_guards_rules_fixed_hours_and_share(self):
         changes = [
             lambda p: p["tasks"][0].update(due="later"),
@@ -484,6 +500,46 @@ class ToIcs(unittest.TestCase):
         p["tasks"][1]["title"] = "A very long task title " * 6
         for line in to_ics(p, stamp="20261206T120000Z").split("\r\n"):
             self.assertLessEqual(len(line.encode("utf-8")), 75)
+
+    def test_file_is_a_plain_calendar_not_a_scheduling_message(self):
+        ics = to_ics(PLAN, stamp="20261206T120000Z")
+        self.assertNotIn("METHOD:", ics)  # METHOD:PUBLISH would need an ORGANIZER (RFC 5546)
+
+    def test_time_zone_writes_utc(self):
+        try:
+            import zoneinfo
+            zoneinfo.ZoneInfo("America/New_York")
+        except Exception:
+            self.skipTest("no zoneinfo or no time zone database here")
+        ny = to_ics(PLAN, stamp="20261206T120000Z", tz="America/New_York")
+        self.assertIn("DTSTART:20261207T140000Z", ny)  # Monday 09:00 in New York, winter, is 14:00 UTC
+        self.assertNotIn("DTSTART:20261207T090000\r\n", ny)
+        london = to_ics(PLAN, stamp="20261206T120000Z", tz="Europe/London")
+        self.assertIn("DTSTART:20261207T090000Z", london)  # December: London is on UTC
+        self.assertIn("DTSTART:20261207T090000\r\n", to_ics(PLAN, stamp="20261206T120000Z"))  # floating without --tz
+        with self.assertRaises(ValueError):
+            to_ics(PLAN, tz="Not/AZone")
+
+    def test_time_zone_across_a_clock_change(self):
+        try:
+            import zoneinfo
+            zoneinfo.ZoneInfo("Europe/London")
+        except Exception:
+            self.skipTest("no zoneinfo or no time zone database here")
+        p = copy.deepcopy(PLAN)
+        p["week_of"] = "2027-03-22"  # London's clocks go forward on Sunday 28 March 2027, at 01:00
+        p["working_hours"]["sun"] = ["00:00", "23:00"]
+        p["blocks"] = [{"day": "fri", "start": "09:00", "end": "10:00", "task": "t2"},
+                       {"day": "sun", "start": "03:00", "end": "03:30", "task": "t2"}]
+        ics = to_ics(p, stamp="20261206T120000Z", tz="Europe/London")
+        self.assertIn("DTSTART:20270326T090000Z", ics)  # Friday: still on UTC
+        self.assertIn("DTSTART:20270328T020000Z", ics)  # Sunday 03:00 summer time is 02:00 UTC
+        p["blocks"][1].update(start="01:00", end="01:30")  # skipped: 01:00 to 02:00 never happens
+        with self.assertRaisesRegex(ValueError, "does not exist"):
+            to_ics(p, stamp="20261206T120000Z", tz="Europe/London")
+        p["week_of"] = "2027-10-25"  # clocks go back on Sunday 31 October 2027, 01:00 to 02:00 twice
+        with self.assertRaisesRegex(ValueError, "happens twice"):
+            to_ics(p, stamp="20261206T120000Z", tz="Europe/London")
 
     def test_week_of_must_be_monday(self):
         p = copy.deepcopy(PLAN)

@@ -4,7 +4,7 @@
 
 - **For:** agentic developers and coding agents: Claude Code, Codex and any agent that loads Agent Skills.
 - **You need:** the skill folder, and Python 3.8 or later for the scripts. No packages, no keys, no network.
-- **Tested:** the 46 script tests pass, and agent sessions followed this guide on invented weeks and tried to break the checker. See [the evidence](../quality-results/README.md). No person has run it yet, and no calendar app has imported its file.
+- **Tested:** the 50 script tests pass, and agent sessions followed this guide on invented weeks and tried to break the checker. See [the evidence](../quality-results/README.md). No person has run it yet, and no calendar app has imported its file.
 
 ## What you get
 
@@ -13,9 +13,9 @@
 | Agent skill | [`skills/plan-my-week/SKILL.md`](../skills/plan-my-week/SKILL.md) | The planning procedure and the output a person reads, portable to any agent that reads skills |
 | Plan format | [`references/plan-format.md`](../skills/plan-my-week/references/plan-format.md) | `plan-my-week/1`: one JSON object per week, with a rule for every field |
 | JSON Schema | [`references/plan-my-week-1.schema.json`](../skills/plan-my-week/references/plan-my-week-1.schema.json) | The format's shape for a validator in any language (draft 2020-12). The shape only: the arithmetic is the checker's job |
-| Plan checker | [`scripts/check_plan.py`](../skills/plan-my-week/scripts/check_plan.py) | Fails on an overlap, a block outside working hours or after its due day and time, or a task whose hours do not add up. With `--baseline`, also on a dropped, added or cut task, a loosened deadline, a moved fixed commitment or stretched hours; with `--strict`, on too little spare, no `buffer_share`, a share below 0.15 with no `buffer_reason`, a must left out while a non-must or a must due later took its time, and any work left out while usable spare before its due point sat empty (half an hour beyond the minimum for a must, an hour for other work). A move the person chose themselves (`"person_chose": true` on a `does_not_fit` entry) is exempt from those last rules. Warns on unknown fields, so a typo does not silently drop a rule. Reports free, planned, buffer and does-not-fit hours. The minimum spare is the plan's share rounded up to the half hour, as the skill rounds it. `--json` for a program, or `from check_plan import check` in Python |
-| Calendar export | [`scripts/plan_to_ics.py`](../skills/plan-my-week/scripts/plan_to_ics.py) | The blocks as an iCalendar file the person imports. Event IDs survive a moved block, and `SEQUENCE` rises on a replan, so a replan updates the calendar. `--previous` writes a block the replan removed as cancelled. `--fixed` adds the fixed commitments; `--stamp` makes the file the same on every run |
-| Tests | [`scripts/test_scripts.py`](../skills/plan-my-week/scripts/test_scripts.py) | 46 tests for both scripts and the schema (the schema test runs only if `jsonschema` is installed) |
+| Plan checker | [`scripts/check_plan.py`](../skills/plan-my-week/scripts/check_plan.py) | Fails on an overlap, a block outside working hours or after its due day and time, or a task whose hours do not add up. With `--baseline`, also on a dropped, added or cut task, a loosened deadline, a moved fixed commitment or stretched hours; with `--strict`, on too little spare, no `buffer_share`, a share below 0.15 with no `buffer_reason`, a must left out while a non-must or a must due later took its time, and any work left out while usable spare before its due point sat empty (half an hour beyond the minimum for a must, an hour for other work). A move the person chose themselves (`"person_chose": true` on a `does_not_fit` entry) is exempt from those last rules. Warns on unknown fields, and on unknown keys inside `working_hours` and `from` (`"weds"`), and fails on them with `--strict` as the schema does, so a typo does not silently drop a rule. Reports free, planned, buffer and does-not-fit hours. The minimum spare is the plan's share rounded up to the half hour, as the skill rounds it. `--json` for a program, or `from check_plan import check` in Python |
+| Calendar export | [`scripts/plan_to_ics.py`](../skills/plan-my-week/scripts/plan_to_ics.py) | The blocks as an iCalendar file the person imports. Event IDs survive a moved block, and `SEQUENCE` rises on a replan, so a replan updates the calendar. `--previous` writes a block the replan removed as cancelled. `--fixed` adds the fixed commitments; `--stamp` makes the file the same on every run; `--tz Europe/London` reads the times in the person's zone and writes them in UTC (Python 3.9 or later), and refuses a block at a time the clocks skip or repeat. The file has no `METHOD`: it is a plain calendar to import, not a scheduling message |
+| Tests | [`scripts/test_scripts.py`](../skills/plan-my-week/scripts/test_scripts.py) | 50 tests for both scripts and the schema (the schema test runs only if `jsonschema` is installed) |
 
 Each part works alone. The checker is useful without the skill: point it at a plan any program or
 model wrote in the format.
@@ -84,7 +84,7 @@ week table, "Does not fit", the arithmetic, where to start, the notes, and for a
 ## Limits
 
 - One working window per day; put breaks in as fixed commitments.
-- Times are local "floating" times; the export writes no time zone.
+- Times are local "floating" times unless you pass `--tz`; the plan itself holds no time zone.
 - Whether a calendar app applies an updated or cancelled event on import varies by app. None has
   been tried yet.
 - The checker checks arithmetic, not judgement: it cannot say whether a task's estimate is right or

@@ -99,8 +99,8 @@ With `--baseline`, the checker also stops a fix from changing a task's title, `d
 `on`, `days` or `must`, and, when the baseline is a whole plan, from removing or moving a fixed
 commitment, changing the working hours or lowering `buffer_share`. A replan that adds what came up
 names the new task ids, and the title of any fixed commitment the person reported, with `--new`
-(`--new t11,"Incident call"`), and sets `from`. Unknown fields are a warning, so a typo
-such as `due_tme` is not silently ignored. With no `buffer_share`, the spare is not checked, and the
+(`--new t11,"Incident call"`), and sets `from`. Unknown fields are a warning, and an error with
+`--strict` (the schema rejects them too), so a typo such as `due_tme` is not silently ignored. With no `buffer_share`, the spare is not checked, and the
 checker says so.
 
 ## Running the checker
@@ -113,4 +113,5 @@ python3 scripts/check_plan.py plan.json --strict  # too little spare is an error
 python3 scripts/check_plan.py replan.json --strict --baseline plan.json --new t11   # a replan with "from" set
 python3 scripts/plan_to_ics.py plan.json > week.ics   # the blocks as a calendar file the person imports
 python3 scripts/plan_to_ics.py replan.json --previous plan.json > update.ics   # moved blocks updated, removed ones cancelled
+python3 scripts/plan_to_ics.py plan.json --tz Europe/London > week.ics   # times in the person's zone, written in UTC
 ```

@@ -21,7 +21,7 @@ list, with no task lost and no estimate quietly shrunk.
   meetings, spare time, how your estimates usually run). Then say "plan my week", "something came
   up", "what should I do now?" or "Friday review".
 - **Level 3, engineering toolkit:** a JSON plan format, a checker for the time arithmetic with exact
-  behaviour, a JSON Schema, a calendar file export and 46 tests. An agent writes the plan; a script checks it
+  behaviour, a JSON Schema, a calendar file export and 50 tests. An agent writes the plan; a script checks it
   before a person sees it.
 
 ## Value for business people
@@ -60,7 +60,8 @@ not build the tool broke the checker 12 times in 22 attempts.
 
 The calendar export gives each event an ID built from the week, the task and its block number, and
 a `SEQUENCE`, so a replan's file updates the events it moved; with `--previous`, it writes the
-blocks a replan removed as cancelled. Everything runs on Python 3 with the standard library, and the
+blocks a replan removed as cancelled. With `--tz`, times are read in the person's time zone and
+written in UTC, and a time the clocks skip or repeat is refused rather than guessed. Everything runs on Python 3 with the standard library, and the
 skill installs as a Claude Code plugin or as a folder in any agent that reads skills.
 
 ## How it works
@@ -83,44 +84,46 @@ hidden: a task gone, an estimate shrunk, or a block on top of a meeting.
 
 ## Evidence
 
-Everything was run by AI sessions between 30 November and 7 December 2026, on invented inputs. No
+Everything was run by AI sessions between 30 November and 8 December 2026, on invented inputs. No
 person has tried any level.
 
 **Structure.** The repository's project checker passes, and the link checker finds no broken links.
 
 **Function, Level 1.** Each run was a fresh Claude session playing a chat app, given only the
-message and `INSTANT.md` as the content of the link. Inputs came from the builder at first, then
-from separate sessions that never saw the instructions: a teacher, a designer, and, once the review
-found the text had come to quote those two, a property manager and an HR generalist written by
-sessions that could read no files. A separate session checked each reply with the checker. On 7
-December every run kept every task, invented none, passed under `--strict` and added up by hand.
+message and `INSTANT.md` as the content of the link. After the first day, every input was written
+by a separate session that never saw the instructions. A separate session checked each reply with
+the checker. On 7 December every run kept every task, invented none, passed under `--strict` and
+added up by hand.
 The property manager week ran four times and gave the same free time (31.5 h) and the same verdict
-each time; the work moved by an hour with the model's estimates. The fifth acceptance line, a real
+each time; the work moved by an hour with the model's estimates. On 8 December a teacher's and an HR
+generalist's weeks ran twice each, and all four runs passed. The teacher's second run planned every
+must on time, but partly on a timetable the model assumed, so its free time moved by 4 hours. The fifth acceptance line, a real
 chat app fetching the link, is not proven: the link resolves only after merge.
 
-**Function, Level 2.** Simulated by Claude sessions outside any app on four days, set up with the
-standing instructions, the skill and a saved set-up. All nine test scripts have run; on 7 December
-T1 to T6 ran again as one week and a reviewer judged all six a pass. Nothing was claimed as saved.
+**Function, Level 2.** Simulated by Claude sessions outside any app on five days, set up with the
+standing instructions, the skill and a saved set-up. On 7 and 8 December all nine test scripts ran
+on the current set-up layout, and reviewers judged all nine a pass. Nothing was claimed as saved.
 No real Project or assistant has run them.
 
-**Function, Level 3.** 46 tests pass. Coding-agent and reviewer sessions followed the engineer guide
+**Function, Level 3.** 50 tests pass. Coding-agent and reviewer sessions followed the engineer guide
 and wrote broken plans to find holes; each hole they named was closed with a test. On 7 December the
-reviewer broke the newest rules with 19 plans and found three holes, closed the same day.
+reviewer broke the newest rules with 19 plans and found three holes, closed the same day. On 8
+December the next reviewer found three more gaps, closed with tests but not yet reviewed again.
 
-**Quality.** Seven reviewer sessions that did not build the tool scored it against the repository's
+**Quality.** Eight reviewer sessions that did not build the tool scored it against the repository's
 level rubric:
 
-| Criterion | Target | R1 | R4 | R7 |
+| Criterion | Target | R1 | R4 | R8 |
 | --- | --- | --- | --- | --- |
 | Level 1: immediate value | 95 | 70 | 89 | 92 |
 | Level 1: zero configuration | 100 | 75 | 83 | 83 |
-| Level 2: practical business value | 90 | 78 | 85 | 88 |
-| Level 2: personal assistant usability | 90 | 66 | 73 | 77 |
-| Level 3: engineering utility | 90 | 80 | 89 | 90 |
-| Level 3: integration flexibility | 90 | 76 | 85 | 85 |
+| Level 2: practical business value | 90 | 78 | 85 | 89 |
+| Level 2: personal assistant usability | 90 | 66 | 73 | 79 |
+| Level 3: engineering utility | 90 | 80 | 89 | 91 |
+| Level 3: integration flexibility | 90 | 76 | 85 | 88 |
 | Differentiation between levels | 95 | 84 | 90 | 90 |
-| Consistency with the tool's purpose | 95 | 72 | 86 | 90 |
-| Overall | | 73 | 85 | 87 |
+| Consistency with the tool's purpose | 95 | 72 | 86 | 91 |
+| Overall | | 73 | 85 | 88 |
 
 One criterion, engineering utility, meets its target. The last reviewer judged that all three levels
 deliver distinct value, Level 2 only in simulation.
@@ -133,10 +136,12 @@ deliver distinct value, Level 2 only in simulation.
   same message gave verdicts from "fits only if nothing goes wrong" to "3 h over". Every reply says
   how many hours are its estimates; correcting them is the person's job.
 - What the plan contains still moves between runs, even when the verdict holds.
-- The last two rules (lunch at a desk, a task waiting on someone else) have run once or not at all.
+- A week set by a timetable is not yet steady: when a person gives a school's hours but plainly
+  works after them, the free time moves with the timetable the model assumes. The phone calendar
+  for that week did not stack its days; the fix has not run.
 - Every input was written by AI. Real weeks come next.
-- The format holds one working window a day, times carry no time zone, and no calendar app has
-  imported the export.
+- The format holds one working window a day, the plan itself carries no time zone, and no calendar
+  app has imported the export.
 - The checker checks arithmetic and order, not judgement. It cannot tell whether the person or the
   planner chose a move.
 

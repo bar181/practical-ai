@@ -37,8 +37,10 @@ In a chat that can draw a page (an artifact or a canvas), it also draws the week
 See [a property manager's week, drawn](../quality-results/runs/2026-12-07-instant-property-manager/round-2/calendar-laptop.png)
 from [one message](../quality-results/runs/2026-12-07-instant-property-manager/message.txt), and
 [a designer's](../quality-results/runs/2026-12-07-instant-designer/calendar-laptop.png) from
-[another](../quality-results/runs/2026-12-07-instant-designer/message.txt), each recorded by an AI
-session playing the chat. The property manager's message, written by a session that never saw the
+[another](../quality-results/runs/2026-12-07-instant-designer/message.txt), and
+[an HR generalist's](../quality-results/runs/2026-12-08-instant-hr/round-2/calendar-laptop.png)
+from [a third](../quality-results/runs/2026-12-08-instant-hr/message.txt), with a task that waits on
+a colleague and the latest that wait can end, each recorded by an AI session playing the chat. The property manager's message, written by a session that never saw the
 instructions, ran four times and gave the same free time and the same verdict each time; the work
 moved by an hour with the chat's own estimates. A week close to the line can still change verdict
 on those estimates: correct the hours marked "est." and the verdict is yours. The people and firms

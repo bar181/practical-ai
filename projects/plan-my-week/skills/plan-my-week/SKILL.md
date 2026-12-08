@@ -56,7 +56,8 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    one line. Keep every task: a planner that loses a task has failed.
 4. **Estimate.** Hours for each task, to the half hour, at least half an hour; the top of a range
    they gave. Mark yours "est." A task that waits on someone else: if it is due this week, plan it
-   after the day you assume the wait ends, marked "(assumed)"; if not, list it under "Does not fit"
+   after the day you assume the wait ends, marked "(assumed)", and say the latest the wait can end
+   with its hours still done by the due time; if not, list it under "Does not fit"
    with "ask" and a message to whoever it waits on.
    When they give a number, use it; if their saved set-up has an estimate correction ("I take about a
    quarter longer"), apply it to every estimate of work, theirs too, rounded to the nearest half hour (a tie rounds up), and
@@ -73,7 +74,9 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    rest in their order. When the time runs out, every remaining hour goes to "Does not fit" with one
    move: **next week**, **cut** (name the smaller version), **hand off** (to someone they named, else
    "someone"), **drop**, or **ask** (ask whoever set it). Part of a task can fit and the rest move.
-   If the musts alone do not fit, plan them by due day, keep the spare, and say so in the verdict
+   If the musts alone do not fit, first count doubtful time you left out before the slipping
+   must's due point, nearest their own hours first, until it fits (assumed), and name it in "This
+   rests on". If they still do not fit, plan them by due day, keep the spare, and say so in the verdict
    line; the part of a must that slips goes to "Does not fit" with who to tell.
 8. **Place the blocks.** Hard or long work in the longest free stretch of the day, mornings unless
    they said otherwise. Focus blocks one to three hours; a leftover can be half an hour. Small tasks

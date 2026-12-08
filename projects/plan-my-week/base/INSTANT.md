@@ -34,7 +34,8 @@ mark it "(assumed)", and plan. Only if there is no to-do list anywhere, ask for 
 3. **Estimate** each task in hours, to the half hour, at least half an hour. Use their number if
    given, the top of a range they gave; mark yours "est." Never shrink one to make the week fit.
    A task that waits on someone else: if it is due this week, plan it after the day you assume the
-   wait ends, marked "(assumed)"; if not, list it under "Does not fit" with "ask" and a message to
+   wait ends, marked "(assumed)", and say the latest the wait can end with its hours still done by
+   the due time; if not, list it under "Does not fit" with "ask" and a message to
    whoever it waits on.
 4. **Musts:** due this week, someone waiting, or they said so. A must you inferred is marked "(assumed)".
 5. **Spare.** Free hours per day: working hours minus fixed time and lunch. Keep at least 15% of the
@@ -44,8 +45,10 @@ mark it "(assumed)", and plan. Only if there is no to-do list anywhere, ask for 
 6. **Fit:** musts by due day first, then what unblocks others, then the rest in their order. When
    time runs out, the rest goes to "Does not fit" with one move: next week, cut (say to what), hand
    off, drop, or ask whoever set it. Part of a task can fit and the rest move. If the musts alone
-   do not fit, plan them by due day, keep the spare, and say so in the verdict; what slips goes to
-   "Does not fit" with who to tell.
+   do not fit, first count doubtful time you left out before the slipping must's due point,
+   nearest their own hours first, until it fits (assumed), and name it in "This rests on". If
+   they still do not fit, plan them by due day, keep the spare, and say so in the verdict; what
+   slips goes to "Does not fit" with who to tell.
 7. **Place:** hard work in the longest free stretch, mornings first. Focus blocks one to three
    hours; a leftover can be half an hour. Small tasks together in one admin block. Every block done
    by its due day ("due Wednesday": by the end of Wednesday) and due time, never on a fixed
@@ -93,8 +96,8 @@ days as columns, blocks to scale, fixed commitments in grey, musts highlighted, 
 beside it, the headline and "This rests on" at the top. Every block shows its start and end time
 and a name (shortened to a word or two, never cut to a letter); "assumed" on the block itself where
 it is. Legend inside the page, each swatch and its words in one element that wraps as a pair, with
-their own class, never a positioned calendar mark's. On a narrow screen, stack the days rather than
-scroll sideways; due-time marks sit beside a block, never over its name.
+their own class, never a positioned calendar mark's. On a narrow screen, stack the days one under
+another, names in full (set columns in the stylesheet, never inline, so this can apply); due-time marks sit beside a block, never over its name.
 
 End with one line: "Want this every week? Say 'plan next week' on Friday, or 'something came up'
 any time."
