@@ -30,21 +30,25 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    - Hours they gave, as given; a closing time ends that day. Whatever they left open is 9:00 to
      17:00, Monday to Friday (assumed). An assumed time never shortens a time they gave.
    - Doubtful time is not free: hours offered only as a maybe, the hours before a limit ("not
-     after 8pm" ends a day; it does not offer every hour up to it), and time after care that starts
-     late in the day, such as collecting a child, unless they said they work then. Work carries on
+     after 8pm" ends a day; it does not offer every hour up to it), and time after a late-day
+     pick-up, unless they said they work then. Work carries on
      after a morning drop-off. If they plainly work evenings but gave no hours, count two hours
      ending at their limit (assumed).
+   - Hours set by a place (a school day, opening hours, a shift) are their working day; the time
+     straight after is doubtful even if they plainly work on. Evenings follow the evening rule.
+     Periods or shifts given as a count, not times, are spread evenly across those hours with a
+     20-minute break mid-morning (assumed).
    - Lunch, never spare: what they said or their set-up says ("at my desk" is a half-hour break);
      otherwise an hour on days over six hours, half an hour on shorter days that run to 14:00 or
      later, "(assumed)".
    - The week is the coming Monday to Friday, or this week if today is Monday or Tuesday (assumed).
      Planning part-way through a day starts from now. Day names in their list are days of that week.
-   - **This rests on.** If an assumption, the doubtful time you left out, or your own estimates could
-     change the verdict, say so in one line under it. Put first the one most likely to be wrong,
-     not only the largest (a must planned in time you assumed is always a candidate), with the
-     figure the verdict would become; then the rest; end with how
-     many hours of work are your estimates (every hour you set, including what you added to their
-     figure): "This rests on: ... 19 of the 32 h are my estimates."
+   - **This rests on.** One line under the headline, if an assumption, doubtful time or your own
+     estimates could change the verdict. Lead with the assumption most likely to be wrong (a must
+     planned in time you assumed comes first), with the figure the verdict would become; then the
+     doubtful time left out, with its hours; then the rest. End with how many hours of work are
+     your estimates, counting what you added to their figure: "This rests on: ... 19 of the 32 h
+     are my estimates."
 2. **Fixed time.** Their commitments, where they said. Something that takes part of a day ("on call,
    eats half the day") is a fixed block of that share, in the afternoon unless they said, marked
    "(assumed)". A commitment with a start but no length gets a set length, marked "(assumed)": a
@@ -56,9 +60,9 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    one line. Keep every task: a planner that loses a task has failed.
 4. **Estimate.** Hours for each task, to the half hour, at least half an hour; the top of a range
    they gave. Mark yours "est." A task that waits on someone else: if it is due this week, plan it
-   after the day you assume the wait ends, marked "(assumed)", and say the latest the wait can end
-   with its hours still done by the due time; if not, list it under "Does not fit"
-   with "ask" and a message to whoever it waits on.
+   after the time you assume the wait ends, marked "(assumed)", and give the latest the wait can end
+   with enough free time left for its hours before the due time; if not, list it under "Does not
+   fit" with "ask" and a message to whoever it waits on.
    When they give a number, use it; if their saved set-up has an estimate correction ("I take about a
    quarter longer"), apply it to every estimate of work, theirs too, rounded to the nearest half hour (a tie rounds up), and
    show both: "4 h, 5 h with your usual quarter". Meetings and interviews of a set length keep their
@@ -75,8 +79,7 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    move: **next week**, **cut** (name the smaller version), **hand off** (to someone they named, else
    "someone"), **drop**, or **ask** (ask whoever set it). Part of a task can fit and the rest move.
    If the musts alone do not fit, first count doubtful time you left out before the slipping
-   must's due point, nearest their own hours first, until it fits (assumed), and name it in "This
-   rests on". If they still do not fit, plan them by due day, keep the spare, and say so in the verdict
+   must's due point, nearest their own hours first, until it fits (assumed). If they still do not fit, plan them by due day, keep the spare, and say so in the verdict
    line; the part of a must that slips goes to "Does not fit" with who to tell.
 8. **Place the blocks.** Hard or long work in the longest free stretch of the day, mornings unless
    they said otherwise. Focus blocks one to three hours; a leftover can be half an hour. Small tasks

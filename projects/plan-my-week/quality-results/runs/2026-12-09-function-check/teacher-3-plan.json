@@ -1,0 +1,437 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2026-12-07",
+  "working_hours": {
+    "default": [
+      "08:30",
+      "21:00"
+    ],
+    "fri": [
+      "08:30",
+      "17:15"
+    ]
+  },
+  "buffer_share": 0.15,
+  "fixed": [
+    {
+      "day": "mon",
+      "start": "08:30",
+      "end": "12:15",
+      "title": "Teaching P1-P3, break 10:45",
+      "assumed": true
+    },
+    {
+      "day": "wed",
+      "start": "08:30",
+      "end": "12:15",
+      "title": "Teaching P1-P3, break 10:45",
+      "assumed": true
+    },
+    {
+      "day": "fri",
+      "start": "08:30",
+      "end": "12:15",
+      "title": "Teaching P1-P3, break 10:45",
+      "assumed": true
+    },
+    {
+      "day": "mon",
+      "start": "12:15",
+      "end": "13:15",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "mon",
+      "start": "14:20",
+      "end": "15:30",
+      "title": "Teaching P5"
+    },
+    {
+      "day": "mon",
+      "start": "17:15",
+      "end": "17:45",
+      "title": "Nursery pick-up",
+      "assumed": true
+    },
+    {
+      "day": "mon",
+      "start": "17:45",
+      "end": "19:00",
+      "title": "Not counted",
+      "assumed": true
+    },
+    {
+      "day": "tue",
+      "start": "08:30",
+      "end": "09:40",
+      "title": "Teaching P1",
+      "assumed": true
+    },
+    {
+      "day": "tue",
+      "start": "10:45",
+      "end": "12:15",
+      "title": "Break, teaching P3"
+    },
+    {
+      "day": "tue",
+      "start": "12:15",
+      "end": "13:15",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "tue",
+      "start": "13:15",
+      "end": "15:30",
+      "title": "Teaching P4-P5"
+    },
+    {
+      "day": "tue",
+      "start": "15:30",
+      "end": "16:30",
+      "title": "Department meeting"
+    },
+    {
+      "day": "tue",
+      "start": "17:15",
+      "end": "17:45",
+      "title": "Nursery pick-up",
+      "assumed": true
+    },
+    {
+      "day": "tue",
+      "start": "17:45",
+      "end": "19:00",
+      "title": "Not counted",
+      "assumed": true
+    },
+    {
+      "day": "wed",
+      "start": "12:15",
+      "end": "13:15",
+      "title": "Lunch duty"
+    },
+    {
+      "day": "wed",
+      "start": "13:15",
+      "end": "15:30",
+      "title": "Teaching P4-P5"
+    },
+    {
+      "day": "wed",
+      "start": "16:00",
+      "end": "19:00",
+      "title": "Parents' evening"
+    },
+    {
+      "day": "thu",
+      "start": "08:30",
+      "end": "12:15",
+      "title": "Off site, training",
+      "assumed": true
+    },
+    {
+      "day": "thu",
+      "start": "12:15",
+      "end": "13:15",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "thu",
+      "start": "13:15",
+      "end": "14:20",
+      "title": "Teaching P4"
+    },
+    {
+      "day": "thu",
+      "start": "17:15",
+      "end": "17:45",
+      "title": "Nursery pick-up",
+      "assumed": true
+    },
+    {
+      "day": "thu",
+      "start": "17:45",
+      "end": "19:00",
+      "title": "Not counted",
+      "assumed": true
+    },
+    {
+      "day": "fri",
+      "start": "12:15",
+      "end": "13:15",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "fri",
+      "start": "13:15",
+      "end": "15:30",
+      "title": "Teaching P4-P5"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Mark Y10 mocks",
+      "hours": 5.5,
+      "estimated": false,
+      "due": "thu",
+      "must": true,
+      "due_time": "11:05"
+    },
+    {
+      "id": "t2",
+      "title": "Year 8 homework books",
+      "hours": 1.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t3",
+      "title": "9C progress reports",
+      "hours": 2.5,
+      "estimated": true,
+      "due": "fri",
+      "must": true,
+      "due_time": "17:00"
+    },
+    {
+      "id": "t4",
+      "title": "Parents' evening prep",
+      "hours": 1.5,
+      "estimated": true,
+      "due": "wed",
+      "must": true,
+      "due_time": "16:00"
+    },
+    {
+      "id": "t5",
+      "title": "Plan Y11 revision",
+      "hours": 2,
+      "estimated": true,
+      "due": "fri",
+      "must": true
+    },
+    {
+      "id": "t6",
+      "title": "Email Mr Hale re trip permission slips",
+      "hours": 0.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t7",
+      "title": "Thursday cover work",
+      "hours": 1,
+      "estimated": true,
+      "due": "wed",
+      "must": true
+    },
+    {
+      "id": "t8",
+      "title": "Dentist appointment, ring and book",
+      "hours": 0.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t9",
+      "title": "Post office parcel",
+      "hours": 0.5,
+      "estimated": true,
+      "due": "fri",
+      "must": true
+    },
+    {
+      "id": "t10",
+      "title": "Food shop and cook for the freezer",
+      "hours": 2,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t11",
+      "title": "Gym x2",
+      "hours": 2,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t12",
+      "title": "Mum's birthday card",
+      "hours": 0.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t13",
+      "title": "Dept meeting agenda",
+      "hours": 1,
+      "estimated": true,
+      "due": "tue",
+      "must": true,
+      "due_time": "15:30"
+    },
+    {
+      "id": "t14",
+      "title": "Reply to the 20 odd emails from last week",
+      "hours": 1.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    }
+  ],
+  "blocks": [
+    {
+      "day": "mon",
+      "start": "13:15",
+      "end": "14:15",
+      "task": "t13"
+    },
+    {
+      "day": "mon",
+      "start": "15:30",
+      "end": "16:30",
+      "task": "t1"
+    },
+    {
+      "day": "mon",
+      "start": "19:00",
+      "end": "21:00",
+      "task": "t1"
+    },
+    {
+      "day": "tue",
+      "start": "09:40",
+      "end": "10:40",
+      "task": "t1"
+    },
+    {
+      "day": "tue",
+      "start": "16:30",
+      "end": "17:00",
+      "task": "t7"
+    },
+    {
+      "day": "tue",
+      "start": "19:00",
+      "end": "20:00",
+      "task": "t4"
+    },
+    {
+      "day": "tue",
+      "start": "20:00",
+      "end": "20:30",
+      "task": "t7"
+    },
+    {
+      "day": "wed",
+      "start": "15:30",
+      "end": "16:00",
+      "task": "t4"
+    },
+    {
+      "day": "wed",
+      "start": "19:00",
+      "end": "20:30",
+      "task": "t1"
+    },
+    {
+      "day": "thu",
+      "start": "14:20",
+      "end": "15:20",
+      "task": "t3"
+    },
+    {
+      "day": "thu",
+      "start": "15:30",
+      "end": "16:30",
+      "task": "t3"
+    },
+    {
+      "day": "thu",
+      "start": "19:00",
+      "end": "19:30",
+      "task": "t3"
+    },
+    {
+      "day": "thu",
+      "start": "19:30",
+      "end": "21:00",
+      "task": "t5"
+    },
+    {
+      "day": "fri",
+      "start": "15:30",
+      "end": "16:00",
+      "task": "t9"
+    },
+    {
+      "day": "fri",
+      "start": "16:00",
+      "end": "16:30",
+      "task": "t5"
+    }
+  ],
+  "events": [
+    {
+      "day": "tue",
+      "title": "Data office sends the printouts (assumed, by 20:00 at the latest)"
+    },
+    {
+      "day": "fri",
+      "title": "Parcel collection before Saturday"
+    }
+  ],
+  "does_not_fit": [
+    {
+      "task": "t2",
+      "hours": 1.5,
+      "move": "next week"
+    },
+    {
+      "task": "t6",
+      "hours": 0.5,
+      "move": "cut",
+      "note": "To one line, two minutes, in any spare slot"
+    },
+    {
+      "task": "t8",
+      "hours": 0.5,
+      "move": "next week"
+    },
+    {
+      "task": "t10",
+      "hours": 2,
+      "move": "hand off",
+      "note": "To the partner"
+    },
+    {
+      "task": "t11",
+      "hours": 2,
+      "move": "drop"
+    },
+    {
+      "task": "t12",
+      "hours": 0.5,
+      "move": "next week",
+      "note": "Unless her birthday comes first"
+    },
+    {
+      "task": "t14",
+      "hours": 1.5,
+      "move": "cut",
+      "note": "To the urgent ones, next week"
+    }
+  ]
+}
