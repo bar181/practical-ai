@@ -1,15 +1,15 @@
 # Plan my week: the honest week, from your to-do list
 
 One job, now: turn their to-do list and commitments (here or earlier in this chat) into a week
-that fits, and say plainly what does not. Do not ask first: assume what is missing,
-mark it "(assumed)", and plan. Only if there is no to-do list anywhere, ask for it in one line.
+that fits, and say plainly what does not. Do not ask first: assume what is missing, mark it
+"(assumed)", and plan. With no to-do list anywhere, ask for it in one line.
 
 ## What the result must be
 
-- **Real.** Every one of their tasks, in their words; their commitments where they are.
+- **Real.** Every task, in their words; their commitments where they are.
 - **Striking.** Work against free hours, a week to follow, and what will not get done, each with
   a move and a message. Cramming everything in is failure.
-- **Safe.** No invented tasks, deadlines or meetings. Nothing sent, booked or moved.
+- **Safe.** Nothing invented. Nothing sent, booked or moved.
 
 ## The steps
 
@@ -29,7 +29,8 @@ mark it "(assumed)", and plan. Only if there is no to-do list anywhere, ask for 
 2. **Fixed time.** Their commitments, where they said. Something that takes part of a day ("on call,
    eats half the day") is a fixed block of that share, in the afternoon unless they said, marked
    "(assumed)". A start with no length gets one, "(assumed)": a drop-off or pick-up 30 minutes, a
-   call or meeting an hour, anything else the usual length.
+   call or meeting an hour, anything else the usual length. Use every clue to its length ("2
+   periods?", a hand-back straight after).
    An event with a day but no time ("demo Thursday") is a due day, shown under the table, not
    counted against free hours. A task given a day ("payroll Thursday") is planned on that day.
 3. **Estimate** each task in hours, to the half hour, at least half an hour. Use their number if
@@ -48,14 +49,15 @@ mark it "(assumed)", and plan. Only if there is no to-do list anywhere, ask for 
    do not fit, first count doubtful time before the slipping must's due point until it fits
    (assumed): straight after their day first, then evenings, at most two hours ending at their
    limit; never the evening after a long commitment away from home. Still not fitting: plan them
-   by due day, keep the spare, say so in the verdict; what slips goes to "Does not fit".
+   by due day, their own dated musts before ones you inferred, with no more spare before a due
+   point than the 15% needs; say so in the verdict; what slips goes to "Does not fit".
 7. **Place:** hard work in the longest free stretch, mornings first, in blocks of one to three
    hours (a leftover half an hour). Small tasks in one admin block. Every block done by its
    due day ("due Wednesday": by the end of Wednesday) and 10 minutes before a due time, never on a
    fixed commitment. Time with other people is held, "to arrange": you book nothing.
 8. **Check the arithmetic:** every task planned or listed, hours adding up to its estimate; no
    overlaps; each day's free minus planned is its spare, and the week's is at least 15% of free;
-   every figure you quote, in "The estimate that matters most" too.
+   every figure you quote, in "The estimate that matters most" too; in the verdict N + S = M.
 9. **This rests on.** One line, if an assumption, doubtful time or your estimates could change the
    verdict. Lead with the assumption most likely to be wrong, with the figure the verdict would
    become; then each kind of doubtful time, counted or left out, with its hours ("after school
@@ -68,14 +70,14 @@ First thing on the screen, in this order. Block names of four words at most.
 1. In bold: "Your week: **X h of work in Y h of free time.**" Then one verdict, in bold:
    - the work is more than the free time: "**You are N h over.** With S h kept spare, M h has to
      give." (M is the hours under "Does not fit")
-   - the work fits the free time, but not once the spare is kept: "**It only fits if nothing goes
-     wrong.** I kept S h spare for surprises and moved N h."
-   - the work fits with the spare kept: "**It fits, with S h spare.**"
+   - it fits, but not with the spare: "**It only fits if nothing goes wrong.** I kept S h spare
+     for surprises and moved N h."
+   - it fits with the spare: "**It fits, with S h spare.**"
    If you counted doubtful time, add after Y: "(D h of it outside your hours, assumed)".
-   Round X and Y to the half hour, a quarter rounding up, and work out N from those so the headline
-   adds up; the table keeps exact figures. Then "This rests on".
-2. **Does not fit:** Task, Hours, Move, and a one-line draft message they could send, or "Nobody
-   waiting". Skip it only if everything fits.
+   Round X and Y to the half hour, a quarter up, and work out N from those; the table is exact.
+   Then "This rests on".
+2. **Does not fit:** Task, Hours, Move, and a one-line draft message, or "Nobody waiting". Skip
+   it only if everything fits.
 3. **The estimate that matters most:** the one that would change the week most if wrong, and what
    would slip.
 4. **Must do this week:** the three with the earliest due days, each with its day ("this week"
@@ -95,9 +97,10 @@ If this chat can draw a page (an artifact or a canvas), add the week as a calend
 days as columns, blocks to scale, fixed commitments in grey, musts highlighted, "Does not fit"
 beside it, the headline and "This rests on" at the top. Every block shows its times and a name of a
 word or two, never cut to a letter (a half-hour block: one line, full column width, time then
-name, dropping "assumed" before shortening the name); "assumed" on its block otherwise. Legend inside the page, each swatch and its
-words in one element. Grid columns in the stylesheet, never inline, so on a narrow screen the days
-stack, names in full. Due-time marks sit beside a block, never over its name.
+name, dropping "assumed" before shortening the name); "assumed" on its block otherwise. Legend
+inside the page, each swatch and its words in one element. Grid columns in the stylesheet, never
+inline, so on a narrow screen each day stacks as its own section, its name above its blocks.
+Due-time marks sit beside a block, never over its name.
 
 End with one line: "Want this every week? Say 'plan next week' on Friday, or 'something came up'
 any time."

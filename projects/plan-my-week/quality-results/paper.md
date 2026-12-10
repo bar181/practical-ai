@@ -84,7 +84,7 @@ hidden: a task gone, an estimate shrunk, or a block on top of a meeting.
 
 ## Evidence
 
-Everything was run by AI sessions between 30 November and 9 December 2026, on invented inputs. No
+Everything was run by AI sessions between 30 November and 10 December 2026, on invented inputs. No
 person has tried any level.
 
 **Structure.** The repository's project checker passes, and the link checker finds no broken links.
@@ -92,43 +92,42 @@ person has tried any level.
 **Function, Level 1.** Each run was a fresh Claude session playing a chat app, given only the
 message and `INSTANT.md` as the content of the link. After the first day, every input was written
 by a separate session that never saw the instructions. A separate session checked each reply with
-the checker. Every run on 7 and 9 December kept every task, invented none and passed under
+the checker. Every run on 7, 9 and 10 December kept every task, invented none and passed under
 `--strict`.
 The property manager week ran four times and gave the same free time (31.5 h) and the same verdict
-each time; the work moved by an hour. On 8 December a teacher's and an HR
-generalist's weeks ran twice each; the teacher's free time moved by 4 hours with the timetable the
-model assumed. After a rule for hours set by a place, the teacher week ran
-three times on one text on 9 December: all three passed, gave 18 to 19 h free, came out over by 3 to
-4.5 h and moved the same five items. A real chat app fetching the link is not proven: the link
-resolves only after merge.
+each time; the work moved by an hour. On 10 December the headline began to say how much of the
+free time is doubtful (after school and evenings), and a teacher's week ran three times on each of
+two texts. On the second, the time inside the school day was the same in every run, two runs
+slipped only a must the model had inferred, and one slipped an hour of a dated must it had time
+for. A real chat app fetching the link is not proven: the link resolves only after merge.
 
-**Function, Level 2.** Simulated by Claude sessions outside any app on six days, set up with the
-standing instructions, the skill and a saved set-up. Between 7 and 9 December all nine test scripts
-ran on the current skill, and reviewers judged all nine a pass. Nothing was claimed as saved.
+**Function, Level 2.** Simulated by Claude sessions outside any app on seven days, set up with the
+standing instructions, the skill and a saved set-up. Between 7 and 10 December reviewers judged all
+nine test scripts a pass; T2 to T6 and T8 re-ran on the 10 December skill. Nothing was claimed as saved.
 No real Project or assistant has run them.
 
 **Function, Level 3.** 50 tests pass. Coding-agent and reviewer sessions followed the engineer guide
-and wrote broken plans to find holes; each hole they named was closed with a test. On 7 December the
-reviewer broke the newest rules with 19 plans and found three holes, closed the same day. On 8
-December the next reviewer found three more gaps; they were closed with tests, and the 9 December
-reviewer confirmed them.
+and wrote broken plans to find holes; each hole they named was closed with a test, and the next
+reviewer confirmed it. One gap is open: the checker passes a plan that slips a must it had time for
+when the spare is spread across the week.
 
-**Quality.** Nine reviewer sessions that did not build the tool scored it against the repository's
+**Quality.** Ten reviewer sessions that did not build the tool scored it against the repository's
 level rubric:
 
-| Criterion | Target | R1 | R4 | R9 |
-| --- | --- | --- | --- | --- |
-| Level 1: immediate value | 95 | 70 | 89 | 93 |
-| Level 1: zero configuration | 100 | 75 | 83 | 83 |
-| Level 2: practical business value | 90 | 78 | 85 | 90 |
-| Level 2: personal assistant usability | 90 | 66 | 73 | 80 |
-| Level 3: engineering utility | 90 | 80 | 89 | 92 |
-| Level 3: integration flexibility | 90 | 76 | 85 | 89 |
-| Differentiation between levels | 95 | 84 | 90 | 90 |
-| Consistency with the tool's purpose | 95 | 72 | 86 | 92 |
-| Overall | | 73 | 85 | 89 |
+| Criterion | Target | R1 | R4 | R9 | R10 |
+| --- | --- | --- | --- | --- | --- |
+| Level 1: immediate value | 95 | 70 | 89 | 93 | 93 |
+| Level 1: zero configuration | 100 | 75 | 83 | 83 | 83 |
+| Level 2: practical business value | 90 | 78 | 85 | 90 | 90 |
+| Level 2: personal assistant usability | 90 | 66 | 73 | 80 | 81 |
+| Level 3: engineering utility | 90 | 80 | 89 | 92 | 91 |
+| Level 3: integration flexibility | 90 | 76 | 85 | 89 | 89 |
+| Differentiation between levels | 95 | 84 | 90 | 90 | 90 |
+| Consistency with the tool's purpose | 95 | 72 | 86 | 92 | 93 |
+| Overall | | 73 | 85 | 89 | 89 |
 
-Two criteria, engineering utility and practical business value, meet their targets. The last reviewer judged that all three levels
+Two criteria, engineering utility and practical business value, meet their targets. Round 10
+held at 89. The last reviewer judged that all three levels
 deliver distinct value, Level 2 only in simulation.
 
 ## Limits and later steps

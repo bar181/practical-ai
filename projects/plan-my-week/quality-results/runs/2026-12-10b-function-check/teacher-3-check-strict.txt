@@ -1,0 +1,13 @@
+23 h of tasks, 15.83 h free. 12.5 h planned, 3.33 h left as buffer, 10.5 h do not fit.
+day  free  planned  buffer
+mon  4.83        4    0.83
+tue  3.83      3.5    0.33
+wed   0.5      0.5       0
+thu  4.92      4.5    0.42
+fri  1.75        0    1.75
+warning: 'Mark yr 10 geography mock papers' is marked must and 1 h of it does not fit: tell whoever expects it before thu
+warning: 'Plan next weeks yr 11 revision lessons' is marked must and 1 h of it does not fit: tell whoever expects it before fri
+warning: 'Reply to the 20 odd emails from last week' is marked must and 1.5 h of it does not fit: tell whoever expects it before fri
+warning: 'Mum's birthday card' is marked must and 0.5 h of it does not fit: tell whoever expects it before fri
+ok
+exit code: 0

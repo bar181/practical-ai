@@ -53,6 +53,7 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    eats half the day") is a fixed block of that share, in the afternoon unless they said, marked
    "(assumed)". A commitment with a start but no length gets a set length, marked "(assumed)": a
    drop-off or pick-up 30 minutes, a call or meeting one hour, anything else the usual length.
+   Use every clue in their words to a commitment's length ("2 periods?", a hand-back straight after it).
    An event with a day but no time ("demo Thursday") makes that day a due day; show it
    under the week table and do not count it against free hours. A task given a day ("payroll
    Thursday") is planned on that day.
@@ -83,7 +84,8 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    must's due point until it fits (assumed): the time straight after their day first, then
    evenings, at most two hours an evening ending at their limit. Never count the evening after a
    long fixed commitment away from home (a parents' evening, a late event). If they still do not
-   fit, plan them by due day, keep the spare, and say so in the verdict line; the part of a must
+   fit, plan them by due day, the musts they dated before the ones you inferred, keep the spare
+   but put no more of it before a due point than the share needs, and say so in the verdict line; the part of a must
    that slips goes to "Does not fit" with who to tell.
 8. **Place the blocks.** Hard or long work in the longest free stretch of the day, mornings unless
    they said otherwise. Focus blocks one to three hours; a leftover can be half an hour. Small tasks
@@ -96,7 +98,8 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
 10. **Check the arithmetic** before you answer: each day's blocks fit its free hours; no overlaps;
     every task is planned or listed under "Does not fit", with the hours adding up to its estimate;
     nothing after its due day and time; the week's spare is at least the share of free hours;
-    every figure you quote elsewhere, "The estimate that matters most" too, matches. If you can run code,
+    every figure you quote elsewhere, "The estimate that matters most" too, matches; in the
+    verdict, N over plus S spare is M to give. If you can run code,
     write the plan in the format in [`references/plan-format.md`](references/plan-format.md) and run
     `scripts/check_plan.py` on it. Fix any error before you answer, and never by dropping a task or
     cutting an estimate.

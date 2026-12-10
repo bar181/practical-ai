@@ -39,3 +39,8 @@ headline shows the doubtful part. No run plans work after parents' evening. What
 keeps the full spare exists (the function check built one for each). Run 3's verdict does not add
 up (7 + 2.5 is not 10.25). Runs 1 and 2 put the teacher off site through period 3. These led to the
 second text, run in [`../2026-12-10b-instant-teacher/`](../2026-12-10b-instant-teacher/README.md).
+
+
+The session tools loaded the project's own `CLAUDE.md` and `AGENTS.md` (with the output contract)
+into some sessions' context without being asked: first-text teacher run 3, the second-text HR run
+and both function checks say so in their notes or results. None was told to use them.
