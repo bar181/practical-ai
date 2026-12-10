@@ -28,8 +28,9 @@ The levels are about who is using it. Their words, acceptance lines and evidence
 
 Every plan, in this order:
 
-1. A bold headline: the hours of work in the hours of free time, then one bold verdict: over by N
-   hours, fits only if nothing goes wrong (spare kept, N hours moved), or fits with S hours spare.
+1. A bold headline: the hours of work in the hours of free time (and how much of that is doubtful
+   time counted to fit the musts, if any), then one bold verdict: over by N hours, fits only if
+   nothing goes wrong (spare kept, N hours moved), or fits with S hours spare.
 2. "Does not fit": Task, Hours, Move (next week, cut, hand off, drop or ask), and a draft line or
    "Nobody waiting". Omitted only when everything fits.
 3. "The estimate that matters most": one line.

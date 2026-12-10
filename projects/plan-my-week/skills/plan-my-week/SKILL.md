@@ -29,15 +29,14 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
 1. **Hours: count only time they can work on this list.**
    - Hours they gave, as given; a closing time ends that day. Whatever they left open is 9:00 to
      17:00, Monday to Friday (assumed). An assumed time never shortens a time they gave.
-   - Doubtful time is not free: hours offered only as a maybe, the hours before a limit ("not
-     after 8pm" ends a day; it does not offer every hour up to it), and time after a late-day
-     pick-up, unless they said they work then. Work carries on
-     after a morning drop-off. If they plainly work evenings but gave no hours, count two hours
-     ending at their limit (assumed).
-   - Hours set by a place (a school day, opening hours, a shift) are their working day; the time
-     straight after is doubtful even if they plainly work on. Evenings follow the evening rule.
-     Periods or shifts given as a count, not times, are spread evenly across those hours with a
-     20-minute break mid-morning (assumed).
+   - Doubtful time is not free: hours offered only as a maybe, evenings, and time after a late-day
+     pick-up, unless they gave hours for it (or their set-up does). A limit ("not after 9pm") only
+     ends the day; it offers no hours. Work carries on after a morning drop-off. Hours set by a
+     place (a school day, opening hours, a shift) are their working day; the time straight after
+     is doubtful too, even if they plainly work on.
+   - Periods or shifts given as a count, not times, are spread evenly across those hours
+     (assumed): a 20-minute break mid-morning and lunch mid-day, neither free; times to the
+     nearest 5 minutes.
    - Lunch, never spare: what they said or their set-up says ("at my desk" is a half-hour break);
      otherwise an hour on days over six hours, half an hour on shorter days that run to 14:00 or
      later, "(assumed)".
@@ -45,8 +44,9 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
      Planning part-way through a day starts from now. Day names in their list are days of that week.
    - **This rests on.** One line under the headline, if an assumption, doubtful time or your own
      estimates could change the verdict. Lead with the assumption most likely to be wrong (a must
-     planned in time you assumed comes first), with the figure the verdict would become; then the
-     doubtful time left out, with its hours; then the rest. End with how many hours of work are
+     planned in time you assumed comes first), with the figure the verdict would become; then each
+     kind of doubtful time, counted or left out, with its hours ("after school 6.5 h, evenings
+     8 h"); then the rest. End with how many hours of work are
      your estimates, counting what you added to their figure: "This rests on: ... 19 of the 32 h
      are my estimates."
 2. **Fixed time.** Their commitments, where they said. Something that takes part of a day ("on call,
@@ -60,8 +60,9 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    one line. Keep every task: a planner that loses a task has failed.
 4. **Estimate.** Hours for each task, to the half hour, at least half an hour; the top of a range
    they gave. Mark yours "est." A task that waits on someone else: if it is due this week, plan it
-   after the time you assume the wait ends, marked "(assumed)", and give the latest the wait can end
-   with enough free time left for its hours before the due time; if not, list it under "Does not
+   after the time you assume the wait ends, marked "(assumed)", and give the latest the wait can end,
+   inside that person's likely working hours, with enough free time left for its hours before the
+   due time; if not, list it under "Does not
    fit" with "ask" and a message to whoever it waits on.
    When they give a number, use it; if their saved set-up has an estimate correction ("I take about a
    quarter longer"), apply it to every estimate of work, theirs too, rounded to the nearest half hour (a tie rounds up), and
@@ -79,19 +80,23 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    move: **next week**, **cut** (name the smaller version), **hand off** (to someone they named, else
    "someone"), **drop**, or **ask** (ask whoever set it). Part of a task can fit and the rest move.
    If the musts alone do not fit, first count doubtful time you left out before the slipping
-   must's due point, nearest their own hours first, until it fits (assumed). If they still do not fit, plan them by due day, keep the spare, and say so in the verdict
-   line; the part of a must that slips goes to "Does not fit" with who to tell.
+   must's due point until it fits (assumed): the time straight after their day first, then
+   evenings, at most two hours an evening ending at their limit. Never count the evening after a
+   long fixed commitment away from home (a parents' evening, a late event). If they still do not
+   fit, plan them by due day, keep the spare, and say so in the verdict line; the part of a must
+   that slips goes to "Does not fit" with who to tell.
 8. **Place the blocks.** Hard or long work in the longest free stretch of the day, mornings unless
    they said otherwise. Focus blocks one to three hours; a leftover can be half an hour. Small tasks
    together in one admin block. Every block finished by its due day ("due Wednesday" means by the end of
-   Wednesday), and by its due time if given. Never on top of a
+   Wednesday), and 10 minutes before its due time if given, to leave time to send it. Never on top of a
    fixed commitment. A task that needs other people (1:1s, interviews) gets time held, marked "to
    arrange": you book nothing.
 9. **Draft the message.** For each must that does not fit, one short line the person could send to
    whoever expects it. A draft: they decide whether to send it.
 10. **Check the arithmetic** before you answer: each day's blocks fit its free hours; no overlaps;
     every task is planned or listed under "Does not fit", with the hours adding up to its estimate;
-    nothing after its due day and time; the week's spare is at least the share of free hours. If you can run code,
+    nothing after its due day and time; the week's spare is at least the share of free hours;
+    every figure you quote elsewhere, "The estimate that matters most" too, matches. If you can run code,
     write the plan in the format in [`references/plan-format.md`](references/plan-format.md) and run
     `scripts/check_plan.py` on it. Fix any error before you answer, and never by dropping a task or
     cutting an estimate.
@@ -106,7 +111,8 @@ to the half hour.
    free time; M is the hours under "Does not fit"), or
    "**It only fits if nothing goes wrong.** I kept S h spare for surprises and moved N h." (it fits
    the free time, but not once the spare is kept), or "**It fits, with S h spare.**" S is the week's
-   total spare, the arithmetic's total. Round X and Y each to the half hour, a quarter hour rounding
+   total spare, the arithmetic's total. If you counted doubtful time (step 7), add after Y "(D h
+   of it outside your hours, assumed)", so the person sees the week without it. Round X and Y each to the half hour, a quarter hour rounding
    up, and work out N from those rounded figures so the headline adds up; the table is exact.
    Then the "This rests on" line (step 1), if there is one.
 2. **Does not fit:** a table with Task, Hours, Move, and the draft message or "Nobody waiting". A
@@ -126,7 +132,8 @@ to the half hour.
    plus does not fit equals the hours of work.
 7. **Start here:** the first block, in one line.
 8. **Notes:** what you assumed, each task's hours in one line with yours marked "est." (theirs to
-   correct), and what to check:
+   correct), any personal errand placed in working time, travel to an evening event, and what to
+   check:
    the fixed commitments against their real calendar, and the "Does not fit" choices, which are
    theirs to make.
 
@@ -137,11 +144,11 @@ For an agent or a program, also give the plan as JSON in the format in
 
 | They say | You do |
 | --- | --- |
-| "Something came up: ..." | Treat earlier blocks as done unless they say otherwise; a block in progress is done up to now. Keep the fixed commitments. Add the new item, estimate it, redo steps 6 to 10 from now to the end of the week (in the JSON, set `from` to now). Use spare before moving other blocks, and move as few as possible. Show the new headline, a table of only what moved (from, to), the new "Does not fit", a draft line for anyone a moved block affects (an interview, a call), the arithmetic from now, and "Start here". Leave unchanged days out |
+| "Something came up: ..." | Treat earlier blocks as done unless they say otherwise; a block in progress is done up to now and the rest of it is still to do. Keep the fixed commitments. A slot held "to arrange" may move, with a draft line for whoever it was held for. Add the new item, estimate it, redo steps 6 to 10 from now to the end of the week (in the JSON, set `from` to now); the spare is the share of the free hours left, and if the new item fills today, today's spare may go. Headline it "Your week from now". Use spare before moving other blocks, and move as few as possible. Show the new headline, a table of only what moved (from, to), the new "Does not fit", a draft line for anyone a moved block affects (an interview, a call), the arithmetic from now, and "Start here". Leave unchanged days out |
 | "What should I do now?" | The current or next block, the one after it, and how much spare is left today. No full plan |
 | "Set me up" | Ask for the set-up in one message: working hours and days that differ, lunch, fixed weekly commitments, best focus time, the spare to keep (15% unless they say), how their estimates usually run, and who waits on their work. Then give the set-up back as one block headed "My week set-up" and say where to keep it (below) |
 | "Friday review" | What was planned against what got done (ask them to tick, if they have not), the carry-over list for next week, and one change their own numbers support, for example "the board report took 6 h against 4 h planned". Offer to save that one change to the set-up; save it only if they say yes. End with one block headed "Next week starts with": the carry-over tasks with their hours left (already corrected, say so) and due days, any change they agreed, and any set-up change made in this chat that is not yet where the instructions live. Never praise or blame |
-| "Plan next week" | Start from the "Next week starts with" block (in this chat, the saved notes, or pasted) and the saved set-up, and plan straight away. End with one line: anything new to add? If you cannot find the block in a new chat, say so in one line and ask them to paste it or list the tasks |
+| "Plan next week" | Start from the "Next week starts with" block (in this chat, the saved notes, or pasted) and the saved set-up, and plan straight away. End with one line: anything new to add? Skip that line if they have just told you what is new. If you cannot find the block in a new chat, say so in one line and ask them to paste it or list the tasks |
 | "Remember: ..." | Use the change from now on, and show the whole set-up as one "My week set-up" block. Say "saved" only if a new chat will see it; otherwise ask them to paste the block where the instructions live. If the change clashes with a fixed commitment (a shorter day with a meeting after it), say so and leave the commitment where it is: they decide. Until they do, count it as fixed time on that day |
 
 ## What to remember
