@@ -25,6 +25,9 @@ does the part a language model gets wrong: the hours. It checks that
     spare by half an hour or more for a must (for other work, by an hour, or by all of what slipped
     if that is less), is a warning (an error with --strict): the spare is a floor, not a place to
     park work,
+  - spare in the wrong place: a must that does not fit, while usable spare (gaps of half an hour or
+    more) sits before its due point and work due later, or not a must, is planned after that point,
+    is a warning (an error with --strict): swap them and the week keeps the same spare,
   - a move the person chose ("person_chose": true on a does_not_fit entry: "Sam does payroll this
     week") is theirs: the three rules above do not count it, and with --baseline a fix or replan
     may not add one the baseline did not have (unless the task is named with --new),
@@ -432,6 +435,53 @@ def check(plan, baseline=None, strict=False, new=None):
                     f"'{t.get('title', tid)}' {kind} and {slipped[tid]:g} h of it does not fit, while the week keeps "
                     f"{hours(total['usable']):g} h of usable spare, {hours(room_week):g} h more than the {hours(need):g} h minimum, "
                     f"and {hours(before):g} h of it comes before it is due: {fix}")
+        # Spare in the wrong place (round 10): a must slips while usable spare sits before its due
+        # point and later work, due after it or not a must, is planned after that point. Swapping
+        # them keeps the week's spare the same and keeps the earlier must. The rule above cannot see
+        # this when the spare is spread across days and no more than the week's minimum.
+        for tid, t in tasks.items():
+            if not is_must(t) or slipped[tid] <= EPS:
+                continue
+            last, by = due_point(t)
+            if last >= len(DAYS):
+                continue  # no due day this week: nothing is later than it
+            ok_days = allowed_days(t)
+            before = 0
+            for day, (hrs, taken) in windows.items():
+                i = DAYS.index(day)
+                if i > last or day not in ok_days:
+                    continue
+                for gs, ge in gap_list(taken, hrs):
+                    ge = min(ge, by) if i == last else ge
+                    if ge - gs >= 30:
+                        before += ge - gs
+            # What giving up that later work would free, counted only as usable spare (gaps of half an
+            # hour or more): 20-minute slots between meetings free nothing anyone can use.
+            freed, names = {}, set()
+            for (day, start, end), _, o in blocks:
+                if o == tid or tasks[o].get("on") in DAYS:
+                    continue
+                if (DAYS.index(day), start) < (last, by):
+                    continue  # before the due point: the rules above judge it
+                if day not in windows:
+                    continue  # before a replan's point
+                if is_must(tasks[o]) and due_point(tasks[o]) <= (last, by):
+                    continue
+                freed.setdefault(day, []).append((start, end))
+                names.add(tasks[o].get("title", o))
+            after = 0
+            for day, spans in freed.items():
+                hrs, taken = windows[day]
+                rest = list(taken)
+                for sp in spans:
+                    rest.remove(sp)
+                after += usable_gaps(rest, hrs) - usable_gaps(taken, hrs)
+            swap = min(before, after, round(slipped[tid] * 60))
+            if swap >= 30:
+                (errors if strict else warnings).append(
+                    f"'{t.get('title', tid)}' is a must and {slipped[tid]:g} h of it does not fit, while {hours(before):g} h of "
+                    f"usable spare comes before it is due and {', '.join(repr(x) for x in sorted(names))} (due later, or not a must) "
+                    f"is planned after: plan the must into that spare and let the later work give, so the week keeps the same spare")
     return errors, warnings, summary
 
 

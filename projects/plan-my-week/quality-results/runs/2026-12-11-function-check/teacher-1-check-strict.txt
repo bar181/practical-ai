@@ -1,0 +1,10 @@
+23 h of tasks, 15.83 h free. 14.5 h planned, 1.33 h left as buffer, 8.5 h do not fit.
+day  free  planned  buffer
+mon  4.92     4.75    0.17
+tue  3.83     3.75    0.08
+wed   0.5      0.5       0
+thu  4.83      4.5    0.33
+fri  1.75        1    0.75
+error: buffer is 1.33 h; the plan asks for 15% of 15.83 h free, rounded up to the half hour: 2.5 h. Move another block to 'does not fit'
+1 error(s)
+exit code: 1

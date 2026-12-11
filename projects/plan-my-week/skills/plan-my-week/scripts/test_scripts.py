@@ -457,6 +457,60 @@ class CheckPlan(unittest.TestCase):
         p["fixed"] = [{"day": "mon", "start": "19:00", "end": "20:00", "title": "Gym (invented)"}]
         self.assertEqual(check(p)[2]["week"]["usable_buffer"], 0.75)  # outside the day: no extra gap
 
+    def test_must_slips_while_spare_sits_before_it_and_later_work_after(self):
+        # Round 10: the week keeps only its minimum spare, but part of it sits before the must's due
+        # point while work that could give is planned after it. Swapping keeps the same spare.
+        plan = {
+            "format": "plan-my-week/1", "week_of": "2026-12-07", "buffer_share": 0.15,
+            "working_hours": {"default": ["09:00", "11:00"]},
+            "fixed": [],
+            "tasks": [
+                {"id": "m", "title": "Mark the mocks (invented)", "hours": 6, "estimated": False, "due": "wed", "must": True},
+                {"id": "r", "title": "Read the new syllabus (invented)", "hours": 3.5, "estimated": True, "due": None},
+            ],
+            "blocks": [
+                {"day": "mon", "start": "09:00", "end": "11:00", "task": "m"},
+                {"day": "tue", "start": "09:00", "end": "11:00", "task": "m"},
+                {"day": "wed", "start": "10:00", "end": "11:00", "task": "m"},
+                {"day": "thu", "start": "09:00", "end": "11:00", "task": "r"},
+                {"day": "fri", "start": "09:00", "end": "10:30", "task": "r"},
+            ],
+            "does_not_fit": [{"task": "m", "hours": 1, "move": "next week"}],
+        }
+        errors = check(plan, strict=True)[0]
+        self.assertTrue(any("usable spare comes before it is due" in e for e in errors), errors)
+        self.assertEqual(check(plan)[0], [])  # a warning only without --strict
+        fixed = copy.deepcopy(plan)
+        fixed["blocks"][2]["start"] = "09:00"  # the must takes Wednesday's spare hour
+        fixed["blocks"][3]["start"] = "10:00"  # the later work gives an hour on Thursday
+        fixed["does_not_fit"] = [{"task": "r", "hours": 1, "move": "next week"}]
+        self.assertEqual(check(fixed, strict=True)[0], [])
+
+    def test_forced_slip_is_not_spare_in_the_wrong_place(self):
+        # Round 11's break plan: the later work sits in 20-minute slots between meetings, so giving it
+        # up frees no usable spare. The week keeps exactly its minimum, so the slip is forced.
+        plan = {
+            "format": "plan-my-week/1", "week_of": "2026-12-07", "buffer_share": 0.15,
+            "working_hours": {"default": ["09:00", "11:00"]},
+            "fixed": [{"day": "thu", "start": s, "end": e, "title": "Stand-up (invented)"}
+                      for s, e in (("09:20", "09:30"), ("09:50", "10:00"), ("10:20", "10:30"), ("10:50", "11:00"))]
+                     + [{"day": "fri", "start": "09:30", "end": "11:00", "title": "Training (invented)"}],
+            "tasks": [
+                {"id": "m", "title": "Mark the mocks (invented)", "hours": 6, "estimated": False, "due": "wed", "must": True},
+                {"id": "r", "title": "Filing (invented)", "hours": 1 + 1 / 3, "estimated": True, "due": None},
+            ],
+            "blocks": [
+                {"day": "mon", "start": "09:00", "end": "11:00", "task": "m"},
+                {"day": "tue", "start": "09:00", "end": "11:00", "task": "m"},
+                {"day": "wed", "start": "09:00", "end": "10:00", "task": "m"},
+            ] + [{"day": "thu", "start": s, "end": e, "task": "r"}
+                 for s, e in (("09:00", "09:20"), ("09:30", "09:50"), ("10:00", "10:20"), ("10:30", "10:50"))],
+            "does_not_fit": [{"task": "m", "hours": 1, "move": "next week"}],
+        }
+        errors, _, summary = check(plan, strict=True)
+        self.assertEqual(summary["week"]["usable_buffer"], summary["week"]["min_buffer"])
+        self.assertFalse(any("usable spare comes before it is due" in e for e in errors), errors)
+
     def test_strict_needs_a_share(self):
         p = copy.deepcopy(PLAN)
         del p["buffer_share"]

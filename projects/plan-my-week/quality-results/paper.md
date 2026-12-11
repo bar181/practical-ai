@@ -21,7 +21,7 @@ list, with no task lost and no estimate quietly shrunk.
   meetings, spare time, how your estimates usually run). Then say "plan my week", "something came
   up", "what should I do now?" or "Friday review".
 - **Level 3, engineering toolkit:** a JSON plan format, a checker for the time arithmetic with exact
-  behaviour, a JSON Schema, a calendar file export and 50 tests. An agent writes the plan; a script checks it
+  behaviour, a JSON Schema, a calendar file export and 52 tests. An agent writes the plan; a script checks it
   before a person sees it.
 
 ## Value for business people
@@ -47,7 +47,7 @@ format, each task has an estimate, and the checker requires that its scheduled h
 not fit" hours equal that estimate. It also rejects blocks outside working hours, overlaps with
 fixed commitments or other blocks, blocks after a task's due day or time, and blocks off a task's
 given or allowed days. With `--strict`, too little spare is an error, and so is a must left out
-while spare sits empty before its due point.
+while spare sits before its due point that later work could have given up.
 
 The weak point of any "generate, check, fix" loop is the fix: a model told that the week does not
 add up can delete a task, cut an estimate, drop a meeting or stretch the working day, and the
@@ -84,7 +84,7 @@ hidden: a task gone, an estimate shrunk, or a block on top of a meeting.
 
 ## Evidence
 
-Everything was run by AI sessions between 30 November and 10 December 2026, on invented inputs. No
+Everything was run by AI sessions between 30 November and 11 December 2026, on invented inputs. No
 person has tried any level.
 
 **Structure.** The repository's project checker passes, and the link checker finds no broken links.
@@ -92,42 +92,39 @@ person has tried any level.
 **Function, Level 1.** Each run was a fresh Claude session playing a chat app, given only the
 message and `INSTANT.md` as the content of the link. After the first day, every input was written
 by a separate session that never saw the instructions. A separate session checked each reply with
-the checker. Every run on 7, 9 and 10 December kept every task, invented none and passed under
-`--strict`.
+the checker. Every run from 7 December kept every task and invented none.
 The property manager week ran four times and gave the same free time (31.5 h) and the same verdict
-each time; the work moved by an hour. On 10 December the headline began to say how much of the
-free time is doubtful (after school and evenings), and a teacher's week ran three times on each of
-two texts. On the second, the time inside the school day was the same in every run, two runs
-slipped only a must the model had inferred, and one slipped an hour of a dated must it had time
-for. A real chat app fetching the link is not proven: the link resolves only after merge.
+each time; the work moved by an hour. Since 10 December the headline says how much of the free time is
+doubtful (after school and evenings). On 11 December a teacher's week ran four times: every run
+marked all 32 scripts on time, and none slipped a must it could keep. One kept too little spare and
+failed `--strict`; the sentence behind it was changed, and the run on the final text passed. A real chat app fetching the link is not proven: the link resolves only after merge.
 
-**Function, Level 2.** Simulated by Claude sessions outside any app on seven days, set up with the
+**Function, Level 2.** Simulated by Claude sessions outside any app on eight days, set up with the
 standing instructions, the skill and a saved set-up. Between 7 and 10 December reviewers judged all
-nine test scripts a pass; T2 to T6 and T8 re-ran on the 10 December skill. Nothing was claimed as saved.
+nine test scripts a pass; on 11 December the carry-over survived a new session. Nothing was claimed as saved.
 No real Project or assistant has run them.
 
-**Function, Level 3.** 50 tests pass. Coding-agent and reviewer sessions followed the engineer guide
-and wrote broken plans to find holes; each hole they named was closed with a test, and the next
-reviewer confirmed it. One gap is open: the checker passes a plan that slips a must it had time for
-when the spare is spread across the week.
+**Function, Level 3.** 52 tests pass. Coding-agent and reviewer sessions followed the engineer guide
+and wrote broken plans to find holes; each hole they named was closed with a test. On 11 December a
+new rule caught five earlier plans that slipped a must they had time for.
 
-**Quality.** Ten reviewer sessions that did not build the tool scored it against the repository's
+**Quality.** Eleven reviewer sessions that did not build the tool scored it against the repository's
 level rubric:
 
-| Criterion | Target | R1 | R4 | R9 | R10 |
+| Criterion | Target | R1 | R4 | R10 | R11 |
 | --- | --- | --- | --- | --- | --- |
-| Level 1: immediate value | 95 | 70 | 89 | 93 | 93 |
-| Level 1: zero configuration | 100 | 75 | 83 | 83 | 83 |
+| Level 1: immediate value | 95 | 70 | 89 | 93 | 94 |
+| Level 1: zero configuration | 100 | 75 | 83 | 83 | 84 |
 | Level 2: practical business value | 90 | 78 | 85 | 90 | 90 |
-| Level 2: personal assistant usability | 90 | 66 | 73 | 80 | 81 |
-| Level 3: engineering utility | 90 | 80 | 89 | 92 | 91 |
+| Level 2: personal assistant usability | 90 | 66 | 73 | 81 | 84 |
+| Level 3: engineering utility | 90 | 80 | 89 | 91 | 92 |
 | Level 3: integration flexibility | 90 | 76 | 85 | 89 | 89 |
-| Differentiation between levels | 95 | 84 | 90 | 90 | 90 |
-| Consistency with the tool's purpose | 95 | 72 | 86 | 92 | 93 |
-| Overall | | 73 | 85 | 89 | 89 |
+| Differentiation between levels | 95 | 84 | 90 | 90 | 91 |
+| Consistency with the tool's purpose | 95 | 72 | 86 | 93 | 93 |
+| Overall | | 73 | 85 | 89 | 90 |
 
-Two criteria, engineering utility and practical business value, meet their targets. Round 10
-held at 89. The last reviewer judged that all three levels
+Two criteria, engineering utility and practical business value, meet their targets. Round 11
+scored 90. The last reviewer judged that all three levels
 deliver distinct value, Level 2 only in simulation.
 
 ## Limits and later steps
@@ -137,7 +134,8 @@ deliver distinct value, Level 2 only in simulation.
 - The verdict rests on the model's estimates. On a week near the line between two verdicts, the
   same message gave verdicts from "fits only if nothing goes wrong" to "3 h over". Every reply says
   how many hours are its estimates; correcting them is the person's job.
-- What the plan contains still moves between runs, even when the verdict holds.
+- What the plan contains still moves between runs, even when the verdict holds: runs read undated
+  musts differently.
 - A week set by a timetable is steadier but not yet one a teacher would follow: after-school time
   and evenings share one free figure, so the headline can read as more free time than the person
   feels they have. "This rests on" gives the figure without them.

@@ -63,7 +63,9 @@ error when the plan could have kept it:
 - a must due later, with no day of its own, takes time before the first must's due point, on a day
   the first must could use ("musts go in by due day");
 - the usable spare before the must's due day and time is more than the plan's minimum spare by half
-  an hour or more ("plan the must into it").
+  an hour or more ("plan the must into it");
+- usable spare sits before the must's due point while work due later, or not a must, is planned
+  after it ("spare in the wrong place": swap them, and the week keeps the same spare).
 
 The last rule holds for other work too, once the room holds a real block: work that is not a must
 and slips while the week keeps an hour or more of usable spare beyond the minimum before it is due

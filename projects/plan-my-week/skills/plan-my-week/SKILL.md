@@ -74,19 +74,21 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
 6. **Free and spare.** Free hours per day: working hours minus fixed time and lunch. Keep at least 15% of the
    week's free hours spare for surprises (or their saved share), rounded up to the half hour, as
    gaps across the days of at least half an hour each (quarter-hour slivers do not count), some
-   before the first deadline. Free minus spare is the time you can plan. If everything fits, say so:
+   before the first deadline when the musts fit. Free minus spare is the time you can plan. If everything fits, say so:
    that is good news, not a reason to fill the gaps.
-7. **Choose what fits.** In this order: musts by due day, then what unblocks someone else, then the
-   rest in their order. When the time runs out, every remaining hour goes to "Does not fit" with one
+7. **Choose what fits.** In this order: musts by due point (at the same point, the ones they gave
+   before the ones you inferred), then what unblocks someone else, then the rest in their order. When the time runs out, every remaining hour goes to "Does not fit" with one
    move: **next week**, **cut** (name the smaller version), **hand off** (to someone they named, else
    "someone"), **drop**, or **ask** (ask whoever set it). Part of a task can fit and the rest move.
-   If the musts alone do not fit, first count doubtful time you left out before the slipping
-   must's due point until it fits (assumed): the time straight after their day first, then
-   evenings, at most two hours an evening ending at their limit. Never count the evening after a
-   long fixed commitment away from home (a parents' evening, a late event). If they still do not
-   fit, plan them by due day, the musts they dated before the ones you inferred, keep the spare
-   but put no more of it before a due point than the share needs, and say so in the verdict line; the part of a must
-   that slips goes to "Does not fit" with who to tell.
+   If the musts and the spare do not both fit, count doubtful time you left out before the
+   slipping must's due point, in this order, stopping as soon as both fit (assumed): the time straight after their day, then evenings, at most two hours an evening
+   ending at their limit. Never count the evening after a long fixed commitment away from home (a
+   parents' evening, a late event). If they
+   still do not fit: while any of a must would slip, its share of the spare goes after its due
+   point, where the week has room (the week's spare stays the same). What slips is the must due
+   last, one you inferred before one they gave. Say so in the verdict line; the part of a must
+   that slips goes to "Does not fit" with who to tell. `check_plan.py --strict` fails a plan that
+   slips a must while usable spare sits before its due point and later work sits after it.
 8. **Place the blocks.** Hard or long work in the longest free stretch of the day, mornings unless
    they said otherwise. Focus blocks one to three hours; a leftover can be half an hour. Small tasks
    together in one admin block. Every block finished by its due day ("due Wednesday" means by the end of
@@ -98,7 +100,8 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
 10. **Check the arithmetic** before you answer: each day's blocks fit its free hours; no overlaps;
     every task is planned or listed under "Does not fit", with the hours adding up to its estimate;
     nothing after its due day and time; the week's spare is at least the share of free hours;
-    every figure you quote elsewhere, "The estimate that matters most" too, matches; in the
+    every figure you quote elsewhere matches, "The estimate that matters most" too, and an "if
+    this happens" figure counts what the plan's own moves would free; in the
     verdict, N over plus S spare is M to give. If you can run code,
     write the plan in the format in [`references/plan-format.md`](references/plan-format.md) and run
     `scripts/check_plan.py` on it. Fix any error before you answer, and never by dropping a task or
@@ -123,8 +126,8 @@ to the half hour.
    everything fits.
 3. **The estimate that matters most:** one line naming the estimate that would change the week most
    if it is wrong, and what would slip.
-4. **Must do this week:** the three with the earliest due days, each with its day ("this week" if
-   it has none). If there are more: "and N more musts, all in the week" (or say which are not).
+4. **Must do this week:** the three with the earliest due days, and the biggest must if it is not
+   one of them, each with its day ("this week" if it has none). If there are more: "and N more musts, all in the week" (or say which are not).
 5. **Your week:** one table, one row per day, columns Day, Morning, Afternoon. In each cell the
    blocks with their times, for example "9:00-11:00 Newsletter draft", one block per line (separate
    them with `<br>`). A block that starts at 12:00 or later goes under Afternoon. Fixed commitments
@@ -150,9 +153,9 @@ For an agent or a program, also give the plan as JSON in the format in
 | "Something came up: ..." | Treat earlier blocks as done unless they say otherwise; a block in progress is done up to now and the rest of it is still to do. Keep the fixed commitments. A slot held "to arrange" may move, with a draft line for whoever it was held for. Add the new item, estimate it, redo steps 6 to 10 from now to the end of the week (in the JSON, set `from` to now); the spare is the share of the free hours left, and if the new item fills today, today's spare may go. Headline it "Your week from now". Use spare before moving other blocks, and move as few as possible. Show the new headline, a table of only what moved (from, to), the new "Does not fit", a draft line for anyone a moved block affects (an interview, a call), the arithmetic from now, and "Start here". Leave unchanged days out |
 | "What should I do now?" | The current or next block, the one after it, and how much spare is left today. No full plan |
 | "Set me up" | Ask for the set-up in one message: working hours and days that differ, lunch, fixed weekly commitments, best focus time, the spare to keep (15% unless they say), how their estimates usually run, and who waits on their work. Then give the set-up back as one block headed "My week set-up" and say where to keep it (below) |
-| "Friday review" | What was planned against what got done (ask them to tick, if they have not), the carry-over list for next week, and one change their own numbers support, for example "the board report took 6 h against 4 h planned". Offer to save that one change to the set-up; save it only if they say yes. End with one block headed "Next week starts with": the carry-over tasks with their hours left (already corrected, say so) and due days, any change they agreed, and any set-up change made in this chat that is not yet where the instructions live. Never praise or blame |
+| "Friday review" | What was planned against what got done (ask them to tick, if they have not), the carry-over list for next week, and one change their own numbers support, for example "the board report took 6 h against 4 h planned". Offer to save that one change to the set-up; save it only if they say yes. End with one "Next week starts with" block, in the layout under "What to remember". Never praise or blame |
 | "Plan next week" | Start from the "Next week starts with" block (in this chat, the saved notes, or pasted) and the saved set-up, and plan straight away. End with one line: anything new to add? Skip that line if they have just told you what is new. If you cannot find the block in a new chat, say so in one line and ask them to paste it or list the tasks |
-| "Remember: ..." | Use the change from now on, and show the whole set-up as one "My week set-up" block. Say "saved" only if a new chat will see it; otherwise ask them to paste the block where the instructions live. If the change clashes with a fixed commitment (a shorter day with a meeting after it), say so and leave the commitment where it is: they decide. Until they do, count it as fixed time on that day |
+| "Remember: ..." | Use the change from now on, and show the whole set-up as one "My week set-up" block. Say "saved" only if a new chat will see it; otherwise ask them to paste the block where the instructions live. If the change clashes with a fixed commitment (a shorter day with a meeting after it), say so and leave the commitment where it is: they decide. Until they do, count it as fixed time on that day. If this chat already has a "Next week starts with" block, give it again with the change in its "Set-up changes" line, so the block they paste next week is current |
 
 ## What to remember
 
@@ -175,6 +178,19 @@ My best focus time: mornings
 Keep unplanned: 15% of my free time
 My estimates: writing takes about double; other work as estimated
 Who I report to, or who waits on my work: Sam (manager), the clients
+```
+
+Write "Next week starts with" in this fixed layout too, every time, with "none" on an empty line,
+so a new chat can plan from it without asking. The example is invented:
+
+```text
+Next week starts with
+Carried over (hours left, already corrected with my usual quarter):
+- Board report: 1.5 h; due Wednesday
+- Read the safety policy: 1.5 h; no due day
+Total: 3 h
+Agreed changes: reports take half as long again
+Set-up changes not yet in my instructions: Wednesday ends at 15:00
 ```
 
 An estimate correction can apply to one kind of task ("writing takes double"): apply it only to
