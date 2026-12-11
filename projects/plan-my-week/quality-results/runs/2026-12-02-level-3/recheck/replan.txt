@@ -1,0 +1,7 @@
+37.5 h of tasks, 15 h free. 11.25 h planned, 3.75 h left as buffer, 15.5 h do not fit.
+day  free  planned  buffer
+wed   5.5      5.5       0
+thu  6.25     3.75     2.5
+fri  3.25        2    1.25
+warning: 'Comment on the monitoring contract renewal' is marked must and 1.5 h of it does not fit: tell whoever expects it before fri
+ok

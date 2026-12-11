@@ -1,0 +1,10 @@
+22.5 h of tasks, 17.83 h free. 14.5 h planned, 3.33 h left as buffer, 8 h do not fit.
+day  free  planned  buffer
+mon  4.83     4.75    0.08
+tue  3.83     3.75    0.08
+wed   0.5      0.5       0
+thu  4.92     3.75    1.17
+fri  3.75     1.75       2
+warning: 'Reply to the 20 odd emails from last week' is marked must and 1.5 h of it does not fit: tell whoever expects it before fri
+ok
+exit code: 0

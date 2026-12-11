@@ -1,0 +1,14 @@
+Run on 30 November 2026 by a fresh Claude subagent playing a chat app. It was given only message.txt, and INSTANT.md as the content of the link. It ran no code and drew no artifact.
+
+The test harness also injected the project's `CLAUDE.md` and `AGENTS.md` into the subagent's context automatically; the subagent did not open them and did not use them for the reply.
+
+## Friction
+
+- **"Y h free" against "Z h fit" reads as a contradiction.** The headline asks for free hours, and step 4 defines free as working hours minus fixed commitments, before the buffer. So the headline said "20 h of tasks, 22 h free" and then "3 h do not fit", which looks wrong to a reader. I added a second line (22 h free, less 5 h buffer, leaves 17 h to plan). INSTANT.md does not say whether Y is before or after the buffer, or that the buffer should be explained there.
+- **15% buffer against half-hour blocks.** 15% of a 4 h or 5 h day is 0.6 h or 0.75 h. Step 2 works in half hours, so the buffer had to round up to 1 h a day (about 23% overall) or down to 0.5 h (below 15%). INSTANT.md does not say which way to round. I rounded up and said so in the notes.
+- **The person's hours override the defaults, but lunch is not covered.** The person gave desk time 9-3, which replaces the assumed 9:00-17:00. It is unclear whether the assumed 12:00-13:00 lunch still applies when the person gives their own hours and mentions no lunch. I applied it and marked it "(assumed)". For a baker who starts at 5am, the assumption is reasonable but material: it costs 4 h of the week.
+- **"Fri I close at 1"** could mean the shop closes or the working day ends. INSTANT.md gives no guidance for partial days. I treated it as the end of desk time and put lunch after it (assumed).
+- **"Musts" can exceed three.** Step 3 made five musts (order form, quotes, grant, payroll, the accountant's receipts, because someone is waiting). The deliver section allows "up to three", with no rule for which three to show. I picked the three with the hardest external deadlines and left payroll off, which a reader might question.
+- **A "Does not fit" item handed off still needs a few minutes** (calling a plumber). Step 2 says at least half an hour per task, but a hand-off is not a task on the list. I said the call fits in a buffer slot, which slightly blurs "buffer is unplanned".
+- **The message column** is required only "for anything someone expects". Neither item that did not fit had anyone waiting. I wrote a plumber draft anyway because the move was "hand off", and wrote "No one is waiting on this" for the other. INSTANT.md does not say what to put in the cell when there is no one.
+- **Constraints inside a task** ("she's only in Tue and Thu") are not mentioned in the steps. Step 6 covers due days and fixed commitments, but not days when a task can only happen. It was easy to honour, but nothing in INSTANT.md prompts it.

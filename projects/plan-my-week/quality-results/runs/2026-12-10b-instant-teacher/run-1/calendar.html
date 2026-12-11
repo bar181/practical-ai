@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your teaching week</title>
+<style>
+:root{
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1d1d1b; --muted:#5f5e58; --line:#e3e1da;
+  --fixed:#d9d8d3; --fixed-ink:#3e3d39;
+  --must:#ffd98a; --must-edge:#d48a00; --must-ink:#3a2700;
+  --spare-edge:#7aa37a; --spare-ink:#2f5a2f;
+  --due:#c0392b; --over:#b3261e;
+  --ppm:1.1px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --card:#1f1f1c; --ink:#f1efe8; --muted:#b2b0a7; --line:#34332f;
+    --fixed:#3b3a36; --fixed-ink:#e4e2da;
+    --must:#6b4a06; --must-edge:#f0a92a; --must-ink:#fff3d6;
+    --spare-edge:#7fbf7f; --spare-ink:#bfe3bf;
+    --due:#ff6b5e; --over:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --card:#1f1f1c; --ink:#f1efe8; --muted:#b2b0a7; --line:#34332f;
+  --fixed:#3b3a36; --fixed-ink:#e4e2da;
+  --must:#6b4a06; --must-edge:#f0a92a; --must-ink:#fff3d6;
+  --spare-edge:#7fbf7f; --spare-ink:#bfe3bf;
+  --due:#ff6b5e; --over:#ff8a80;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 16px 40px}
+header{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.headline{font-size:1.25rem;margin:0 0 6px}
+.verdict{margin:0 0 8px;font-size:1.05rem}
+.verdict strong:first-child{color:var(--over)}
+.rests{margin:0;color:var(--muted);font-size:.9rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:.85rem}
+.key{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:18px;height:14px;border-radius:3px;flex:none}
+.sw.fixed{background:var(--fixed)}
+.sw.must{background:var(--must);border-left:4px solid var(--must-edge)}
+.sw.own{background:var(--must);background-image:repeating-linear-gradient(135deg,transparent 0 4px,rgba(0,0,0,.18) 4px 6px);border-left:4px solid var(--must-edge)}
+.sw.spare{border:2px dashed var(--spare-edge)}
+.sw.due{width:6px;background:var(--due);border-radius:2px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.week{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));gap:8px}
+.dayhead{height:76px;overflow:hidden}
+.axis{margin-top:76px}
+.dayhead h2{margin:0;font-size:1rem}
+.dayhead .date{color:var(--muted);font-size:.8rem}
+.dayhead .dues{margin:2px 0 0;padding:0;list-style:none;font-size:.72rem;color:var(--due)}
+.axis,.track{position:relative;height:calc(750 * var(--ppm))}
+.axis span{position:absolute;right:4px;top:calc((var(--t) - 510) * var(--ppm));transform:translateY(-50%);font-size:.7rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.daybody{display:grid;grid-template-columns:minmax(0,1fr) 8px;gap:3px}
+.track{border-radius:6px;background-color:transparent;
+  background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px calc(60 * var(--ppm)));
+  background-position:0 calc(30 * var(--ppm))}
+.rail{position:relative;height:calc(750 * var(--ppm));background:var(--line);border-radius:4px;width:4px;justify-self:center}
+.mark{position:absolute;left:-3px;width:10px;height:10px;border-radius:50%;background:var(--due);top:calc((var(--t) - 510) * var(--ppm) - 5px)}
+.b{position:absolute;left:0;right:0;top:calc((var(--s) - 510) * var(--ppm));height:calc((var(--e) - var(--s)) * var(--ppm));
+  border-radius:5px;padding:2px 6px;overflow:hidden;font-size:.72rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.b .t{display:block;font-weight:600}
+.b .n{display:block;font-weight:600}
+.b .a{display:block;opacity:.8;font-size:.66rem}
+.b.one{display:flex;align-items:center;gap:5px;white-space:nowrap;padding-top:0;padding-bottom:0}
+.b.one .t,.b.one .n{display:inline}
+.b.fixed{background:var(--fixed);color:var(--fixed-ink);font-style:italic}
+.b.must{background:var(--must);color:var(--must-ink);border-left:4px solid var(--must-edge)}
+.b.own{background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(0,0,0,.07) 6px 9px)}
+.b.spare{border:2px dashed var(--spare-edge);color:var(--spare-ink);background:transparent}
+.b.tiny{font-size:.64rem}
+
+aside{display:grid;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.panel h2{margin:0 0 8px;font-size:1rem}
+.dnf{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.dnf li{border-left:4px solid var(--over);padding-left:8px;font-size:.86rem}
+.dnf .h{font-weight:700}
+.dnf .m{color:var(--muted)}
+.total{margin:10px 0 0;font-weight:700}
+.start{font-size:.9rem;margin:0}
+
+@media (max-width:1100px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .week{grid-template-columns:minmax(0,1fr);gap:20px}
+  .axis{display:none}
+  .day{border-top:1px solid var(--line);padding-top:10px}
+  .dayhead{height:auto;overflow:visible;margin-bottom:6px}
+}
+@media (prefers-reduced-motion: no-preference){
+  .b{transition:filter .15s}
+  .b:hover{filter:brightness(1.04)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="headline">Your week: <strong>23.5 h of work in 18 h of free time (14.5 h of it outside your hours, assumed).</strong></p>
+  <p class="verdict"><strong>You are 5.5 h over.</strong> With 3.5 h kept spare, 9 h has to give. <strong>Even your musts do not fit your free periods:</strong> they give you 3 h 20 min, so every after-school hour and evening to 9pm is counted (not Wednesday evening), and 2 h of emails still slips.</p>
+  <p class="rests"><strong>This rests on:</strong> Dev's printouts by midday Tuesday (assumed; latest 16:30 Tuesday, or 10.5 h has to give); after school 6.5 h and evenings 8 h, all counted; free periods Mon p4, Tue p2, Thu p5 ("I think") at times spread evenly (assumed); 18 of the 23.5 h are my estimates.</p>
+  <ul class="legend" aria-label="Legend">
+    <li class="key"><i class="sw fixed"></i>Fixed commitment (grey, italic)</li>
+    <li class="key"><i class="sw must"></i>Must, in a free period</li>
+    <li class="key"><i class="sw own"></i>Must, in your own time after school or evening (assumed)</li>
+    <li class="key"><i class="sw spare"></i>Spare</li>
+    <li class="key"><i class="sw due"></i>Due time (on the rail beside the day)</li>
+  </ul>
+</header>
+
+<div class="layout">
+<section class="cal" aria-label="Week of Monday 7 to Friday 11 December 2026">
+<div class="week">
+  <!-- Axis column -->
+  <div class="axis" aria-hidden="true">
+    <span style="--t:540">9:00</span><span style="--t:600">10:00</span><span style="--t:660">11:00</span>
+    <span style="--t:720">12:00</span><span style="--t:780">13:00</span><span style="--t:840">14:00</span>
+    <span style="--t:900">15:00</span><span style="--t:960">16:00</span><span style="--t:1020">17:00</span>
+    <span style="--t:1080">18:00</span><span style="--t:1140">19:00</span><span style="--t:1200">20:00</span>
+    <span style="--t:1260">21:00</span>
+  </div>
+
+  <!-- Monday -->
+  <section class="day">
+    <div class="dayhead"><h2>Monday</h2><div class="date">7 December</div></div>
+    <div class="daybody">
+      <div class="track">
+        <div class="b fixed" style="--s:510;--e:645"><span class="t">8:30-10:45</span><span class="n">Teaching P1-2</span><span class="a">fixed, times assumed</span></div>
+        <div class="b fixed one tiny" style="--s:645;--e:665"><span class="t">10:45-11:05</span><span class="n">Break</span></div>
+        <div class="b fixed" style="--s:665;--e:735"><span class="t">11:05-12:15</span><span class="n">Teaching P3</span><span class="a">fixed, times assumed</span></div>
+        <div class="b fixed" style="--s:735;--e:795"><span class="t">12:15-13:15</span><span class="n">Lunch</span><span class="a">assumed</span></div>
+        <div class="b must one" style="--s:795;--e:825"><span class="t">13:15-13:45</span><span class="n">Agenda</span></div>
+        <div class="b spare one" style="--s:825;--e:860"><span class="t">13:45-14:20</span><span class="n">Spare</span></div>
+        <div class="b fixed" style="--s:860;--e:930"><span class="t">14:20-15:30</span><span class="n">Teaching P5</span><span class="a">fixed, times assumed</span></div>
+        <div class="b must own" style="--s:930;--e:1035"><span class="t">15:30-17:15</span><span class="n">Mark mocks</span><span class="a">after school, assumed</span></div>
+        <div class="b fixed one" style="--s:1035;--e:1065"><span class="t">17:15-17:45</span><span class="n">Pick-up</span></div>
+        <div class="b must own" style="--s:1140;--e:1260"><span class="t">19:00-21:00</span><span class="n">Mark mocks</span><span class="a">evening, assumed</span></div>
+      </div>
+      <div class="rail" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Tuesday -->
+  <section class="day">
+    <div class="dayhead"><h2>Tuesday</h2><div class="date">8 December</div>
+      <ul class="dues"><li>15:30 agenda for dept meeting</li><li>Dev's printouts (time not given)</li></ul></div>
+    <div class="daybody">
+      <div class="track">
+        <div class="b fixed" style="--s:510;--e:580"><span class="t">8:30-9:40</span><span class="n">Teaching P1</span><span class="a">fixed, times assumed</span></div>
+        <div class="b must" style="--s:580;--e:640"><span class="t">9:40-10:40</span><span class="n">Cover work</span><span class="a">for Thursday</span></div>
+        <div class="b fixed one tiny" style="--s:645;--e:665"><span class="t">10:45-11:05</span><span class="n">Break</span></div>
+        <div class="b fixed" style="--s:665;--e:735"><span class="t">11:05-12:15</span><span class="n">Teaching P3</span><span class="a">fixed, times assumed</span></div>
+        <div class="b fixed" style="--s:735;--e:795"><span class="t">12:15-13:15</span><span class="n">Lunch</span><span class="a">assumed</span></div>
+        <div class="b fixed" style="--s:795;--e:930"><span class="t">13:15-15:30</span><span class="n">Teaching P4-5</span><span class="a">fixed, times assumed</span></div>
+        <div class="b fixed" style="--s:930;--e:990"><span class="t">15:30-16:30</span><span class="n">Dept meeting</span><span class="a">time assumed</span></div>
+        <div class="b must own" style="--s:990;--e:1035"><span class="t">16:30-17:15</span><span class="n">Mark mocks</span><span class="a">assumed</span></div>
+        <div class="b fixed one" style="--s:1035;--e:1065"><span class="t">17:15-17:45</span><span class="n">Pick-up</span></div>
+        <div class="b must own" style="--s:1140;--e:1230"><span class="t">19:00-20:30</span><span class="n">Parents' prep</span><span class="a">evening, assumed</span></div>
+        <div class="b must own one" style="--s:1230;--e:1260"><span class="t">20:30-21:00</span><span class="n">Mark mocks</span></div>
+      </div>
+      <div class="rail" aria-hidden="true"><i class="mark" style="--t:930"></i></div>
+    </div>
+  </section>
+
+  <!-- Wednesday -->
+  <section class="day">
+    <div class="dayhead"><h2>Wednesday</h2><div class="date">9 December</div>
+      <ul class="dues"><li>16:00 parents' evening prep ready</li><li>Cover work set (for Thursday)</li></ul></div>
+    <div class="daybody">
+      <div class="track">
+        <div class="b fixed" style="--s:510;--e:645"><span class="t">8:30-10:45</span><span class="n">Teaching P1-2</span><span class="a">fixed, times assumed</span></div>
+        <div class="b fixed one tiny" style="--s:645;--e:665"><span class="t">10:45-11:05</span><span class="n">Break</span></div>
+        <div class="b fixed" style="--s:665;--e:735"><span class="t">11:05-12:15</span><span class="n">Teaching P3</span><span class="a">fixed, times assumed</span></div>
+        <div class="b fixed" style="--s:735;--e:795"><span class="t">12:15-13:15</span><span class="n">Lunch duty</span><span class="a">fixed, times assumed</span></div>
+        <div class="b fixed" style="--s:795;--e:930"><span class="t">13:15-15:30</span><span class="n">Teaching P4-5</span><span class="a">fixed, times assumed</span></div>
+        <div class="b must own one" style="--s:930;--e:960"><span class="t">15:30-16:00</span><span class="n">Mark mocks</span></div>
+        <div class="b fixed" style="--s:960;--e:1140"><span class="t">16:00-19:00</span><span class="n">Parents' evening</span><span class="a">fixed; evening after it not counted</span></div>
+      </div>
+      <div class="rail" aria-hidden="true"><i class="mark" style="--t:960"></i></div>
+    </div>
+  </section>
+
+  <!-- Thursday -->
+  <section class="day">
+    <div class="dayhead"><h2>Thursday</h2><div class="date">10 December</div>
+      <ul class="dues"><li>8:30 cover work in place</li><li>11:05 mocks back, P3</li></ul></div>
+    <div class="daybody">
+      <div class="track">
+        <div class="b fixed" style="--s:510;--e:645"><span class="t">8:30-10:45</span><span class="n">Off-site training</span><span class="a">fixed, 2 periods assumed</span></div>
+        <div class="b fixed one tiny" style="--s:645;--e:665"><span class="t">10:45-11:05</span><span class="n">Back, break</span></div>
+        <div class="b fixed" style="--s:665;--e:735"><span class="t">11:05-12:15</span><span class="n">Teaching P3</span><span class="a">mocks back; times assumed</span></div>
+        <div class="b fixed" style="--s:735;--e:795"><span class="t">12:15-13:15</span><span class="n">Lunch</span><span class="a">assumed</span></div>
+        <div class="b fixed" style="--s:795;--e:860"><span class="t">13:15-14:20</span><span class="n">Teaching P4</span><span class="a">fixed, times assumed</span></div>
+        <div class="b must" style="--s:860;--e:975"><span class="t">14:20-16:15</span><span class="n">9C reports</span><span class="a">own time from 15:30, assumed</span></div>
+        <div class="b must own one" style="--s:975;--e:1005"><span class="t">16:15-16:45</span><span class="n">Post office</span></div>
+        <div class="b must own one" style="--s:1005;--e:1035"><span class="t">16:45-17:15</span><span class="n">Mum's card</span></div>
+        <div class="b fixed one" style="--s:1035;--e:1065"><span class="t">17:15-17:45</span><span class="n">Pick-up</span></div>
+        <div class="b must own" style="--s:1140;--e:1230"><span class="t">19:00-20:30</span><span class="n">Yr 11 planning</span><span class="a">evening, assumed</span></div>
+        <div class="b spare one" style="--s:1230;--e:1260"><span class="t">20:30-21:00</span><span class="n">Spare</span></div>
+      </div>
+      <div class="rail" aria-hidden="true"><i class="mark" style="--t:510"></i><i class="mark" style="--t:665"></i></div>
+    </div>
+  </section>
+
+  <!-- Friday -->
+  <section class="day">
+    <div class="dayhead"><h2>Friday</h2><div class="date">11 December</div>
+      <ul class="dues"><li>17:00 9C reports to Mrs Okafor</li><li>Parcel before Saturday</li></ul></div>
+    <div class="daybody">
+      <div class="track">
+        <div class="b fixed" style="--s:510;--e:645"><span class="t">8:30-10:45</span><span class="n">Teaching P1-2</span><span class="a">fixed, times assumed</span></div>
+        <div class="b fixed one tiny" style="--s:645;--e:665"><span class="t">10:45-11:05</span><span class="n">Break</span></div>
+        <div class="b fixed" style="--s:665;--e:735"><span class="t">11:05-12:15</span><span class="n">Teaching P3</span><span class="a">fixed, times assumed</span></div>
+        <div class="b fixed" style="--s:735;--e:795"><span class="t">12:15-13:15</span><span class="n">Lunch</span><span class="a">assumed</span></div>
+        <div class="b fixed" style="--s:795;--e:930"><span class="t">13:15-15:30</span><span class="n">Teaching P4-5</span><span class="a">fixed, times assumed</span></div>
+        <div class="b must own" style="--s:930;--e:995"><span class="t">15:30-16:35</span><span class="n">9C reports</span><span class="a">after school, assumed</span></div>
+        <div class="b spare one" style="--s:995;--e:1035"><span class="t">16:35-17:15</span><span class="n">Spare</span></div>
+        <div class="b fixed one" style="--s:1035;--e:1065"><span class="t">17:15-17:45</span><span class="n">Pick-up</span></div>
+        <div class="b must own one" style="--s:1140;--e:1170"><span class="t">19:00-19:30</span><span class="n">Yr 11 planning</span></div>
+        <div class="b spare" style="--s:1170;--e:1260"><span class="t">19:30-21:00</span><span class="n">Spare</span></div>
+      </div>
+      <div class="rail" aria-hidden="true"><i class="mark" style="--t:1020"></i></div>
+    </div>
+  </section>
+</div>
+</section>
+
+<aside>
+  <section class="panel" aria-label="Does not fit">
+    <h2>Does not fit (9 h)</h2>
+    <ul class="dnf">
+      <li><span class="h">Reply to the 20 odd emails, 2 h est.</span><br><span class="m">Next week; a holding line now: "Thanks for this. I have seen it and will reply properly early next week."</span></li>
+      <li><span class="h">Yr 8 homework books, 2 h est.</span><br><span class="m">Next week: "Year 8, your homework books come back marked next week, not this one."</span></li>
+      <li><span class="h">Food shop + cook for the freezer, 2 h est.</span><br><span class="m">Hand off the shop, cook next week: "Could you do the food shop this week? I am marking most evenings until Thursday."</span></li>
+      <li><span class="h">Gym x2, 2 h est.</span><br><span class="m">Drop this week. Nobody waiting.</span></li>
+      <li><span class="h">Email Mr Hale re permission slips, 0.5 h est.</span><br><span class="m">Ask: "Hi Mr Hale, could you send me the list of who has paid for the trip this week, so I can chase the permission slips? Thanks."</span></li>
+      <li><span class="h">Ring the dentist, 0.5 h est.</span><br><span class="m">Next week, in a free period. Nobody waiting.</span></li>
+    </ul>
+    <p class="total">Planned 14.5 h + does not fit 9 h = 23.5 h</p>
+  </section>
+  <section class="panel" aria-label="Start here">
+    <h2>Start here</h2>
+    <p class="start">Monday 13:15-13:45, free period 4: the department meeting agenda.</p>
+  </section>
+</aside>
+</div>
+</div>
+</body>
+</html>

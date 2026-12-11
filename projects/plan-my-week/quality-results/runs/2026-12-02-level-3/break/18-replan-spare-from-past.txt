@@ -1,0 +1,11 @@
+$ check_plan.py break/18-replan-spare-from-past.json --baseline baseline-replan.json --strict
+37.5 h of tasks, 28.25 h free. 23.5 h planned, 4.75 h left as buffer, 14 h do not fit.
+day  free  planned  buffer
+mon  6.25        5    1.25
+tue  6.25        5    1.25
+wed  6.25     6.25       0
+thu  6.25     5.25       1
+fri  3.25        2    1.25
+ok
+exit=0
+

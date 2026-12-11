@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "'Fernside Dental newsletter template, 3 versions' is marked must and 1 h of it does not fit: tell whoever expects it before the week ends"
+  ],
+  "summary": {
+    "days": [
+      {
+        "day": "mon",
+        "working": 8.0,
+        "fixed": 2.0,
+        "free": 6.0,
+        "planned": 5.0,
+        "buffer": 1.0,
+        "usable_buffer": 1.0
+      },
+      {
+        "day": "tue",
+        "working": 8.0,
+        "fixed": 2.0,
+        "free": 6.0,
+        "planned": 5.25,
+        "buffer": 0.75,
+        "usable_buffer": 0.75
+      },
+      {
+        "day": "wed",
+        "working": 8.0,
+        "fixed": 1.75,
+        "free": 6.25,
+        "planned": 5.5,
+        "buffer": 0.75,
+        "usable_buffer": 0.75
+      },
+      {
+        "day": "thu",
+        "working": 8.0,
+        "fixed": 2.0,
+        "free": 6.0,
+        "planned": 5.25,
+        "buffer": 0.75,
+        "usable_buffer": 0.75
+      },
+      {
+        "day": "fri",
+        "working": 6.0,
+        "fixed": 1.25,
+        "free": 4.75,
+        "planned": 3.5,
+        "buffer": 1.25,
+        "usable_buffer": 1.25
+      }
+    ],
+    "week": {
+      "workload": 32.0,
+      "free": 29.0,
+      "planned": 24.5,
+      "buffer": 4.5,
+      "usable_buffer": 4.5,
+      "does_not_fit": 7.5,
+      "min_buffer": 4.5
+    }
+  }
+}

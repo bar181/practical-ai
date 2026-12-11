@@ -1796,6 +1796,71 @@ const weeklyStatus: Tool = {
   ],
 };
 
+const planMyWeek: Tool = {
+  slug: "plan-my-week",
+  name: "Plan my week",
+  promise: "A realistic week from your to-do list, with what does not fit named.",
+  sub: "Paste your to-do list and meetings. See your hours, your week blocked out and what has to give.",
+  cardLine: "Your to-do list in, a week that fits out, and what does not fit named.",
+  who: "Anyone with more to do than time: an owner, a manager, a student or a developer.",
+  analogy: "Think of it as a friend with a calendar and a calculator on a Sunday evening. They add up your list, set it against the hours you really have, and say kindly what will not happen this week.",
+  title: "Plan my week: a week that fits, from your to-do list",
+  description: "Turn a rough to-do list into a time-blocked week, with your hours of work against your free hours and what does not fit named. Free. Copy one prompt.",
+  stage: {
+    kind: "window",
+    caption: "A recorded reply to the try-it prompt, for an invented bakery, re-drawn as a chat. It has not yet been run in a chat app.",
+    shots: [
+      {
+        name: "The week",
+        src: "plan-my-week/result.webp",
+        alt: "A chat reply. Your week: 23 h of work in 26 h of free time. It only fits if nothing goes wrong: 4 h kept spare, 1 h moved. Does not fit: fix the leaking tap, 1 hour, hand off to a plumber, with a message ready. The estimate that matters most: the grant application. Must do this week: the order form, payroll, the grant. Then the week as a table, Monday to Thursday, with the bank meeting and the health inspector as fixed commitments.",
+      },
+    ],
+  },
+  how: {
+    src: "plan-my-week/hero.svg",
+    alt: "Played once: a rough to-do list of eleven lines from an invented bakery turns into a week from Monday to Friday, with fixed commitments in grey and work blocks in the free time. A bar compares 23 hours of work with 26 free hours. The verdict: it only fits if nothing goes wrong. Does not fit: fix the leaking tap, hand off. The estimate that matters most: the grant.",
+  },
+  gets: [
+    { gain: "Fewer surprises", title: "The overload on Monday", text: "Your hours of work against your free hours, as a number, before the week starts." },
+    { gain: "Nothing lost", title: "Every task accounted for", text: "Each task is in a block or on the does-not-fit list, with a move and a message ready." },
+    { gain: "Saves time", title: "Replan in one line", text: "Say what came up; only what has to move moves, and your meetings stay put." },
+  ],
+  pairs: [
+    { slug: "meeting-notes-to-actions", text: "Turn this week's meetings into the actions to plan." },
+    { slug: "weekly-status-update", text: "On Friday, tell people what got done." },
+    { slug: "learnings-database", text: "Keep how long things really take." },
+  ],
+  tryIt: { check: "Check the fixed commitments against your calendar and correct any hours marked est.", tested: "Run so far by Claude sessions playing a chat app. Written for ChatGPT, Gemini and Grok too." },
+  notDo: [
+    "Not a calendar app. It never books, moves, accepts or declines anything.",
+    "Not the decider. It suggests what to drop or hand off; you choose.",
+  ],
+  status: {
+    date: "7 December 2026",
+    label: "Draft",
+    text: "Built by AI on 30 November 2026 and reviewed by AI on 30 November and 2, 3, 4, 7, 8, 9, 10 and 11 December 2026, on invented inputs. Eleven reviews by separate Claude sessions scored it against the level standard. Not yet tried by a person, in a chat app, or in ChatGPT or Gemini.",
+  },
+  readme: "https://github.com/bar181/practical-ai/tree/main/projects/plan-my-week",
+  skill: "skills/plan-my-week/SKILL.md",
+  tabs: [
+    {
+      id: "tested",
+      label: "How it was tested",
+      intro: "Everything here was run by AI sessions on invented inputs. No person has tried it yet.",
+      blocks: [
+        {
+          kind: "text",
+          paras: [
+            "Level 1 ran on four invented weeks: a bakery owner and a developer written by the builder, and a teacher and a designer written by a session that never saw the instructions. In the last round on each, every task was kept, none was invented, and the plan checker passed when another session transcribed the reply. The same message can give a different verdict on another run, so the reply says what its numbers rest on.",
+            "Level 2 was simulated outside any app on three days, with all nine test scripts, including setting up from nothing in a new chat. Level 3 has 39 script tests. Coding agents and reviewers that tried to break the checker found holes; all but two small ones are closed.",
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 const documentBrief: Tool = {
   slug: "document-to-action-brief",
   name: "Document to action brief",
@@ -2421,6 +2486,7 @@ const all: Record<ToolSlug, Tool> = {
   "decision-support": decisionSupport,
   "rubric-reviewer": rubricReviewer,
   "weekly-status-update": weeklyStatus,
+  "plan-my-week": planMyWeek,
   "document-to-action-brief": documentBrief,
   "learnings-database": learnings,
   "agentic-process": agenticProcess,

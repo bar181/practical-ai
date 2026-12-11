@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your week planned</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --card: #ffffff;
+    --ink: #1f2328;
+    --muted: #5f6670;
+    --line: #e4e1da;
+    --fixed: #e9e9eb;
+    --fixed-ink: #4a4f57;
+    --must: #dbeafe;
+    --must-edge: #2563eb;
+    --must-ink: #1e3a8a;
+    --over: #b42318;
+    --due: #c2410c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  .verdict { font-size: 1.1rem; font-weight: 700; color: var(--over); margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 14px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .sw.fixed { background: var(--fixed); border: 1px solid #cfcfd4; }
+  .sw.must { background: var(--must); border-left: 3px solid var(--must-edge); }
+  .sw.spare { border: 1px dashed #9aa1aa; background: transparent; }
+  .sw.due { background: var(--due); height: 3px; width: 16px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  .calbox { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; overflow-x: auto; }
+  .cal { display: grid; grid-template-columns: 44px repeat(5, minmax(112px, 1fr)); min-width: 620px; }
+  .head { font-weight: 700; font-size: 13px; text-align: center; padding: 4px 0 8px; }
+  .head small { display: block; font-weight: 400; color: var(--muted); }
+  .axis, .col { position: relative; }
+  .axis div { position: absolute; right: 6px; font-size: 11px; color: var(--muted); transform: translateY(-50%); }
+  .col { border-left: 1px solid var(--line); }
+  .hr { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
+  .b { position: absolute; left: 3px; right: 3px; border-radius: 5px; padding: 1px 5px; font-size: 11px; line-height: 1.25; overflow: hidden; }
+  .b .t { font-variant-numeric: tabular-nums; opacity: .8; margin-right: 3px; }
+  .b.fixed { background: var(--fixed); color: var(--fixed-ink); font-style: italic; }
+  .b.must { background: var(--must); color: var(--must-ink); border-left: 3px solid var(--must-edge); font-weight: 600; }
+  .b.spare { border: 1px dashed #9aa1aa; color: var(--muted); background: repeating-linear-gradient(45deg, transparent 0 5px, #f1efe9 5px 7px); }
+  .due { position: absolute; left: 0; right: 0; border-top: 3px solid var(--due); z-index: 2; }
+  .due span { position: absolute; right: 2px; top: -16px; font-size: 10px; font-weight: 700; color: var(--due); background: var(--card); padding: 0 3px; border-radius: 3px; }
+  aside { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  aside h2 { font-size: 1rem; margin: 0 0 2px; color: var(--over); }
+  aside .sub { font-size: 13px; margin-bottom: 10px; }
+  .dnf { list-style: none; margin: 0; padding: 0; }
+  .dnf li { border-top: 1px solid var(--line); padding: 8px 0; }
+  .dnf .row { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+  .dnf .hrs { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); font-weight: 400; }
+  .dnf .move { font-size: 13px; }
+  .dnf .msg { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .total { border-top: 2px solid var(--ink); padding-top: 8px; font-weight: 700; display: flex; justify-content: space-between; }
+  .foot { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  table.sum { border-collapse: collapse; margin-top: 16px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.sum th, table.sum td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+  table.sum th:first-child, table.sum td:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your week: 22.5 h of work in 17 h of free time.</h1>
+  <p class="verdict">You are 5.5 h over.</p>
+  <p class="sub">Monday 7 to Friday 11 December (assumed). Every planned block is a must. 3 h kept spare for surprises.</p>
+  <div class="legend">
+    <span><i class="sw fixed"></i>Fixed (grey)</span>
+    <span><i class="sw must"></i>Must</span>
+    <span><i class="sw spare"></i>Spare</span>
+    <span><i class="sw due"></i>Due</span>
+  </div>
+  <div class="layout">
+    <div>
+      <div class="calbox"><div class="cal" id="cal"></div></div>
+      <table class="sum" aria-label="The arithmetic">
+        <tr><th>Day</th><th>Free</th><th>Planned</th><th>Spare</th></tr>
+        <tr><td>Mon</td><td>4.25 h</td><td>4 h</td><td>0.25 h</td></tr>
+        <tr><td>Tue</td><td>3.25 h</td><td>3 h</td><td>0.25 h</td></tr>
+        <tr><td>Wed</td><td>2 h</td><td>2 h</td><td>0 h</td></tr>
+        <tr><td>Thu</td><td>4.25 h</td><td>3.5 h</td><td>0.75 h</td></tr>
+        <tr><td>Fri</td><td>3.25 h</td><td>1.5 h</td><td>1.75 h</td></tr>
+        <tr><th>Total</th><th>17 h</th><th>14 h</th><th>3 h</th></tr>
+      </table>
+      <p class="foot">Also this week, time not given: Dev's data printouts, Tuesday. Timetable, lunch, evening and pickup times are assumed: check them against your real timetable.</p>
+    </div>
+    <aside>
+      <h2>Does not fit</h2>
+      <p class="sub">8.5 h: the 5.5 h over plus 3 h kept spare. Drafts only: nothing is sent.</p>
+      <ul class="dnf">
+        <li><div class="row">Yr 8 homework books<span class="hrs">1.5 h est.</span></div><div class="move">Next week</div><div class="msg">Nobody waiting</div></li>
+        <li><div class="row">Plan Yr 11 revision<span class="hrs">2 h est.</span></div><div class="move">Cut: a past paper first, plan the rest next week</div><div class="msg">Nobody waiting</div></li>
+        <li><div class="row">Email Mr Hale, trip<span class="hrs">0.5 h est.</span></div><div class="move">Next week, or send in a spare gap</div><div class="msg">"Hi, could you send me your list of who has paid for the trip? Then I can chase the permission slips. Thanks."</div></li>
+        <li><div class="row">Ring the dentist<span class="hrs">0.5 h est.</span></div><div class="move">Next week</div><div class="msg">Nobody waiting</div></li>
+        <li><div class="row">Food shop + cook<span class="hrs">2 h est.</span></div><div class="move">Hand off to your partner</div><div class="msg">"Could you do the food shop this week? I'm marking every evening until Wednesday and it's parents evening."</div></li>
+        <li><div class="row">Gym x2<span class="hrs">2 h est.</span></div><div class="move">Drop this week (weekend if you can)</div><div class="msg">Nobody waiting</div></li>
+      </ul>
+      <div class="total"><span>Total moved</span><span>8.5 h</span></div>
+      <p class="foot">Start here: Monday 13:30-14:30, mark Yr 10 mocks.</p>
+    </aside>
+  </div>
+</main>
+<script>
+  var START = 8.5, END = 21, H = 46;
+  var days = [
+    { d: "Mon", date: "7 Dec", b: [
+      [8.5,12.5,"Teaching P1-P3 (fixed)","fixed"],[12.5,13.5,"Lunch (assumed)","fixed"],
+      [13.5,14.5,"Mark Yr 10 mocks","must"],[14.5,15.5,"Teaching P5 (fixed)","fixed"],
+      [15.5,17,"Mark Yr 10 mocks","must"],[17,17.25,"","spare"],
+      [17.25,19.5,"Nursery pickup, home (fixed)","fixed"],[19.5,21,"Mark Yr 10 mocks","must"] ] },
+    { d: "Tue", date: "8 Dec", due: [15.5,"Agenda due"], b: [
+      [8.5,10,"Reg, P1 (fixed)","fixed"],[10,11,"Dept meeting agenda","must"],
+      [11,12.5,"Break, P3 (fixed)","fixed"],[12.5,13.5,"Lunch (assumed)","fixed"],
+      [13.5,15.5,"Teaching P4-P5 (fixed)","fixed"],[15.5,16.5,"Dept meeting (fixed)","fixed"],
+      [16.5,17,"Cover work Thursday","must"],[17,17.25,"","spare"],
+      [17.25,19.5,"Nursery pickup, home (fixed)","fixed"],[19.5,21,"Parents evening prep","must"] ] },
+    { d: "Wed", date: "9 Dec", due: [16,"Prep due"], b: [
+      [8.5,12.5,"Teaching P1-P3 (fixed)","fixed"],[12.5,13.5,"Lunch duty (fixed)","fixed"],
+      [13.5,15.5,"Teaching P4-P5 (fixed)","fixed"],[15.5,16,"Cover work Thursday","must"],
+      [16,19,"Parents evening (fixed)","fixed"],[19,19.5,"Home, dinner (assumed)","fixed"],
+      [19.5,21,"Mark Yr 10 mocks","must"] ] },
+    { d: "Thu", date: "10 Dec", due: [11.5,"Mocks back"], b: [
+      [8.5,11.5,"Off-site training (fixed)","fixed"],[11.5,12.5,"P3: mocks back (fixed)","fixed"],
+      [12.5,13.5,"Lunch (assumed)","fixed"],[13.5,14.5,"Teaching P4 (fixed)","fixed"],
+      [14.5,16,"Progress reports 9C","must"],[16,16.5,"Mum's birthday card","must"],
+      [16.5,17,"Post office parcel","must"],[17,17.25,"","spare"],
+      [17.25,19.5,"Nursery pickup, home (fixed)","fixed"],[19.5,20.5,"Reply to emails","must"],
+      [20.5,21,"spare","spare"] ] },
+    { d: "Fri", date: "11 Dec", due: [17,"Reports due"], b: [
+      [8.5,12.5,"Teaching P1-P3 (fixed)","fixed"],[12.5,13.5,"Lunch (assumed)","fixed"],
+      [13.5,15.5,"Teaching P4-P5 (fixed)","fixed"],[15.5,16.5,"Progress reports 9C","must"],
+      [16.5,17,"Reply to emails","must"],[17,17.25,"","spare"],
+      [17.25,19.5,"Nursery pickup, home (fixed)","fixed"],[19.5,21,"spare","spare"] ] }
+  ];
+  function fmt(x) { var h = Math.floor(x), m = Math.round((x - h) * 60); return h + ":" + (m < 10 ? "0" : "") + m; }
+  var cal = document.getElementById("cal"), height = (END - START) * H;
+  cal.appendChild(document.createElement("div"));
+  days.forEach(function (day) {
+    var h = document.createElement("div"); h.className = "head";
+    h.innerHTML = day.d + "<small>" + day.date + "</small>"; cal.appendChild(h);
+  });
+  var axis = document.createElement("div"); axis.className = "axis"; axis.style.height = height + "px";
+  for (var t = 9; t <= END; t++) {
+    var l = document.createElement("div"); l.style.top = ((t - START) * H) + "px"; l.textContent = t + ":00"; axis.appendChild(l);
+  }
+  cal.appendChild(axis);
+  days.forEach(function (day) {
+    var col = document.createElement("div"); col.className = "col"; col.style.height = height + "px";
+    for (var t = 9; t <= END; t++) {
+      var r = document.createElement("div"); r.className = "hr"; r.style.top = ((t - START) * H) + "px"; col.appendChild(r);
+    }
+    day.b.forEach(function (b) {
+      var el = document.createElement("div"); el.className = "b " + b[3];
+      el.style.top = ((b[0] - START) * H + 1) + "px";
+      el.style.height = ((b[1] - b[0]) * H - 2) + "px";
+      el.title = fmt(b[0]) + "-" + fmt(b[1]) + " " + (b[2] || "spare");
+      if (b[2]) {
+        var long = (b[1] - b[0]) >= 1;
+        el.innerHTML = (long ? '<span class="t">' + fmt(b[0]) + "-" + fmt(b[1]) + "</span><br>" : "") + b[2];
+      }
+      col.appendChild(el);
+    });
+    if (day.due) {
+      var d = document.createElement("div"); d.className = "due"; d.style.top = ((day.due[0] - START) * H - 1) + "px";
+      d.innerHTML = "<span>" + day.due[1] + " " + fmt(day.due[0]) + "</span>"; col.appendChild(d);
+    }
+    cal.appendChild(col);
+  });
+</script>
+</body>
+</html>

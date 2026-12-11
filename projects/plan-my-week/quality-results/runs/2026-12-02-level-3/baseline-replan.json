@@ -1,0 +1,99 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Q1 headcount plan for the director",
+      "hours": 4,
+      "estimated": true,
+      "due": "wed",
+      "due_time": "12:00",
+      "must": true
+    },
+    {
+      "id": "t2",
+      "title": "Performance review write-ups for three reports",
+      "hours": 6,
+      "estimated": true,
+      "due": "fri",
+      "must": true
+    },
+    {
+      "id": "t3",
+      "title": "Review the database migration pull request",
+      "hours": 2,
+      "estimated": true,
+      "due": "tue",
+      "must": true
+    },
+    {
+      "id": "t4",
+      "title": "Postmortem for last week's outage",
+      "hours": 3,
+      "estimated": true,
+      "due": "thu",
+      "must": true
+    },
+    {
+      "id": "t5",
+      "title": "Onboarding session with the new contractor",
+      "hours": 2,
+      "estimated": false,
+      "due": null,
+      "days": [
+        "tue",
+        "thu"
+      ],
+      "must": true
+    },
+    {
+      "id": "t6",
+      "title": "Update the on-call runbook",
+      "hours": 3,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t7",
+      "title": "Comment on the monitoring contract renewal",
+      "hours": 1.5,
+      "estimated": true,
+      "due": "fri",
+      "must": true
+    },
+    {
+      "id": "t8",
+      "title": "Q1 roadmap draft",
+      "hours": 8,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t9",
+      "title": "Expense approvals and timesheets",
+      "hours": 1,
+      "estimated": true,
+      "due": "fri",
+      "on": "fri",
+      "must": true
+    },
+    {
+      "id": "t10",
+      "title": "Clean up the team backlog",
+      "hours": 3,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t11",
+      "title": "Production incident",
+      "hours": 4,
+      "estimated": false,
+      "due": "wed",
+      "on": "wed",
+      "must": true
+    }
+  ]
+}

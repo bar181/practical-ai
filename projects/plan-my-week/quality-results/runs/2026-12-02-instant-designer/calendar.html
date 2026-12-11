@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your week, 7 to 11 December</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --card: #ffffff;
+    --ink: #1f2328;
+    --muted: #5d636b;
+    --line: #e7e4dc;
+    --must: #dcefe8;
+    --must-edge: #12715b;
+    --fixed: #e9e9eb;
+    --fixed-edge: #8b8f96;
+    --due: #b3261e;
+    --nofit: #fbe9e7;
+    --h: 54px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  .head p { margin: 2px 0; }
+  .verdict { font-weight: 700; color: var(--due); }
+  .bars { margin: 14px 0 18px; display: grid; gap: 6px; max-width: 640px; }
+  .bar-row { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); }
+  .bar { display: flex; height: 22px; border-radius: 5px; overflow: hidden; background: var(--line); }
+  .bar span { display: flex; align-items: center; padding: 0 6px; font-size: 0.75rem; white-space: nowrap; overflow: hidden; }
+  .seg-plan { background: var(--must); color: var(--must-edge); }
+  .seg-nofit { background: repeating-linear-gradient(45deg, #f6d3cf 0 6px, #fbe9e7 6px 12px); color: var(--due); }
+  .seg-spare { background: #fff; color: var(--muted); border: 1px dashed #b9b4a8; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+  .legend i { display: inline-block; width: 14px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+  .layout { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 1100px) { .layout { grid-template-columns: 1fr 300px; } }
+  .cal { display: grid; grid-template-columns: 44px repeat(5, minmax(0, 1fr)); gap: 0 6px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 10px; }
+  .gutter { position: relative; height: calc(var(--h) * 8.5); grid-column: 1; grid-row: 2; }
+  .gutter span { position: absolute; right: 4px; transform: translateY(-50%); font-size: 0.72rem; color: var(--muted); }
+  .day-head { height: 58px; padding: 2px 4px 6px; }
+  .day-head b { display: block; font-size: 0.95rem; }
+  .flag { display: inline-block; font-size: 0.72rem; font-weight: 600; color: var(--due); line-height: 1.25; }
+  .col {
+    position: relative;
+    height: calc(var(--h) * 8.5);
+    border-radius: 6px;
+    background-color: #fcfbf8;
+    background-image: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--h));
+    background-position: 0 calc(var(--h) * 0.5);
+  }
+  .b {
+    position: absolute; left: 2px; right: 2px;
+    top: calc(var(--t) * var(--h) + 1px);
+    height: calc(var(--d) * var(--h) - 2px);
+    border-radius: 5px; padding: 3px 6px;
+    font-size: 0.8rem; line-height: 1.2; overflow: hidden;
+  }
+  .b .tm { display: block; font-size: 0.7rem; opacity: 0.8; font-variant-numeric: tabular-nums; }
+  .b.sm { padding-top: 1px; font-size: 0.72rem; }
+  .b.sm .tm { display: inline; margin-right: 4px; }
+  .must { background: var(--must); border-left: 4px solid var(--must-edge); color: #0c4a3c; font-weight: 600; }
+  .fixed { background: var(--fixed); border-left: 4px solid var(--fixed-edge); color: #3d4046; font-style: italic; }
+  .lunch { background: transparent; border: 1px dotted #c9c3b6; color: var(--muted); font-size: 0.72rem; }
+  .spare { background: #fff; border: 1px dashed #b9b4a8; color: var(--muted); font-size: 0.72rem; }
+  .off { background: repeating-linear-gradient(45deg, #efede8 0 6px, #f7f5f1 6px 12px); color: var(--muted); font-size: 0.72rem; }
+  .dueline { position: absolute; left: 0; right: 0; top: calc(var(--t) * var(--h)); border-top: 2px solid var(--due); }
+  .dueline span { position: absolute; right: 2px; top: -16px; font-size: 0.66rem; font-weight: 700; color: var(--due); background: #fcfbf8; padding: 0 2px; }
+  .foot { font-size: 0.74rem; color: var(--muted); padding: 6px 4px 0; min-height: 22px; }
+  .foot em { color: #3d4046; }
+  .side { display: grid; gap: 14px; align-content: start; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .panel h2 { font-size: 1rem; margin: 0 0 6px; }
+  .panel p { margin: 0 0 8px; font-size: 0.84rem; color: var(--muted); }
+  .nofit { list-style: none; margin: 0; padding: 0; }
+  .nofit li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.86rem; }
+  .nofit li:first-child { border-top: 0; }
+  .nofit .hrs { float: right; color: var(--due); font-weight: 600; }
+  .nofit .mv { display: block; color: var(--muted); font-size: 0.78rem; }
+  .start { border-left: 4px solid var(--must-edge); }
+  .note { font-size: 0.78rem; color: var(--muted); margin-top: 14px; }
+
+  @media (max-width: 759px) {
+    :root { --h: 46px; }
+    .cal { grid-template-columns: 1fr; padding: 10px; gap: 0; }
+    .gutter { display: none; }
+    .day-head { height: auto; padding: 14px 2px 6px; border-top: 1px solid var(--line); }
+    .cal > div > div { grid-column: auto !important; grid-row: auto !important; }
+    .cal > div:nth-child(2) .day-head { border-top: 0; padding-top: 2px; }
+    .day-head b { display: inline; margin-right: 8px; }
+    .foot { padding-bottom: 6px; }
+    .bar-row { grid-template-columns: 74px 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Your week, Monday 7 to Friday 11 December</h1>
+    <p>Your week: <strong>30.5 h of work in 28 h of free time.</strong></p>
+    <p class="verdict">You are 2.5 h over. Here is what has to give.</p>
+  </div>
+
+  <div class="bars" aria-label="Hours of work against hours free">
+    <div class="bar-row">Work 30.5 h
+      <div class="bar"><span class="seg-plan" style="width:77.05%">Planned 23.5 h</span><span class="seg-nofit" style="width:22.95%">Does not fit 7 h</span></div>
+    </div>
+    <div class="bar-row">Free 28.25 h
+      <div class="bar" style="width:92.62%"><span class="seg-plan" style="width:83.19%">Planned 23.5 h</span><span class="seg-spare" style="width:16.81%">Spare 4.75 h</span></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:var(--must);border-left:4px solid var(--must-edge)"></i>Must this week (every planned block is one)</span>
+    <span><i style="background:var(--fixed);border-left:4px solid var(--fixed-edge)"></i>Fixed commitment</span>
+    <span><i style="background:#fff;border:1px dashed #b9b4a8"></i>Spare for surprises</span>
+    <span><i style="border:1px dotted #c9c3b6"></i>Lunch (assumed)</span>
+    <span><i style="background:var(--due)"></i>Due time</span>
+  </div>
+
+  <div class="layout">
+    <div class="cal" role="table" aria-label="Week calendar">
+      <div class="gutter" aria-hidden="true">
+        <span style="top:calc(var(--h)*0.5)">9:00</span>
+        <span style="top:calc(var(--h)*1.5)">10:00</span>
+        <span style="top:calc(var(--h)*2.5)">11:00</span>
+        <span style="top:calc(var(--h)*3.5)">12:00</span>
+        <span style="top:calc(var(--h)*4.5)">13:00</span>
+        <span style="top:calc(var(--h)*5.5)">14:00</span>
+        <span style="top:calc(var(--h)*6.5)">15:00</span>
+        <span style="top:calc(var(--h)*7.5)">16:00</span>
+        <span style="top:calc(var(--h)*8.5)">17:00</span>
+      </div>
+
+      <!-- Monday -->
+      <div style="display:contents">
+        <div class="day-head" style="grid-column:2;grid-row:1"><b>Mon 7</b><span class="flag">Priya's brand files due</span></div>
+        <div style="grid-column:2;grid-row:2">
+          <div class="col">
+            <div class="b fixed sm" style="--t:0.25;--d:0.5"><span class="tm">8:45-9:15</span>Nursery run (fixed)</div>
+            <div class="b must" style="--t:0.75;--d:2.5"><span class="tm">9:15-11:45</span>Harbourlight round 2</div>
+            <div class="b spare" style="--t:3.25;--d:0.25"></div>
+            <div class="b lunch" style="--t:3.5;--d:1">12:00-13:00 Lunch</div>
+            <div class="b must" style="--t:4.5;--d:2"><span class="tm">13:00-15:00</span>Pitch concept thinking</div>
+            <div class="b fixed" style="--t:6.5;--d:1"><span class="tm">15:00-16:00</span>School pick-up (fixed)</div>
+            <div class="b must" style="--t:7.5;--d:1"><span class="tm">16:00-17:00</span>Wedding stationery quote</div>
+          </div>
+          <div class="foot">Spare 0.25 h</div>
+        </div>
+      </div>
+
+      <!-- Tuesday -->
+      <div style="display:contents">
+        <div class="day-head" style="grid-column:3;grid-row:1"><b>Tue 8</b></div>
+        <div style="grid-column:3;grid-row:2">
+          <div class="col">
+            <div class="b fixed sm" style="--t:0.25;--d:0.5"><span class="tm">8:45-9:15</span>Nursery run (fixed)</div>
+            <div class="b must" style="--t:0.75;--d:2.5"><span class="tm">9:15-11:45</span>Pennine deck</div>
+            <div class="b spare" style="--t:3.25;--d:0.25"></div>
+            <div class="b lunch" style="--t:3.5;--d:1">12:00-13:00 Lunch</div>
+            <div class="b must" style="--t:4.5;--d:2"><span class="tm">13:00-15:00</span>Pennine deck</div>
+            <div class="b fixed" style="--t:6.5;--d:1"><span class="tm">15:00-16:00</span>School pick-up (fixed)</div>
+            <div class="b must" style="--t:7.5;--d:1"><span class="tm">16:00-17:00</span>Nativity costume shopping</div>
+          </div>
+          <div class="foot">Spare 0.25 h · <em>19:00 Gym class (fixed)</em></div>
+        </div>
+      </div>
+
+      <!-- Wednesday -->
+      <div style="display:contents">
+        <div class="day-head" style="grid-column:4;grid-row:1"><b>Wed 9</b><span class="flag">Harbourlight due 12:00</span></div>
+        <div style="grid-column:4;grid-row:2">
+          <div class="col">
+            <div class="b fixed sm" style="--t:0.25;--d:0.5"><span class="tm">8:45-9:15</span>Nursery run (fixed)</div>
+            <div class="b must sm" style="--t:0.75;--d:0.5"><span class="tm">9:15-9:45</span>Harbourlight call prep</div>
+            <div class="b spare" style="--t:1.25;--d:0.25"></div>
+            <div class="b fixed sm" style="--t:1.5;--d:0.5"><span class="tm">10:00-10:30</span>Harbourlight call (fixed)</div>
+            <div class="b must" style="--t:2;--d:1"><span class="tm">10:30-11:30</span>Harbourlight final changes</div>
+            <div class="b spare sm" style="--t:3;--d:0.5">spare</div>
+            <div class="dueline" style="--t:3.5"><span>DUE 12:00</span></div>
+            <div class="b lunch" style="--t:3.5;--d:1">12:00-13:00 Lunch</div>
+            <div class="b must" style="--t:4.5;--d:1.5"><span class="tm">13:00-14:30</span>Invoices and Oct chase</div>
+            <div class="b must" style="--t:6;--d:2"><span class="tm">14:30-16:30</span>Pennine deck</div>
+            <div class="b spare sm" style="--t:8;--d:0.5">spare</div>
+          </div>
+          <div class="foot">Spare 1.25 h · your sister does pick-up</div>
+        </div>
+      </div>
+
+      <!-- Thursday -->
+      <div style="display:contents">
+        <div class="day-head" style="grid-column:5;grid-row:1"><b>Thu 10</b><span class="flag">Nell's costume needed</span></div>
+        <div style="grid-column:5;grid-row:2">
+          <div class="col">
+            <div class="b fixed sm" style="--t:0.25;--d:0.5"><span class="tm">8:45-9:15</span>Nursery run (fixed)</div>
+            <div class="b must" style="--t:0.75;--d:2"><span class="tm">9:15-11:15</span>Pennine deck</div>
+            <div class="b spare" style="--t:2.75;--d:0.75">spare</div>
+            <div class="b lunch" style="--t:3.5;--d:1">12:00-13:00 Lunch</div>
+            <div class="b must" style="--t:4.5;--d:2"><span class="tm">13:00-15:00</span>Fernside newsletter</div>
+            <div class="b fixed" style="--t:6.5;--d:1"><span class="tm">15:00-16:00</span>School pick-up (fixed)</div>
+            <div class="b spare" style="--t:7.5;--d:1">spare</div>
+          </div>
+          <div class="foot">Spare 1.75 h</div>
+        </div>
+      </div>
+
+      <!-- Friday -->
+      <div style="display:contents">
+        <div class="day-head" style="grid-column:6;grid-row:1"><b>Fri 11</b><span class="flag">Pitch 11:00 · Fernside "this week"</span></div>
+        <div style="grid-column:6;grid-row:2">
+          <div class="col">
+            <div class="b fixed sm" style="--t:0.25;--d:0.5"><span class="tm">8:45-9:15</span>Nursery run (fixed)</div>
+            <div class="b must" style="--t:0.75;--d:1.5"><span class="tm">9:15-10:45</span>Deck final pass</div>
+            <div class="b spare" style="--t:2.25;--d:0.25"></div>
+            <div class="dueline" style="--t:2.5"><span>DECK DUE 11:00</span></div>
+            <div class="b fixed" style="--t:2.5;--d:1"><span class="tm">11:00-12:00</span>Pennine pitch, Zoom (fixed)</div>
+            <div class="b spare sm" style="--t:3.5;--d:0.5">spare, eat</div>
+            <div class="b must" style="--t:4;--d:2"><span class="tm">12:30-14:30</span>Fernside newsletter</div>
+            <div class="b spare sm" style="--t:6;--d:0.5">spare</div>
+            <div class="b off" style="--t:6.5;--d:2">Day ends 15:00<br><em>15:15 School pick-up (fixed)</em></div>
+          </div>
+          <div class="foot">Spare 1.25 h</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="panel" style="background:var(--nofit);border-color:#f2c9c4">
+        <h2>Does not fit: 7 h</h2>
+        <p>4.75 h kept spare for surprises. These move; nobody is waiting on any of them.</p>
+        <ul class="nofit">
+          <li>Fix portfolio site (case studies on mobile) <span class="hrs">2 h est.</span><span class="mv">Next week</span></li>
+          <li>Quarterly tax estimate <span class="hrs">2 h est.</span><span class="mv">Next week: Mon 14 Dec, due the 15th</span></li>
+          <li>Book the car in for MOT <span class="hrs">0.5 h est.</span><span class="mv">Next week, or your hour after bedtime</span></li>
+          <li>Renew software subscription <span class="hrs">0.5 h est.</span><span class="mv">Next week; check the lapse date now, use Thursday's spare if it is this week</span></li>
+          <li>Tidy files / backups <span class="hrs">2 h est.</span><span class="mv">Next week</span></li>
+        </ul>
+      </div>
+      <div class="panel start">
+        <h2>Start here</h2>
+        <p style="color:var(--ink);margin:0">Monday 9:15-11:45: Harbourlight round 2, straight after the nursery run.</p>
+      </div>
+      <div class="panel">
+        <h2>The estimate that matters most</h2>
+        <p style="margin:0">The Pennine deck's "maybe 10 hrs", and it needs Priya's files on Monday. The spare takes the first few extra hours; then the Fernside newsletter slips.</p>
+      </div>
+    </aside>
+  </div>
+
+  <p class="note">Times marked assumed in the reply: 9:00-17:00 days, lunch 12:00-13:00, pick-up held 15:00-16:00, pitch one hour. Check every fixed commitment against your real calendar. Nothing has been sent, booked or moved.</p>
+</div>
+</body>
+</html>
