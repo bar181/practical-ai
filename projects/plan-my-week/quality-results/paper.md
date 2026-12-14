@@ -84,7 +84,7 @@ hidden: a task gone, an estimate shrunk, or a block on top of a meeting.
 
 ## Evidence
 
-Everything was run by AI sessions between 30 November and 11 December 2026, on invented inputs. No
+Everything was run by AI sessions between 30 November and 14 December 2026, on invented inputs. No
 person has tried any level.
 
 **Structure.** The repository's project checker passes, and the link checker finds no broken links.
@@ -95,9 +95,10 @@ by a separate session that never saw the instructions. A separate session checke
 the checker. Every run from 7 December kept every task and invented none.
 The property manager week ran four times and gave the same free time (31.5 h) and the same verdict
 each time; the work moved by an hour. Since 10 December the headline says how much of the free time is
-doubtful (after school and evenings). On 11 December a teacher's week ran four times: every run
-marked all 32 scripts on time, and none slipped a must it could keep. One kept too little spare and
-failed `--strict`; the sentence behind it was changed, and the run on the final text passed. A real chat app fetching the link is not proven: the link resolves only after merge.
+doubtful (after school and evenings). On 14 December a teacher's week ran four times and an HR
+week once. All five passed `--strict`, and the teacher runs agreed on which tasks were musts. One
+sentence changed after three runs, so that the spare sits at the end of the evening; the run on the
+final text did that. A real chat app fetching the link is not proven: it resolves only after merge.
 
 **Function, Level 2.** Simulated by Claude sessions outside any app on eight days, set up with the
 standing instructions, the skill and a saved set-up. Between 7 and 10 December reviewers judged all
@@ -108,24 +109,23 @@ No real Project or assistant has run them.
 and wrote broken plans to find holes; each hole they named was closed with a test. On 11 December a
 new rule caught five earlier plans that slipped a must they had time for.
 
-**Quality.** Eleven reviewer sessions that did not build the tool scored it against the repository's
+**Quality.** Twelve reviewer sessions that did not build the tool scored it against the repository's
 level rubric:
 
-| Criterion | Target | R1 | R4 | R10 | R11 |
+| Criterion | Target | R1 | R4 | R11 | R12 |
 | --- | --- | --- | --- | --- | --- |
-| Level 1: immediate value | 95 | 70 | 89 | 93 | 94 |
-| Level 1: zero configuration | 100 | 75 | 83 | 83 | 84 |
+| Level 1: immediate value | 95 | 70 | 89 | 94 | 94 |
+| Level 1: zero configuration | 100 | 75 | 83 | 84 | 84 |
 | Level 2: practical business value | 90 | 78 | 85 | 90 | 90 |
-| Level 2: personal assistant usability | 90 | 66 | 73 | 81 | 84 |
-| Level 3: engineering utility | 90 | 80 | 89 | 91 | 92 |
+| Level 2: personal assistant usability | 90 | 66 | 73 | 84 | 84 |
+| Level 3: engineering utility | 90 | 80 | 89 | 92 | 93 |
 | Level 3: integration flexibility | 90 | 76 | 85 | 89 | 89 |
-| Differentiation between levels | 95 | 84 | 90 | 90 | 91 |
-| Consistency with the tool's purpose | 95 | 72 | 86 | 93 | 93 |
-| Overall | | 73 | 85 | 89 | 90 |
+| Differentiation between levels | 95 | 84 | 90 | 91 | 91 |
+| Consistency with the tool's purpose | 95 | 72 | 86 | 93 | 94 |
+| Overall | | 73 | 85 | 90 | 90 |
 
-Two criteria, engineering utility and practical business value, meet their targets. Round 11
-scored 90. The last reviewer judged that all three levels
-deliver distinct value, Level 2 only in simulation.
+Two criteria, engineering utility and practical business value, meet their targets. Round 12
+held 90 and judged that all three levels deliver distinct value, Level 2 only in simulation.
 
 ## Limits and later steps
 
@@ -134,11 +134,8 @@ deliver distinct value, Level 2 only in simulation.
 - The verdict rests on the model's estimates. On a week near the line between two verdicts, the
   same message gave verdicts from "fits only if nothing goes wrong" to "3 h over". Every reply says
   how many hours are its estimates; correcting them is the person's job.
-- What the plan contains still moves between runs, even when the verdict holds: runs read undated
-  musts differently.
-- A week set by a timetable is steadier but not yet one a teacher would follow: after-school time
-  and evenings share one free figure, so the headline can read as more free time than the person
-  feels they have. "This rests on" gives the figure without them.
+- What the plan contains still moves between runs, even when the verdict holds: one undated must
+  (unanswered emails) is read differently, and some "if this happens" figures are off.
 - Every input was written by AI. Real weeks come next.
 - The format holds one working window a day, the plan itself carries no time zone, and no calendar
   app has imported the export.

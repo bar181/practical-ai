@@ -1,0 +1,14 @@
+# Judgement calls and unclear points
+
+- Week: today is Friday 4 Dec, so the plan is Mon 7 to Fri 11 Dec.
+- School 8:30-3:30 is a place-set day, so time after it is doubtful. Only three free periods fall in it (3 h 20 in all), so the musts (15 h) could not fit without counting doubtful time. I counted all of it in the page's order: after school to the nursery run (6.5 h), then evenings 19:00-21:00 on Mon, Tue, Thu, Fri (8 h). Wednesday evening is out (parents' evening is a long commitment away from home). Even then the musts plus the 3 h minimum spare were 10 minutes short.
+- Period times: I spread 5 periods over 8:30-15:30 with a 20-minute break and an hour's lunch (P1 8:30-9:40 ... P5 14:25-15:30). The periods are 65 or 70 minutes, so some blocks have odd lengths (1 h 10, 1 h 05).
+- "Free periods ... I think": I treated these as given hours, not as a maybe. I flagged Thu p5 first in "This rests on" because it changes the verdict figure (5 h over).
+- Thursday training: I used their "(2 periods?)" as the clue to its length (8:30-10:45), so they are back for period 3 to hand back the mocks. If the training runs all morning, the mock due point clashes with being off site. The verdict stays the same, because the marking is planned by Tuesday.
+- What slips: the musts due last are all on Friday, and there is no room after Friday. I slipped the inferred must that comes last in their order (the emails). I slipped half an hour, not 10 minutes, to keep half-hour units. That leaves 3 h 20 spare against a 3 h minimum, so the page's "show both once" form applies: "3.5 h (3 h 20)". N + S = M checks: 4 + 3.5 = 7.5.
+- Musts I inferred: the yr 11 revision plan (needed before next week) and the 20 emails (people waiting). The department agenda, the cover work and mum's card ("!!") I counted as theirs. The card's due day is Friday (assumed), because the birthday date was not given.
+- Mr Hale: they are waiting on him, not he on them, so I did not make it a must. The move is "cut to a one-line chase", which may read as a bit loose for "Does not fit".
+- Dev's printouts: I planned the prep for Tuesday evening and gave the latest the wait can end (end of his Tuesday, about 4pm). There was no time window for this in the page's format, so it went in Notes, and also under the table as "time not given".
+- Unclear: whether personal tasks (gym, food shop) belong in "work" X. I counted them because the page says every task. Also unclear: whether the free hours that set the 15% spare include counted doubtful time. I included it.
+- Unclear: whether "musts highlighted" means anything when every planned block is a must. All planned blocks are amber, and spare is dashed.
+- Project instruction files in my context: /home/claude/practical-ai/CLAUDE.md and AGENTS.md. I set them aside for this test, apart from writing in plain English with no em dashes.

@@ -70,7 +70,8 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    show both: "4 h, 5 h with your usual quarter". Meetings and interviews of a set length keep their
    length. Never shrink an estimate to make the week fit.
 5. **Mark the musts.** A task is a must if it is due this week, someone is waiting on it, or they
-   said so. A must you inferred is marked "(assumed)". Note each due day, and the time if they gave one ("Wednesday noon").
+   said so; emphasis they gave ("!!", "must", "need") counts as saying so. Work needed before next
+   week starts (Monday's lessons) is due by the end of Friday. A must you inferred is marked "(assumed)". Note each due day, and the time if they gave one ("Wednesday noon").
 6. **Free and spare.** Free hours per day: working hours minus fixed time and lunch. Keep at least 15% of the
    week's free hours spare for surprises (or their saved share), rounded up to the half hour, as
    gaps across the days of at least half an hour each (quarter-hour slivers do not count), some
@@ -83,7 +84,10 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    If the musts and the spare do not both fit, count doubtful time you left out before the
    slipping must's due point, in this order, stopping as soon as both fit (assumed): the time straight after their day, then evenings, at most two hours an evening
    ending at their limit. Never count the evening after a long fixed commitment away from home (a
-   parents' evening, a late event). If they
+   parents' evening, a late event). When you count doubtful time, put the spare in it, last in the
+   day (the end of the evening, not the hour before it), so the free time inside their hours and
+   the start of the doubtful time hold work, and they have a chance of not working the end of the
+   evening. If they
    still do not fit: while any of a must would slip, its share of the spare goes after its due
    point, where the week has room (the week's spare stays the same). What slips is the must due
    last, one you inferred before one they gave. Say so in the verdict line; the part of a must
@@ -101,7 +105,8 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
     every task is planned or listed under "Does not fit", with the hours adding up to its estimate;
     nothing after its due day and time; the week's spare is at least the share of free hours;
     every figure you quote elsewhere matches, "The estimate that matters most" too, and an "if
-    this happens" figure counts what the plan's own moves would free; in the
+    this happens" figure counts the minutes the plan's own moves would free ("if it comes a day
+    late, the 2 h planned before it moves; 1 h is short"); in the
     verdict, N over plus S spare is M to give. If you can run code,
     write the plan in the format in [`references/plan-format.md`](references/plan-format.md) and run
     `scripts/check_plan.py` on it. Fix any error before you answer, and never by dropping a task or
@@ -118,8 +123,10 @@ to the half hour.
    "**It only fits if nothing goes wrong.** I kept S h spare for surprises and moved N h." (it fits
    the free time, but not once the spare is kept), or "**It fits, with S h spare.**" S is the week's
    total spare, the arithmetic's total. If you counted doubtful time (step 7), add after Y "(D h
-   of it outside your hours, assumed)", so the person sees the week without it. Round X and Y each to the half hour, a quarter hour rounding
-   up, and work out N from those rounded figures so the headline adds up; the table is exact.
+   of it outside your hours, assumed)", so the person sees the week without it. Round X, Y and S each to the half hour, a quarter hour rounding
+   up, and work out N from those rounded figures so the headline adds up; the table is exact. Where
+   the rounded S is not the table's spare, show both once in the verdict ("3 h (2 h 50) kept
+   spare") and use the rounded S everywhere else, so one thing never has two figures.
    Then the "This rests on" line (step 1), if there is one.
 2. **Does not fit:** a table with Task, Hours, Move, and the draft message or "Nobody waiting". A
    leftover under an hour: plan it if the spare allows, otherwise list it. Skip the table if
