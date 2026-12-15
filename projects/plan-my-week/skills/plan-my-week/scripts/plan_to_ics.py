@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""plan_to_ics.py PLAN.json [--fixed] [--tz Europe/London] [--stamp 20261207T080000Z] [--sequence N] [--previous EARLIER.json] > week.ics
+"""plan_to_ics.py PLAN.json [--fixed] [--tz Europe/London] [--stamp 20261207T080000Z] [--sequence N] [--previous EARLIER.ics|.json] > week.ics
 
 Turns a week plan's blocks into a calendar file (iCalendar, RFC 5545) that the person imports into
 their own calendar. It writes a file; it sends nothing and connects to nothing. Importing is the
@@ -15,10 +15,12 @@ person's choice.
   --sequence N
             the SEQUENCE to write on every event: 0 for the first plan, one more for each replan, so a
             calendar that keeps the earlier import treats the new times as an update; default 0, or
-            1 with --previous
-  --previous EARLIER.json
-            the plan this one replaces; each of its events that this plan no longer has is written
-            as cancelled (STATUS:CANCELLED, same ID), so a shorter replan leaves no stale blocks.
+            1 with --previous EARLIER.json, or one more than the file's with --previous EARLIER.ics
+  --previous EARLIER.ics or EARLIER.json
+            what this plan replaces: best, the calendar file the person last imported, whose SEQUENCE
+            is then raised by one for you; or the earlier plan. Each of its events that this plan no
+            longer has is written as cancelled (STATUS:CANCELLED, same ID), so a shorter replan
+            leaves no stale blocks. Fixed commitments in it are left alone without --fixed.
             Whether a calendar app applies a cancelled event on import varies by app; check yours
 
 Without --tz, times are written as local "floating" times (no time zone), so 09:00 stays 09:00
@@ -67,7 +69,9 @@ def events_of(plan, with_fixed=False):
     seen, events = {}, []
     for b in plan.get("blocks", []):
         n = seen[b.get("task")] = seen.get(b.get("task"), 0) + 1
-        events.append((b, titles.get(b.get("task"), b.get("task", "Block")), f"{b.get('task')}-{n}"))
+        # "fixed-" is kept for commitments, so a task whose own id starts that way is marked as a task.
+        mark = "task-" if str(b.get("task")).startswith("fixed") else ""
+        events.append((b, titles.get(b.get("task"), b.get("task", "Block")), f"{mark}{b.get('task')}-{n}"))
     if with_fixed:
         events += [(f, f.get("title", "Fixed"), f"fixed-{k + 1}") for k, f in enumerate(plan.get("fixed", []))]
     events.sort(key=lambda e: (DAYS.index(e[0]["day"]), e[0]["start"]))
@@ -115,9 +119,41 @@ def vevent(plan, monday, item, title, key, stamp, sequence, cancelled=False, tz=
     ] + (["STATUS:CANCELLED"] if cancelled else []) + ["END:VEVENT"]
 
 
+def read_ics(text, week_of):
+    """(highest SEQUENCE, {key: its event's lines}) from a file this script wrote earlier."""
+    lines = text.replace("\r\r\n", "\n").replace("\r\n", "\n").replace("\n ", "").split("\n")
+    events, current, top = {}, None, 0
+    for line in lines:
+        if line == "BEGIN:VEVENT":
+            current = []
+        elif line == "END:VEVENT" and current is not None:
+            fields = dict(l.split(":", 1) for l in current if ":" in l)
+            uid = fields.get("UID", "")
+            if not uid.endswith("@plan-my-week"):
+                raise ValueError(f"--previous holds an event this script did not write (UID '{uid}')")
+            if not uid.startswith(f"{week_of}-"):
+                raise ValueError("--previous must be a calendar file for the same week")
+            top = max(top, int(fields.get("SEQUENCE", 0)))
+            events[uid[len(week_of) + 1:-len("@plan-my-week")]] = current
+            current = None
+        elif current is not None:
+            current.append(line)
+    if not events:
+        raise ValueError("--previous is a calendar file with no events")
+    return top, events
+
+
 def to_ics(plan, with_fixed=False, stamp=None, sequence=None, previous=None, tz=None):
     monday = monday_of(plan)
     zone = zone_of(tz) if tz else None
+    earlier = None
+    if isinstance(previous, str):  # the text of the last calendar file, not a plan
+        top, earlier = read_ics(previous, plan["week_of"])
+        if sequence is None:
+            sequence = top + 1
+        elif sequence <= top:
+            raise ValueError(f"--sequence {sequence} is not above the earlier file's {top}: a calendar would ignore the update")
+        previous = None
     stamp = stamp or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     if sequence is None:
         sequence = 1 if previous else 0
@@ -132,6 +168,14 @@ def to_ics(plan, with_fixed=False, stamp=None, sequence=None, previous=None, tz=
         for item, title, key in events_of(previous, with_fixed):
             if key not in kept:
                 lines += vevent(previous, monday, item, title, key, stamp, sequence, cancelled=True, tz=zone)
+    if earlier:
+        kept = {key for _, _, key in events}
+        for key, old in earlier.items():
+            if key in kept or (key.startswith("fixed-") and not with_fixed):
+                continue
+            same = [l for l in old if not l.startswith(("DTSTAMP:", "SEQUENCE:", "STATUS:"))]
+            lines += ["BEGIN:VEVENT", same[0], f"DTSTAMP:{stamp}", f"SEQUENCE:{sequence}"] + same[1:] + \
+                     ["STATUS:CANCELLED", "END:VEVENT"]
     lines.append("END:VCALENDAR")
     return "\r\n".join(fold(l) for l in lines) + "\r\n"
 
@@ -157,10 +201,15 @@ def main(argv):
             plan = json.load(fh)
         previous = None
         if "--previous" in opts:
-            with open(opts["--previous"], encoding="utf-8") as fh:
-                previous = json.load(fh)
+            with open(opts["--previous"], encoding="utf-8", newline="") as fh:
+                text = fh.read()
+            if not text.strip():
+                raise ValueError(f"{opts['--previous']} is empty. Write the new file under another name: "
+                                 "sending the output to the --previous file empties it first")
+            previous = text if text.lstrip("\ufeff").startswith("BEGIN:VCALENDAR") else json.loads(text)
         sequence = int(opts["--sequence"]) if "--sequence" in opts else None
-        sys.stdout.write(to_ics(plan, "--fixed" in argv, opts.get("--stamp"), sequence, previous, opts.get("--tz")))
+        ics = to_ics(plan, "--fixed" in argv, opts.get("--stamp"), sequence, previous, opts.get("--tz"))
+        sys.stdout.buffer.write(ics.encode("utf-8"))  # bytes, so Windows does not turn \r\n into \r\r\n
     except (OSError, ValueError, KeyError) as e:
         print(f"cannot convert {args[0]}: {e}", file=sys.stderr)
         return 2

@@ -41,14 +41,15 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
      otherwise an hour on days over six hours, half an hour on shorter days that run to 14:00 or
      later, "(assumed)".
    - The week is the coming Monday to Friday, or this week if today is Monday or Tuesday (assumed).
-     Planning part-way through a day starts from now. Day names in their list are days of that week.
-   - **This rests on.** One line under the headline, if an assumption, doubtful time or your own
-     estimates could change the verdict. Lead with the assumption most likely to be wrong (a must
-     planned in time you assumed comes first), with the figure the verdict would become; then each
-     kind of doubtful time, counted or left out, with its hours ("after school 6.5 h, evenings
-     8 h"); then the rest. End with how many hours of work are
+     Planning part-way through a day starts from now. Day names in their list are days of that week; if one could mean today ("Friday", said on a
+     Friday), name every job that would be due now, after the verdict.
+   - **This rests on.** One line under the headline, 40 words at most, if an assumption, doubtful
+     time or your own estimates could change the verdict. Give the assumption most likely to be
+     wrong (a must planned in time you assumed comes first) and what the verdict becomes; if two
+     could fail together and a must would then slip, say which. End with how many hours of work are
      your estimates, counting what you added to their figure: "This rests on: ... 19 of the 32 h
-     are my estimates."
+     are my estimates." Each kind of doubtful time, counted or left out, with its hours ("after
+     school 6.5 h, evenings 8 h") goes in Notes.
 2. **Fixed time.** Their commitments, where they said. Something that takes part of a day ("on call,
    eats half the day") is a fixed block of that share, in the afternoon unless they said, marked
    "(assumed)". A commitment with a start but no length gets a set length, marked "(assumed)": a
@@ -69,8 +70,8 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    quarter longer"), apply it to every estimate of work, theirs too, rounded to the nearest half hour (a tie rounds up), and
    show both: "4 h, 5 h with your usual quarter". Meetings and interviews of a set length keep their
    length. Never shrink an estimate to make the week fit.
-5. **Mark the musts.** A task is a must if it is due this week, someone is waiting on it, or they
-   said so; emphasis they gave ("!!", "must", "need") counts as saying so. Work needed before next
+5. **Mark the musts.** A task is a must if it is due this week, a named person is waiting on it, or they
+   said so (a pile of unanswered messages with no date is not someone waiting); emphasis they gave ("!!", "must", "need") counts as saying so. Work needed before next
    week starts (Monday's lessons) is due by the end of Friday. A must you inferred is marked "(assumed)". Note each due day, and the time if they gave one ("Wednesday noon").
 6. **Free and spare.** Free hours per day: working hours minus fixed time and lunch. Keep at least 15% of the
    week's free hours spare for surprises (or their saved share), rounded up to the half hour, as
@@ -90,23 +91,25 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    evening. If they
    still do not fit: while any of a must would slip, its share of the spare goes after its due
    point, where the week has room (the week's spare stays the same). What slips is the must due
-   last, one you inferred before one they gave. Say so in the verdict line; the part of a must
+   last, one you inferred before one they gave, and only the minutes that have to, not a round half hour. Say so in the verdict line; the part of a must
    that slips goes to "Does not fit" with who to tell. `check_plan.py --strict` fails a plan that
    slips a must while usable spare sits before its due point and later work sits after it.
 8. **Place the blocks.** Hard or long work in the longest free stretch of the day, mornings unless
    they said otherwise. Focus blocks one to three hours; a leftover can be half an hour. Small tasks
    together in one admin block. Every block finished by its due day ("due Wednesday" means by the end of
-   Wednesday), and 10 minutes before its due time if given, to leave time to send it. Never on top of a
+   Wednesday), and 10 minutes before its due time if given, to leave time to send it: say so wherever it
+   sets a figure ("11:50, leaving 10 minutes to send"). Never on top of a
    fixed commitment. A task that needs other people (1:1s, interviews) gets time held, marked "to
    arrange": you book nothing.
 9. **Draft the message.** For each must that does not fit, one short line the person could send to
    whoever expects it. A draft: they decide whether to send it.
 10. **Check the arithmetic** before you answer: each day's blocks fit its free hours; no overlaps;
     every task is planned or listed under "Does not fit", with the hours adding up to its estimate;
-    nothing after its due day and time; the week's spare is at least the share of free hours;
+    nothing after its due day and time; each day's free minus planned is its spare; the week's spare is at least the share of free hours;
     every figure you quote elsewhere matches, "The estimate that matters most" too, and an "if
-    this happens" figure counts the minutes the plan's own moves would free ("if it comes a day
-    late, the 2 h planned before it moves; 1 h is short"); in the
+    this happens" line names every slot the task would then use and adds them up against all its
+    hours ("a day late: Wed 8:00-10:00 holds 2 of its 3 h; 1 h is short"), because a person may
+    follow that line to a deadline; give one you have checked, not two; in the
     verdict, N over plus S spare is M to give. If you can run code,
     write the plan in the format in [`references/plan-format.md`](references/plan-format.md) and run
     `scripts/check_plan.py` on it. Fix any error before you answer, and never by dropping a task or

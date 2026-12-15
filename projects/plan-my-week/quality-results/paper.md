@@ -21,7 +21,7 @@ list, with no task lost and no estimate quietly shrunk.
   meetings, spare time, how your estimates usually run). Then say "plan my week", "something came
   up", "what should I do now?" or "Friday review".
 - **Level 3, engineering toolkit:** a JSON plan format, a checker for the time arithmetic with exact
-  behaviour, a JSON Schema, a calendar file export and 52 tests. An agent writes the plan; a script checks it
+  behaviour, a JSON Schema, a calendar file export and 58 tests. An agent writes the plan; a script checks it
   before a person sees it.
 
 ## Value for business people
@@ -55,13 +55,13 @@ arithmetic then passes. The checker's `--baseline` option closes those routes. P
 once its tasks have been compared with the person's list, and a later plan fails if it drops, adds
 or cuts a task, loosens a deadline or a given day, moves a fixed commitment, changes the hours or
 lowers the spare. A replan names what came up with `--new` and sets a `from` point, and blocks
-before it must stay as they were. Most of these guards exist because a coding-agent session that did
-not build the tool broke the checker 12 times in 22 attempts.
+before it must stay as they were. Most of these guards exist because a coding-agent session broke the
+checker 12 times in 22 attempts.
 
 The calendar export gives each event an ID built from the week, the task and its block number, and
-a `SEQUENCE`, so a replan's file updates the events it moved; with `--previous`, it writes the
-blocks a replan removed as cancelled. With `--tz`, times are read in the person's time zone and
-written in UTC, and a time the clocks skip or repeat is refused rather than guessed. Everything runs on Python 3 with the standard library, and the
+a `SEQUENCE`, so a replan's file updates the events it moved; with `--previous`, it reads the file
+the person last imported, raises the `SEQUENCE` and cancels the blocks a replan removed. With `--tz`, times are read in the person's time zone and
+written in UTC, and a time the clocks skip or repeat is refused rather than guessed. It runs on Python 3 with the standard library, and the
 skill installs as a Claude Code plugin or as a folder in any agent that reads skills.
 
 ## How it works
@@ -84,58 +84,59 @@ hidden: a task gone, an estimate shrunk, or a block on top of a meeting.
 
 ## Evidence
 
-Everything was run by AI sessions between 30 November and 14 December 2026, on invented inputs. No
+Everything was run by AI sessions between 30 November and 15 December 2026, on invented inputs. No
 person has tried any level.
 
-**Structure.** The repository's project checker passes, and the link checker finds no broken links.
+**Structure.** The repository's project and link checkers pass.
 
 **Function, Level 1.** Each run was a fresh Claude session playing a chat app, given only the
 message and `INSTANT.md` as the content of the link. After the first day, every input was written
 by a separate session that never saw the instructions. A separate session checked each reply with
-the checker. Every run from 7 December kept every task and invented none.
-The property manager week ran four times and gave the same free time (31.5 h) and the same verdict
-each time; the work moved by an hour. Since 10 December the headline says how much of the free time is
-doubtful (after school and evenings). On 14 December a teacher's week ran four times and an HR
-week once. All five passed `--strict`, and the teacher runs agreed on which tasks were musts. One
-sentence changed after three runs, so that the spare sits at the end of the evening; the run on the
-final text did that. A real chat app fetching the link is not proven: it resolves only after merge.
+the checker. Every run from 7 December kept every task and invented none. On 15 December a fifth unseen week, from a dental nurse, ran three times, and two earlier weeks twice
+each. All seven runs passed `--strict` with every must on time, and verdicts for the same message
+differed by at most half an hour. A fallback for a legal deadline, 20 minutes short the day before,
+added up. The last nurse and HR runs used the final text; the HR run gave one latest time 20 minutes
+too early. A real chat app fetching the link is not proven: it resolves only after merge.
 
-**Function, Level 2.** Simulated by Claude sessions outside any app on eight days, set up with the
+**Function, Level 2.** Simulated by Claude sessions outside any app on nine days, set up with the
 standing instructions, the skill and a saved set-up. Between 7 and 10 December reviewers judged all
-nine test scripts a pass; on 11 December the carry-over survived a new session. Nothing was claimed as saved.
-No real Project or assistant has run them.
+nine test scripts a pass. On 15 December the first script passed on the changed skill. No real
+Project or assistant has run them.
 
-**Function, Level 3.** 52 tests pass. Coding-agent and reviewer sessions followed the engineer guide
-and wrote broken plans to find holes; each hole they named was closed with a test. On 11 December a
-new rule caught five earlier plans that slipped a must they had time for.
+**Function, Level 3.** 58 tests pass. Coding-agent and reviewer sessions followed the engineer guide
+and wrote broken plans to find holes; each hole they named was closed with a test. On 15 December
+a reviewer found four faults in two new pieces; they were fixed that day, not reviewed again.
 
-**Quality.** Twelve reviewer sessions that did not build the tool scored it against the repository's
+**Quality.** Thirteen reviewer sessions that did not build the tool scored it against the repository's
 level rubric:
 
-| Criterion | Target | R1 | R4 | R11 | R12 |
+| Criterion | Target | R1 | R4 | R12 | R13 |
 | --- | --- | --- | --- | --- | --- |
-| Level 1: immediate value | 95 | 70 | 89 | 94 | 94 |
-| Level 1: zero configuration | 100 | 75 | 83 | 84 | 84 |
+| Level 1: immediate value | 95 | 70 | 89 | 94 | 95 |
+| Level 1: zero configuration | 100 | 75 | 83 | 84 | 85 |
 | Level 2: practical business value | 90 | 78 | 85 | 90 | 90 |
 | Level 2: personal assistant usability | 90 | 66 | 73 | 84 | 84 |
-| Level 3: engineering utility | 90 | 80 | 89 | 92 | 93 |
+| Level 3: engineering utility | 90 | 80 | 89 | 93 | 93 |
 | Level 3: integration flexibility | 90 | 76 | 85 | 89 | 89 |
 | Differentiation between levels | 95 | 84 | 90 | 91 | 91 |
-| Consistency with the tool's purpose | 95 | 72 | 86 | 93 | 94 |
+| Consistency with the tool's purpose | 95 | 72 | 86 | 94 | 94 |
 | Overall | | 73 | 85 | 90 | 90 |
 
-Two criteria, engineering utility and practical business value, meet their targets. Round 12
-held 90 and judged that all three levels deliver distinct value, Level 2 only in simulation.
+Three criteria meet their targets: immediate value, engineering utility and practical business value.
+Round 13 held 90, judged that all three levels deliver distinct value, Level 2 only in simulation, and
+said more AI rounds are not worth doing before a person tries it. The opening was shortened afterwards
+and has not been scored again.
 
 ## Limits and later steps
 
-- No person, no real chat app and no assistant platform has run it. That is the next step: the
+- No person, no real chat app and no assistant platform has run it. Next: the
   Level 1 prompt in two chat apps after merge, and the Level 2 scripts in a real Project.
-- The verdict rests on the model's estimates. On a week near the line between two verdicts, the
-  same message gave verdicts from "fits only if nothing goes wrong" to "3 h over". Every reply says
-  how many hours are its estimates; correcting them is the person's job.
-- What the plan contains still moves between runs, even when the verdict holds: one undated must
-  (unanswered emails) is read differently, and some "if this happens" figures are off.
+- The verdict rests on the model's estimates. Near the line between two verdicts, one
+  message gave both "fits only if nothing goes wrong" and "3 h over". Every reply says how many
+  hours are its estimates; the person corrects them.
+- What the plan contains still moves between runs, even when the verdict holds, and some smaller
+  figures are off. When late hours are counted, the verdict can sound mild: "0.5 h over" in one
+  simulated week hid 8 h over in the person's own hours.
 - Every input was written by AI. Real weeks come next.
 - The format holds one working window a day, the plan itself carries no time zone, and no calendar
   app has imported the export.

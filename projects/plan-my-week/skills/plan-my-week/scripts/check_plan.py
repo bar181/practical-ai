@@ -24,7 +24,8 @@ does the part a language model gets wrong: the hours. It checks that
     time (on its allowed days, in gaps of half an hour or more) is more than the plan's minimum
     spare by half an hour or more for a must (for other work, by an hour, or by all of what slipped
     if that is less), is a warning (an error with --strict): the spare is a floor, not a place to
-    park work,
+    park work. A must that slips a quarter hour or more further than it has to, under that half
+    hour, is a warning only,
   - spare in the wrong place: a must that does not fit, while usable spare (gaps of half an hour or
     more) sits before its due point and work due later, or not a must, is planned after that point,
     is a warning (an error with --strict): swap them and the week keeps the same spare,
@@ -435,6 +436,38 @@ def check(plan, baseline=None, strict=False, new=None):
                     f"'{t.get('title', tid)}' {kind} and {slipped[tid]:g} h of it does not fit, while the week keeps "
                     f"{hours(total['usable']):g} h of usable spare, {hours(room_week):g} h more than the {hours(need):g} h minimum, "
                     f"and {hours(before):g} h of it comes before it is due: {fix}")
+        # A small needless slip (round 12): less than the half hour the rule above needs, but a block
+        # of at least a quarter hour could still go into one gap before the due point, with the gap's
+        # rest still usable (or the gap used whole) and the week's minimum kept. Always a warning: a
+        # person may prefer the round figure.
+        for tid, t in tasks.items():
+            if not is_must(t) or slipped[tid] <= EPS or not 0 <= room_week < 30:
+                continue
+            last, by = due_point(t)
+            if last >= len(DAYS):
+                last, by = len(DAYS) - 1, 24 * 60
+            elif by < 24 * 60:
+                by -= 10  # the skill ends a block 10 minutes before a due time, to leave time to send it
+            own = {(d, x) for (d, s, e), _, o in blocks if o == tid for x in (s, e)}
+            best = 0
+            for day, (hrs, taken) in windows.items():
+                i = DAYS.index(day)
+                if i > last or day not in allowed_days(t):
+                    continue
+                for gs, ge in gap_list(taken, hrs, 15):
+                    if i == last and gs >= by:
+                        continue
+                    size = ge - gs
+                    if size < 30:  # a sliver is no usable spare, so the must's own block may grow into it
+                        if (day, gs) in own or ((day, ge) in own and (i < last or ge <= by)):
+                            best = max(best, min(size, (min(ge, by) if i == last else ge) - gs, round(slipped[tid] * 60)))
+                        continue
+                    reach = (min(ge, by) if i == last else ge) - gs  # minutes of the gap before the due time
+                    best = max(best, min(room_week, size - 30, reach, round(slipped[tid] * 60)))
+            if best >= 15:
+                warnings.append(
+                    f"'{t.get('title', tid)}' is a must and {slipped[tid]:g} h of it does not fit, while {best:g} minutes "
+                    f"more of it fit before it is due with the {hours(need):g} h minimum spare still kept: slip only what has to")
         # Spare in the wrong place (round 10): a must slips while usable spare sits before its due
         # point and later work, due after it or not a must, is planned after that point. Swapping
         # them keeps the week's spare the same and keeps the earlier must. The rule above cannot see

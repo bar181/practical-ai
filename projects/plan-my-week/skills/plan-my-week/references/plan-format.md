@@ -63,7 +63,8 @@ error when the plan could have kept it:
 - a must due later, with no day of its own, takes time before the first must's due point, on a day
   the first must could use ("musts go in by due day");
 - the usable spare before the must's due day and time is more than the plan's minimum spare by half
-  an hour or more ("plan the must into it");
+  an hour or more ("plan the must into it"). Under half an hour, down to a quarter, it is a warning
+  only ("slip only what has to");
 - usable spare sits before the must's due point while work due later, or not a must, is planned
   after it ("spare in the wrong place": swap them, and the week keeps the same spare).
 
@@ -90,9 +91,10 @@ not invent work. When the person adds a task, make a new baseline.
 
 The calendar export gives each event an ID made of the week, the task and its block number, so a
 replan's file updates the events it moved instead of adding copies, as long as the blocks keep
-their order. Each event carries a `SEQUENCE` (0, or 1 for a replan; set it with `--sequence`), and
-`--previous EARLIER.json` writes each of the earlier plan's events that the replan no longer has as
-cancelled.
+their order. Each event carries a `SEQUENCE`. Pass `--previous week.ics`, the calendar file the
+person last imported, and the new file's `SEQUENCE` is one higher, and each earlier event the replan
+no longer has is written as cancelled. `--previous EARLIER.json` works from the earlier plan instead;
+it writes 1, so on a second replan pass `--sequence` yourself.
 
 A JSON Schema for the shape is in [`plan-my-week-1.schema.json`](plan-my-week-1.schema.json), for a
 validator in any language. It checks fields and types only; the arithmetic is the checker's.
@@ -114,6 +116,6 @@ python3 scripts/check_plan.py plan.json --baseline first-plan.json   # also: no 
 python3 scripts/check_plan.py plan.json --strict  # too little spare is an error, not a warning
 python3 scripts/check_plan.py replan.json --strict --baseline plan.json --new t11   # a replan with "from" set
 python3 scripts/plan_to_ics.py plan.json > week.ics   # the blocks as a calendar file the person imports
-python3 scripts/plan_to_ics.py replan.json --previous plan.json > update.ics   # moved blocks updated, removed ones cancelled
+python3 scripts/plan_to_ics.py replan.json --previous week.ics > update.ics   # moved blocks updated, removed ones cancelled
 python3 scripts/plan_to_ics.py plan.json --tz Europe/London > week.ics   # times in the person's zone, written in UTC
 ```

@@ -4,7 +4,7 @@
 
 - **For:** agentic developers and coding agents: Claude Code, Codex and any agent that loads Agent Skills.
 - **You need:** the skill folder, and Python 3.8 or later for the scripts. No packages, no keys, no network.
-- **Tested:** the 52 script tests pass, and agent sessions followed this guide on invented weeks and tried to break the checker. See [the evidence](../quality-results/README.md). No person has run it yet, and no calendar app has imported its file.
+- **Tested:** the 58 script tests pass, and agent sessions followed this guide on invented weeks and tried to break the checker. See [the evidence](../quality-results/README.md). No person has run it yet, and no calendar app has imported its file.
 
 ## What you get
 
@@ -15,7 +15,7 @@
 | JSON Schema | [`references/plan-my-week-1.schema.json`](../skills/plan-my-week/references/plan-my-week-1.schema.json) | The format's shape for a validator in any language (draft 2020-12). The shape only: the arithmetic is the checker's job |
 | Plan checker | [`scripts/check_plan.py`](../skills/plan-my-week/scripts/check_plan.py) | Fails on an overlap, a block outside working hours or after its due day and time, or a task whose hours do not add up. With `--baseline`, also on a dropped, added or cut task, a loosened deadline, a moved fixed commitment or stretched hours; with `--strict`, on too little spare, no `buffer_share`, a share below 0.15 with no `buffer_reason`, a must left out while a non-must or a must due later took its time, and any work left out while usable spare before its due point sat empty (half an hour beyond the minimum for a must, an hour for other work). A move the person chose themselves (`"person_chose": true` on a `does_not_fit` entry) is exempt from those last rules. Warns on unknown fields, and on unknown keys inside `working_hours` and `from` (`"weds"`), and fails on them with `--strict` as the schema does, so a typo does not silently drop a rule. Reports free, planned, buffer and does-not-fit hours. The minimum spare is the plan's share rounded up to the half hour, as the skill rounds it. `--json` for a program, or `from check_plan import check` in Python |
 | Calendar export | [`scripts/plan_to_ics.py`](../skills/plan-my-week/scripts/plan_to_ics.py) | The blocks as an iCalendar file the person imports. Event IDs survive a moved block, and `SEQUENCE` rises on a replan, so a replan updates the calendar. `--previous` writes a block the replan removed as cancelled. `--fixed` adds the fixed commitments; `--stamp` makes the file the same on every run; `--tz Europe/London` reads the times in the person's zone and writes them in UTC (Python 3.9 or later), and refuses a block at a time the clocks skip or repeat. The file has no `METHOD`: it is a plain calendar to import, not a scheduling message |
-| Tests | [`scripts/test_scripts.py`](../skills/plan-my-week/scripts/test_scripts.py) | 52 tests for both scripts and the schema (the schema test runs only if `jsonschema` is installed) |
+| Tests | [`scripts/test_scripts.py`](../skills/plan-my-week/scripts/test_scripts.py) | 58 tests for both scripts and the schema (the schema test runs only if `jsonschema` is installed) |
 
 Each part works alone. The checker is useful without the skill: point it at a plan any program or
 model wrote in the format.
@@ -46,16 +46,16 @@ In any agent that reads skill folders, copy [`skills/plan-my-week/`](../skills/p
    "10:00"}` and name the new task (and any meeting the person reported, by its title) with `--new`. Free time and the spare are then counted from that
    point, and a block that started before it must stay as it was, or end at the point.
 6. If the person wants the blocks in their calendar, export the file and let them import it. After a
-   replan, export again with `--previous` set to the plan they imported, so blocks that moved are
-   updated and blocks that went are cancelled. On a second replan of the same week, pass
-   `--sequence 2`, and so on: the script keeps no state.
+   replan, export again with `--previous` set to the calendar file they last imported, so blocks that
+   moved are updated and blocks that went are cancelled. The script reads the file's `SEQUENCE` and
+   writes the next one, for every later replan too, so you keep no count.
 
 ```sh
 python3 skills/plan-my-week/scripts/test_scripts.py
 python3 skills/plan-my-week/scripts/check_plan.py plan.json --json --strict --baseline first-plan.json
 python3 skills/plan-my-week/scripts/check_plan.py replan.json --strict --baseline plan.json --new t11
 python3 skills/plan-my-week/scripts/plan_to_ics.py plan.json --stamp 20261207T080000Z > week.ics
-python3 skills/plan-my-week/scripts/plan_to_ics.py replan.json --previous plan.json > week-update.ics
+python3 skills/plan-my-week/scripts/plan_to_ics.py replan.json --previous week.ics > week-update.ics
 ```
 
 From Python, the checker is one function with no side effects:

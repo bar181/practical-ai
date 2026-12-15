@@ -511,6 +511,37 @@ class CheckPlan(unittest.TestCase):
         self.assertEqual(summary["week"]["usable_buffer"], summary["week"]["min_buffer"])
         self.assertFalse(any("usable spare comes before it is due" in e for e in errors), errors)
 
+    def test_small_needless_slip_is_a_warning_only(self):
+        # 4 h free on Monday only; 15% is 0.6 h, so 1 h spare. The must plans 2 h 40 and keeps 1 h 20.
+        def week(end):
+            h = (int(end[:2]) * 60 + int(end[3:]) - 540) / 60
+            return {"format": "plan-my-week/1", "week_of": "2026-12-07", "buffer_share": 0.15,
+                    "working_hours": {"default": None, "mon": ["09:00", "13:00"]}, "fixed": [],
+                    "tasks": [{"id": "a", "title": "Report", "hours": 4, "estimated": True, "due": "mon"}],
+                    "blocks": [{"day": "mon", "start": "09:00", "end": end, "task": "a"}],
+                    "does_not_fit": [{"task": "a", "hours": round(4 - h, 4), "move": "ask", "note": "x"}]}
+        errors, warnings, _ = check(week("11:40"), strict=True)
+        self.assertEqual(errors, [])
+        self.assertTrue(any("20 minutes" in w and "slip only what has to" in w for w in warnings), warnings)
+        errors, warnings, _ = check(week("12:00"), strict=True)  # nothing more fits
+        self.assertEqual(errors, [])
+        self.assertFalse(any("slip only" in w for w in warnings), warnings)
+
+    def test_small_slip_leaves_ten_minutes_and_uses_its_own_sliver(self):  # round 13
+        def week(start, end, due_time=None):
+            h = (int(end[:2]) * 60 + int(end[3:]) - int(start[:2]) * 60 - int(start[3:])) / 60
+            task = {"id": "a", "title": "Report", "hours": 4, "estimated": True, "due": "mon"}
+            if due_time:
+                task["due_time"] = due_time
+            return {"format": "plan-my-week/1", "week_of": "2026-12-07", "buffer_share": 0.15,
+                    "working_hours": {"default": None, "mon": ["09:00", "13:00"]}, "fixed": [], "tasks": [task],
+                    "blocks": [{"day": "mon", "start": start, "end": end, "task": "a"}],
+                    "does_not_fit": [{"task": "a", "hours": round(4 - h, 4), "move": "ask", "note": "x"}]}
+        said = lambda p: [w for w in check(p, strict=True)[1] if "slip only" in w]
+        self.assertEqual(said(week("09:00", "11:40", "12:00")), [])  # only 10 minutes are left before 11:50
+        self.assertTrue(said(week("09:25", "12:00")))  # the block could start at 9:00 and cost no usable spare
+        self.assertEqual(said(week("09:00", "12:00")), [])
+
     def test_strict_needs_a_share(self):
         p = copy.deepcopy(PLAN)
         del p["buffer_share"]
@@ -617,6 +648,46 @@ class ToIcs(unittest.TestCase):
         other["week_of"] = "2026-12-14"
         with self.assertRaises(ValueError):
             to_ics(p, previous=other)
+
+
+    def test_previous_calendar_file_raises_its_own_sequence(self):
+        first = to_ics(PLAN, stamp="20261206T120000Z")
+        p = copy.deepcopy(PLAN)
+        del p["blocks"][3]  # the price list block is gone in the replan
+        p["does_not_fit"][0]["hours"] = 6
+        second = to_ics(p, stamp="20261207T120000Z", previous=first)
+        self.assertEqual(second.count("SEQUENCE:1"), 4)
+        self.assertEqual(second.count("STATUS:CANCELLED"), 1)
+        third = to_ics(PLAN, stamp="20261208T120000Z", previous=second)  # it comes back
+        self.assertEqual(third.count("SEQUENCE:2"), 4)
+        self.assertNotIn("STATUS:CANCELLED", third)
+        fourth = to_ics(p, stamp="20261209T120000Z", previous=second)  # still gone: one cancelled event, not two lines
+        self.assertEqual(fourth.count("STATUS:CANCELLED"), 1)
+        with self.assertRaisesRegex(ValueError, "not above"):
+            to_ics(p, sequence=1, previous=second)
+        with self.assertRaisesRegex(ValueError, "did not write"):
+            to_ics(p, previous=first.replace("@plan-my-week", "@elsewhere"))
+        with self.assertRaisesRegex(ValueError, "same week"):
+            to_ics(dict(PLAN, week_of="2026-12-14"), previous=first)
+
+    def test_previous_calendar_file_leaves_fixed_commitments_alone(self):
+        first = to_ics(PLAN, with_fixed=True, stamp="20261206T120000Z")
+        self.assertNotIn("STATUS:CANCELLED", to_ics(PLAN, stamp="20261207T120000Z", previous=first))
+
+    def test_task_id_that_starts_with_fixed_is_still_a_task(self):  # round 13
+        p = copy.deepcopy(PLAN)
+        for t in p["tasks"] + p["blocks"] + p["does_not_fit"]:
+            for k in ("id", "task"):
+                if t.get(k) == "t3":
+                    t[k] = "fixed-tap"
+        first = to_ics(p, stamp="20261206T120000Z")
+        self.assertNotIn("Fixed commitment", first)
+        p["blocks"] = [b for b in p["blocks"] if b.get("task") != "fixed-tap"]
+        self.assertEqual(to_ics(p, stamp="20261207T120000Z", previous=first).count("STATUS:CANCELLED"), 1)
+
+    def test_previous_file_with_doubled_returns_is_read(self):  # round 13: text output on Windows
+        first = to_ics(PLAN, stamp="20261206T120000Z").replace("\r\n", "\r\r\n")
+        self.assertIn("SEQUENCE:1", to_ics(PLAN, stamp="20261207T120000Z", previous=first))
 
 
 class Schema(unittest.TestCase):
