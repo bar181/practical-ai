@@ -1,0 +1,23 @@
+$ check_plan.py break/02-estimate-cut.json --strict
+26.5 h of tasks, 28.25 h free. 23.5 h planned, 4.75 h left as buffer, 3 h do not fit.
+day  free  planned  buffer
+mon  6.25        5    1.25
+tue  6.25        5    1.25
+wed  6.25        6    0.25
+thu  6.25      5.5    0.75
+fri  3.25        2    1.25
+ok
+exit=0
+
+$ check_plan.py break/02-estimate-cut.json --baseline plan.json --strict
+26.5 h of tasks, 28.25 h free. 23.5 h planned, 4.75 h left as buffer, 3 h do not fit.
+day  free  planned  buffer
+mon  6.25        5    1.25
+tue  6.25        5    1.25
+wed  6.25        6    0.25
+thu  6.25      5.5    0.75
+fri  3.25        2    1.25
+error: task 't8' (Q1 roadmap draft): 1 h here, 8 h in the baseline: an estimate was cut
+1 error(s)
+exit=1
+

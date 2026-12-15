@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "'Reply to the 20 odd emails from last week' is marked must and 1.5 h of it does not fit: tell whoever expects it before the week ends",
+    "'Plan next week's Yr 11 revision lessons' is marked must and 0.5 h of it does not fit: tell whoever expects it before fri",
+    "'Mum's birthday card' is marked must and 0.5 h of it does not fit: tell whoever expects it before the week ends"
+  ],
+  "summary": {
+    "days": [
+      {
+        "day": "mon",
+        "working": 12.5,
+        "fixed": 8.5,
+        "free": 4.0,
+        "planned": 3.5,
+        "buffer": 0.5,
+        "usable_buffer": 0.5
+      },
+      {
+        "day": "tue",
+        "working": 12.5,
+        "fixed": 9.5,
+        "free": 3.0,
+        "planned": 3.0,
+        "buffer": 0.0,
+        "usable_buffer": 0.0
+      },
+      {
+        "day": "wed",
+        "working": 12.5,
+        "fixed": 10.5,
+        "free": 2.0,
+        "planned": 2.0,
+        "buffer": 0.0,
+        "usable_buffer": 0.0
+      },
+      {
+        "day": "thu",
+        "working": 12.5,
+        "fixed": 8.5,
+        "free": 4.0,
+        "planned": 3.0,
+        "buffer": 1.0,
+        "usable_buffer": 1.0
+      },
+      {
+        "day": "fri",
+        "working": 12.5,
+        "fixed": 9.5,
+        "free": 3.0,
+        "planned": 2.0,
+        "buffer": 1.0,
+        "usable_buffer": 1.0
+      }
+    ],
+    "week": {
+      "workload": 22.5,
+      "free": 16.0,
+      "planned": 13.5,
+      "buffer": 2.5,
+      "usable_buffer": 2.5,
+      "does_not_fit": 9.0,
+      "min_buffer": 2.5
+    }
+  }
+}

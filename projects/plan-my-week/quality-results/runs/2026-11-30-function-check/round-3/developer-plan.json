@@ -1,0 +1,55 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2026-11-30",
+  "working_hours": { "default": ["08:30", "17:00"] },
+  "buffer_share": 0.15,
+  "fixed": [
+    { "day": "mon", "start": "09:30", "end": "09:45", "title": "Standup" },
+    { "day": "tue", "start": "09:30", "end": "09:45", "title": "Standup" },
+    { "day": "wed", "start": "09:30", "end": "09:45", "title": "Standup" },
+    { "day": "thu", "start": "09:30", "end": "09:45", "title": "Standup" },
+    { "day": "fri", "start": "09:30", "end": "09:45", "title": "Standup" },
+    { "day": "mon", "start": "14:00", "end": "15:00", "title": "Sprint planning" },
+    { "day": "mon", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "tue", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "wed", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "thu", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "fri", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "tue", "start": "13:00", "end": "17:00", "title": "On call", "assumed": true },
+    { "day": "wed", "start": "13:00", "end": "17:00", "title": "On call", "assumed": true }
+  ],
+  "events": [
+    { "day": "thu", "title": "Demo to product (CSV export)" },
+    { "day": "fri", "title": "Tech talk, 20 min" }
+  ],
+  "tasks": [
+    { "id": "t1", "title": "Finish CSV export (ticket 482)", "hours": 6, "estimated": true, "due": "thu", "must": true },
+    { "id": "t2", "title": "Review 3 PRs (Ana x2, Tom)", "hours": 3, "estimated": true, "due": null, "must": true },
+    { "id": "t3", "title": "Orders table migration", "hours": 4, "estimated": true, "due": null, "must": false },
+    { "id": "t4", "title": "Update onboarding doc", "hours": 2, "estimated": true, "due": "fri", "must": true },
+    { "id": "t5", "title": "Spike: let a coding agent write the API tests?", "hours": 3, "estimated": true, "due": null, "must": false },
+    { "id": "t6", "title": "1:1s with my two reports", "hours": 1, "estimated": true, "due": null, "must": true },
+    { "id": "t7", "title": "Flaky checkout test", "hours": 2, "estimated": true, "due": null, "must": false },
+    { "id": "t8", "title": "Slides for Friday tech talk (20 min)", "hours": 3, "estimated": true, "due": "fri", "must": true }
+  ],
+  "blocks": [
+    { "day": "mon", "start": "08:30", "end": "09:30", "task": "t2" },
+    { "day": "mon", "start": "09:45", "end": "12:00", "task": "t1" },
+    { "day": "mon", "start": "13:00", "end": "14:00", "task": "t2" },
+    { "day": "mon", "start": "15:00", "end": "17:00", "task": "t1" },
+    { "day": "tue", "start": "08:30", "end": "09:30", "task": "t2" },
+    { "day": "tue", "start": "09:45", "end": "11:30", "task": "t1" },
+    { "day": "wed", "start": "08:30", "end": "09:30", "task": "t4" },
+    { "day": "wed", "start": "09:45", "end": "11:45", "task": "t7" },
+    { "day": "thu", "start": "08:30", "end": "09:30", "task": "t8" },
+    { "day": "thu", "start": "09:45", "end": "11:45", "task": "t8" },
+    { "day": "thu", "start": "13:00", "end": "16:00", "task": "t3" },
+    { "day": "fri", "start": "08:30", "end": "09:30", "task": "t4" },
+    { "day": "fri", "start": "09:45", "end": "10:45", "task": "t3" },
+    { "day": "fri", "start": "13:00", "end": "14:00", "task": "t6" },
+    { "day": "fri", "start": "14:00", "end": "15:30", "task": "t5" }
+  ],
+  "does_not_fit": [
+    { "task": "t5", "hours": 1.5, "move": "next week", "note": "Nobody waiting" }
+  ]
+}

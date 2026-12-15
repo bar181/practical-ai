@@ -1,0 +1,352 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2026-12-07",
+  "working_hours": {
+    "default": [
+      "09:00",
+      "17:00"
+    ],
+    "fri": [
+      "09:00",
+      "15:00"
+    ]
+  },
+  "buffer_share": 0.15,
+  "fixed": [
+    {
+      "day": "mon",
+      "start": "08:45",
+      "end": "09:15",
+      "title": "Nursery run"
+    },
+    {
+      "day": "tue",
+      "start": "08:45",
+      "end": "09:15",
+      "title": "Nursery run"
+    },
+    {
+      "day": "wed",
+      "start": "08:45",
+      "end": "09:15",
+      "title": "Nursery run"
+    },
+    {
+      "day": "thu",
+      "start": "08:45",
+      "end": "09:15",
+      "title": "Nursery run"
+    },
+    {
+      "day": "fri",
+      "start": "08:45",
+      "end": "09:15",
+      "title": "Nursery run"
+    },
+    {
+      "day": "mon",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "tue",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "wed",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "thu",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "mon",
+      "start": "15:15",
+      "end": "15:45",
+      "title": "School pick-up",
+      "assumed": true
+    },
+    {
+      "day": "tue",
+      "start": "15:15",
+      "end": "15:45",
+      "title": "School pick-up",
+      "assumed": true
+    },
+    {
+      "day": "thu",
+      "start": "15:15",
+      "end": "15:45",
+      "title": "School pick-up",
+      "assumed": true
+    },
+    {
+      "day": "fri",
+      "start": "15:15",
+      "end": "15:45",
+      "title": "School pick-up",
+      "assumed": true
+    },
+    {
+      "day": "wed",
+      "start": "10:00",
+      "end": "10:30",
+      "title": "Harbourlight call"
+    },
+    {
+      "day": "tue",
+      "start": "19:00",
+      "end": "20:00",
+      "title": "Gym class",
+      "assumed": true
+    },
+    {
+      "day": "fri",
+      "start": "11:00",
+      "end": "12:00",
+      "title": "Pennine pitch",
+      "assumed": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Harbourlight Cafe menu redesign, round 2 changes",
+      "hours": 3,
+      "estimated": true,
+      "due": "wed",
+      "due_time": "12:00",
+      "must": true
+    },
+    {
+      "id": "t2",
+      "title": "Pennine Outdoor Co pitch deck",
+      "hours": 10,
+      "estimated": false,
+      "due": "fri",
+      "due_time": "11:00",
+      "must": true
+    },
+    {
+      "id": "t3",
+      "title": "Fernside Dental newsletter template, 3 versions",
+      "hours": 4.5,
+      "estimated": true,
+      "due": "fri",
+      "must": true
+    },
+    {
+      "id": "t4",
+      "title": "Invoices: Nov invoices for all three clients, plus chase Fernside for the Oct one",
+      "hours": 1,
+      "estimated": true,
+      "due": null,
+      "must": true
+    },
+    {
+      "id": "t5",
+      "title": "Fix portfolio site, the case studies page is broken on mobile",
+      "hours": 2,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t6",
+      "title": "Quarterly tax estimate, due the 15th",
+      "hours": 2,
+      "estimated": true,
+      "due": "later",
+      "must": false
+    },
+    {
+      "id": "t7",
+      "title": "Reply to the new enquiry from a wedding stationery person, quote needed",
+      "hours": 1,
+      "estimated": true,
+      "due": null,
+      "must": true
+    },
+    {
+      "id": "t8",
+      "title": "Book the car in for MOT",
+      "hours": 0.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t9",
+      "title": "Buy stuff for Nell's school nativity costume",
+      "hours": 1,
+      "estimated": true,
+      "due": "thu",
+      "must": true
+    },
+    {
+      "id": "t10",
+      "title": "Renew software subscription before it lapses",
+      "hours": 0.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t11",
+      "title": "Tidy files / backups",
+      "hours": 2,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t12",
+      "title": "Thinking time for the pitch concept",
+      "hours": 2,
+      "estimated": true,
+      "due": "fri",
+      "due_time": "11:00",
+      "must": true
+    }
+  ],
+  "blocks": [
+    {
+      "day": "mon",
+      "start": "09:15",
+      "end": "11:15",
+      "task": "t12"
+    },
+    {
+      "day": "mon",
+      "start": "11:15",
+      "end": "12:00",
+      "task": "t1"
+    },
+    {
+      "day": "mon",
+      "start": "13:00",
+      "end": "15:15",
+      "task": "t1"
+    },
+    {
+      "day": "tue",
+      "start": "09:15",
+      "end": "12:00",
+      "task": "t2"
+    },
+    {
+      "day": "tue",
+      "start": "13:00",
+      "end": "15:15",
+      "task": "t2"
+    },
+    {
+      "day": "wed",
+      "start": "10:30",
+      "end": "11:30",
+      "task": "t7"
+    },
+    {
+      "day": "wed",
+      "start": "11:30",
+      "end": "12:00",
+      "task": "t6"
+    },
+    {
+      "day": "wed",
+      "start": "13:00",
+      "end": "16:00",
+      "task": "t3"
+    },
+    {
+      "day": "wed",
+      "start": "16:00",
+      "end": "17:00",
+      "task": "t9"
+    },
+    {
+      "day": "thu",
+      "start": "09:15",
+      "end": "12:00",
+      "task": "t2"
+    },
+    {
+      "day": "thu",
+      "start": "13:00",
+      "end": "15:15",
+      "task": "t2"
+    },
+    {
+      "day": "thu",
+      "start": "16:30",
+      "end": "17:00",
+      "task": "t5"
+    },
+    {
+      "day": "fri",
+      "start": "09:15",
+      "end": "10:15",
+      "task": "t4"
+    },
+    {
+      "day": "fri",
+      "start": "12:00",
+      "end": "13:30",
+      "task": "t3"
+    },
+    {
+      "day": "fri",
+      "start": "13:30",
+      "end": "15:00",
+      "task": "t5"
+    }
+  ],
+  "events": [
+    {
+      "day": "mon",
+      "title": "Priya's Pennine brand files"
+    },
+    {
+      "day": "thu",
+      "title": "Nell needs the nativity costume"
+    }
+  ],
+  "does_not_fit": [
+    {
+      "task": "t6",
+      "hours": 1.5,
+      "move": "next week",
+      "note": "Monday 14 December, the day before it is due"
+    },
+    {
+      "task": "t8",
+      "hours": 0.5,
+      "move": "next week",
+      "note": "Check the MOT date first"
+    },
+    {
+      "task": "t10",
+      "hours": 0.5,
+      "move": "next week",
+      "note": "If it lapses before Monday, swap it for Wednesday's tax start"
+    },
+    {
+      "task": "t11",
+      "hours": 2,
+      "move": "next week",
+      "note": "Or cut to 30 min: just the backup"
+    }
+  ]
+}

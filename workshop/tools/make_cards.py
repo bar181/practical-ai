@@ -21,6 +21,7 @@ SOURCES = {
     "gist-publisher": ["result.webp"],
     "learnings-database": ["example-reply.webp"],
     "meeting-notes-to-actions": ["result.webp"],
+    "plan-my-week": ["instant-property-manager-after.webp"],
     "practical-ai-guide": ["result.webp"],
     "rare-find": ["store-1-today.webp", "store-2-result.webp", "store-3-scorecard.webp"],
     "research-brief": ["result.webp"],

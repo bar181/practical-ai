@@ -1,0 +1,11 @@
+25.5 h of tasks, 28.25 h free. 22.5 h planned, 5.75 h left as buffer, 3 h do not fit.
+day  free  planned  buffer
+mon  6.25        5    1.25
+tue  6.25        5    1.25
+wed  6.25        6    0.25
+thu  6.25      5.5    0.75
+fri  3.25        1    2.25
+error: tasks[7] (t8): hours must be a number above 0 (got 'nan')
+error: blocks[12] fri 11:30-12:30 (t8): task 't8' is not in tasks
+error: task 't8' (Q1 roadmap draft) is in the baseline but not in this plan: a task was dropped
+3 error(s)

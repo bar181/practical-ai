@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your teaching week</title>
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --ink:#1f2328; --muted:#5d6470; --line:#e2e0d9;
+  --fixed:#e6e6e3; --fixed-ink:#55595f; --fixed-line:#cfcfca;
+  --must:#fff1d6; --must-line:#d98b00; --must-ink:#4a3200;
+  --spare-line:#7aa88a; --spare-ink:#2f6b44;
+  --due:#c4362b; --over:#c4362b; --chip:#f0eee7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --surface:#1f2228; --ink:#e8e9eb; --muted:#a3a9b3; --line:#30343c;
+    --fixed:#2c3038; --fixed-ink:#aeb3bb; --fixed-line:#3c414a;
+    --must:#3a2e14; --must-line:#f0a72a; --must-ink:#ffe3ad;
+    --spare-line:#6fb487; --spare-ink:#9ed9b1;
+    --due:#ff7468; --over:#ff7468; --chip:#272a31;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --surface:#1f2228; --ink:#e8e9eb; --muted:#a3a9b3; --line:#30343c;
+  --fixed:#2c3038; --fixed-ink:#aeb3bb; --fixed-line:#3c414a;
+  --must:#3a2e14; --must-line:#f0a72a; --must-ink:#ffe3ad;
+  --spare-line:#6fb487; --spare-ink:#9ed9b1;
+  --due:#ff7468; --over:#ff7468; --chip:#272a31;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+.wrap{max-width:1260px;margin:0 auto;padding:20px 16px 40px}
+header h1{font-size:20px;margin:0 0 4px}
+.headline{font-size:17px;margin:0}
+.headline b{font-weight:700}
+.verdict{color:var(--over);font-weight:700;font-size:17px;margin:2px 0 6px}
+.sub{color:var(--muted);margin:0 0 12px;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-bottom:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:16px;height:12px;border-radius:3px;display:inline-block}
+.sw.fixed{background:var(--fixed);border:1px solid var(--fixed-line)}
+.sw.must{background:var(--must);border-left:4px solid var(--must-line)}
+.sw.spare{border:1.5px dashed var(--spare-line)}
+.sw.due{width:4px;height:14px;background:var(--due)}
+.layout{display:grid;grid-template-columns:1fr 280px;gap:18px;align-items:start}
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 8px 12px;display:grid;grid-template-columns:44px repeat(5,1fr);gap:0 6px}
+.dayhead{padding:2px 2px 6px;min-height:58px}
+.dayhead .dn{font-weight:700;font-size:14px}
+.dayhead .nums{font-size:11px;color:var(--muted)}
+.dayhead .duel{font-size:11px;color:var(--due);line-height:1.3}
+.axis{position:relative}
+.axis div{position:absolute;right:4px;font-size:10.5px;color:var(--muted);transform:translateY(-50%)}
+.col{position:relative;border-left:1px solid var(--line);padding-right:10px}
+.grid-h{position:absolute;left:0;right:10px;border-top:1px solid var(--line);opacity:.6}
+.blk{position:absolute;left:3px;right:12px;border-radius:5px;padding:1px 5px;font-size:11px;line-height:1.15;overflow:hidden}
+@media (max-width:700px){.blk{font-size:12px;padding:3px 7px}}
+.blk .t{font-variant-numeric:tabular-nums;opacity:.85}
+.blk .n{font-weight:600}
+.blk .a{font-style:italic;opacity:.85}
+.blk.fixed{background:var(--fixed);color:var(--fixed-ink);border:1px solid var(--fixed-line)}
+.blk.must{background:var(--must);color:var(--must-ink);border:1px solid var(--must-line);border-left:4px solid var(--must-line)}
+.blk.spare{border:1.5px dashed var(--spare-line);color:var(--spare-ink);background:transparent}
+.due{position:absolute;right:0;width:6px;height:14px;margin-top:-7px;background:var(--due);border-radius:2px}
+aside{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+aside h2{font-size:15px;margin:0 0 2px}
+aside .sum{font-size:12px;color:var(--muted);margin:0 0 10px}
+.dnf{border-top:1px solid var(--line);padding:8px 0}
+.dnf .row{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.dnf .h{font-variant-numeric:tabular-nums;color:var(--over);white-space:nowrap}
+.dnf .mv{font-size:12px;color:var(--muted)}
+.dnf .msg{font-size:12px;background:var(--chip);border-radius:6px;padding:6px 8px;margin-top:4px}
+.totals{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--muted)}
+.totals table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.totals td,.totals th{padding:2px 4px;text-align:right}
+.totals td:first-child,.totals th:first-child{text-align:left}
+.totals tr.tot td{font-weight:700;color:var(--ink);border-top:1px solid var(--line)}
+.foot{font-size:12px;color:var(--muted);margin-top:12px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .cal{grid-template-columns:1fr;padding:8px}
+  .cal .axis.top{display:none}
+  .daybox{display:grid;grid-template-columns:40px 1fr;gap:0 6px;margin-bottom:16px}
+  .daybox .dayhead{grid-column:1 / -1;min-height:0;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .headline,.verdict{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Your week, 7 to 11 December</h1>
+    <p class="headline">Your week: <b>22 h of work in 18.5 h of free time.</b></p>
+    <p class="verdict">You are 3.5 h over. With 3 h kept spare, 6.5 h has to give.</p>
+    <p class="sub">Every must fits. Times marked "assumed" are guesses: check them against your timetable.</p>
+    <div class="legend">
+      <span><i class="sw fixed"></i>Fixed (grey)</span>
+      <span><i class="sw must"></i>Must, planned</span>
+      <span><i class="sw spare"></i>Spare for surprises</span>
+      <span><i class="sw due"></i>Due time</span>
+    </div>
+  </header>
+  <div class="layout">
+    <div class="cal" id="cal"></div>
+    <aside>
+      <h2>Does not fit</h2>
+      <p class="sum">6.5 h. Drafts below: you decide.</p>
+      <div class="dnf"><div class="row"><span>Y8 homework books (28)</span><span class="h">1.5 h</span></div><div class="mv">Next week. Nobody waiting.</div></div>
+      <div class="dnf"><div class="row"><span>Email Mr Hale re trip slips</span><span class="h">0.5 h</span></div><div class="mv">Cut: send this draft as it is.</div><div class="msg">"Hi, could you send me your list of who has paid for the trip when you get a moment? I need it to chase the permission slips. Thanks."</div></div>
+      <div class="dnf"><div class="row"><span>Dentist, ring and book</span><span class="h">0.5 h</span></div><div class="mv">Next week, a lunchtime call. Nobody waiting.</div></div>
+      <div class="dnf"><div class="row"><span>Food shop + freezer cook</span><span class="h">2 h</span></div><div class="mv">Hand off to your partner.</div><div class="msg">"Could you do the food shop this week, and maybe a batch for the freezer? Parents' evening and the 9C reports have taken my evenings."</div></div>
+      <div class="dnf"><div class="row"><span>Gym x2</span><span class="h">2 h</span></div><div class="mv">Drop this week (you said "if possible"). Nobody waiting.</div></div>
+      <div class="totals">
+        <table>
+          <tr><th>Day</th><th>Free</th><th>Planned</th><th>Spare</th></tr>
+          <tr><td>Mon</td><td>4.5</td><td>4</td><td>0.5</td></tr>
+          <tr><td>Tue</td><td>3.5</td><td>3</td><td>0.5</td></tr>
+          <tr><td>Wed</td><td>2.5</td><td>1.5</td><td>1</td></tr>
+          <tr><td>Thu</td><td>4.5</td><td>4</td><td>0.5</td></tr>
+          <tr><td>Fri</td><td>3.5</td><td>3</td><td>0.5</td></tr>
+          <tr class="tot"><td>Total</td><td>18.5</td><td>15.5</td><td>3</td></tr>
+        </table>
+        <p style="margin:8px 0 0">Planned 15.5 h + does not fit 6.5 h = 22 h of work.</p>
+      </div>
+      <p class="foot">Also this week, time not given: Dev's data printouts (Tuesday).</p>
+    </aside>
+  </div>
+</div>
+<script>
+(function(){
+  var START=8.5, END=21;
+  var A='assumed';
+  var days=[
+    {d:'Mon 7',nums:'Free 4.5 h · planned 4 · spare 0.5',due:[],b:[
+      [8.5,12,'Teaching P1-3, break','fixed',A],[12,13,'Lunch','fixed',A],
+      [13,13.5,'Dept meeting agenda','must'],[13.5,14,'spare','spare'],
+      [14,15,'Teaching P5','fixed',A],[15,17,'Mark Y10 mocks','must'],
+      [17,17.75,'Nursery pick-up','fixed',A],[17.75,19.5,'Tea and bedtime','fixed',A],
+      [19.5,21,'Mark Y10 mocks','must']]},
+    {d:'Tue 8',nums:'Free 3.5 h · planned 3 · spare 0.5',due:[[15.5,'15:30 agenda for dept meeting']],b:[
+      [8.5,9.5,'Teaching P1','fixed',A],[9.5,10.5,'Thursday cover work','must'],
+      [10.5,12,'Break, teaching P3','fixed',A],[12,13,'Lunch','fixed',A],
+      [13,15,'Teaching P4-5','fixed',A],[15,15.5,'Reply to emails','must'],
+      [15.5,16.5,'Dept meeting','fixed',A],[16.5,17,'spare','spare'],
+      [17,17.75,'Nursery pick-up','fixed',A],[17.75,19.5,'Tea and bedtime','fixed',A],
+      [19.5,21,'Mark Y10 mocks','must']]},
+    {d:'Wed 9',nums:'Free 2.5 h · planned 1.5 · spare 1',due:[[16,'16:00 parents’ evening prep'],[21,'End of day: mocks marked, cover set']],b:[
+      [8.5,12,'Teaching P1-3, break','fixed',A],[12,13,'Lunch duty','fixed',A],
+      [13,15,'Teaching P4-5','fixed',A],[15,16,'Parents’ evening prep','must'],
+      [16,19,'Parents’ evening','fixed'],[19,19.5,'Travel home, tea','fixed',A],
+      [19.5,20,'Mark Y10 mocks (last)','must'],[20,21,'spare','spare']]},
+    {d:'Thu 10',nums:'Free 4.5 h · planned 4 · spare 0.5',due:[[11,'11:00 mocks back, P3']],b:[
+      [8.5,10.5,'Off-site training','fixed',A],[10.5,11,'Travel back','fixed',A],
+      [11,12,'P3: mocks back','fixed',A],[12,13,'Lunch','fixed',A],
+      [13,14,'Teaching P4','fixed',A],[14,16.5,'9C progress reports','must'],
+      [16.5,17,'spare','spare'],[17,17.75,'Nursery pick-up','fixed',A],
+      [17.75,19.5,'Tea and bedtime','fixed',A],[19.5,20.5,'Reply to emails','must'],
+      [20.5,21,'Y11 revision planning','must']]},
+    {d:'Fri 11',nums:'Free 3.5 h · planned 3 · spare 0.5',due:[[17,'17:00 9C reports to Mrs Okafor']],b:[
+      [8.5,12,'Teaching P1-3, break','fixed',A],[12,13,'Lunch','fixed',A],
+      [13,15,'Teaching P4-5','fixed',A],[15,15.5,'Finish 9C reports, send','must'],
+      [15.5,16,'spare','spare'],[16,17,'Post office + card','must'],
+      [17,17.75,'Nursery pick-up','fixed',A],[17.75,19.5,'Tea and bedtime','fixed',A],
+      [19.5,21,'Y11 revision planning','must']]}
+  ];
+  function fmt(h){var hh=Math.floor(h),mm=Math.round((h-hh)*60);return hh+':'+(mm<10?'0':'')+mm;}
+  var cal=document.getElementById('cal');
+  function build(){
+    var narrow=window.matchMedia('(max-width:700px)').matches;
+    var PX=narrow?56:64, H=(END-START)*PX;
+    cal.innerHTML='';
+    function axis(cls){
+      var ax=document.createElement('div');ax.className='axis '+(cls||'');ax.style.height=H+'px';
+      for(var t=9;t<=END;t++){var l=document.createElement('div');l.style.top=((t-START)*PX)+'px';l.textContent=t+':00';ax.appendChild(l);}
+      return ax;
+    }
+    function head(day){
+      var h=document.createElement('div');h.className='dayhead';
+      var s='<div class="dn">'+day.d+' Dec</div><div class="nums">'+day.nums+'</div>';
+      day.due.forEach(function(x){s+='<div class="duel">Due '+x[1]+'</div>';});
+      h.innerHTML=s;return h;
+    }
+    function col(day){
+      var c=document.createElement('div');c.className='col';c.style.height=H+'px';
+      for(var t=9;t<=END;t++){var g=document.createElement('div');g.className='grid-h';g.style.top=((t-START)*PX)+'px';c.appendChild(g);}
+      day.b.forEach(function(b){
+        var e=document.createElement('div');e.className='blk '+b[3];
+        e.style.top=((b[0]-START)*PX+1)+'px';e.style.height=((b[1]-b[0])*PX-2)+'px';
+        var name=b[3]==='spare'?'Spare':b[2];
+        e.innerHTML='<span class="t">'+fmt(b[0])+'-'+fmt(b[1])+'</span> <span class="n">'+name+'</span>'+(b[4]?' <span class="a">(assumed)</span>':'')+(b[3]==='fixed'&&!b[4]?' <span class="a">(fixed)</span>':'');
+        e.title=fmt(b[0])+'-'+fmt(b[1])+' '+name+(b[4]?' (assumed)':'');
+        c.appendChild(e);
+      });
+      day.due.forEach(function(x){var m=document.createElement('div');m.className='due';m.style.top=Math.min((x[0]-START)*PX,H-7)+'px';m.title='Due '+x[1];c.appendChild(m);});
+      return c;
+    }
+    if(!narrow){
+      var sp=document.createElement('div');cal.appendChild(sp);
+      days.forEach(function(d){cal.appendChild(head(d));});
+      cal.appendChild(axis('top'));
+      days.forEach(function(d){cal.appendChild(col(d));});
+    }else{
+      days.forEach(function(d){
+        var box=document.createElement('div');box.className='daybox';
+        box.appendChild(head(d));box.appendChild(axis());box.appendChild(col(d));
+        cal.appendChild(box);
+      });
+    }
+  }
+  build();
+  var last=window.matchMedia('(max-width:700px)').matches;
+  window.addEventListener('resize',function(){var n=window.matchMedia('(max-width:700px)').matches;if(n!==last){last=n;build();}});
+})();
+</script>
+</body>
+</html>

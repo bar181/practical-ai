@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+<title id="t">Plan my week: a realistic week from your to-do list, with what does not fit named</title>
+<desc id="d">Played once. A rough to-do list of eleven lines from an invented bakery turns into a week from Monday to Friday, with fixed commitments in grey (the bank, the health inspector, Friday closing) and work blocks filling the free time. A bar compares 23 hours of work with 26 free hours. The verdict: it only fits if nothing goes wrong; 4 hours are kept spare and 1 hour is moved. Does not fit: fix the leaking tap, 1 hour, hand off, with a message ready. The estimate that matters most: the grant, 4 hours. From a recorded run.</desc>
+<style>
+  .bg { fill: #f6f1e7 }
+  .card { fill: #ffffff; stroke: #d8cfbf; stroke-width: 2 }
+  .k { font: 700 14px system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .12em; fill: #7a6e5c }
+  .li { font: 500 17px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #3a3127 }
+  .day { font: 700 16px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #3a3127 }
+  .bl { font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #ffffff }
+  .fx { font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #4b4b4b }
+  .big { font: 800 30px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1f1a14 }
+  .s { font: 600 17px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #3a3127 }
+  .chip { font: 700 14px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #8a2b1c }
+  .fixed { fill: #d9d4cc }
+  .w1 { fill: #2f6f5e } .w2 { fill: #3d7fb0 } .w3 { fill: #c0782b }
+  @media (prefers-reduced-motion: no-preference) {
+    .in { opacity: 0; animation: in .6s cubic-bezier(.22,1,.36,1) forwards }
+    .grow { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: grow .8s cubic-bezier(.22,1,.36,1) forwards }
+    .a1 { animation-delay: .2s } .a2 { animation-delay: .9s } .a3 { animation-delay: 1.2s } .a4 { animation-delay: 1.5s }
+    .a5 { animation-delay: 1.8s } .a6 { animation-delay: 2.1s } .a7 { animation-delay: 2.6s } .a8 { animation-delay: 3.0s }
+    .a9 { animation-delay: 3.4s } .a10 { animation-delay: 3.7s } .a11 { animation-delay: 4.0s }
+    .strike { stroke-dasharray: 220; stroke-dashoffset: 220; animation: draw .5s ease-out forwards }
+  }
+  @keyframes in { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+  @keyframes grow { to { transform: scaleX(1) } }
+  @keyframes draw { to { stroke-dashoffset: 0 } }
+</style>
+<rect class="bg" width="1200" height="520" rx="28"/>
+<g class="in a1">
+  <rect class="card" x="36" y="36" width="300" height="448" rx="18"/>
+  <text class="k" x="60" y="72">YOUR TO-DO LIST</text>
+  <text class="li" x="60" y="106">order form, live by Wed</text>
+  <text class="li" x="60" y="137">call the flour supplier</text>
+  <text class="li" x="60" y="168">payroll thursday</text>
+  <text class="li" x="60" y="199">train Jess (Tue, Thu)</text>
+  <text class="li" x="60" y="230">shelf labels</text>
+  <text class="li" x="60" y="261">catering quotes x2</text>
+  <text class="li" x="60" y="292">clean the walk-in</text>
+  <text class="li" x="60" y="323">december posts</text>
+  <text class="li" x="60" y="354">grant, due Fri 5pm</text>
+  <text class="li" x="60" y="385">fix the leaking tap</text>
+  <text class="li" x="60" y="416">Q3 receipts</text>
+  <text class="s" x="60" y="452">Rough, as you have it</text>
+</g>
+<path class="in a2" d="M352 260 h34 m-12 -12 l12 12 l-12 12" fill="none" stroke="#7a6e5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="in a2">
+  <rect class="card" x="400" y="36" width="456" height="300" rx="18"/>
+  <text class="k" x="424" y="72">YOUR WEEK</text>
+  <text class="day" x="424" y="110">Mon</text>
+  <text class="day" x="424" y="158">Tue</text>
+  <text class="day" x="424" y="206">Wed</text>
+  <text class="day" x="424" y="254">Thu</text>
+  <text class="day" x="424" y="302">Fri</text>
+</g>
+<g class="grow a3"><rect class="w1" x="472" y="92" width="176" height="28" rx="6"/><text class="bl" x="478" y="111">Order form</text></g>
+<g class="grow a3"><rect class="w3" x="652" y="92" width="26" height="28" rx="6"/></g>
+<g class="in a2"><rect class="fixed" x="712" y="92" width="56" height="28" rx="6"/><text class="fx" x="718" y="111">Bank</text></g>
+<g class="grow a3"><rect class="w2" x="772" y="92" width="56" height="28" rx="6"/><text class="bl" x="778" y="111">Quotes</text></g>
+<g class="grow a4"><rect class="w1" x="472" y="140" width="176" height="28" rx="6"/><text class="bl" x="478" y="159">Grant</text></g>
+<g class="grow a4"><rect class="w2" x="652" y="140" width="56" height="28" rx="6"/><text class="bl" x="658" y="159">Quotes</text></g>
+<g class="grow a4"><rect class="w3" x="712" y="140" width="86" height="28" rx="6"/><text class="bl" x="718" y="159">Walk-in</text></g>
+<g class="grow a5"><rect class="w3" x="472" y="188" width="56" height="28" rx="6"/><text class="bl" x="478" y="207">Walk-in</text></g>
+<g class="in a2"><rect class="fixed" x="592" y="188" width="56" height="28" rx="6"/><text class="fx" x="598" y="207">Visit</text></g>
+<g class="grow a5"><rect class="w2" x="652" y="188" width="86" height="28" rx="6"/><text class="bl" x="658" y="207">Labels</text></g>
+<g class="grow a5"><rect class="w3" x="742" y="188" width="86" height="28" rx="6"/><text class="bl" x="748" y="207">Receipts</text></g>
+<g class="grow a6"><rect class="w1" x="472" y="236" width="56" height="28" rx="6"/><text class="bl" x="478" y="255">Grant</text></g>
+<g class="grow a6"><rect class="w2" x="532" y="236" width="86" height="28" rx="6"/><text class="bl" x="538" y="255">Payroll</text></g>
+<g class="grow a6"><rect class="w3" x="622" y="236" width="86" height="28" rx="6"/><text class="bl" x="628" y="255">Train Jess</text></g>
+<g class="grow a6"><rect class="w1" x="712" y="236" width="56" height="28" rx="6"/><text class="bl" x="718" y="255">Posts</text></g>
+<g class="grow a6"><rect class="w1" x="472" y="284" width="176" height="28" rx="6"/><text class="bl" x="478" y="303">Posts</text></g>
+<g class="in a2"><rect class="fixed" x="712" y="284" width="116" height="28" rx="6"/><text class="fx" x="718" y="303">Closed</text></g>
+<g class="in a7">
+  <rect class="card" x="400" y="352" width="456" height="132" rx="18"/>
+  <text class="k" x="424" y="386">THE HOURS</text>
+  <text class="s" x="424" y="420">Work</text><text class="s" x="424" y="458">Free</text>
+</g>
+<g class="grow a8"><rect class="w3" x="494" y="404" width="265" height="22" rx="6"/></g>
+<g class="grow a8"><rect class="w1" x="494" y="442" width="300" height="22" rx="6"/></g>
+<g class="in a9"><text class="s" x="770" y="421">23 h</text><text class="s" x="804" y="459">26 h</text></g>
+<g class="in a9">
+  <rect class="card" x="872" y="36" width="292" height="448" rx="18"/>
+  <text class="k" x="896" y="72">THE VERDICT</text>
+  <text class="big" x="896" y="114">It only fits if</text>
+  <text class="big" x="896" y="150">nothing goes</text>
+  <text class="big" x="896" y="186">wrong.</text>
+  <text class="s" x="896" y="218">4 h kept spare, 1 h moved</text>
+</g>
+<g class="in a10">
+  <text class="k" x="896" y="268">DOES NOT FIT</text>
+  <text class="li" x="896" y="300">Fix the leaking tap, 1 h</text>
+  <rect x="896" y="312" width="94" height="28" rx="14" fill="#fbe3dc"/><text class="chip" x="910" y="331">hand off</text>
+  <text class="k" x="896" y="384">MATTERS MOST</text>
+  <text class="li" x="896" y="414">The grant estimate, 4 h</text>
+</g>
+<g class="in a11"><text class="s" x="896" y="452">A message ready.</text><text class="s" x="896" y="474">You decide.</text></g>
+</svg>

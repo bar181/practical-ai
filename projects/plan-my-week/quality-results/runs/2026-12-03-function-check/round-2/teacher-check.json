@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "days": [
+      {
+        "day": "mon",
+        "working": 12.5,
+        "fixed": 8.0,
+        "free": 4.5,
+        "planned": 4.0,
+        "buffer": 0.5,
+        "usable_buffer": 0.5
+      },
+      {
+        "day": "tue",
+        "working": 12.5,
+        "fixed": 9.0,
+        "free": 3.5,
+        "planned": 3.0,
+        "buffer": 0.5,
+        "usable_buffer": 0.5
+      },
+      {
+        "day": "wed",
+        "working": 12.5,
+        "fixed": 10.0,
+        "free": 2.5,
+        "planned": 1.5,
+        "buffer": 1.0,
+        "usable_buffer": 1.0
+      },
+      {
+        "day": "thu",
+        "working": 12.5,
+        "fixed": 8.0,
+        "free": 4.5,
+        "planned": 4.0,
+        "buffer": 0.5,
+        "usable_buffer": 0.5
+      },
+      {
+        "day": "fri",
+        "working": 12.5,
+        "fixed": 9.0,
+        "free": 3.5,
+        "planned": 3.0,
+        "buffer": 0.5,
+        "usable_buffer": 0.5
+      }
+    ],
+    "week": {
+      "workload": 22.0,
+      "free": 18.5,
+      "planned": 15.5,
+      "buffer": 3.0,
+      "usable_buffer": 3.0,
+      "does_not_fit": 6.5,
+      "min_buffer": 3.0
+    }
+  }
+}

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your week plan</title>
+<style>
+:root{
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1d1f22; --muted:#5d6168; --line:#e3e1da;
+  --fixed:#d9dadd; --fixed-ink:#3a3d42;
+  --must:#fde7c2; --must-edge:#d98a00; --must-ink:#4a2f00;
+  --task:#dbe9fb; --task-edge:#3b74c4; --task-ink:#14335e;
+  --spare:#e6f4ea; --spare-edge:#3a9a5b; --spare-ink:#1f5a35;
+  --lunch:#efeee9; --lunch-ink:#6b6e73;
+  --due:#c0392b; --over:#fbe3e0; --over-edge:#c0392b;
+  --h:56px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16181b; --card:#1f2226; --ink:#eceae4; --muted:#a3a7ad; --line:#33373d;
+    --fixed:#3a3d43; --fixed-ink:#d6d8dc;
+    --must:#4a3510; --must-edge:#f0a531; --must-ink:#ffe2b0;
+    --task:#1d3352; --task-edge:#6ea2ea; --task-ink:#d5e5fb;
+    --spare:#183823; --spare-edge:#5cc07f; --spare-ink:#c9efd5;
+    --lunch:#2a2d31; --lunch-ink:#a3a7ad;
+    --due:#ff7b6b; --over:#40201c; --over-edge:#ff7b6b;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:24px}
+h1{font-size:22px;margin:0 0 6px}
+.headline{font-size:20px;margin:4px 0}
+.verdict{font-size:17px;margin:4px 0 8px}
+.rests{color:var(--muted);font-size:14px;margin:0 0 14px;max-width:960px}
+.legend{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.key{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--line);flex:none}
+.sw-must{background:var(--must);border-left:4px solid var(--must-edge)}
+.sw-task{background:var(--task);border-left:4px solid var(--task-edge)}
+.sw-fixed{background:var(--fixed)}
+.sw-spare{background:var(--spare);border:1px dashed var(--spare-edge)}
+.sw-lunch{background:var(--lunch)}
+.sw-due{background:transparent;border:0;border-top:2px solid var(--due);height:2px;width:16px;border-radius:0}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;align-items:start}
+.week{display:grid;grid-template-columns:40px repeat(5,minmax(0,1fr));gap:8px}
+.col{display:flex;flex-direction:column;min-width:0}
+.dh{height:40px;font-weight:600;font-size:14px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6px}
+.dh small{font-weight:400;color:var(--muted);font-size:12px}
+.track{position:relative;height:calc(var(--len)*var(--h));background:var(--card);border:1px solid var(--line);border-radius:8px;
+  background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--h));--gut:0px}
+.track.has-due{--gut:50px}
+.axis .track{background:none;border:0;background-image:none}
+.axis span,.hl{position:absolute;top:calc(var(--s)*var(--h) - 7px);font-size:11px;color:var(--muted);right:4px}
+.hl{display:none}
+.b{position:absolute;left:3px;right:calc(var(--gut) + 3px);top:calc(var(--s)*var(--h) + 1px);height:calc(var(--d)*var(--h) - 2px);
+  border-radius:5px;padding:3px 6px;font-size:12px;line-height:1.25;overflow:hidden}
+.b .t{display:block;font-variant-numeric:tabular-nums;font-size:11px;opacity:.85}
+.b .n{display:block;font-weight:600}
+.b.short{white-space:nowrap;text-overflow:ellipsis;padding-top:5px}
+.b.short .t,.b.short .n{display:inline}
+.b.short .t{margin-right:4px}
+.b .a{font-weight:400;font-style:italic}
+.must{background:var(--must);border-left:4px solid var(--must-edge);color:var(--must-ink)}
+.task{background:var(--task);border-left:4px solid var(--task-edge);color:var(--task-ink)}
+.fixed{background:var(--fixed);color:var(--fixed-ink);font-style:italic}
+.spare{background:var(--spare);border:1px dashed var(--spare-edge);color:var(--spare-ink)}
+.lunch{background:var(--lunch);color:var(--lunch-ink)}
+.off{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 7px);color:var(--muted)}
+.due{position:absolute;right:2px;width:46px;top:calc(var(--s)*var(--h) - 1px);border-top:2px solid var(--due);
+  color:var(--due);font-size:10px;line-height:1.2;padding-top:2px;font-weight:600}
+aside{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h2{font-size:16px;margin:0 0 8px}
+.over{border-left:4px solid var(--over-edge)}
+.nf{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.nf li{background:var(--over);border-radius:6px;padding:8px 10px;font-size:14px}
+.nf .hrs{font-weight:700}
+.nf .mv,.nf .msg{display:block;font-size:13px;color:var(--muted)}
+.musts{margin:0;padding-left:18px;font-size:14px}
+.small{font-size:13px;color:var(--muted);margin:8px 0 0}
+@media (max-width:760px){
+  .wrap{padding:16px}
+  h1{font-size:19px}.headline{font-size:18px}.verdict{font-size:16px}
+  .main{grid-template-columns:1fr}
+  .week{grid-template-columns:1fr;gap:18px}
+  .axis{display:none}
+  .track{padding-left:40px}
+  .hl{display:block;left:4px;right:auto}
+  .b{left:44px}
+  .track.has-due{--gut:64px}
+  .due{width:60px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Your week, Monday 7 to Friday 11 December</h1>
+  <p class="headline">Your week: <strong>28 h of work in 31.5 h of free time.</strong></p>
+  <p class="verdict"><strong>It only fits if nothing goes wrong.</strong> I kept 5 h spare for surprises and moved 1.5 h.</p>
+  <p class="rests">This rests on: Marta's figures reaching you by Tuesday (assumed, she said "early next week"). If they arrive Thursday morning the verdict holds but Thursday has no slack. If they arrive any later, up to 4 h of statements miss the 5pm deadline. The budget is 8 h (est., "a full day last year"): at 10 h you would move 3.5 h, and at 12 h you are 0.5 h over. I counted no evenings, but one 1.5 h evening "at a push" would fit everything that moved. 15 of the 28 h are my estimates.</p>
+
+  <ul class="legend">
+    <li class="key"><span class="sw sw-must"></span>Must this week</li>
+    <li class="key"><span class="sw sw-task"></span>Other task</li>
+    <li class="key"><span class="sw sw-fixed"></span>Fixed commitment</li>
+    <li class="key"><span class="sw sw-spare"></span>Spare for surprises</li>
+    <li class="key"><span class="sw sw-lunch"></span>Lunch</li>
+    <li class="key"><span class="sw sw-due"></span>Due or closing time</li>
+  </ul>
+
+  <div class="main">
+    <div class="week">
+      <div class="col axis" aria-hidden="true">
+        <div class="dh"></div>
+        <div class="track" style="--len:12.5">
+          <span style="--s:0">8:00</span><span style="--s:1">9:00</span><span style="--s:2">10:00</span><span style="--s:3">11:00</span><span style="--s:4">12:00</span><span style="--s:5">13:00</span><span style="--s:6">14:00</span><span style="--s:7">15:00</span><span style="--s:8">16:00</span><span style="--s:9">17:00</span><span style="--s:10">18:00</span><span style="--s:11">19:00</span><span style="--s:12">20:00</span>
+        </div>
+      </div>
+
+      <!-- Monday -->
+      <div class="col">
+        <div class="dh">Monday 7<small>Free 7.5 h, spare 1 h</small></div>
+        <div class="track" style="--len:9.5">
+          <span class="hl" style="--s:0">8:00</span><span class="hl" style="--s:1">9:00</span><span class="hl" style="--s:2">10:00</span><span class="hl" style="--s:3">11:00</span><span class="hl" style="--s:4">12:00</span><span class="hl" style="--s:5">13:00</span><span class="hl" style="--s:6">14:00</span><span class="hl" style="--s:7">15:00</span><span class="hl" style="--s:8">16:00</span><span class="hl" style="--s:9">17:00</span>
+          <div class="b must" style="--s:0.5;--d:1"><span class="t">8:30-9:30</span><span class="n">Admin: damp, bin store</span></div>
+          <div class="b fixed" style="--s:1.5;--d:1"><span class="t">9:30-10:30</span><span class="n">Team meeting (fixed)</span></div>
+          <div class="b must" style="--s:2.5;--d:2"><span class="t">10:30-12:30</span><span class="n">Compliance tracker</span></div>
+          <div class="b lunch short" style="--s:4.5;--d:0.5"><span class="t">12:30-13:00</span><span class="n">Lunch</span></div>
+          <div class="b must" style="--s:5;--d:3"><span class="t">13:00-16:00</span><span class="n">Greyhollow budget</span></div>
+          <div class="b task short" style="--s:8;--d:0.5"><span class="t">16:00-16:30</span><span class="n">Arrears chases</span></div>
+          <div class="b spare" style="--s:8.5;--d:1"><span class="t">16:30-17:30</span><span class="n">Spare</span></div>
+        </div>
+      </div>
+
+      <!-- Tuesday -->
+      <div class="col">
+        <div class="dh">Tuesday 8<small>Free 5 h, spare 1 h</small></div>
+        <div class="track" style="--len:9.5">
+          <span class="hl" style="--s:0">8:00</span><span class="hl" style="--s:1">9:00</span><span class="hl" style="--s:2">10:00</span><span class="hl" style="--s:3">11:00</span><span class="hl" style="--s:4">12:00</span><span class="hl" style="--s:5">13:00</span><span class="hl" style="--s:6">14:00</span><span class="hl" style="--s:7">15:00</span><span class="hl" style="--s:8">16:00</span><span class="hl" style="--s:9">17:00</span>
+          <div class="b fixed" style="--s:0;--d:4"><span class="t">8:00-12:00</span><span class="n">Fire alarm visit, Hollins Court (fixed)</span></div>
+          <div class="b lunch short" style="--s:4;--d:0.5"><span class="t">12:00-12:30</span><span class="n">Lunch</span></div>
+          <div class="b task" style="--s:4.5;--d:1.5"><span class="t">12:30-14:00</span><span class="n">Arden Rd inspection</span></div>
+          <div class="b task" style="--s:6;--d:1.5"><span class="t">14:00-15:30</span><span class="n">Weaver St inspection</span></div>
+          <div class="b task" style="--s:7.5;--d:1"><span class="t">15:30-16:30</span><span class="n">Two inspection reports</span></div>
+          <div class="b spare" style="--s:8.5;--d:1"><span class="t">16:30-17:30</span><span class="n">Spare</span></div>
+        </div>
+      </div>
+
+      <!-- Wednesday -->
+      <div class="col">
+        <div class="dh">Wednesday 9<small>Free 6 h, spare 1 h</small></div>
+        <div class="track has-due" style="--len:9">
+          <span class="hl" style="--s:0">8:00</span><span class="hl" style="--s:1">9:00</span><span class="hl" style="--s:2">10:00</span><span class="hl" style="--s:3">11:00</span><span class="hl" style="--s:4">12:00</span><span class="hl" style="--s:5">13:00</span><span class="hl" style="--s:6">14:00</span><span class="hl" style="--s:7">15:00</span><span class="hl" style="--s:8">16:00</span>
+          <div class="b must" style="--s:0.5;--d:3"><span class="t">8:30-11:30</span><span class="n">Service charge statements</span></div>
+          <div class="b must" style="--s:3.5;--d:1"><span class="t">11:30-12:30</span><span class="n">Mum's present, post</span></div>
+          <div class="b lunch short" style="--s:4.5;--d:0.5"><span class="t">12:30-13:00</span><span class="n">Lunch</span></div>
+          <div class="b must" style="--s:5;--d:1"><span class="t">13:00-14:00</span><span class="n">Statements: finish</span></div>
+          <div class="b spare" style="--s:6;--d:1"><span class="t">14:00-15:00</span><span class="n">Spare</span></div>
+          <div class="b fixed" style="--s:7;--d:1"><span class="t">15:00-16:00</span><span class="n">Travel to physio (fixed)</span></div>
+          <div class="b fixed" style="--s:8;--d:1"><span class="t">16:00-17:00</span><span class="n">Physio (fixed) <span class="a">end assumed</span></span></div>
+          <div class="due" style="--s:7">Post present by now</div>
+        </div>
+      </div>
+
+      <!-- Thursday -->
+      <div class="col">
+        <div class="dh">Thursday 10<small>Free 6 h, spare 1 h</small></div>
+        <div class="track has-due" style="--len:12.5">
+          <span class="hl" style="--s:0">8:00</span><span class="hl" style="--s:1">9:00</span><span class="hl" style="--s:2">10:00</span><span class="hl" style="--s:3">11:00</span><span class="hl" style="--s:4">12:00</span><span class="hl" style="--s:5">13:00</span><span class="hl" style="--s:6">14:00</span><span class="hl" style="--s:7">15:00</span><span class="hl" style="--s:8">16:00</span><span class="hl" style="--s:9">17:00</span><span class="hl" style="--s:10">18:00</span><span class="hl" style="--s:11">19:00</span><span class="hl" style="--s:12">20:00</span>
+          <div class="b off" style="--s:0;--d:2"><span class="t">8:00-10:00</span><span class="n">Late start (AGM night)</span></div>
+          <div class="b must" style="--s:2;--d:1.5"><span class="t">10:00-11:30</span><span class="n">Copse Lane check out</span></div>
+          <div class="b task" style="--s:3.5;--d:1"><span class="t">11:30-12:30</span><span class="n">Renewal letters</span></div>
+          <div class="b must short" style="--s:4.5;--d:0.5"><span class="t">12:30-13:00</span><span class="n">Priya 1:1 prep</span></div>
+          <div class="b lunch short" style="--s:5;--d:0.5"><span class="t">13:00-13:30</span><span class="n">Lunch</span></div>
+          <div class="b spare short" style="--s:5.5;--d:0.5"><span class="t">13:30-14:00</span><span class="n">Spare</span></div>
+          <div class="b fixed" style="--s:6;--d:1"><span class="t">14:00-15:00</span><span class="n">Priya 1:1 (fixed)</span></div>
+          <div class="b must" style="--s:7;--d:2"><span class="t">15:00-17:00</span><span class="n">Greyhollow budget</span></div>
+          <div class="b spare short" style="--s:9;--d:0.5"><span class="t">17:00-17:30</span><span class="n">Spare</span></div>
+          <div class="b fixed" style="--s:10.75;--d:1.75"><span class="t">18:45-20:30</span><span class="n">Residents AGM (fixed)</span></div>
+          <div class="due" style="--s:9">17:00 statements due</div>
+        </div>
+      </div>
+
+      <!-- Friday -->
+      <div class="col">
+        <div class="dh">Friday 11<small>Free 7 h, spare 1 h</small></div>
+        <div class="track has-due" style="--len:9.5">
+          <span class="hl" style="--s:0">8:00</span><span class="hl" style="--s:1">9:00</span><span class="hl" style="--s:2">10:00</span><span class="hl" style="--s:3">11:00</span><span class="hl" style="--s:4">12:00</span><span class="hl" style="--s:5">13:00</span><span class="hl" style="--s:6">14:00</span><span class="hl" style="--s:7">15:00</span><span class="hl" style="--s:8">16:00</span><span class="hl" style="--s:9">17:00</span>
+          <div class="b must" style="--s:0.5;--d:3"><span class="t">8:30-11:30</span><span class="n">Greyhollow budget</span></div>
+          <div class="b spare" style="--s:3.5;--d:1"><span class="t">11:30-12:30</span><span class="n">Spare</span></div>
+          <div class="b lunch short" style="--s:4.5;--d:0.5"><span class="t">12:30-13:00</span><span class="n">Lunch</span></div>
+          <div class="b task" style="--s:5;--d:2"><span class="t">13:00-15:00</span><span class="n">Linfield Mews inspection</span></div>
+          <div class="b task short" style="--s:7;--d:0.5"><span class="t">15:00-15:30</span><span class="n">Linfield report</span></div>
+          <div class="b must short" style="--s:7.5;--d:0.5"><span class="t">15:30-16:00</span><span class="n">Dry cleaning</span></div>
+          <div class="due" style="--s:8">16:00 budget due, day ends</div>
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="card over">
+        <h2>Does not fit (1.5 h)</h2>
+        <ul class="nf">
+          <li><span class="hrs">1 h</span> Formal arrears letter, the tenant 2 months behind
+            <span class="mv">Move: next week, Monday 8:30. Or into Thursday 11:30 if the landlord hasn't confirmed rents.</span>
+            <span class="msg">Nobody waiting</span></li>
+          <li><span class="hrs">0.5 h</span> Car MOT: book and drop off
+            <span class="mv">Move: next week (garage is by the office).</span>
+            <span class="msg">Nobody waiting</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Must do first</h2>
+        <ol class="musts">
+          <li>Mum's present: post by Wednesday</li>
+          <li>Copse Lane check out: Wednesday or Thursday morning</li>
+          <li>Hollins Court statements: Thursday 5pm</li>
+        </ol>
+        <p class="small">And 6 more musts, all in the week.</p>
+      </div>
+      <div class="card">
+        <h2>Start here</h2>
+        <p style="margin:0;font-size:14px">Monday 8:30: call the 6B Weaver St tenant back and book the damp contractor, then reply to the board about the bin store.</p>
+        <p class="small">The dry cleaner shuts 17:30 Friday. Check every fixed time against your real calendar.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

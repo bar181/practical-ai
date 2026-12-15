@@ -1,0 +1,12 @@
+ics-fold/week.ics: 27 events, 6 folded continuation lines, valid
+ics-fold/week-update.ics: 31 events, 6 folded continuation lines, valid
+first-file UIDs missing from the update (would stay stale): none
+cancelled (same UID as the first file): ['2026-12-07-t6-1@plan-my-week', '2026-12-07-t6-2@plan-my-week', '2026-12-07-t7-1@plan-my-week', '2026-12-07-t8-1@plan-my-week']
+moved (same UID, new times): [('2026-12-07-t2-2@plan-my-week', '20261209T133000-150000', '20261210T133000-163000'), ('2026-12-07-t2-3@plan-my-week', '20261210T133000-160000', '20261211T113000-123000'), ('2026-12-07-t4-1@plan-my-week', '20261209T091500-121500', '20261209T091500-100000')]
+unchanged: 20; new: ['2026-12-07-t11-1@plan-my-week', '2026-12-07-t11-2@plan-my-week', '2026-12-07-t4-2@plan-my-week', '2026-12-07-t4-3@plan-my-week']
+SEQUENCE rose on every carried-over UID: True
+live events sharing a slot in the update: 0
+icalendar 7.3.2 parses ics-fold/week.ics: 27 VEVENTs, 0 cancelled, floating times: True
+icalendar 7.3.2 parses ics-fold/week-update.ics: 31 VEVENTs, 4 cancelled, floating times: True
+ALL CHECKS PASS
+round trip equal: True

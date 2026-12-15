@@ -1,0 +1,11 @@
+37.5 h of tasks, 15 h free. 9.25 h planned, 5.75 h left as buffer, 15.5 h do not fit.
+day  free  planned  buffer
+wed   5.5      5.5       0
+thu  6.25     1.75     4.5
+fri  3.25        2    1.25
+warning: 'Comment on the monitoring contract renewal' is marked must and 1.5 h of it does not fit: tell whoever expects it before fri
+error: blocks[13] mon 13:30-14:00 (t2): starts before the replan point (wed 10:00) and is not the baseline's block, or that block cut at the point: the past cannot be replanned
+error: blocks[14] mon 17:00-17:30 (t2): starts before the replan point (wed 10:00) and is not the baseline's block, or that block cut at the point: the past cannot be replanned
+error: blocks[15] tue 10:15-11:00 (t2): starts before the replan point (wed 10:00) and is not the baseline's block, or that block cut at the point: the past cannot be replanned
+error: blocks[16] tue 12:00-12:15 (t2): starts before the replan point (wed 10:00) and is not the baseline's block, or that block cut at the point: the past cannot be replanned
+4 error(s)

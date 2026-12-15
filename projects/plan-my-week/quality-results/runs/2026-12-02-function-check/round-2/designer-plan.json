@@ -1,0 +1,64 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2026-12-07",
+  "working_hours": { "default": ["09:00", "17:00"], "fri": ["09:00", "15:00"] },
+  "buffer_share": 0.15,
+  "fixed": [
+    { "day": "mon", "start": "08:45", "end": "09:15", "title": "Nursery run" },
+    { "day": "mon", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "mon", "start": "15:15", "end": "16:00", "title": "School pick-up", "assumed": true },
+    { "day": "tue", "start": "08:45", "end": "09:15", "title": "Nursery run" },
+    { "day": "tue", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "tue", "start": "15:15", "end": "16:00", "title": "School pick-up", "assumed": true },
+    { "day": "tue", "start": "19:00", "end": "20:00", "title": "Gym class", "assumed": true },
+    { "day": "wed", "start": "08:45", "end": "09:15", "title": "Nursery run" },
+    { "day": "wed", "start": "10:00", "end": "10:30", "title": "Harbourlight call" },
+    { "day": "wed", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "thu", "start": "08:45", "end": "09:15", "title": "Nursery run" },
+    { "day": "thu", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "thu", "start": "15:15", "end": "16:00", "title": "School pick-up", "assumed": true },
+    { "day": "fri", "start": "08:45", "end": "09:15", "title": "Nursery run" },
+    { "day": "fri", "start": "11:00", "end": "12:00", "title": "Pennine pitch on Zoom", "assumed": true },
+    { "day": "fri", "start": "15:15", "end": "16:00", "title": "School pick-up", "assumed": true }
+  ],
+  "tasks": [
+    { "id": "d1", "title": "Harbourlight Cafe menu redesign, round 2 changes", "hours": 3, "estimated": true, "due": "wed", "due_time": "12:00", "must": true },
+    { "id": "d2", "title": "Pennine Outdoor Co pitch deck", "hours": 10, "estimated": false, "due": "fri", "due_time": "11:00", "must": true },
+    { "id": "d3", "title": "Fernside Dental newsletter template, 3 versions", "hours": 4.5, "estimated": true, "due": null, "must": true },
+    { "id": "d4", "title": "Nov invoices for all three clients, plus chase Fernside for the Oct one", "hours": 1, "estimated": true, "due": null, "must": true },
+    { "id": "d5", "title": "Fix portfolio site, case studies page broken on mobile", "hours": 2, "estimated": true, "due": null, "must": false },
+    { "id": "d6", "title": "Quarterly tax estimate", "hours": 2, "estimated": true, "due": "later", "must": false },
+    { "id": "d7", "title": "Reply to the new wedding stationery enquiry, quote needed", "hours": 1, "estimated": true, "due": null, "must": true },
+    { "id": "d8", "title": "Book the car in for MOT", "hours": 0.5, "estimated": true, "due": null, "must": false },
+    { "id": "d9", "title": "Buy stuff for Nell's school nativity costume", "hours": 1, "estimated": true, "due": "thu", "must": true },
+    { "id": "d10", "title": "Renew software subscription", "hours": 0.5, "estimated": true, "due": null, "must": false },
+    { "id": "d11", "title": "Tidy files / backups", "hours": 2, "estimated": true, "due": null, "must": false },
+    { "id": "d12", "title": "Thinking time for the pitch concept", "hours": 2, "estimated": true, "due": null, "must": true }
+  ],
+  "blocks": [
+    { "day": "mon", "start": "09:15", "end": "11:15", "task": "d12" },
+    { "day": "mon", "start": "13:00", "end": "15:15", "task": "d1" },
+    { "day": "mon", "start": "16:00", "end": "17:00", "task": "d4" },
+    { "day": "tue", "start": "09:15", "end": "10:00", "task": "d1" },
+    { "day": "tue", "start": "10:00", "end": "12:00", "task": "d2" },
+    { "day": "tue", "start": "13:00", "end": "14:45", "task": "d2" },
+    { "day": "tue", "start": "16:00", "end": "17:00", "task": "d9" },
+    { "day": "wed", "start": "10:30", "end": "12:00", "task": "d2" },
+    { "day": "wed", "start": "13:00", "end": "16:00", "task": "d2" },
+    { "day": "wed", "start": "16:00", "end": "17:00", "task": "d7" },
+    { "day": "thu", "start": "09:15", "end": "11:00", "task": "d2" },
+    { "day": "thu", "start": "11:00", "end": "12:00", "task": "d3" },
+    { "day": "thu", "start": "13:00", "end": "15:15", "task": "d3" },
+    { "day": "fri", "start": "09:15", "end": "10:30", "task": "d3" },
+    { "day": "fri", "start": "12:30", "end": "14:30", "task": "d5" }
+  ],
+  "events": [
+    { "day": "mon", "title": "Priya sends the Pennine brand files" }
+  ],
+  "does_not_fit": [
+    { "task": "d6", "hours": 2, "move": "next week", "note": "Monday 14 December, the day before it is due" },
+    { "task": "d8", "hours": 0.5, "move": "next week" },
+    { "task": "d10", "hours": 0.5, "move": "next week", "note": "Unless it lapses before Friday 11th: then swap it in for half an hour of the portfolio fix" },
+    { "task": "d11", "hours": 2, "move": "next week" }
+  ]
+}

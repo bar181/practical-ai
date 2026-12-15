@@ -1,0 +1,10 @@
+33.5 h of tasks, 28.25 h free. 26.75 h planned, 1.5 h left as buffer, 6.75 h do not fit.
+day  free  planned  buffer
+mon  6.25      5.5    0.75
+tue  6.25     5.75     0.5
+wed  6.25        6    0.25
+thu  6.25     6.25       0
+fri  3.25     3.25       0
+warning: no buffer_share: the spare is not checked. The skill keeps 0.15
+error: buffer_share is None here, 0.15 in the baseline: the spare was cut
+1 error(s)

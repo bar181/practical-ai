@@ -1,0 +1,10 @@
+23 h of tasks, 15.92 h free. 12.75 h planned, 3.17 h left as buffer, 10.25 h do not fit.
+day  free  planned  buffer
+mon  4.92     4.25    0.67
+tue  3.92        3    0.92
+wed   0.5        0     0.5
+thu  4.83      4.5    0.33
+fri  1.75        1    0.75
+warning: 'Mark yr 10 geography mock papers' is marked must and 1.75 h of it does not fit: tell whoever expects it before thu
+ok
+exit code: 0

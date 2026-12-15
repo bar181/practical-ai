@@ -4,10 +4,10 @@ A one-page summary for anyone deciding where to start. Updated 30 November 2026.
 
 ## What is ready
 
-Seventeen projects are built. Eleven are in use by people other than the author, from business owners
+Eighteen projects are built, one of them a draft waiting for review. Eleven are in use by people other than the author, from business owners
 to agentic developers (reported by Bradley, 22 November 2026). Artifact Studio, Agentic Process,
 Document to action brief and Rare Find have been in user testing since 18 November 2026. Results are
-not recorded here yet. Research brief with checked sources, Website audit and Decision support are new, tested by their author only. Rubric reviewer, Weekly status update and Gist publisher are drafts built and reviewed by AI, not yet tried by a person. Three are described below; the rest follow in the
+not recorded here yet. Research brief with checked sources, Website audit and Decision support are new, tested by their author only. Rubric reviewer, Weekly status update and Gist publisher are drafts built and reviewed by AI, not yet tried by a person; Plan my week is a new draft of the same kind. Three are described below; the rest follow in the
 lists. Artifact Studio, Agentic Process, the Learnings database and Rare Find each have an explainer
 page in [`reports/`](reports/) (download the HTML file and open it in a browser).
 
@@ -95,6 +95,7 @@ Jobs you already do, done faster with the chatbot you have. Each is one file and
 | 9 | **Decision support** | Work a decision through to a one-page brief: options with "do nothing", the evidence against, risks with controls, every source checked | **New, tested by its author only:** [project](../projects/decision-support/) |
 | 10 | **Quote a job** | Prepare a first quote from your price sheet and a customer request, with the arithmetic shown | Early draft |
 | 11 | **Weekly status update** | Turn a week of rough notes into a short update the reader can act on, and keep last week's risks and promises in view | **Draft, built and reviewed by AI, not yet tried by a person:** [project](../projects/weekly-status-update/) |
+| 12 | **Plan my week** | Turn a to-do list and the week's meetings into a week that fits, with your hours of work against your free hours and what does not fit named | **Draft, built by AI on 30 November 2026 and reviewed by AI on 30 November and 2, 3, 4, 7 and 8 December 2026; not yet tried by a person:** [project](../projects/plan-my-week/) |
 
 ### For people who build with agents
 
@@ -143,6 +144,7 @@ review. None has been tried by a person yet.
 | --- | --- | --- | --- |
 | [Rubric reviewer](../projects/rubric-reviewer/) | Scores any piece of work out of 100 against a rubric written before the work was read, with the work's own words as evidence for every line | Both | Promoted to `projects/` on 24 November 2026; not yet tried by a person |
 | [Weekly status update](../projects/weekly-status-update/) | Turns a week of rough notes into a short update the reader can act on, and keeps last week's risks and promises from disappearing | Both | Promoted to `projects/` on 24 November 2026; not yet tried by a person |
+| [Plan my week](../projects/plan-my-week/) | Turns a to-do list and fixed commitments into a time-blocked week, states the hours of work against the free hours, and names what does not fit; a checker for the plan's arithmetic | Both | Draft, built by AI on 30 November 2026 and reviewed by AI on 30 November and 2, 3, 4, 7 and 8 December 2026; not yet tried by a person |
 
 ## How the order is chosen
 

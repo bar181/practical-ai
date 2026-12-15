@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your honest week</title>
+<style>
+:root{
+  --bg:#f7f6f3; --panel:#ffffff; --ink:#1d1c1a; --muted:#6b6862; --line:#e4e1db;
+  --fixed:#e6e4e0; --fixed-ink:#55524c;
+  --must:#fde9c4; --must-edge:#d98a00; --must-ink:#4a3200;
+  --spare-edge:#8aa79a; --spare-ink:#3f6253;
+  --over:#b3261e; --h:48px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161614; --panel:#201f1d; --ink:#ecebe7; --muted:#a29f98; --line:#34322e;
+    --fixed:#2e2d2a; --fixed-ink:#b9b6ae;
+    --must:#4a3510; --must-edge:#f0a630; --must-ink:#fde9c4;
+    --spare-edge:#6f9384; --spare-ink:#a9cbbb; --over:#ff8a80;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 6px;letter-spacing:.02em;text-transform:uppercase}
+.head{font-size:26px;font-weight:700;margin:0 0 4px;line-height:1.2}
+.verdict{font-size:18px;font-weight:600;color:var(--over);margin:0 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-bottom:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.sw.f{background:var(--fixed)} .sw.m{background:var(--must);border-left:3px solid var(--must-edge)} .sw.s{border:1.5px dashed var(--spare-edge)}
+.layout{display:grid;grid-template-columns:1fr 270px;gap:24px;align-items:start}
+.cal{display:grid;grid-template-columns:40px repeat(5,1fr);gap:8px}
+.rail{position:relative;margin-top:58px;height:calc(var(--h)*12.5)}
+.rail div{position:absolute;right:4px;font-size:11px;color:var(--muted);transform:translateY(-50%)}
+.day{min-width:0}
+.dh{height:50px;margin-bottom:8px}
+.dh b{display:block;font-size:14px}
+.dh small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col{position:relative;height:calc(var(--h)*12.5);background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--h)*.5 - 1px),var(--line) calc(var(--h)*.5 - 1px),var(--line) calc(var(--h)*.5),transparent calc(var(--h)*.5),transparent var(--h))}
+.blk{position:absolute;left:3px;right:38px;border-radius:5px;padding:3px 6px;overflow:hidden;font-size:12px;line-height:1.25;
+  display:flex;flex-wrap:wrap;align-content:flex-start;column-gap:6px}
+.blk .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.blk .t{font-size:11px;opacity:.8;white-space:nowrap}
+.blk.short{flex-wrap:nowrap;align-items:baseline}
+.blk.short .n{flex-shrink:0}
+.blk.short .t{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.blk.fixed{background:var(--fixed);color:var(--fixed-ink)}
+.blk.fixed .n{font-weight:500}
+.blk.must{background:var(--must);color:var(--must-ink);border-left:3px solid var(--must-edge)}
+.blk.spare{border:1.5px dashed var(--spare-edge);color:var(--spare-ink);background:transparent}
+.due{position:absolute;right:2px;width:34px;font-size:10px;line-height:1.1;color:var(--over);font-weight:600;text-align:center;transform:translateY(-50%)}
+.under{font-size:12px;color:var(--muted);margin-top:12px}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 14px 6px}
+aside h2{font-size:16px;margin:0 0 2px}
+aside .sum{font-size:12px;color:var(--muted);margin:0 0 10px}
+aside ul{list-style:none;margin:0;padding:0}
+aside li{border-top:1px solid var(--line);padding:8px 0}
+aside li b{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+aside li b em{font-style:normal;color:var(--over);white-space:nowrap}
+aside li span{display:block;font-size:12px;color:var(--muted)}
+aside li .tag{display:inline-block;font-size:10px;font-weight:700;color:var(--must-ink);background:var(--must);border-radius:3px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.arith{margin-top:16px;font-size:12px;color:var(--muted)}
+@media (max-width:760px){
+  .head{font-size:21px} .verdict{font-size:16px}
+  .layout{grid-template-columns:1fr}
+  .cal{grid-template-columns:1fr;gap:18px}
+  .rail{display:none}
+  .dh{height:auto}
+  .dh small{white-space:normal}
+  .blk{right:46px}
+  .due{width:42px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Plan my week · Mon 7 to Fri 11 Dec (assumed)</h1>
+  <p class="head">23.5 h of work in 16 h of free time.</p>
+  <p class="verdict">You are 7.5 h over. With 2.5 h kept spare, 10 h has to give.</p>
+  <div class="legend">
+    <span><i class="sw f"></i>Fixed</span>
+    <span><i class="sw m"></i>Must (every planned block is one)</span>
+    <span><i class="sw s"></i>Spare for surprises</span>
+    <span style="color:var(--over);font-weight:600">Red time = due</span>
+  </div>
+  <div class="layout">
+    <div>
+      <div class="cal" id="cal"><div class="rail" id="rail" aria-hidden="true"></div></div>
+      <p class="under">Also this week, time not given: Dev's data printouts (Tuesday). School period times, pick-up length and the kid's evening are assumed: check them against your real timetable.</p>
+    </div>
+    <aside>
+      <h2>Does not fit</h2>
+      <p class="sum">10 h. Each one has a move and a draft in the chat.</p>
+      <ul id="dnf"></ul>
+      <p class="arith">Planned 13.5 h + does not fit 10 h = 23.5 h of work. Spare 2.5 h of 16 h free (15% is 2.4 h).</p>
+    </aside>
+  </div>
+</div>
+<script>
+var START=8.5;
+function fmt(x){var h=Math.floor(x),m=Math.round((x-h)*60);return h+":"+(m<10?"0":"")+m;}
+var days=[
+ {d:"Mon 7",free:4,plan:3.5,spare:0.5,note:"",b:[
+  [8.5,12.5,"fixed","Teaching P1-P3"],[12.5,13.5,"fixed","Lunch"],[13.5,14.5,"must","Dept agenda"],
+  [14.5,15.5,"fixed","Teaching P5"],[15.5,17,"must","Mock marking"],[17,17.75,"fixed","Nursery pick-up"],
+  [17.75,19.5,"fixed","Kid's tea, bed"],[19.5,20.5,"must","Mock marking"],[20.5,21,"spare","Spare"]],due:[]},
+ {d:"Tue 8",free:3,plan:2.5,spare:0.5,note:"Agenda due 15:30 · Dev's data",b:[
+  [8.5,10,"fixed","Reg, P1"],[10,11,"must","Cover work (Thu)"],[11,12.5,"fixed","Break, P3"],
+  [12.5,13.5,"fixed","Lunch"],[13.5,15.5,"fixed","Teaching P4-P5"],[15.5,16.5,"fixed","Dept meeting"],
+  [16.5,17,"spare","Spare"],[17,17.75,"fixed","Nursery pick-up"],[17.75,19.5,"fixed","Kid's tea, bed"],
+  [19.5,20.5,"must","Parents' eve prep"],[20.5,21,"must","Mock marking"]],due:[[15.5,"15:30","agenda"]]},
+ {d:"Wed 9",free:2,plan:2,spare:0,note:"Prep due 16:00 · set cover",b:[
+  [8.5,12.5,"fixed","Teaching P1-P3"],[12.5,13.5,"fixed","Lunch duty"],[13.5,15.5,"fixed","Teaching P4-P5"],
+  [15.5,16,"must","Parents' eve prep"],[16,19,"fixed","Parents' evening"],[19,19.5,"fixed","Home, eat"],
+  [19.5,21,"must","Mock marking"]],due:[[16,"16:00","prep"],[21,"21:00","cover"]]},
+ {d:"Thu 10",free:4,plan:3.5,spare:0.5,note:"Mocks back 11:30 (P3)",b:[
+  [8.5,11,"fixed","Off-site training"],[11,11.5,"fixed","Break, travel"],[11.5,12.5,"fixed","P3: mocks back"],
+  [12.5,13.5,"fixed","Lunch"],[13.5,14.5,"fixed","Teaching P4"],[14.5,16.5,"must","9C reports"],
+  [16.5,17,"must","Post office parcel"],[17,17.75,"fixed","Nursery pick-up"],[17.75,19.5,"fixed","Kid's tea, bed"],
+  [19.5,20.5,"must","9C reports"],[20.5,21,"spare","Spare"]],due:[[11.5,"11:30","mocks"]]},
+ {d:"Fri 11",free:3,plan:2,spare:1,note:"Reports due 17:00 · parcel",b:[
+  [8.5,12.5,"fixed","Teaching P1-P3"],[12.5,13.5,"fixed","Lunch"],[13.5,15.5,"fixed","Teaching P4-P5"],
+  [15.5,16,"must","Yr 11 revision"],[16,17,"spare","Spare"],[17,17.75,"fixed","Nursery pick-up"],
+  [17.75,19.5,"fixed","Kid's tea, bed"],[19.5,21,"must","Yr 11 revision"]],due:[[17,"17:00","reports"]]}
+];
+var cal=document.getElementById("cal"),rail=document.getElementById("rail");
+for(var hr=9;hr<=21;hr++){var r=document.createElement("div");r.style.top="calc(var(--h)*"+(hr-START)+")";r.textContent=hr+":00";rail.appendChild(r);}
+days.forEach(function(day){
+  var w=document.createElement("section");w.className="day";
+  var h=document.createElement("div");h.className="dh";
+  h.innerHTML="<b>"+day.d+" Dec</b><small>Free "+day.free+" · plan "+day.plan+" · spare "+day.spare+"</small>"+(day.note?"<small>"+day.note+"</small>":"");
+  w.appendChild(h);
+  var c=document.createElement("div");c.className="col";
+  day.b.forEach(function(b){
+    var e=document.createElement("div");e.className="blk "+b[2]+((b[1]-b[0])<1?" short":"");
+    e.style.top="calc(var(--h)*"+(b[0]-START)+" + 1px)";
+    e.style.height="calc(var(--h)*"+(b[1]-b[0])+" - 2px)";
+    var label=fmt(b[0])+"-"+fmt(b[1]);
+    e.title=label+" "+b[3]+(b[2]==="fixed"?" (fixed)":"");
+    e.setAttribute("aria-label",e.title);
+    var n=document.createElement("span");n.className="n";n.textContent=b[3];
+    var t=document.createElement("span");t.className="t";t.textContent=label;
+    e.appendChild(n);e.appendChild(t);c.appendChild(e);
+  });
+  day.due.forEach(function(d){
+    var m=document.createElement("div");m.className="due";
+    m.style.top="calc(var(--h)*"+Math.min(d[0]-START,12.3)+")";
+    m.innerHTML=d[1]+"<br>"+d[2];c.appendChild(m);
+  });
+  w.appendChild(c);cal.appendChild(w);
+});
+var dnf=[
+ ["Last ~5 mock scripts",1,"Next week: hand back next lesson",1],
+ ["Reply to ~20 emails",2,"Next week, holding reply now",1],
+ ["Mum's birthday card",0.5,"Hand off to your partner",1],
+ ["Yr 8 homework books",1.5,"Next week",0],
+ ["Food shop + freezer cook",2,"Hand off to your partner",0],
+ ["Gym x2",2,"Drop this week",0],
+ ["Email Mr Hale",0.5,"Cut to a two-line chase",0],
+ ["Ring the dentist",0.5,"Next week",0]
+];
+var ul=document.getElementById("dnf");
+dnf.forEach(function(x){
+  var li=document.createElement("li");
+  li.innerHTML="<b><span style='display:inline;color:inherit;font-size:13px'>"+x[0]+(x[3]?"<i class='tag'>MUST</i>":"")+"</span><em>"+x[1]+" h</em></b><span>"+x[2]+"</span>";
+  li.querySelector("b span").textContent=x[0];
+  if(x[3]){var t=document.createElement("i");t.className="tag";t.textContent="MUST";li.querySelector("b span").appendChild(t);}
+  ul.appendChild(li);
+});
+</script>
+</body>
+</html>

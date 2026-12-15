@@ -1,0 +1,7 @@
+T1 run note, 8 December 2026, written by the run.
+
+Rounding. The skill says to apply the estimate correction to every estimate of work, mine too, rounded to the nearest half hour with a tie rounding up. A quarter longer on round numbers produces exact ties: 1 h becomes 1.25 h, which rounds up to 1.5 h (a 50% rise), and 3 h becomes 3.75 h, which rounds up to 4 h. A half hour becomes 0.625 h, which rounds back down to 0.5 h, so the correction vanishes for the tracker update. I followed the rule as written. The person may read "1 h est., 1.5 h" as more than a quarter. The instructions do not say whether to correct my own estimates before or after choosing them, or whether tiny tasks should be rounded at all.
+
+Where "This rests on" goes. The skill puts it under the verdict, after the headline. ASSISTANT.md says the first line holds the hours of tasks, the free hours, the spare kept and the hours that do not fit. I put the headline and verdict on one line, added "Nothing has to give" for the hours that do not fit, and put "This rests on" on the next line. The week fits by a wide margin, so I was unsure whether the line was needed at all ("if ... could change the verdict"). I kept it, with the figure that would change the verdict.
+
+Other judgement calls. Lunch is not shown in the table. The interviews are not marked as musts. "Must do this week" lists only two tasks, as only two qualified.

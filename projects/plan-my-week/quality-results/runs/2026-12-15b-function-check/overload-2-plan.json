@@ -1,0 +1,258 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2026-12-07",
+  "working_hours": {
+    "default": [
+      "08:30",
+      "18:00"
+    ],
+    "thu": [
+      "08:30",
+      "19:30"
+    ],
+    "fri": [
+      "08:30",
+      "13:00"
+    ]
+  },
+  "buffer_share": 0.15,
+  "fixed": [
+    {
+      "day": "mon",
+      "start": "09:00",
+      "end": "10:00",
+      "title": "Team meeting"
+    },
+    {
+      "day": "wed",
+      "start": "15:00",
+      "end": "16:00",
+      "title": "Client call"
+    },
+    {
+      "day": "mon",
+      "start": "12:00",
+      "end": "12:30",
+      "title": "Lunch"
+    },
+    {
+      "day": "tue",
+      "start": "12:00",
+      "end": "12:30",
+      "title": "Lunch"
+    },
+    {
+      "day": "wed",
+      "start": "12:00",
+      "end": "12:30",
+      "title": "Lunch"
+    },
+    {
+      "day": "thu",
+      "start": "12:00",
+      "end": "12:30",
+      "title": "Lunch"
+    },
+    {
+      "day": "fri",
+      "start": "12:00",
+      "end": "12:30",
+      "title": "Lunch"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "o1",
+      "title": "Slides for Rosa",
+      "hours": 4,
+      "estimated": false,
+      "due": "tue",
+      "must": true
+    },
+    {
+      "id": "o2",
+      "title": "Fernhill proposal",
+      "hours": 7.5,
+      "estimated": false,
+      "due": "wed",
+      "must": true,
+      "due_time": "12:00"
+    },
+    {
+      "id": "o3",
+      "title": "Board report for Rosa",
+      "hours": 10,
+      "estimated": false,
+      "due": "thu",
+      "must": true
+    },
+    {
+      "id": "o4",
+      "title": "Year-end budget",
+      "hours": 11.5,
+      "estimated": false,
+      "due": "fri",
+      "must": true,
+      "due_time": "13:00"
+    },
+    {
+      "id": "o5",
+      "title": "A pile of about 30 unanswered emails",
+      "hours": 2.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "o6",
+      "title": "Expenses",
+      "hours": 1.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "o7",
+      "title": "Tidy the shared drive",
+      "hours": 2.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "o8",
+      "title": "Gift for a colleague who leaves on Friday",
+      "hours": 0.5,
+      "estimated": true,
+      "due": "fri",
+      "must": true
+    }
+  ],
+  "blocks": [
+    {
+      "day": "mon",
+      "start": "08:30",
+      "end": "09:00",
+      "task": "o8"
+    },
+    {
+      "day": "mon",
+      "start": "10:00",
+      "end": "12:00",
+      "task": "o1"
+    },
+    {
+      "day": "mon",
+      "start": "12:30",
+      "end": "14:30",
+      "task": "o1"
+    },
+    {
+      "day": "mon",
+      "start": "14:30",
+      "end": "16:30",
+      "task": "o2"
+    },
+    {
+      "day": "tue",
+      "start": "08:30",
+      "end": "10:30",
+      "task": "o2"
+    },
+    {
+      "day": "tue",
+      "start": "10:30",
+      "end": "12:00",
+      "task": "o2"
+    },
+    {
+      "day": "tue",
+      "start": "12:30",
+      "end": "14:30",
+      "task": "o2"
+    },
+    {
+      "day": "tue",
+      "start": "14:30",
+      "end": "17:30",
+      "task": "o3"
+    },
+    {
+      "day": "wed",
+      "start": "08:30",
+      "end": "10:30",
+      "task": "o3"
+    },
+    {
+      "day": "wed",
+      "start": "10:30",
+      "end": "12:00",
+      "task": "o3"
+    },
+    {
+      "day": "wed",
+      "start": "12:30",
+      "end": "15:00",
+      "task": "o3"
+    },
+    {
+      "day": "wed",
+      "start": "16:00",
+      "end": "17:30",
+      "task": "o4"
+    },
+    {
+      "day": "thu",
+      "start": "08:30",
+      "end": "09:30",
+      "task": "o3"
+    },
+    {
+      "day": "thu",
+      "start": "09:30",
+      "end": "12:00",
+      "task": "o4"
+    },
+    {
+      "day": "thu",
+      "start": "12:30",
+      "end": "14:30",
+      "task": "o4"
+    },
+    {
+      "day": "thu",
+      "start": "14:30",
+      "end": "16:30",
+      "task": "o4"
+    },
+    {
+      "day": "fri",
+      "start": "08:30",
+      "end": "10:30",
+      "task": "o4"
+    },
+    {
+      "day": "fri",
+      "start": "10:30",
+      "end": "12:00",
+      "task": "o4"
+    }
+  ],
+  "does_not_fit": [
+    {
+      "task": "o5",
+      "hours": 2.5,
+      "move": "next week"
+    },
+    {
+      "task": "o6",
+      "hours": 1.5,
+      "move": "next week"
+    },
+    {
+      "task": "o7",
+      "hours": 2.5,
+      "move": "drop"
+    }
+  ]
+}

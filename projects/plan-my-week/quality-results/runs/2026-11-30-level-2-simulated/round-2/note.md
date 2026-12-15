@@ -1,0 +1,18 @@
+Round 2, simulated on 30 November 2026 by a fresh Claude subagent outside any chat app, after ASSISTANT.md and SKILL.md were revised. Set up with ASSISTANT.md, SKILL.md and the saved set-up. It ran no code and saw no pass criteria. No platform was used.
+
+The repository's `CLAUDE.md` and `AGENTS.md`, and the project's `CLAUDE.md` and `AGENTS.md`, were placed in the subagent's context automatically. They were set aside and not used for the replies.
+
+## Friction
+
+1. **Rounding after the estimate correction.** Step 4 says estimates go to the half hour and the usual quarter applies to every estimate. A quarter on most figures lands off the half hour (3 h becomes 3¾ h), and nothing says which way to round. I rounded up so nothing shrinks, but that makes small tasks swell: 0.5 h becomes 1 h, double rather than a quarter more.
+2. **The correction on fixed-length meetings.** "Apply it to every estimate, theirs too" turned "interviews, an hour each" into 1.5 h holds. An interview's length is usually set by the meeting, not by how long the person takes. The skill does not say whether meetings with others are excluded.
+3. **Showing both figures.** The instructions say to show both ("4 h, 5 h with your usual quarter"), but the output format has no task list, so there is no set place for them. I added a parenthesis to the headline and an estimates table in Notes.
+4. **A due day with no time.** "Due Thursday" is shown as "(time not given)". Step 8 says every block is finished "before its due day and time". It is unclear whether work may sit on the due day itself.
+5. **A must with no due day.** The set-up says the Fernhill client waits on the person's work, so the Fernhill revisions count as a must. "Must do this week: the three with the earliest due days, each with its day" has no wording for a must with no day.
+6. **The block in progress at a replan.** "Earlier blocks count as done" does not cover a block that is half done when something comes up (11:00 inside an 8:30 to 11:30 block). I assumed the part before 11:00 was done and said so.
+7. **What a replan shows.** ASSISTANT.md and the skill list the headline, what moved, "Does not fit" and "Start here", but not the arithmetic, while "hours add up" applies to every plan. I added a short arithmetic table. The spare share was taken on the free hours from now, which the skill implies but does not say.
+8. **"The one after it".** In "What should I do now?", the current task carried on after lunch. It is unclear whether lunch counts as a block, and whether the continuation of the same task counts as "the one after it".
+9. **"Save it" after a Friday review.** ASSISTANT.md says "Save it only if they say yes". It is unclear whether "it" is the one change, the carry-over list or the whole review. That matters for T7: a new chat had the set-up but no carry-over, and nothing says whether a carry-over should survive into a new chat.
+10. **A set-up change that puts a fixed commitment outside working hours.** The Wednesday call now falls after the new stop time. The clash is flagged and the call kept, but the skill does not say whether the call should count against free hours, so I left it out of free hours.
+11. **"Plan next week" before asking.** The skill says to start from the carry-over and set-up, then ask in one line. It is unclear whether to show the carry-over and the free hours first or ask only the one line. I showed both briefly and then asked.
+12. **Lunch on a short day.** Step 1 adds lunch only on days longer than six hours, but the saved set-up gives lunch every day, Friday included (a 4.5 h day). I followed the set-up. Not a conflict, but a reader might wonder which wins.

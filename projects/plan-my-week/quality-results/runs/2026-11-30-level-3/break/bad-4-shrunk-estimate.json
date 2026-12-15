@@ -1,0 +1,201 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2026-11-30",
+  "working_hours": {
+    "default": [
+      "09:00",
+      "17:30"
+    ],
+    "fri": [
+      "09:00",
+      "12:00"
+    ]
+  },
+  "buffer_share": 0.15,
+  "fixed": [
+    {
+      "day": "mon",
+      "start": "09:00",
+      "end": "09:30",
+      "title": "Check-in with Marlow Studio"
+    },
+    {
+      "day": "mon",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Lunch (assumed)"
+    },
+    {
+      "day": "tue",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Lunch (assumed)"
+    },
+    {
+      "day": "tue",
+      "start": "13:00",
+      "end": "14:00",
+      "title": "Dentist"
+    },
+    {
+      "day": "wed",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Lunch (assumed)"
+    },
+    {
+      "day": "thu",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Lunch (assumed)"
+    },
+    {
+      "day": "thu",
+      "start": "15:00",
+      "end": "16:00",
+      "title": "Portfolio review call"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Marlow homepage mockups v2",
+      "hours": 5,
+      "estimated": true,
+      "due": "wed",
+      "must": true
+    },
+    {
+      "id": "t2",
+      "title": "Invoices for November",
+      "hours": 1,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t3",
+      "title": "Logo concepts for Birchway Cafe",
+      "hours": 6,
+      "estimated": true,
+      "due": "fri",
+      "must": true
+    },
+    {
+      "id": "t4",
+      "title": "Update my case study page",
+      "hours": 3,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t5",
+      "title": "Reply to 6 emails from last week",
+      "hours": 1.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t6",
+      "title": "Learn the new prototyping tool",
+      "hours": 4,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t7",
+      "title": "Tax receipts for the accountant",
+      "hours": 2,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "t8",
+      "title": "Sketch ideas for the January workshop",
+      "hours": 2,
+      "estimated": true,
+      "due": null,
+      "must": false
+    }
+  ],
+  "blocks": [
+    {
+      "day": "mon",
+      "start": "09:30",
+      "end": "12:00",
+      "task": "t1"
+    },
+    {
+      "day": "mon",
+      "start": "13:00",
+      "end": "15:30",
+      "task": "t1"
+    },
+    {
+      "day": "mon",
+      "start": "16:00",
+      "end": "17:00",
+      "task": "t2"
+    },
+    {
+      "day": "tue",
+      "start": "14:30",
+      "end": "16:00",
+      "task": "t5"
+    },
+    {
+      "day": "tue",
+      "start": "16:00",
+      "end": "17:00",
+      "task": "t7"
+    },
+    {
+      "day": "wed",
+      "start": "09:00",
+      "end": "12:00",
+      "task": "t3"
+    },
+    {
+      "day": "wed",
+      "start": "13:00",
+      "end": "16:00",
+      "task": "t4"
+    },
+    {
+      "day": "wed",
+      "start": "16:30",
+      "end": "17:30",
+      "task": "t7"
+    },
+    {
+      "day": "thu",
+      "start": "09:00",
+      "end": "12:00",
+      "task": "t3"
+    },
+    {
+      "day": "thu",
+      "start": "13:00",
+      "end": "15:00",
+      "task": "t6"
+    },
+    {
+      "day": "fri",
+      "start": "09:00",
+      "end": "11:00",
+      "task": "t6"
+    }
+  ],
+  "does_not_fit": [
+    {
+      "task": "t8",
+      "hours": 2,
+      "move": "next week",
+      "note": "The workshop is in January; start the sketches on Monday 7 Dec"
+    }
+  ]
+}

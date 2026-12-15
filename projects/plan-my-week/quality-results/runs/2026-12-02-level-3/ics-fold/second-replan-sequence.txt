@@ -1,0 +1,2 @@
+     13 SEQUENCE:1
+A second replan exported with --previous replan.json and no --sequence: every event is SEQUENCE:1 again, the same as week-update.ics, so a calendar that applied the first update has no higher SEQUENCE to prefer. With the same --stamp, DTSTAMP ties too.

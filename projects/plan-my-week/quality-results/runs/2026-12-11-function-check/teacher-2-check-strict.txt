@@ -1,0 +1,9 @@
+22 h of tasks, 15.83 h free. 13 h planned, 2.83 h left as buffer, 9 h do not fit.
+day  free  planned  buffer
+mon  4.83     4.75    0.08
+tue  3.83     3.75    0.08
+wed   0.5        0     0.5
+thu  4.92      3.5    1.42
+fri  1.75        1    0.75
+ok
+exit code: 0

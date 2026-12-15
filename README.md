@@ -4,12 +4,12 @@
 
 <p align="center"><b>Expert work from the AI you already use.</b></p>
 
-Practical AI is seventeen free, open-source tools for the jobs you repeat at work: meeting notes,
+Practical AI is eighteen free, open-source tools for the jobs you repeat at work: meeting notes,
 documents to act on, reports, websites, decisions and research. Each tool does one job. Try it in one
 message, keep it in your AI assistant for the work you repeat, or build it into your own systems.
 
 <p align="center">
-  <a href="#seventeen-tools-one-job-each"><img src="assets/images/btn-projects.svg" height="48" alt="See the tools"></a>
+  <a href="#eighteen-tools-one-job-each"><img src="assets/images/btn-projects.svg" height="48" alt="See the tools"></a>
   &nbsp;
   <a href="#not-sure-where-to-start"><img src="assets/images/btn-start.svg" height="48" alt="Get the starter prompt"></a>
 </p>
@@ -26,9 +26,9 @@ message, keep it in your AI assistant for the work you repeat, or build it into 
 
 <p align="center"><b>Are you an AI agent?</b> Start at <a href="AGENTS.md">AGENTS.md</a>, or the index of every tool, <a href="llms.txt"><code>llms.txt</code></a>. <b>Prefer a website?</b> <a href="https://bar181.github.io/practical-ai/tools/">Bradley Academy</a> shows every tool with live examples.</p>
 
-## Seventeen tools. One job each.
+## Eighteen tools. One job each.
 
-Each card shows what the tool makes. Open one to see it, then copy its prompt.
+Each card shows what the tool makes. Open one to see it, then copy its prompt. Plan my week is a draft, built and reviewed by AI and not yet tried by a person.
 
 ### Writing and communication
 
@@ -47,6 +47,7 @@ Each card shows what the tool makes. Open one to see it, then copy its prompt.
   <a href="projects/web-sections/"><img src="assets/images/tiles/web-sections.svg" width="250" alt="Web Sections: Say what the page must do; get its sections in order."></a>
   <a href="projects/site-studio/"><img src="assets/images/tiles/site-studio.svg" width="250" alt="Site Studio: A page you made with AI, online at an address you choose."></a>
   <a href="projects/website-audit/"><img src="assets/images/tiles/website-audit.svg" width="250" alt="Website audit: A score out of 100, and the five fixes that matter most."></a>
+  <a href="projects/plan-my-week/"><img src="assets/images/tiles/plan-my-week.svg" width="250" alt="Plan my week, a draft: Your to-do list in, a week that fits out, and what does not fit named."></a>
   <a href="projects/rare-find/"><img src="assets/images/tiles/rare-find.svg" width="250" alt="Rare Find: A daily quiz where the rarest right answer scores the most."></a>
 </p>
 
@@ -105,7 +106,7 @@ this repository with `/plugin marketplace add bar181/practical-ai`, then
 
 ### What is Practical AI?
 
-Practical AI is seventeen free, open-source tools for jobs people repeat at work: meeting notes,
+Practical AI is eighteen free, open-source tools for jobs people repeat at work: meeting notes,
 documents to act on, reports, websites, decisions and research. Each tool starts as a prompt you paste
 into Claude, ChatGPT or Gemini, with a worked example and its test results. Bradley Ross built them
 from the courses he teaches.
@@ -178,7 +179,7 @@ Agentics Foundation. These tools come out of that teaching.
 
 | Folder | What it holds |
 | --- | --- |
-| [`projects/`](projects/) | The seventeen tools. Each folder works when copied on its own |
+| [`projects/`](projects/) | The eighteen tools (one a draft waiting for review). Each folder works when copied on its own |
 | [`docs/`](docs/) | What is ready, the priority list, and an explainer page for some tools |
 | [`assets/images/`](assets/images/) | Images shared across the repository. This README's pictures are made from the website's words and pictures by [`make_readme_art.py`](workshop/tools/make_readme_art.py), so the two match |
 | [`workshop/`](workshop/) | How tools get built: plans, earlier drafts, skills and checking scripts. You do not need it to use a tool |

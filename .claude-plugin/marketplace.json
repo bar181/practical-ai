@@ -33,6 +33,20 @@
         "template",
         "workflow"
       ]
+    },
+    {
+      "name": "plan-my-week",
+      "source": "./projects/plan-my-week/skills/plan-my-week",
+      "description": "Turns a to-do list and the week's fixed commitments into a realistic, time-blocked week, states the hours of work against the free hours, and names what does not fit. Includes a plan checker and a calendar export.",
+      "homepage": "https://github.com/bar181/practical-ai/tree/main/projects/plan-my-week",
+      "license": "Apache-2.0",
+      "keywords": [
+        "planning",
+        "week",
+        "time-blocking",
+        "calendar",
+        "checker"
+      ]
     }
   ]
 }

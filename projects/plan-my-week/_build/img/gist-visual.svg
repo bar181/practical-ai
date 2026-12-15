@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+<title id="t">Three ways to use Plan my week</title>
+<desc id="d">An animated card, played once. Three cards appear in turn and a line joins them: Level 1, instant experience, for everyone: paste your to-do list in one message and see your hours, your week and what does not fit. Level 2, assistant capability, for business users: plan on Monday, replan midweek, review on Friday. Level 3, engineering toolkit, for developers and coding agents: a plan format, a checker for the hours and a calendar export.</desc>
+<style>
+  .bg { fill: #111520 }
+  .card { fill: #1a2030; stroke: #2c3448; stroke-width: 2 }
+  .k { font: 700 15px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .12em; fill: #9aa6b8 }
+  .h { font: 700 30px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f3f5f9 }
+  .s { font: 500 19px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #c3ccd9 }
+  .title { font: 800 40px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f3f5f9 }
+  .line { fill: none; stroke: url(#g); stroke-width: 4; stroke-linecap: round }
+  @media (prefers-reduced-motion: no-preference) {
+    .in { opacity: 0; animation: in .7s cubic-bezier(.22,1,.36,1) forwards }
+    .c1 { animation-delay: .3s } .c2 { animation-delay: .8s } .c3 { animation-delay: 1.3s } .t { animation-delay: 0s }
+    .line { stroke-dasharray: 760; stroke-dashoffset: 760; animation: draw 1.6s ease-in-out 1.7s forwards }
+  }
+  @keyframes in { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+  @keyframes draw { to { stroke-dashoffset: 0 } }
+</style>
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="230" y1="0" x2="970" y2="0"><stop offset="0" stop-color="#f2b45a"/><stop offset="1" stop-color="#e05a6f"/></linearGradient></defs>
+<rect class="bg" width="1200" height="520" rx="28"/>
+<text class="title in t" x="60" y="92">Three ways to use Plan my week</text>
+<path class="line" d="M230 470 H970"/>
+<g class="in c1"><rect class="card" x="60" y="140" width="340" height="290" rx="22"/>
+  <circle cx="98" cy="182" r="12" fill="#f2b45a"/><text class="k" x="122" y="188">LEVEL 1</text>
+  <text class="h" x="90" y="248">Instant experience</text>
+  <text class="s" x="90" y="292">Your to-do list in one</text><text class="s" x="90" y="320">message: hours, week,</text><text class="s" x="90" y="348">and what does not fit</text>
+  <text class="s" x="90" y="388">For everyone. No setup</text></g>
+<g class="in c2"><rect class="card" x="430" y="140" width="340" height="290" rx="22"/>
+  <circle cx="468" cy="182" r="12" fill="#6aabf1"/><text class="k" x="492" y="188">LEVEL 2</text>
+  <text class="h" x="460" y="248">Assistant capability</text>
+  <text class="s" x="460" y="292">Plan on Monday, replan</text><text class="s" x="460" y="320">midweek, review</text><text class="s" x="460" y="348">on Friday</text>
+  <text class="s" x="460" y="388">For business users</text></g>
+<g class="in c3"><rect class="card" x="800" y="140" width="340" height="290" rx="22"/>
+  <circle cx="838" cy="182" r="12" fill="#e05a6f"/><text class="k" x="862" y="188">LEVEL 3</text>
+  <text class="h" x="830" y="248">Engineering toolkit</text>
+  <text class="s" x="830" y="292">A plan format, a checker</text><text class="s" x="830" y="320">for the hours, and a</text><text class="s" x="830" y="348">calendar export</text>
+  <text class="s" x="830" y="388">For developers and agents</text></g>
+</svg>

@@ -1,0 +1,15 @@
+# Run note: pm-2
+
+Your week (Monday 7 to Friday 11 December): **28 h of work in 31.5 h of free time.**
+
+**It only fits if nothing goes wrong.** I kept 5 h spare for surprises and moved 1.5 h.
+
+This rests on: the Greyhollow budget at 8.5 h (est.: "a full day last year", and you said you have no idea); if it takes a day and a half (13 h), you are 1 h over. Then Marta's figures arriving by Tuesday (assumed): if they come Wednesday afternoon or later, the Thursday 5pm statements are at risk. Then the later evenings you offered only "at a push", which I left out, and the travel to the three inspections, which I guessed at 0.5 h each. 18.5 of the 28 h are my estimates.
+
+## Friction
+
+1. **Fit order versus a blocked task.** Step 6 says "the rest in their order", which would plan the renewal letters (blocked until the landlord confirms the rent) and push most of the rent arrears out. I moved the renewal letters and the car MOT instead and planned the arrears, because a block that cannot be done is wasted time. The page has no rule for tasks blocked on someone else (the statements, blocked on Marta, are a must, so I planned them and named the assumption in "This rests on").
+2. **Lunch length.** The page says an hour on days over six hours "unless they gave it". The person said "about half an hour if I get one". I used their half hour every day. The "if I get one" made me wonder whether lunch counts at all; I kept it, as the page says lunch is never spare.
+3. **Vague estimates.** "3-4 hrs" and "1-2 hrs": I took the top of each range (the page forbids shrinking). "A full day last year": I read it as their own working day less lunch, 8.5 h est. "About an hour each plus travel, Linfield is the far one so maybe 1.5" can be read two ways; I took Linfield's 1.5 h as the visit and added 0.5 h travel to each, marking all three "est." "Write up inspection reports" could be three or four (with the check-out); I took three and said so.
+4. **Fixed time at the edge of the day.** The fire alarm window (8:00-12:00) starts before their 8:30 start, and its end is only an arrival window, so it can overrun. I showed the block from 8:00 but counted free time from 8:30, and put an hour of spare straight after it. Thursday's finish was not given; I assumed 17:30 and counted nothing between then and the 18:45 AGM. The physio has a start but no length; the page says to assume one, so I showed 1 h, though it falls after their 15:00 finish and changes no figure. The fire alarm and the Priya 1:1 are both on the to-do list and fixed commitments; I counted them once, as fixed time.
+5. **"Must do this week" by earliest due day.** Followed strictly, the Priya prep (Thursday 14:00) takes the third slot ahead of the Hollins Court statements (Thursday 17:00), the item with a named external deadline. I kept the rule and named the statements first in the "and 6 more musts" line. Short half-hour blocks in the calendar's 170 px columns could not hold both a time range and a name on one line, so they show the start time and a short name, with the full range in a tooltip.

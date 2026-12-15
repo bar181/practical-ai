@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your week</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#1d1f24; --muted:#5d6370; --line:#e2ded5;
+  --fixed:#d9d9de; --fixed-ink:#3a3d45;
+  --task:#dde8f7; --task-ink:#173a66; --task-edge:#3f74c0;
+  --must:#ffe2c7; --must-ink:#6b2d00; --must-edge:#e0731a;
+  --spare-ink:#3f7a4c; --spare-edge:#7fb38a;
+  --lunch:#f1efe9; --off:#ecebe6; --due:#c62f2f;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171b; --card:#1e2127; --ink:#eceef2; --muted:#a2a8b4; --line:#2f333b;
+    --fixed:#3a3d45; --fixed-ink:#dfe1e6;
+    --task:#1f3350; --task-ink:#d6e4fb; --task-edge:#5d8fd8;
+    --must:#4a2e14; --must-ink:#ffdcbc; --must-edge:#f08a33;
+    --spare-ink:#8fcf9b; --spare-edge:#4f8a5b;
+    --lunch:#23262c; --off:#1a1c20; --due:#ff6b6b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171b; --card:#1e2127; --ink:#eceef2; --muted:#a2a8b4; --line:#2f333b;
+  --fixed:#3a3d45; --fixed-ink:#dfe1e6;
+  --task:#1f3350; --task-ink:#d6e4fb; --task-edge:#5d8fd8;
+  --must:#4a2e14; --must-ink:#ffdcbc; --must-edge:#f08a33;
+  --spare-ink:#8fcf9b; --spare-edge:#4f8a5b;
+  --lunch:#23262c; --off:#1a1c20; --due:#ff6b6b;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 14px}
+.head{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:120px}
+.stat b{display:block;font-size:22px}
+.stat span{color:var(--muted);font-size:12px}
+.verdict{font-weight:700;margin:6px 0 4px}
+.rest{color:var(--muted);font-size:13px;margin:0 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-bottom:12px}
+.legend i{display:inline-block;width:14px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.layout{display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:start}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.grid{display:grid;grid-template-columns:42px repeat(5,minmax(0,1fr));gap:8px}
+.axis{position:relative}
+.axis div{position:absolute;right:4px;font-size:11px;color:var(--muted);transform:translateY(-50%)}
+.day h2{font-size:14px;margin:0 0 2px;height:20px}
+.day .due{font-size:11px;color:var(--due);height:30px;margin:0 0 4px;line-height:1.3}
+.col{position:relative;border-left:1px solid var(--line);}
+.hr{position:absolute;left:0;right:0;border-top:1px dashed var(--line)}
+.b{position:absolute;left:2px;right:16px;border-radius:6px;padding:3px 6px;overflow:hidden;font-size:12px;line-height:1.25;border-left:4px solid transparent}
+.b .n{font-weight:600;display:block;overflow-wrap:anywhere}
+.b .t{display:block;font-size:11px;opacity:.85}
+.b.short{padding:2px 5px;font-size:11px;line-height:1.15}
+.b.short .t{display:none}
+@media (max-width:820px){.b.short{display:flex;gap:6px;align-items:center;font-size:12px}.b.short .t{display:inline;order:-1}}
+.fixed{background:var(--fixed);color:var(--fixed-ink)}
+.task{background:var(--task);color:var(--task-ink);border-left-color:var(--task-edge)}
+.must{background:var(--must);color:var(--must-ink);border-left-color:var(--must-edge)}
+.spare{background:transparent;border:1.5px dashed var(--spare-edge);color:var(--spare-ink)}
+.lunch{background:var(--lunch);color:var(--muted)}
+.off{background:repeating-linear-gradient(45deg,var(--off),var(--off) 6px,transparent 6px,transparent 12px);color:var(--muted)}
+.flag{position:absolute;right:0;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--due);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.flagline{position:absolute;right:0;width:16px;border-top:2px solid var(--due)}
+.note{font-size:11px;color:var(--muted);margin-top:6px}
+.side{display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.panel h3{margin:0 0 8px;font-size:15px}
+.dnf{list-style:none;margin:0;padding:0}
+.dnf li{border-top:1px solid var(--line);padding:8px 0}
+.dnf li:first-child{border-top:0;padding-top:0}
+.dnf b{display:block}
+.dnf small{color:var(--muted);display:block}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+tfoot td{font-weight:700;border-bottom:0}
+.day .ax{display:none;position:relative}
+.day .ax div{position:absolute;right:2px;font-size:11px;color:var(--muted);transform:translateY(-50%)}
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .axis{display:none}
+  .day{display:grid;grid-template-columns:40px 1fr;column-gap:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .day h2,.day .due,.day .note{grid-column:1 / -1;height:auto}
+  .day .due:empty{display:none}
+  .day .ax{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Your week</h1>
+  <p class="sub">Mon 7 to Fri 11 December 2026. A plan to follow, not a booking: nothing has been sent or moved.</p>
+  <div class="head">
+    <div class="stat"><b>29.5 h</b><span>of work</span></div>
+    <div class="stat"><b>30 h</b><span>of free time</span></div>
+    <div class="stat"><b>5 h</b><span>kept spare</span></div>
+    <div class="stat"><b>4.5 h</b><span>moved out</span></div>
+  </div>
+  <p class="verdict">It only fits if nothing goes wrong. I kept 5 h spare for surprises and moved 4.5 h.</p>
+  <p class="rest">This rests on: working 15:45-17:00 after pick-up on Mon, Tue and Thu (assumed). If pick-up ends your day, you are 3.5 h over.</p>
+  <div class="legend">
+    <span><i style="background:var(--must);border-left:3px solid var(--must-edge)"></i>Must this week</span>
+    <span><i style="background:var(--task);border-left:3px solid var(--task-edge)"></i>Other work</span>
+    <span><i style="background:var(--fixed)"></i>Fixed</span>
+    <span><i style="border:1.5px dashed var(--spare-edge)"></i>Spare</span>
+    <span><i style="background:var(--due)"></i>Due time</span>
+  </div>
+  <div class="layout">
+    <section class="cal" aria-label="Week calendar">
+      <div class="grid" id="grid"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <h3>Does not fit (4.5 h)</h3>
+        <ul class="dnf">
+          <li><b>quarterly tax estimate, the rest</b><small>1.5 h est. Next week: Mon 14 Dec, due the 15th. Nobody waiting.</small></li>
+          <li><b>book the car in for MOT</b><small>0.5 h est. Next week; check the MOT expiry first. Draft to the garage in the chat.</small></li>
+          <li><b>renew software subscription</b><small>0.5 h est. Next week, if it lapses after Fri 11 Dec. If sooner, swap it into Fri 14:30.</small></li>
+          <li><b>tidy files / backups</b><small>2 h est. Cut to one backup (0.5 h) next week. Nobody waiting.</small></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>The arithmetic</h3>
+        <table>
+          <thead><tr><th>Day</th><th>Free</th><th>Planned</th><th>Spare</th></tr></thead>
+          <tbody>
+            <tr><td>Mon</td><td>6.25</td><td>5.5</td><td>0.75</td></tr>
+            <tr><td>Tue</td><td>6.25</td><td>5</td><td>1.25</td></tr>
+            <tr><td>Wed</td><td>6.25</td><td>5.5</td><td>0.75</td></tr>
+            <tr><td>Thu</td><td>6.25</td><td>5.5</td><td>0.75</td></tr>
+            <tr><td>Fri</td><td>4.75</td><td>3.5</td><td>1.25</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td>29.75</td><td>25</td><td>4.75</td></tr></tfoot>
+        </table>
+        <p class="note">Planned 25 h + does not fit 4.5 h = 29.5 h of work.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+(function(){
+  var START=8.5, END=17, PX=60;
+  function h(s){var p=s.split(':');return +p[0]+(+p[1])/60;}
+  function fmt(x){var hh=Math.floor(x),mm=Math.round((x-hh)*60);return hh+':'+(mm<10?'0':'')+mm;}
+  var days=[
+    {name:'Mon 7', due:'', note:'Priya sends Pennine brand files (time not given).', blocks:[
+      ['8:45','9:15','Nursery run','fixed'],['9:15','11:15','Pitch concept thinking','must'],['11:15','12:00','Spare','spare'],
+      ['12:00','13:00','Lunch (assumed)','lunch'],['13:00','14:00','Nativity costume shop','must'],['14:00','15:15','Menu round 2','must'],
+      ['15:15','15:45','School pick-up','fixed'],['15:45','17:00','Menu round 2','must']]},
+    {name:'Tue 8', due:'', note:'19:00 Gym class (fixed), after hours.', blocks:[
+      ['8:45','9:15','Nursery run','fixed'],['9:15','12:00','Pitch deck','must'],['12:00','13:00','Lunch (assumed)','lunch'],
+      ['13:00','15:15','Pitch deck','must'],['15:15','15:45','School pick-up','fixed'],['15:45','17:00','Spare','spare']]},
+    {name:'Wed 9', due:'Harbourlight menu due 12:00', dues:[12], note:'Your sister does pick-up.', blocks:[
+      ['8:45','9:15','Nursery run','fixed'],['9:15','10:00','Spare','spare'],['10:00','10:30','Harbourlight call','fixed'],
+      ['10:30','11:00','Menu final, send','must'],['11:00','12:00','Pitch deck','must'],['12:00','13:00','Lunch (assumed)','lunch'],
+      ['13:00','15:00','Admin: quote, invoices','must'],['15:00','17:00','Pitch deck','must']]},
+    {name:'Thu 10', due:'Nell needs the nativity costume', note:'', blocks:[
+      ['8:45','9:15','Nursery run','fixed'],['9:15','11:15','Pitch deck (finish)','must'],['11:15','12:00','Spare','spare'],
+      ['12:00','13:00','Lunch (assumed)','lunch'],['13:00','15:15','Fernside newsletter','must'],['15:15','15:45','School pick-up','fixed'],
+      ['15:45','17:00','Fernside newsletter','must']]},
+    {name:'Fri 11', due:'Pennine pitch 11:00 · newsletter "this week"', dues:[11], note:'You finish at 15:00.', blocks:[
+      ['8:45','9:15','Nursery run','fixed'],['9:15','10:15','Fernside newsletter (finish)','must'],['10:15','11:00','Spare','spare'],
+      ['11:00','12:00','Pennine pitch, Zoom','fixed'],['12:00','12:30','Spare','spare'],['12:30','14:30','Portfolio mobile fix','task'],
+      ['14:30','15:00','Tax: gather figures','task'],['15:00','15:15','','off'],['15:15','15:45','School pick-up','fixed'],['15:45','17:00','Day finished at 15:00','off']]}
+  ];
+  var H=(END-START)*PX;
+  function axis(cls){
+    var a=document.createElement('div');a.className=cls;a.style.height=H+'px';
+    for(var t=9;t<=END;t++){var d=document.createElement('div');d.style.top=((t-START)*PX)+'px';d.textContent=t+':00';a.appendChild(d);}
+    return a;
+  }
+  var grid=document.getElementById('grid');
+  grid.appendChild(axis('axis')).style.marginTop='54px';
+  days.forEach(function(d){
+    var el=document.createElement('div');el.className='day';
+    var h2=document.createElement('h2');h2.textContent=d.name;el.appendChild(h2);
+    var due=document.createElement('p');due.className='due';due.textContent=d.due;el.appendChild(due);
+    el.appendChild(axis('ax'));
+    var col=document.createElement('div');col.className='col';col.style.height=H+'px';
+    for(var t=9;t<END;t++){var l=document.createElement('div');l.className='hr';l.style.top=((t-START)*PX)+'px';col.appendChild(l);}
+    d.blocks.forEach(function(b){
+      var s=h(b[0]),e=h(b[1]),len=e-s;
+      var x=document.createElement('div');x.className='b '+b[3]+(len<1?' short':'');
+      x.style.top=((s-START)*PX+1)+'px';x.style.height=(len*PX-2)+'px';
+      var label=b[2]+(b[3]==='fixed'?' (fixed)':'');
+      x.title=b[0]+'-'+b[1]+' '+label;
+      var n=document.createElement('span');n.className='n';n.textContent=b[2];
+      var tm=document.createElement('span');tm.className='t';tm.textContent=!b[2]?'':len<1?b[0]:(b[0]+'-'+b[1]+(b[3]==='fixed'?' · fixed':''));
+      x.appendChild(n);x.appendChild(tm);col.appendChild(x);
+    });
+    (d.dues||[]).forEach(function(t){
+      var f=document.createElement('div');f.className='flag';f.style.top=((t-START)*PX)+'px';f.textContent='!';f.title='Due '+fmt(t);col.appendChild(f);
+    });
+    el.appendChild(col);
+    if(d.note){var n=document.createElement('p');n.className='note';n.textContent=d.note;el.appendChild(n);}
+    grid.appendChild(el);
+  });
+})();
+</script>
+</body>
+</html>
