@@ -3,14 +3,16 @@
 Turns raw feedback into numbered comments, C1, C2, ..., in the feedback-themes/1 format, so a model
 and the checker agree on what "comment 7" is before any theme is named.
 
-INPUT is a .csv file (one comment per row; --column names the text column, else the first column
+INPUT is a .csv or .tsv file (one comment per row, separated by commas, semicolons or tabs; --column names the text column, else the first column
 whose header contains "comment", "review", "feedback", "text", "answer" or "response"), or a text
-file. A text file is split on blank lines, or on every line with --lines. "-" reads standard input.
+file. A text file is split on blank lines, or on every line with --lines. "-" reads standard input:
+as text, or as a CSV when --column is given.
 Empty comments are dropped and counted. Nothing else changes: the text is kept exactly as given.
 A CSV's other columns (an issue number, a date, a rating) are kept beside each comment as "meta".
 
 Writes JSON to --out (or standard output) with "format", "source" and "comments", and prints a
-one-line summary to standard error. Exit 1 when no comment is found.
+one-line summary to standard error. Exit 1 when no comment is found, 2 when the input cannot be read,
+including a CSV row with more cells than headings: a comma outside quotes would cut the comment short.
 """
 import csv
 import io
@@ -18,27 +20,29 @@ import json
 import re
 import sys
 
-from fb_common import FORMAT
+from fb_common import FORMAT, cannot_read, options, read_text
 
 GUESS = ("comment", "review", "feedback", "text", "answer", "response", "verbatim", "body")
 
 
-def read(path):
-    if path == "-":
-        return sys.stdin.read()
-    with open(path, encoding="utf-8-sig") as f:
-        return f.read()
-
-
 def from_csv(raw, column=None, keep_meta=False):
-    rows = list(csv.DictReader(io.StringIO(raw)))
+    """Rows of a comma, semicolon or tab separated file, whichever its heading line uses."""
+    head = raw.split("\n", 1)[0]
+    mark = max(",;\t", key=head.count)
+    rows = list(csv.DictReader(io.StringIO(raw), delimiter=mark))
     if not rows:
         return ([], None, []) if keep_meta else ([], None)
-    headers = list(rows[0].keys())
+    headers = [h for h in rows[0] if h]
+    extra = [i + 1 for i, r in enumerate(rows) if r.get(None)]
+    if extra:
+        cannot_read("the CSV", f"data row {', '.join(map(str, extra[:5]))} has more cells than headings. "
+                    "A comment with the separator in it needs quotes round it")
     if column is None:
-        column = next((h for h in headers if h and any(g in h.lower() for g in GUESS)), headers[0])
+        named = [h for h in headers if any(g in h.lower() for g in GUESS)]
+        words = [h for h in named if not re.search(r"(?:^|[^a-z])(?:id|no|number|date|count|title|subject|type)$", h.lower())]
+        column = (words or named or headers)[0]
     if column not in headers:
-        sys.exit(f"No column {column!r}. Columns: {', '.join(headers)}")
+        cannot_read("the CSV", f"no column {column!r}. Columns: {', '.join(headers)}")
     texts = [r.get(column) or "" for r in rows]
     if keep_meta:
         return texts, column, [{k: v for k, v in r.items() if k != column and k} for r in rows]
@@ -64,23 +68,13 @@ def number(texts, meta=None):
 
 
 def main(argv):
-    opts, args, i = {}, [], 0
-    while i < len(argv):
-        a = argv[i]
-        if a in ("--column", "--source", "--out"):
-            opts[a] = argv[i + 1]; i += 2
-        elif a == "--lines":
-            opts[a] = True; i += 1
-        else:
-            args.append(a); i += 1
-    if "-h" in argv or "--help" in argv:
-        args = ["--help"]
-    if len(args) != 1 or args[0] in ("-h", "--help"):
-        print(__doc__)
-        return 0 if args and args[0] in ("-h", "--help") else 2
-    raw = read(args[0])
+    args, opts = options(argv, ("--lines",), ("--column", "--source", "--out"), __doc__)
+    if len(args) != 1:
+        print(__doc__, file=sys.stderr)
+        return 2
+    raw = read_text(args[0])
     column, meta = None, None
-    if args[0].lower().endswith(".csv"):
+    if args[0].lower().endswith((".csv", ".tsv")) or (args[0] == "-" and "--column" in opts):
         texts, column, meta = from_csv(raw, opts.get("--column"), keep_meta=True)
     else:
         texts = from_text(raw, opts.get("--lines", False))

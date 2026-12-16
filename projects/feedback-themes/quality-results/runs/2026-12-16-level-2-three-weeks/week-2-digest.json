@@ -1,0 +1,230 @@
+{
+  "themes": [
+    {
+      "id": "T1",
+      "name": "Booking problems",
+      "quotes": [
+        {
+          "comment": "C1",
+          "text": "Couldn't book online at all this week"
+        },
+        {
+          "comment": "C6",
+          "text": "double-booked me with my neighbour"
+        }
+      ],
+      "count": 5,
+      "percent": 36,
+      "mood": "unhappy",
+      "next_step": "Make a test booking, then report the faults",
+      "saved": true
+    },
+    {
+      "id": "T2",
+      "name": "Gentle, friendly care",
+      "quotes": [
+        {
+          "comment": "C5",
+          "text": "They remembered Milo hates the dryer."
+        },
+        {
+          "comment": "C11",
+          "text": "Staff are lovely, my dog runs in."
+        }
+      ],
+      "count": 3,
+      "percent": 21,
+      "mood": "happy",
+      "next_step": "Share these with the team",
+      "saved": true
+    },
+    {
+      "id": "T3",
+      "name": "Prices",
+      "quotes": [
+        {
+          "comment": "C8",
+          "text": "Expensive, but worth it."
+        },
+        {
+          "comment": "C12",
+          "text": "charged more at the till"
+        }
+      ],
+      "count": 2,
+      "percent": 14,
+      "mood": "mixed",
+      "next_step": "Match website prices to the till",
+      "saved": true
+    },
+    {
+      "id": "T4",
+      "name": "Late pick-ups",
+      "quotes": [
+        {
+          "comment": "C4",
+          "text": "Waited half an hour at pick-up."
+        }
+      ],
+      "count": 1,
+      "percent": 7,
+      "mood": "unhappy",
+      "next_step": "Call owners when a groom runs late",
+      "saved": true
+    },
+    {
+      "id": "T5",
+      "name": "Lovely results and finishing touches",
+      "quotes": [
+        {
+          "comment": "C2",
+          "text": "Gorgeous groom as always."
+        }
+      ],
+      "count": 1,
+      "percent": 7,
+      "mood": "happy",
+      "next_step": "Thank this regular",
+      "saved": true
+    }
+  ],
+  "coding": {
+    "C1": {
+      "theme": "T1"
+    },
+    "C6": {
+      "theme": "T1"
+    },
+    "C9": {
+      "theme": "T1"
+    },
+    "C10": {
+      "theme": "T1"
+    },
+    "C14": {
+      "theme": "T1"
+    },
+    "C5": {
+      "theme": "T2"
+    },
+    "C7": {
+      "theme": "T2"
+    },
+    "C11": {
+      "theme": "T2"
+    },
+    "C8": {
+      "theme": "T3"
+    },
+    "C12": {
+      "theme": "T3"
+    },
+    "C4": {
+      "theme": "T4"
+    },
+    "C2": {
+      "theme": "T5"
+    },
+    "C3": {
+      "theme": "URGENT"
+    },
+    "C13": {
+      "theme": "OTHER"
+    }
+  },
+  "urgent": [
+    {
+      "comment": "C3",
+      "why": "A customer's private details went to a stranger, and it could happen again with the next text",
+      "move": "Pause photo texts now. Then find who else got wrong ones, and call the owner whose details were shared.",
+      "quote": "I was texted photos of someone else's dog, with their owner's name and phone number on the message."
+    },
+    {
+      "comment": "C12",
+      "why": "Until the list is right, more customers may pay more than they were shown",
+      "move": "Correct the website prices now, or charge the listed price until you do. Then check this customer's receipt.",
+      "quote": "Price list on the website is out of date, charged more at the till."
+    }
+  ],
+  "headline": {
+    "total": 14,
+    "urgent": 2,
+    "top_count": 5,
+    "top_theme": "T1"
+  },
+  "other_quotes": [
+    {
+      "comment": "C13",
+      "text": "Good job but they cut his fringe far shorter than I asked."
+    }
+  ],
+  "other_next_step": "Confirm fringe length before cutting",
+  "keep_doing": "- Remembering each dog's likes and fears, and taking care with puppies on their first groom (C5, C7).",
+  "quiet_signal": "- **Wrong bookings:** a double booking (C6) and a confirmation for the wrong day (C14) could mean people turning up at the wrong time. Check the diary for other mix-ups.\n- **Saturdays:** one person found no slots \"until next month\" (C9).",
+  "notes": [
+    "Themes one or two comments apart are level: another reading could move a few comments. Here that includes Booking problems (5) and Gentle, friendly care (3).",
+    "Four of the five booking comments are about things going wrong in the system (C1, C6, C10, C14). Only C9 is about a lack of slots.",
+    "C12 is urgent, but it is counted once, under Prices.",
+    "C3 may count as a data breach. Some places require you to report one, with a deadline, so check your local rules today."
+  ],
+  "format": "feedback-themes/1",
+  "source": "Invented reviews of a dog-grooming salon",
+  "comments": [
+    {
+      "id": "C1",
+      "text": "Couldn't book online at all this week, the page says error."
+    },
+    {
+      "id": "C2",
+      "text": "Gorgeous groom as always."
+    },
+    {
+      "id": "C3",
+      "text": "I was texted photos of someone else's dog, with their owner's name and phone number on the message."
+    },
+    {
+      "id": "C4",
+      "text": "Waited half an hour at pick-up."
+    },
+    {
+      "id": "C5",
+      "text": "They remembered Milo hates the dryer. Thank you!"
+    },
+    {
+      "id": "C6",
+      "text": "Booking system is a mess, double-booked me with my neighbour."
+    },
+    {
+      "id": "C7",
+      "text": "Fantastic with puppies, first groom went perfectly."
+    },
+    {
+      "id": "C8",
+      "text": "Expensive, but worth it."
+    },
+    {
+      "id": "C9",
+      "text": "No Saturday slots until next month."
+    },
+    {
+      "id": "C10",
+      "text": "The new booking app logged me out three times."
+    },
+    {
+      "id": "C11",
+      "text": "Staff are lovely, my dog runs in."
+    },
+    {
+      "id": "C12",
+      "text": "Price list on the website is out of date, charged more at the till."
+    },
+    {
+      "id": "C13",
+      "text": "Good job but they cut his fringe far shorter than I asked."
+    },
+    {
+      "id": "C14",
+      "text": "Booking confirmation came for the wrong day."
+    }
+  ]
+}

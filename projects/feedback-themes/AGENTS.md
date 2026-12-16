@@ -14,7 +14,7 @@ The levels are about who is using it. Their words, acceptance lines and evidence
 | --- | --- | --- | --- |
 | 1. Instant feedback themes | Everyone | "What are people saying in these reviews?", with the comments pasted | [`guides/1-instant.md`](guides/1-instant.md) |
 | 2. Weekly feedback assistant | Business users and their assistants | "Here are this week's reviews", "How does this compare with last week?" | [`guides/2-business.md`](guides/2-business.md) |
-| 3. Feedback digest checker | Developers and coding agents | Theme a CSV of feedback in a pipeline and prove every quote and count | [`guides/3-engineers.md`](guides/3-engineers.md) |
+| 3. Feedback digest checker | Developers and coding agents | Theme a CSV of feedback in a pipeline and prove every count and numbered quote | [`guides/3-engineers.md`](guides/3-engineers.md) |
 
 ## The path
 
@@ -38,14 +38,15 @@ Every digest, in this order (the full rules are in
 6. Notes: how the comments were split and what was assumed.
 
 `scripts/check_digest.py` (for JSON) and `scripts/check_reply.py` (for a Markdown reply) exit 0 only
-when every comment is coded once, every count and share matches the coding, and every quote is word
-for word in the comment it names.
+when every comment is coded once, every count and share matches the coding, and every quote with a
+comment number is word for word in that comment. Words in quotation marks with no number are a warning;
+run `--strict` to stop on it. Always give `check_digest.py` the collected comments with `--comments`.
 
 ## Rules that never bend
 
 1. No invented comments, numbers, customers or quotes. A count is a count of the comments given.
 2. Urgent outranks frequent: one comment about safety, legal action, money taken, privacy, harassment
-   or someone leaving goes first.
+   or a customer about to leave goes first.
 3. Do not guess who wrote a comment, or their age, gender, background or health.
 4. Examples use invented data and say so.
 5. Stop before anything is sent, posted or replied to. A person decides.

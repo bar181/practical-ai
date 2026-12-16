@@ -1,0 +1,696 @@
+{
+  "format": "feedback-themes/1",
+  "source": "Help desk survey, November (invented)",
+  "comments": [
+    {
+      "id": "C1",
+      "text": "Fixed in ten minutes, brilliant",
+      "meta": {
+        "ticket": "4100",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C2",
+      "text": "Waited 4 days for a reply and then got asked to turn it off and on again",
+      "meta": {
+        "ticket": "4101",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C3",
+      "text": "the new ticket form has about 20 fields. I just want a mouse",
+      "meta": {
+        "ticket": "4102",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C4",
+      "text": "VPN keeps dropping when I work from home, third time ive reported this",
+      "meta": {
+        "ticket": "4103",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C5",
+      "text": "Quick and friendly as ever, thanks to whoever did my monitor",
+      "meta": {
+        "ticket": "4104",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C6",
+      "text": "password reset AGAIN. every 30 days is madness, everyone just writes them on sticky notes",
+      "meta": {
+        "ticket": "4105",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C7",
+      "text": "Nobody told us the system was going down Friday afternoon. We had a client on the phone",
+      "meta": {
+        "ticket": "4106",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C8",
+      "text": "ok",
+      "meta": {
+        "ticket": "4107",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C9",
+      "text": "Ticket closed without anyone contacting me. Problem still there. Opened a new one. Closed again. Love it here",
+      "meta": {
+        "ticket": "4108",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C10",
+      "text": "Printer on 2nd floor jams if you so much as look at it",
+      "meta": {
+        "ticket": "4109",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C11",
+      "text": "Sorted the shared drive thing for me really quickly so thank you. I can see a lot more than I asked for now, all the pay reviews and the sickness letters for the whole building are in there, and I only do the post room.",
+      "meta": {
+        "ticket": "4110",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C12",
+      "text": "My laptop is so old it should be in a museum, and when I asked for a new one I was told to fill in a form that doesnt exist",
+      "meta": {
+        "ticket": "4111",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C13",
+      "text": "good service but hard to get hold of at lunch times",
+      "meta": {
+        "ticket": "4112",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C14",
+      "text": "My inbox absolutely exploded this morning, 300 notifications from the ticket system for one request. Can you turn that down a bit",
+      "meta": {
+        "ticket": "4113",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C15",
+      "text": "Could you do a short guide for the meeting room screens? We lose 10 mins at the start of every meeting",
+      "meta": {
+        "ticket": "4114",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C16",
+      "text": "The soup in the canteen has gone downhill",
+      "meta": {
+        "ticket": "4115",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C17",
+      "text": "New starter in our team sat with no login for 6 days. embarrassing for us and for them",
+      "meta": {
+        "ticket": "4116",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C18",
+      "text": "guy who came to my desk explained it all without making me feel stupid, more of him please",
+      "meta": {
+        "ticket": "4117",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C19",
+      "text": "software request took 5 weeks to approve and by then the project was finished",
+      "meta": {
+        "ticket": "4118",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C20",
+      "text": "Very patient lady rang me on Monday to finish off the security update, she stayed on the line while I read her the code that came up on my phone. All seems fine since. Just wondering why your number came up as a mobile?",
+      "meta": {
+        "ticket": "4119",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C21",
+      "text": "Wifi in the far corner of the warehouse is hopeless, scanners drop out, and the ticket I logged says \"awaiting info\" but nobody has asked me for any",
+      "meta": {
+        "ticket": "4120",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C22",
+      "text": "n/a",
+      "meta": {
+        "ticket": "4121",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C23",
+      "text": "I stopped calling the help desk ages ago tbh. I just ask the bloke opposite, he's faster",
+      "meta": {
+        "ticket": "4122",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C24",
+      "text": "Cant fault them",
+      "meta": {
+        "ticket": "4123",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C25",
+      "text": "chat bot is useless. it offered me an article about printers when I asked about my email",
+      "meta": {
+        "ticket": "4124",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C26",
+      "text": "Thought we had been hacked!!! Big red warning page and everything. Turned out it was your phishing training and I passed, so there",
+      "meta": {
+        "ticket": "4125",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C27",
+      "text": "would be nice to get an update even if the update is \"no update\"",
+      "meta": {
+        "ticket": "4126",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C28",
+      "text": "My second screen was replaced same day, then the keyboard took three weeks. How does that work",
+      "meta": {
+        "ticket": "4127",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C29",
+      "text": "The portal logs me out while I am typing the ticket",
+      "meta": {
+        "ticket": "4128",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C30",
+      "text": "Replacement laptop is great, really fast, thanks for turning it round so quick. Only niggle is it runs hot on the left side and the casing has started to bulge there so it doesnt sit flat any more, I've got a folder wedged under it.",
+      "meta": {
+        "ticket": "4129",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C31",
+      "text": "Phone queue music should be a crime",
+      "meta": {
+        "ticket": "4130",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C32",
+      "text": "I left the company back in spring and these surveys still come to my home email, could you take me off the list please",
+      "meta": {
+        "ticket": "4131",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C33",
+      "text": "slow",
+      "meta": {
+        "ticket": "4132",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C34",
+      "text": "Email search never finds anything, and the calendar shows my meetings an hour out since the clocks changed",
+      "meta": {
+        "ticket": "4133",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C35",
+      "text": "Priority \"low\" for something that stops me invoicing. Who decides this?",
+      "meta": {
+        "ticket": "4134",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C36",
+      "text": "Great help with the spreadsheet macros even though its not really your job",
+      "meta": {
+        "ticket": "4135",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C37",
+      "text": "Had to explain the same problem to four different people. Four.",
+      "meta": {
+        "ticket": "4136",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C38",
+      "text": "Evening shift gets no support after 5.30, we just have to wait until morning",
+      "meta": {
+        "ticket": "4137",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C39",
+      "text": "Is anyone else's parking permit not scanning at the barrier",
+      "meta": {
+        "ticket": "4138",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C40",
+      "text": "The printer situation is a full blown disaster. I have walked to the third floor so often I have lost half a stone",
+      "meta": {
+        "ticket": "4139",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C41",
+      "text": "got a really clear email afterwards with the steps in case it happens again, saved it",
+      "meta": {
+        "ticket": "4140",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C42",
+      "text": "headset request rejected with no reason given",
+      "meta": {
+        "ticket": "4141",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C43",
+      "text": "The update overnight moved all my icons and lost my bookmarks, I know its small but it took me a whole morning. The lady on the phone was lovely about it",
+      "meta": {
+        "ticket": "4142",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C44",
+      "text": "more training on the new system please, the one session we had was at 8am and half of us missed it",
+      "meta": {
+        "ticket": "4143",
+        "month": "November"
+      }
+    },
+    {
+      "id": "C45",
+      "text": "You lot do a thankless job. Phones could be answered quicker but when you do get through its always sorted",
+      "meta": {
+        "ticket": "4144",
+        "month": "November"
+      }
+    }
+  ],
+  "themes": [
+    {
+      "id": "T1",
+      "name": "Long waits and hard to get through",
+      "definition": "Slow replies and fixes, busy phones, no evening cover",
+      "mood": "unhappy",
+      "count": 9,
+      "percent": 20,
+      "next_step": "Publish target reply times and report on them",
+      "quotes": [
+        {
+          "comment": "C2",
+          "text": "Waited 4 days for a reply"
+        },
+        {
+          "comment": "C17",
+          "text": "New starter in our team sat with no login for 6 days."
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "Friendly help that gets it sorted",
+      "definition": "Praise for people and fixes",
+      "mood": "happy",
+      "count": 7,
+      "percent": 16,
+      "next_step": "Share these with the team",
+      "quotes": [
+        {
+          "comment": "C18",
+          "text": "explained it all without making me feel stupid"
+        },
+        {
+          "comment": "C1",
+          "text": "Fixed in ten minutes, brilliant"
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "name": "Kit and systems that do not work properly",
+      "definition": "Printers, wifi, VPN, laptops, email, updates",
+      "mood": "unhappy",
+      "count": 7,
+      "percent": 16,
+      "next_step": "Repair or replace the 2nd floor printer",
+      "quotes": [
+        {
+          "comment": "C40",
+          "text": "The printer situation is a full blown disaster."
+        },
+        {
+          "comment": "C4",
+          "text": "VPN keeps dropping when I work from home"
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "name": "Left in the dark or passed around",
+      "definition": "No word on outages, closures, priorities or refusals",
+      "mood": "unhappy",
+      "count": 6,
+      "percent": 13,
+      "next_step": "Contact the person before closing any ticket",
+      "quotes": [
+        {
+          "comment": "C9",
+          "text": "Ticket closed without anyone contacting me. Problem still there."
+        },
+        {
+          "comment": "C42",
+          "text": "headset request rejected with no reason given"
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "name": "Forms, portal and rules get in the way",
+      "definition": "Ticket form, portal, chat bot, notifications, password resets",
+      "mood": "unhappy",
+      "count": 6,
+      "percent": 13,
+      "next_step": "Cut the ticket form to the essentials",
+      "quotes": [
+        {
+          "comment": "C3",
+          "text": "the new ticket form has about 20 fields. I just want a mouse"
+        },
+        {
+          "comment": "C29",
+          "text": "The portal logs me out while I am typing the ticket"
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "name": "Please give us guides and training",
+      "definition": "Requests for how-to help",
+      "mood": "asking",
+      "count": 2,
+      "percent": 4,
+      "next_step": "Write a one-page meeting room screen guide",
+      "quotes": [
+        {
+          "comment": "C15",
+          "text": "Could you do a short guide for the meeting room screens?"
+        },
+        {
+          "comment": "C44",
+          "text": "more training on the new system please"
+        }
+      ]
+    }
+  ],
+  "coding": {
+    "C1": {
+      "theme": "T2"
+    },
+    "C2": {
+      "theme": "T1",
+      "also": [
+        "T4"
+      ]
+    },
+    "C3": {
+      "theme": "T5"
+    },
+    "C4": {
+      "theme": "T3"
+    },
+    "C5": {
+      "theme": "T2"
+    },
+    "C6": {
+      "theme": "T5"
+    },
+    "C7": {
+      "theme": "T4"
+    },
+    "C8": {
+      "theme": "OTHER"
+    },
+    "C9": {
+      "theme": "T4",
+      "also": [
+        "T1"
+      ]
+    },
+    "C10": {
+      "theme": "T3"
+    },
+    "C11": {
+      "theme": "URGENT"
+    },
+    "C12": {
+      "theme": "T5",
+      "also": [
+        "T3"
+      ]
+    },
+    "C13": {
+      "theme": "T1",
+      "also": [
+        "T2"
+      ]
+    },
+    "C14": {
+      "theme": "T5"
+    },
+    "C15": {
+      "theme": "T6"
+    },
+    "C16": {
+      "theme": "OTHER"
+    },
+    "C17": {
+      "theme": "T1"
+    },
+    "C18": {
+      "theme": "T2"
+    },
+    "C19": {
+      "theme": "T1"
+    },
+    "C20": {
+      "theme": "URGENT"
+    },
+    "C21": {
+      "theme": "T3",
+      "also": [
+        "T4"
+      ]
+    },
+    "C22": {
+      "theme": "OTHER"
+    },
+    "C23": {
+      "theme": "T1"
+    },
+    "C24": {
+      "theme": "T2"
+    },
+    "C25": {
+      "theme": "T5"
+    },
+    "C26": {
+      "theme": "OTHER"
+    },
+    "C27": {
+      "theme": "T4",
+      "also": [
+        "T1"
+      ]
+    },
+    "C28": {
+      "theme": "T1",
+      "also": [
+        "T2"
+      ]
+    },
+    "C29": {
+      "theme": "T5",
+      "also": [
+        "T3"
+      ]
+    },
+    "C30": {
+      "theme": "T3",
+      "also": [
+        "T2"
+      ]
+    },
+    "C31": {
+      "theme": "T1"
+    },
+    "C32": {
+      "theme": "OTHER"
+    },
+    "C33": {
+      "theme": "T1"
+    },
+    "C34": {
+      "theme": "T3"
+    },
+    "C35": {
+      "theme": "T4"
+    },
+    "C36": {
+      "theme": "T2"
+    },
+    "C37": {
+      "theme": "T4"
+    },
+    "C38": {
+      "theme": "T1"
+    },
+    "C39": {
+      "theme": "OTHER"
+    },
+    "C40": {
+      "theme": "T3"
+    },
+    "C41": {
+      "theme": "T2"
+    },
+    "C42": {
+      "theme": "T4"
+    },
+    "C43": {
+      "theme": "T3",
+      "also": [
+        "T2"
+      ]
+    },
+    "C44": {
+      "theme": "T6"
+    },
+    "C45": {
+      "theme": "T2",
+      "also": [
+        "T1"
+      ]
+    }
+  },
+  "urgent": [
+    {
+      "comment": "C11",
+      "why": "Private data exposed: pay reviews and sickness letters open to someone in the post room",
+      "quote": "all the pay reviews and the sickness letters for the whole building are in there, and I only do the post room.",
+      "move": "Remove the access now, check who else has it, and tell the data protection lead"
+    },
+    {
+      "comment": "C20",
+      "why": "Possible scam: a caller from a mobile number took a sign-in code",
+      "quote": "she stayed on the line while I read her the code that came up on my phone.",
+      "move": "Check whether the call was yours; if not, lock the account and reset it today"
+    },
+    {
+      "comment": "C30",
+      "why": "Safety: a hot, bulging laptop can mean a swollen battery, a fire risk",
+      "quote": "it runs hot on the left side and the casing has started to bulge there",
+      "move": "Ask them to switch it off and stop using it; collect it today"
+    }
+  ],
+  "other_quotes": [
+    {
+      "comment": "C32",
+      "text": "could you take me off the list please"
+    },
+    {
+      "comment": "C39",
+      "text": "Is anyone else's parking permit not scanning at the barrier"
+    }
+  ],
+  "keep_doing": "Patient, friendly people who explain the fix: \"got a really clear email afterwards with the steps in case it happens again, saved it\" (C41).",
+  "quiet_signal": "People giving up on the help desk: \"I just ask the bloke opposite, he's faster\" (C23).",
+  "headline": {
+    "total": 45,
+    "top_theme": "T1",
+    "top_count": 9,
+    "urgent": 3
+  },
+  "notes": [
+    "One comment per row of the CSV, in order; C1 is ticket 4100. Invented data.",
+    "Assumed \"slow\" (C33) is about waiting. \"ok\" and \"n/a\" are counted under Other.",
+    "Looked at and not urgent: C6 (password rules) and C26 (a phishing test). C32 is a former employee still on the survey list: remove them this week.",
+    "Shares are rounded half up and may not add to 100%. Check quotes before public use."
+  ]
+}

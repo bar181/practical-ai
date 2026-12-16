@@ -2,20 +2,29 @@
 
 Sets this period's digest beside the last one, theme by theme, so a person sees what is new, rising,
 falling or gone. Both files are in the feedback-themes/1 format. Themes are matched by name, ignoring
-case and spaces at the ends, so keep the theme list (the codebook) the same from week to week.
+case, spacing, the kind of apostrophe, a "(new)" mark and a full stop at the end, so keep the theme
+list the same from week to week. A renamed theme shows as one gone and one new.
 
-Counts come from each digest's coding, not from its stated counts: run check_digest.py on each
-first. A theme is "rising" or "falling" when its share of comments moves by at least --step
+Counts come from each digest's coding, not from its stated counts. Both files are checked first, and
+a digest with errors is refused (exit 1). A theme is "rising" or "falling" when its share of comments moves by at least --step
 percentage points (default 5), worked out from the exact shares, else "steady". Other is compared
 like any theme. The report says how many points one comment is worth this time. "new" is a theme only in THIS; "gone" only in LAST.
 
-Prints a table, then the urgent comments in each period. Exit 0.
+Prints a table, then how many urgent comments each period had. Exit 0, 1 for a digest with errors, 2
+for a file or option it cannot read.
 """
 import json
+import re
 import sys
 from collections import Counter
 
-from fb_common import OTHER, URGENT, load, pct
+from check_digest import check
+from fb_common import OTHER, URGENT, cannot_read, load, options, pct, same
+
+
+def match(name):
+    """A theme's name as matched from one period to the next."""
+    return re.sub(r"\s*\((?:new|saved)\)", "", same(name).lower()).strip(" .")
 
 
 def shares(d):
@@ -27,7 +36,10 @@ def shares(d):
         th = entry.get("theme") if isinstance(entry, dict) else entry
         tally[names.get(th, th)] += 1
     total = len(d.get("comments") or [])
-    return {k.strip().lower(): (k, n) for k, n in tally.items()}, total
+    out = {}
+    for k, n in tally.items():  # two spellings of one name add up; neither hides the other
+        out[match(k)] = (k, n + out.get(match(k), (k, 0))[1])
+    return out, total
 
 
 def compare(last, this, step=5):
@@ -44,9 +56,9 @@ def compare(last, this, step=5):
             label = "new"
         elif key not in b:
             label = "gone"
-        elif exact >= step:
+        elif exact >= step - 1e-9:
             label = "rising"
-        elif -exact >= step:
+        elif -exact >= step - 1e-9:
             label = "falling"
         else:
             label = "steady"
@@ -60,19 +72,28 @@ def compare(last, this, step=5):
 
 
 def main(argv):
-    step = 5
-    if "--step" in argv:
-        i = argv.index("--step")
-        step = int(argv[i + 1])
-        argv = argv[:i] + argv[i + 2:]
-    args = [x for x in argv if not x.startswith("--")]
+    args, opts = options(argv, ("--json",), ("--step",), __doc__)
     if len(args) != 2:
-        sys.exit(__doc__)
-    report = compare(load(args[0]), load(args[1]), step)
+        print(__doc__, file=sys.stderr)
+        return 2
+    try:
+        step = float(opts.get("--step", 5))
+    except ValueError:
+        step = 0
+    if not 0 < step <= 100:
+        cannot_read("--step", "give a number of points above 0, for example 5")
+    digests = [load(a) for a in args]
+    for path, d in zip(args, digests):
+        errors = check(d)["errors"]
+        if errors:
+            print(f"REFUSED: {path} has errors, so its counts cannot be compared:", file=sys.stderr)
+            print("\n".join(errors), file=sys.stderr)
+            return 1
+    report = compare(*digests, step)
     if "--json" in argv:
         print(json.dumps(report, indent=2, ensure_ascii=False))
         return 0
-    print(f"Last: {report['last_total']} comments. This: {report['this_total']} comments. Step: {step} points.")
+    print(f"Last: {report['last_total']} comments. This: {report['this_total']} comments. Step: {step:g} points.")
     print(f"{'Theme':<34} {'Last':>9} {'This':>9} {'Change':>7}  Label")
     for r in report["rows"]:
         print(f"{r['theme'][:34]:<34} {r['last']:>3} ({r['last_percent']:>2}%) {r['this']:>3} ({r['this_percent']:>2}%) "

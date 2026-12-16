@@ -2445,16 +2445,16 @@ const feedbackThemes: Tool = {
   ],
   tryIt: {
     check: "Read every comment in Act today yourself before you act, and check a quote before you use it in public.",
-    tested: "Run by fresh AI sessions on invented reviews and survey answers. Not yet tried by a person, or in ChatGPT or Gemini.",
+    tested: "Run by fresh AI sessions on invented reviews, survey answers and help desk comments. Not yet tried by a person, or in ChatGPT or Gemini.",
   },
   notDo: [
     "Not a reply service. It drafts replies only when asked; you send them.",
     "Not a judge of safety or law. Its urgent list is a prompt for you to look.",
   ],
   status: {
-    date: "1 December 2026",
+    date: "16 December 2026",
     label: "Draft",
-    text: "Built and reviewed by AI on 1 December 2026: fresh AI sessions ran it on three invented inputs, and a script checked every quote and count. Not yet tried by a person.",
+    text: "Built by AI on 1 December 2026, improved and reviewed again on 16 December 2026: fresh AI sessions ran it on five invented inputs, and a script checked the counts and numbered quotes. Not yet tried by a person.",
   },
   readme: "https://github.com/bar181/practical-ai/tree/main/projects/feedback-themes",
   skill: "skills/feedback-themes/SKILL.md",

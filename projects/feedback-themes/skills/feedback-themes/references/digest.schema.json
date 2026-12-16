@@ -31,6 +31,7 @@
           "count": { "type": "integer", "minimum": 0 },
           "percent": { "type": "integer", "minimum": 0, "maximum": 100 },
           "next_step": { "type": "string" },
+          "saved": { "type": "boolean" },
           "quotes": {
             "type": "array", "maxItems": 3,
             "items": {
@@ -64,6 +65,8 @@
         }
       }
     },
+    "other_next_step": { "type": "string" },
+    "looked_at": { "type": "object", "propertyNames": { "pattern": "^C[0-9]+$" }, "additionalProperties": { "type": "string", "minLength": 1 } },
     "other_quotes": { "type": "array", "items": { "$ref": "#/properties/themes/items/properties/quotes/items" } },
     "keep_doing": { "type": "string" },
     "quiet_signal": { "type": "string" },

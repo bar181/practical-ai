@@ -15,5 +15,7 @@ Source: <where the comments come from, for example "Google reviews and the comme
 4. <Theme>: <what belongs in it>
 Urgent for us also includes: <anything beyond safety, legal, money, privacy and leaving,
 for example "any mention of a named member of staff">
+Last time (<period>, <N> comments, <U> urgent in all): <leave empty the first time; the assistant fills in each theme's
+count after every digest, so next week's comparison needs only this block>
 Replies: <how you sign off, and anything you never promise, for example "never offer refunds in writing">
 ```

@@ -4,6 +4,12 @@ One JSON file per digest. A program writes it, `scripts/check_digest.py` checks 
 comments, `scripts/render_digest.py` writes the same Markdown as the Level 1 reply, and
 `scripts/compare_digests.py` sets two periods side by side. Standard library only.
 
+## Contents
+
+- [The fields](#the-fields)
+- [What the checker reports](#what-the-checker-reports)
+- [The output contract](#the-output-contract)
+
 ## The fields
 
 ```json
@@ -22,6 +28,7 @@ comments, `scripts/render_digest.py` writes the same Markdown as the Level 1 rep
       "count": 12,
       "percent": 30,
       "next_step": "Optional: one action a person could take",
+      "saved": true,
       "quotes": [ { "comment": "C4", "text": "Words copied exactly from C4" } ]
     }
   ],
@@ -48,7 +55,10 @@ comments, `scripts/render_digest.py` writes the same Markdown as the Level 1 rep
 | `quotes` | One to three per theme. Each is word for word from the comment it names; `...` may drop words in the middle. The comment must be coded to that theme, as its main theme or in `also` |
 | `urgent` | Comments that need action today whatever their count: safety, legal action, money taken, privacy, someone leaving or a person at risk. Its quote, if any, is word for word |
 | `themes` | A theme kept from a saved list may have no comments this time (a warning, not an error). Any theme with comments has at least one quote and, by the skill's rule, two or more comments |
-| `other_quotes` | Optional: one or two quotes for the Other row |
+| `saved` | Optional, on a theme: it came from the person's saved list, so one comment or none this time is not a warning |
+| `other_quotes` | Optional: one or two quotes for the Other row, from comments coded `OTHER` |
+| `other_next_step` | Optional: a next step for the Other row |
+| `looked_at` | Optional: comment ids a person has read and judged not urgent, each with why: `{"C6": "a moan about password rules"}`. It answers W1 for that comment |
 | `headline` | Optional. When present, `total` is the number of comments, `top_theme` the largest theme (any of them, if tied), `urgent` the length of the urgent list |
 | `notes` | Optional list of lines; `render_digest.py` writes them last |
 
@@ -57,19 +67,34 @@ letter must match.
 
 ## What the checker reports
 
-Errors E1 to E12 make the digest fail (exit 1): a missing or doubled comment, a comment without a
+Errors E1 to E13 make the digest fail (exit 1): a missing or doubled comment, a comment without a
 theme, a count or percent that does not match, a theme with comments but no quote, a quote that is
 not in its comment or comes from a comment in another theme, an urgent entry that does not hold, a
-wrong headline, a key repeated inside one JSON object (a comment coded twice).
+wrong headline, a key repeated inside one JSON object (a comment coded twice), a field of the wrong
+type or not in this format (your own may start with `x_`). With `--comments comments.json` it also fails when a comment was dropped, added or reworded since
+it was collected (E13): run it that way in a pipeline, because the digest carries its own copy.
 
-Warnings W1 to W5 ask a person to look, and fail only with `--strict`: a comment with words that
+Warnings ask a person to look, and fail only with `--strict`: a comment with words that
 often need action today but not in the urgent list (W1), more than a quarter of comments coded
 `OTHER` (W2), two comments that are word for word the same (W3), a theme with no comments this time
-(W4), and a next step over eight words (W5).
+(W4), a next step over eight words (W5), a theme with one comment (W6), a quote that starts straight
+after "not", "nobody" or "if" (W8), and a mood outside the four (W9). W4 and W6 do not apply to a theme marked
+`saved`. An urgent comment counted under a happy theme is a warning too (W16). `check_reply.py` adds its own: no bold
+headline, a saved list whose "Last time" line does not hold this digest's counts (E14), a count or a quote it cannot read, and an
+Act today row with no quote are errors; a missing part (W7), a bar out
+of proportion (W11), an unchecked "Since last time" table (W12) and parts or themes out of order (W14) are
+warnings. In both scripts, words in double quotation marks that carry no number and are in no comment
+are an error in a reply's themes table; elsewhere they are a warning
+(W10). Words in single marks or italics with no number are not read. A line that names a
+comment not in this digest is a warning (W15): it may be last week's.
+
+All the scripts that read a file take `-` for standard input. Exit 0 is a pass, 1 is a fault found, and
+2 is an input that could not be read, with one line on standard error.
 
 What no checker can catch: a quote that is word for word but cut with "..." so it means something
-else, and a comment coded to the wrong theme. A person reads the themes; the checker proves the
-arithmetic and the words.
+else, sarcasm quoted as praise, a claim written without quotation marks, a comment coded to the wrong
+theme, and **an urgent comment in quiet words that the digest leaves out**. A person reads the
+comments behind a "None found"; the checker proves the arithmetic and the words.
 
 The urgent words are a short list in `scripts/fb_common.py`. They are a prompt for a person to look,
 not a decision. A comment can be urgent with none of them, and harmless with several.

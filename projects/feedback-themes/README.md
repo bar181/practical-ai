@@ -17,7 +17,7 @@ becomes one message, and the rare urgent complaint is not lost.
 | --- | --- | --- |
 | **1. Turn a pile of comments into what people are saying.** Every theme counted, in their own words, with anything urgent first. | Everyone. No setup | [Find the themes now](#try-it-now): one message, which links [`base/INSTANT.md`](base/INSTANT.md) |
 | **2. Give your assistant a standing feedback digest.** The same themes every week, so you see what is rising, and replies drafted for you to send. | Business users and their assistants: ChatGPT, Claude, Gemini, Grok, GrokBot, Muse | Give your assistant [`base/ASSISTANT.md`](base/ASSISTANT.md): [Set up your feedback assistant](guides/2-business.md) |
-| **3. Build checked feedback digests into your agents.** A digest format a program can read, a checker for every quote and count, and a week-on-week comparison. | Developers and coding agents | Load [the skill](skills/feedback-themes/) and its scripts: [Explore the digest checker](guides/3-engineers.md) |
+| **3. Build checked feedback digests into your agents.** A digest format a program can read, a checker for every numbered quote and count, and a week-on-week comparison. | Developers and coding agents | Load [the skill](skills/feedback-themes/) and its scripts: [Explore the digest checker](guides/3-engineers.md) |
 
 ## Try it now
 
@@ -36,7 +36,8 @@ tickets, as rough as it is):
 
 **You get** a bold headline with the count and the biggest theme, then Act today, then every theme
 with a bar, its count and its customers' words, and a tally that adds up. See
-[a recorded run, unedited](base/examples/plant-shop-reviews.md). Your chatbot cannot open links?
+two recorded runs, unedited: [26 plant shop reviews](base/examples/plant-shop-reviews.md), and
+[45 help desk comments](base/examples/help-desk-comments.md) with three dangers hidden in thank-yous. Your chatbot cannot open links?
 Paste [`base/INSTANT.md`](base/INSTANT.md) in place of the link.
 
 ## What you get
@@ -70,19 +71,21 @@ the themes, the counts and what is urgent in one reply.
 Set it up once: paste [`ASSISTANT.md`](base/ASSISTANT.md) into a Claude or ChatGPT Project, a Gemini
 Gem, Grok, or a personal assistant, and save your theme list from
 [`templates/my-themes.md`](templates/my-themes.md). Then say "here are this week's reviews" or "how
-does this compare with last week?". The [business guide](guides/2-business.md) has each job.
+does this compare with last week?". The list carries last week's counts, so a new chat can compare. The [business guide](guides/2-business.md) has each job.
 
 ### How do I use it with Claude Code, Codex or another agent?
 
 Load [`skills/feedback-themes/`](skills/feedback-themes/), or in Claude Code run
 `/plugin marketplace add bar181/practical-ai`, then `/plugin install feedback-themes@practical-ai`.
-Its checker proves every quote and count in any pipeline; see the [engineer guide](guides/3-engineers.md).
+Its checker proves every count and numbered quote in any pipeline; see the [engineer guide](guides/3-engineers.md).
 
 ### Can I trust the counts?
 
 Each count is a count of comments, and the reply lists every comment's number under its theme, so
-you can check the tally yourself. For a team that needs proof, Level 3 includes a script that checks
-a reply: every quote word for word, every comment counted once.
+you can check the tally yourself. The sorting is a reading, though: ask twice and a few comments may
+move, so treat themes one or two comments apart as level. In three runs on the same 45 comments the
+urgent list was the same each time and the biggest theme was not. For a team that needs proof, Level 3
+includes a script that checks a reply: every numbered quote word for word, every comment counted once.
 
 ### Which AI tools does it work in?
 
@@ -106,7 +109,8 @@ urgent list is a prompt for you to look, not a legal or safety judgement.
 
 ## Status
 
-Draft, built and reviewed by AI on 1 December 2026; not yet tried by a person. All example content is
+Draft, built by AI on 1 December 2026, improved and reviewed again on 16 December 2026; not yet tried
+by a person. All example content is
 invented. [What was checked, and what was not](quality-results/README.md).
 
 Made by **Bradley Ross**. Part of [Practical AI](https://github.com/bar181/practical-ai). Free under [Apache 2.0](LICENSE).

@@ -8,9 +8,14 @@ Run check_digest.py first: this script refuses a digest with errors (exit 1).
 import sys
 
 from check_digest import check
-from fb_common import OTHER, URGENT, load, pct
+from fb_common import OTHER, URGENT, load, options, pct
 
 BAR = 20  # the widest bar, in blocks
+
+
+def cell(text):
+    """Text safe inside a table cell: one line, and a "|" written as "\\|"."""
+    return " ".join(str(text or "").split()).replace("|", "\\|")
 
 
 def render(d):
@@ -38,7 +43,7 @@ def render(d):
         out.append("| --- | --- | --- | --- |")
         for e in urgent:
             words = e.get("quote") or text[e["comment"]]
-            out.append(f"| {e['comment']} | \"{words}\" | {e.get('why', '')} | {e.get('move', '')} |")
+            out.append(f"| {e['comment']} | \"{cell(words)}\" | {cell(e.get('why'))} | {cell(e.get('move'))} |")
         if tally.get(URGENT):
             out.append("")
             out.append(f"Counted once, here: {tally[URGENT]} urgent {'comment fits' if tally[URGENT] == 1 else 'comments fit'} no theme below.")
@@ -54,12 +59,12 @@ def render(d):
     for tid in ranked:
         t, n = themes[tid], tally.get(tid, 0)
         bar = "█" * max(1, round(BAR * n / most))
-        words = "; ".join(f"\"{q['text']}\" ({q['comment']})" for q in t.get("quotes", [])[:2])
-        out.append(f"| {t['name']} | `{bar}` {n} ({pct(n, total)}%) | {t.get('mood', '')} | {words} | {t.get('next_step', '')} |")
+        words = "; ".join(f"\"{cell(q['text'])}\" ({q['comment']})" for q in t.get("quotes", [])[:2])
+        out.append(f"| {cell(t['name'])} | `{bar}` {n} ({pct(n, total)}%) | {cell(t.get('mood'))} | {words} | {cell(t.get('next_step'))} |")
     if tally.get(OTHER):
         bar = "\u2588" * max(1, round(BAR * tally[OTHER] / most))
-        words = "; ".join(f"\"{q['text']}\" ({q['comment']})" for q in (d.get("other_quotes") or [])[:2]) or "See the list below"
-        out.append(f"| Other | `{bar}` {tally[OTHER]} ({pct(tally[OTHER], total)}%) | mixed | {words} | |")
+        words = "; ".join(f"\"{cell(q['text'])}\" ({q['comment']})" for q in (d.get("other_quotes") or [])[:2]) or "See the list below"
+        out.append(f"| Other | `{bar}` {tally[OTHER]} ({pct(tally[OTHER], total)}%) | mixed | {words} | {cell(d.get('other_next_step'))} |")
     k = d.get("keep_doing")
     if k:
         out.append("")
@@ -98,16 +103,17 @@ def render(d):
 
 
 def main(argv):
-    args = [a for a in argv if not a.startswith("--")]
-    if not args:
-        sys.exit(__doc__)
+    args, opts = options(argv, (), ("--out",), __doc__)
+    if len(args) != 1:
+        print(__doc__, file=sys.stderr)
+        return 2
     try:
         md = render(load(args[0]))
     except ValueError as e:
         print(e, file=sys.stderr)
         return 1
-    if "--out" in argv:
-        with open(argv[argv.index("--out") + 1], "w", encoding="utf-8") as f:
+    if "--out" in opts:
+        with open(opts["--out"], "w", encoding="utf-8") as f:
             f.write(md)
     else:
         sys.stdout.write(md)

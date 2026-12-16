@@ -28,23 +28,27 @@ One reply, in this order:
 1. **The headline:** how many comments were read, how many need action today, and the biggest theme
    with its count and share.
 2. **Act today:** any comment about safety, an allergy, legal action, money taken wrongly, private
-   data, harassment, someone at risk or someone leaving, with why and a suggested move. Or "None found".
+   data, harassment, someone at risk or a customer about to leave, with why and a suggested move. Or "None found".
 3. **What people are saying:** each theme with a bar, its count and share, the mood, one or two
    quotes copied from numbered comments, and a next step.
 4. **Keep doing** and **Worth watching:** what customers love, and the small sign to keep an eye on.
 5. **Every comment, sorted:** each theme's comment numbers, and a tally that adds up to the total.
 6. **Notes:** how it split your comments and what it assumed.
 
-See three recorded runs, unedited: [26 invented plant shop reviews](../base/examples/plant-shop-reviews.md),
-[24 invented answers to a class survey](../quality-results/runs/2026-12-01-instant-evening-class/round-5/reply.md)
-and [80 invented app store reviews](../quality-results/runs/2026-12-01-instant-budget-app/round-2/reply.md).
+See four recorded runs, unedited, all on invented comments: [26 plant shop reviews](../base/examples/plant-shop-reviews.md),
+[45 help desk comments](../base/examples/help-desk-comments.md),
+[34 library comments](../quality-results/runs/2026-12-16-instant-library/reply-4.md)
+and [80 app store reviews](../quality-results/runs/2026-12-01-instant-budget-app/round-2/reply.md).
 
 ## Check before you use it
 
 - **The tally.** The numbers in "Every comment, sorted" add up to the total in the headline.
-- **The urgent list.** Read every comment in Act today yourself, in full, before you act on it.
+- **The urgent list.** Read every comment in Act today yourself, in full, before you act on it. If it
+  says "None found" and people could be hurt by what you do, skim the comments yourself too.
 - **The quotes.** Search your original for any quote before you use it in public, and ask before
   you name a customer.
+- **The biggest theme.** Another run may sort a few comments differently. A lead of one or two comments
+  is not a ranking.
 - **The themes.** They are the chatbot's reading. If one is wrong, say "move C7 to delivery" and it
   will recount.
 

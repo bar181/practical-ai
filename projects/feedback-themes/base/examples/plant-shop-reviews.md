@@ -2,9 +2,9 @@
 
 This is what a good result looks like. Made on 1 December 2026 by a fresh AI session (Claude) playing
 a plain chatbot, given only the message below and the text of
-[`INSTANT.md`](../INSTANT.md), which the message links to. It ran on the version before the last three
-small wording changes; [the run on the final file](../../quality-results/runs/2026-12-01-instant-plant-shop/round-6/reply.md)
-gives the same headline and urgent comments. The shop, its reviews and the names in them
+[`INSTANT.md`](../INSTANT.md), which the message links to. The instructions have improved since;
+[the run on 16 December](../../quality-results/runs/2026-12-01-instant-plant-shop/reply-2026-12-16.md)
+lifts out the same two urgent comments. The shop, its reviews and the names in them
 are invented. Nothing below the line is edited. A script checked it afterwards: every comment counted
 once, the tally adds up, and all 20 quotes are word for word in the comments they name
 ([`check_reply.py`](../../skills/feedback-themes/scripts/check_reply.py), recorded in

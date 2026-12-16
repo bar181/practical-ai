@@ -17,6 +17,9 @@
    first digest and say "keep these themes": the assistant writes the block for you. Add it to the
    Project's files or instructions. If your assistant cannot keep files, paste it with each week's
    comments.
+3. After each digest the assistant gives you the list again, with this week's counts on its last line.
+   Put it over the old one. That one block is all next week's chat needs to compare the two weeks: no
+   old digest to find, no old chat to reopen.
 
 Where each part goes. These are the places each product offers for standing instructions and
 files; none has been tested with this tool yet.
@@ -83,7 +86,8 @@ Here are this week's reviews from Google and the comment cards:
 ```
 
 The headline, Act today, every theme against your saved list with a bar, count and quotes, and the
-tally. A new theme appears only when two or more comments fit none of yours, marked "new". A worked
+tally, then your theme list brought up to date. A new theme appears only when two or more comments fit
+none of yours, marked "new". A worked
 example, made from the same instructions: [26 invented plant shop reviews](../base/examples/plant-shop-reviews.md).
 
 ## Compare with last week
@@ -92,7 +96,8 @@ example, made from the same instructions: [26 invented plant shop reviews](../ba
 How does this compare with last week?
 ```
 
-Give it last week's digest if it is not in this chat. It sets each theme's share beside last week's,
+Ask it in any chat that has your theme list: last week's counts are on the list's last line. It
+knows last week's counts, not last week's comments. It sets each theme's share beside last week's,
 because the number of comments changes: a theme moving 5 points or more is rising or falling. Level 3's
 `compare_digests.py` does the same arithmetic exactly, for a team that keeps the JSON.
 
