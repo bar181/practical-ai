@@ -38,7 +38,7 @@ comments, `scripts/render_digest.py` writes the same Markdown as the Level 1 rep
     "C7": { "theme": "URGENT" }
   },
   "urgent": [
-    { "comment": "C7", "why": "Safety: an allergic reaction", "quote": "Words from C7", "move": "Optional: what to do today" }
+    { "comment": "C7", "why": "Safety: an allergic reaction", "quote": "Words from C7", "move": "What to do today: a warning if left out" }
   ],
   "keep_doing": "Optional: one line on what customers like most, with a quote",
   "quiet_signal": "Optional: one line on a small theme or single comment worth watching",
@@ -75,24 +75,30 @@ type or not in this format (your own may start with `x_`). With `--comments comm
 it was collected (E13): run it that way in a pipeline, because the digest carries its own copy.
 
 Warnings ask a person to look, and fail only with `--strict`: a comment with words that
-often need action today but not in the urgent list (W1), more than a quarter of comments coded
-`OTHER` (W2), two comments that are word for word the same (W3), a theme with no comments this time
+often need action today but not in the urgent list (W1), more than one comment in eight, and more than
+two, coded `OTHER` (W2), two comments that are word for word the same (W3), a theme with no comments this time
 (W4), a next step over eight words (W5), a theme with one comment (W6), a quote that starts straight
-after "not", "nobody" or "if" (W8), and a mood outside the four (W9). W4 and W6 do not apply to a theme marked
+after "not", "nobody" or "if", or whose "..." leaves one out (W8), a mood outside the four (W9), an urgent
+entry with no suggested move (W13), and a theme named for a kind of comment, such as "General comments" or
+"Complaints" (W19). W4 and W6 do not apply to a theme marked
 `saved`. An urgent comment counted under a happy theme is a warning too (W16). `check_reply.py` adds its own: no bold
-headline, a saved list whose "Last time" line does not hold this digest's counts (E14), a count or a quote it cannot read, and an
-Act today row with no quote are errors; a missing part (W7), a bar out
-of proportion (W11), an unchecked "Since last time" table (W12) and parts or themes out of order (W14) are
-warnings. In both scripts, words in double quotation marks that carry no number and are in no comment
-are an error in a reply's themes table; elsewhere they are a warning
-(W10). Words in single marks or italics with no number are not read. A line that names a
+headline, a saved list whose "Last time" line is missing or does not hold this digest's counts (E14), a count or a quote it
+cannot read, and an Act today row with no quote or no comment number are errors; a missing part (W7), a bar out
+of proportion (W11), parts or themes out of order (W14), a headline that hides a tie or a lead of one or two
+(W17), a saved list that still says "(new)" (W18) and words outside the quotation marks in Act today (W20)
+are warnings. With `--block LAST.md`, last time's saved list, it also fails when a line the person keeps was
+lost, a theme is neither saved nor marked "(new)" (E15), or a "Since last time" table has a wrong count or
+label (E16); without `--block` that table is a warning (W12). In both scripts, words in double quotation marks that carry no number and are in no comment
+are an error in a reply's themes table; elsewhere three words or more (two in an urgent entry's `why`) are a
+warning (W10), and so are words in italics beside the number of a comment that does not hold them. Words in single marks or italics with no number are not read. A line that names a
 comment not in this digest is a warning (W15): it may be last week's.
 
 All the scripts that read a file take `-` for standard input. Exit 0 is a pass, 1 is a fault found, and
 2 is an input that could not be read, with one line on standard error.
 
 What no checker can catch: a quote that is word for word but cut with "..." so it means something
-else, sarcasm quoted as praise, a claim written without quotation marks, a comment coded to the wrong
+else (a "not" or "if" right beside the cut is a warning), a quote of the wrong sentence, an invented quote of two words
+in prose, a false source, sarcasm quoted as praise, a claim written without quotation marks, a comment coded to the wrong
 theme, and **an urgent comment in quiet words that the digest leaves out**. A person reads the
 comments behind a "None found"; the checker proves the arithmetic and the words.
 
@@ -107,17 +113,18 @@ digest of 20 invented issues that passes the checker.
 Every digest, in a chat or from `render_digest.py`, has these parts in this order:
 
 1. A bold headline: the number of comments read, how many need action today, and the biggest theme
-   with its count and share.
+   with its count and share. A tie is named ("tied with ..."), and so is a lead of only one or two comments
+   ("just ahead of ..."), because another reading could reverse it.
 2. **Act today**: each urgent comment with its words, why, and a suggested move; or "None found",
    with what was looked for.
 3. **What people are saying**: one row per theme, largest first: the count and share with a bar,
    the mood, one or two quotes with their comment numbers, and a next step.
 4. **Keep doing**: one line on what customers like most, with a quote.
 5. **Worth watching**: one small theme or comment that may be an early sign.
-6. **Every comment, sorted**: each theme's comment numbers, then "Act today" and "Other", and the
+6. **Every comment, sorted**: each theme's comment numbers, then "Act today only" and "Other", and the
    tally, which adds up to the total.
-7. **Notes**: four short bullets at most: how the comments were split, what was assumed, and what to
-   check before acting.
+7. **Notes**: three short bullets at most (the checker warns above four): what was assumed, and what to check
+   before acting.
 
 `render_digest.py` writes every part from the JSON; parts 4, 5 and 7 only when `keep_doing`,
 `quiet_signal` and `notes` are given.

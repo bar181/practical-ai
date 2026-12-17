@@ -6,7 +6,7 @@ same themes every week are what make "rising" and "falling" mean something. The 
 invented: replace them.
 
 ```
-My feedback themes (saved <date>)
+My feedback themes (saved <today's date>)
 Source: <where the comments come from, for example "Google reviews and the comment cards">
 1. <Theme>: <what belongs in it, one line>
    Example: Waited too long: orders or replies that took longer than promised
@@ -15,7 +15,7 @@ Source: <where the comments come from, for example "Google reviews and the comme
 4. <Theme>: <what belongs in it>
 Urgent for us also includes: <anything beyond safety, legal, money, privacy and leaving,
 for example "any mention of a named member of staff">
-Last time (<period>, <N> comments, <U> urgent in all): <leave empty the first time; the assistant fills in each theme's
-count after every digest, so next week's comparison needs only this block>
 Replies: <how you sign off, and anything you never promise, for example "never offer refunds in writing">
+Watching: <leave empty; the assistant notes last time's small sign and urgent comments here>
+Last time (<period>, <N> comments, <U> urgent in all): <leave empty; the assistant fills in each theme's count>
 ```

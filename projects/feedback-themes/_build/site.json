@@ -39,15 +39,15 @@
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Run by fresh AI sessions (Claude) on five invented inputs: 14 replies on 1 December 2026 (plant shop, class survey, 80 app reviews) and 12 on 16 December, ten of them on 34 library and 45 help desk comments written by a session that had not seen the tool. The last four used the shipped file. Each session had only the README's message and the text of INSTANT.md; no chat app fetched the link, which opens only after merge. Not yet tried by a person.",
-        "function": "check_reply.py passes 25 of 26 replies: every comment counted once, the tally equal to the total, every numbered quote word for word. The one failure left out the last of 80 comments, and the rerun read all 80. Every run found every urgent comment, including three in each unseen pile hidden in cheerful words. Three runs on the same 45 comments gave the same urgent list but not the same biggest theme. A separate session found one comment in 208 under a theme whose name did not fit, in six earlier replies; the round 3 reviewer found none in 169 in the four on the shipped file.",
-        "quality": "Three reviewer sessions that did not build it. Immediate value 82, 86, then 87, and 89 when the third rechecked its fixes; zero configuration 85, 86, 86 (target 100: no chat app has opened the link yet). Overall 79, 84, 84, then 86 at the recheck.",
+        "text": "Run by fresh AI sessions (Claude) on six invented inputs, 33 replies between 1 and 17 December 2026. Three inputs, 34 library, 45 help desk and 38 tenant comments, were written by sessions that had not seen the tool. The last three replies used the shipped file. Each session had only the README's message and the text of INSTANT.md; no chat app fetched the link, which opens only after merge. Not yet tried by a person.",
+        "function": "check_reply.py passes 32 of 33 replies: every comment counted once, the tally equal to the total, numbered quotes word for word. The one failure left out the last of 80 comments, and the rerun read all 80. Every run found every urgent comment, including three in each unseen pile hidden in cheerful words, and no tenant run lifted a false alarm. The biggest theme can move between runs; the headline now says when the lead is thin. On the shipped file a reviewer found one misfit in 100 placings.",
+        "quality": "Four reviewer sessions that did not build it. Immediate value 82, 86, 87, then 72 from a stricter fourth and 75 after its fixes: with 40 comments or fewer the reply is longer than the input. Zero configuration 85, 86, 86, 82 (target 100: no chat app has opened the link yet). Overall 79, 84, 84, 73, and 74 at the last recheck.",
         "runs": [
-          "quality-results/runs/2026-12-16-instant-helpdesk/reply-4.md",
+          "quality-results/runs/2026-12-17-instant-tenants/reply-4.md",
+          "quality-results/runs/2026-12-16-instant-helpdesk/reply-8.md",
           "quality-results/runs/2026-12-16-instant-library/reply-4.md",
-          "quality-results/runs/2026-12-01-instant-budget-app/round-2/reply.md",
-          "quality-results/runs/2026-12-16-checks.md",
-          "quality-results/review-round-3.md"
+          "quality-results/runs/2026-12-17-checks.md",
+          "quality-results/review-round-4.md"
         ]
       }
     },
@@ -93,7 +93,7 @@
           "name": "Claude",
           "kind": "chatbot",
           "tested": "not tested",
-          "note": "Written for a Claude Project; simulated outside any platform, most recently three weeks in a row on 16 December 2026; not yet run in Claude itself"
+          "note": "Written for a Claude Project; simulated outside any platform, most recently three weeks in a row on 17 December 2026; not yet run in Claude itself"
         },
         {
           "name": "ChatGPT",
@@ -135,14 +135,14 @@
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Simulated outside any platform: four rounds on 1 December 2026, and three weeks in a row on 16 December, each week a new AI session with only ASSISTANT.md and the theme list the week before had handed over. The builder stood in for the person and saved the list. No platform has run the test scripts, and no person.",
-        "function": "On the shipped file all three weekly digests pass check_reply.py. Both comparisons, made from the saved list alone, match compare_digests.py on every count and label (15 of 15) and on the urgent totals. Week 3 found a dog that got out through a faulty gate inside a happy review. The person's own rule for replies, given in week 1, was kept through all three lists and followed in week 2's drafts.",
-        "quality": "Three reviewer sessions that did not build it. Business value 80, 82, 83, then 86 at the recheck; assistant usability 66, 68, 71, then 73 (target 90: no platform tested, and a person must save the new list each week).",
+        "text": "Simulated outside any platform: four rounds on 1 December 2026, and three weeks in a row on 16 and 17 December, each week a new AI session with only ASSISTANT.md, the skill and the theme list the week before had handed over. The builder stood in for the person and saved the list. No platform has run the test scripts, and no person.",
+        "function": "On the shipped file all three weekly digests pass check_reply.py, and both comparisons, made from the saved list alone, match compare_digests.py on every count, label and urgent total (15 of 15 rows). Week 3 found a dog that got out through a faulty gate inside a happy review, and asked whether week 2's two urgent comments were put right. The person's own rule for replies was kept through all three lists. It did not link a second bad trim to the first.",
+        "quality": "Four reviewer sessions that did not build it. Business value 80, 82, 83, then 66 from a stricter fourth and 69 after its fixes; assistant usability 66, 68, 71, 55 (target 90: no platform tested, and a person must save the new list each week).",
         "runs": [
-          "quality-results/runs/2026-12-16-level-2-three-weeks/week-3-message-1.md",
-          "quality-results/runs/2026-12-16-level-2-three-weeks/week-3-message-2.md",
-          "quality-results/runs/2026-12-16-level-2-three-weeks/week-2-message-3.md",
-          "quality-results/runs/2026-12-16-checks.md"
+          "quality-results/runs/2026-12-17-level-2-three-weeks/week-3-message-1.md",
+          "quality-results/runs/2026-12-17-level-2-three-weeks/week-3-message-2.md",
+          "quality-results/runs/2026-12-17-level-2-three-weeks/week-3-message-3.md",
+          "quality-results/runs/2026-12-17-checks.md"
         ]
       }
     },
@@ -181,7 +181,7 @@
         {
           "name": "Reply checker",
           "path": "skills/feedback-themes/scripts/check_reply.py",
-          "what": "Reads a chat reply in Markdown back into the format and checks it, headline, Act today quotes and tally included. A count, or a quote in the themes table, that it cannot read is an error"
+          "what": "Reads a chat reply in Markdown back into the format and checks it, headline, Act today quotes and tally included. A count, or a quote in the themes table, that it cannot read is an error. With last time's saved list (--block) it also checks the new list and a Since last time table"
         },
         {
           "name": "Renderer",
@@ -191,12 +191,12 @@
         {
           "name": "Comparison",
           "path": "skills/feedback-themes/scripts/compare_digests.py",
-          "what": "Each theme's share last time and this time, labelled new, rising, falling, gone or steady from exact shares; refuses a digest with errors"
+          "what": "Each theme's share last time and this time, labelled new, rising, falling, gone or steady from exact shares, and only when the move is worth two comments or more; refuses a digest with errors"
         },
         {
           "name": "Tests",
           "path": "skills/feedback-themes/scripts/test_scripts.py",
-          "what": "70 standard library unit tests"
+          "what": "86 standard library unit tests"
         }
       ],
       "acceptance": [
@@ -208,14 +208,14 @@
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Two coding agents new to the project followed guides/3-engineers.md, on 20 invented issues (1 December 2026) and 45 invented help desk comments (16 December), and then tried to break the checker. A reviewer tried again after the fixes. Not yet installed as a plugin by a person.",
-        "function": "70 tests pass. Both agents' digests passed the checker and met the contract. Wrong digests and replies that passed in silence: the second agent's, 37 of 52 before the fixes and 9 after; the reviewer's, 38 of 50 before and 11 after. Of 21 new ones the reviewer tried at its recheck, 17 passed; the worst of those are fixed, with tests and no fresh attack since.",
-        "quality": "Three reviewer sessions that did not build it. Engineering utility 84, 87, 85, then 87 at the recheck; integration flexibility 78, 83, 84, then 86.",
+        "text": "Three coding agents new to the project followed guides/3-engineers.md, on invented issues, help desk and library comments (1, 16 and 17 December 2026), and then tried to break the checker. Two reviewers tried too. Not yet installed as a plugin by a person.",
+        "function": "86 tests pass. Every agent's digest passed the checker and met the contract. Each new attacker got many wrong inputs past it in silence: 37 of 52 and 38 of 50 on 16 December, 26 of 40 on 17 December, then 36 of 37 aimed at gaps read in the code, while all 12 plain slips failed. Most of what the first three found is fixed; most of the last 36 are not.",
+        "quality": "Four reviewer sessions that did not build it. Engineering utility 84, 87, 85, then 73 from a stricter fourth and 74 after its fixes; integration flexibility 78, 83, 84, 66.",
         "runs": [
+          "quality-results/runs/2026-12-17-level-3/break-report.md",
+          "quality-results/runs/2026-12-17-level-3/before-and-after.md",
           "quality-results/runs/2026-12-16-level-3/break-report.md",
-          "quality-results/runs/2026-12-16-level-3/replay-after-fixes.md",
-          "quality-results/runs/2026-12-01-level-3/note.md",
-          "quality-results/runs/2026-12-01-level-3/break-attempts.md"
+          "quality-results/runs/2026-12-01-level-3/note.md"
         ]
       }
     }

@@ -30,17 +30,19 @@ Every digest, in this order (the full rules are in
 [`references/digest-format.md`](skills/feedback-themes/references/digest-format.md)):
 
 1. A bold headline: "N comments read. U need action today. The biggest theme: <theme> (n of N, p%)."
+   A tie adds "tied with ..."; a lead of one or two comments adds "just ahead of ...".
 2. Act today: comment, their words, why today, suggested move; or "None found" with what was looked for.
 3. What people are saying: one row per theme, largest first, with a bar, count and share, mood, one or
    two word-for-word quotes with comment numbers, and a next step.
 4. Keep doing, and Worth watching: one line each.
 5. Every comment, sorted: each theme's comment numbers, and a tally that equals N.
-6. Notes: how the comments were split and what was assumed.
+6. Notes, three at most: how the comments were split and what was assumed.
 
 `scripts/check_digest.py` (for JSON) and `scripts/check_reply.py` (for a Markdown reply) exit 0 only
-when every comment is coded once, every count and share matches the coding, and every quote with a
-comment number is word for word in that comment. Words in quotation marks with no number are a warning;
-run `--strict` to stop on it. Always give `check_digest.py` the collected comments with `--comments`.
+when every comment is coded once, every count and share matches the coding, and every quote it can read (in double
+marks, with its comment number) is word for word in that comment. Words in quotation marks with no number are a warning;
+run `--strict` to stop on it. Always give `check_digest.py` the collected comments with `--comments`, and
+`check_reply.py` last time's saved theme list with `--block` when there is one.
 
 ## Rules that never bend
 

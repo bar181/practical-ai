@@ -2,13 +2,14 @@
 
 Writes a checked feedback-themes/1 digest as Markdown, in the same order as the Level 1 reply:
 the headline, act today, the themes with a bar and their words, keep doing, worth watching, every comment
-sorted, the tally, and the notes if the JSON has them. Tied biggest themes are named together. Counts and percentages come from the coding, never from stated numbers.
+sorted, the tally, and the notes if the JSON has them. Tied biggest themes are named together, and a theme
+one or two comments behind is named as close. Counts and percentages come from the coding, never from stated numbers.
 Run check_digest.py first: this script refuses a digest with errors (exit 1).
 """
 import sys
 
 from check_digest import check
-from fb_common import OTHER, URGENT, load, options, pct
+from fb_common import OTHER, URGENT, close_behind, load, options, pct
 
 BAR = 20  # the widest bar, in blocks
 
@@ -32,9 +33,12 @@ def render(d):
     out = []
     u = len(urgent)
     ties = [themes[t]["name"] for t in ranked[1:] if tally.get(t, 0) == tally[top]]
-    tied = (f", tied with {ties[0]}" if len(ties) == 1 else f", tied with {len(ties)} others" if ties else "")
+    tied = (f", tied with {' and '.join(ties)}" if 1 <= len(ties) <= 2 else f", tied with {len(ties)} others" if ties else "")
+    near = close_behind({t: tally.get(t, 0) for t in ranked})
+    ahead = (", just ahead of " + " and ".join(f"{themes[t]['name']} ({tally[t]})" for t in near) if 1 <= len(near) <= 2
+             else f", just ahead of {len(near)} others" if near else "")
     out.append(f"**{total} comments read. {u if u else 'None'} {'needs' if u == 1 else 'need'} action today. "
-               f"The biggest theme: {themes[top]['name']}{tied} ({tally[top]} of {total}, {pct(tally[top], total)}%).**")
+               f"The biggest theme: {themes[top]['name']}{tied} ({tally[top]} of {total}, {pct(tally[top], total)}%){ahead}.**")
     out.append("")
     out.append("## Act today")
     if urgent:
@@ -87,7 +91,7 @@ def render(d):
     key = lambda c: int(c[1:]) if c[1:].isdigit() else 0
     extra = [r for r in (URGENT, OTHER) if r in groups]
     for tid in ranked + extra:
-        name = {OTHER: "Other", URGENT: "Act today"}.get(tid) or themes[tid]["name"]
+        name = {OTHER: "Other", URGENT: "Act today only"}.get(tid) or themes[tid]["name"]
         ids = sorted(groups.get(tid, []), key=key)
         out.append(f"- **{name} ({len(ids)}):** {', '.join(ids)}")
     parts = " + ".join(str(len(groups.get(t, []))) for t in ranked + extra)

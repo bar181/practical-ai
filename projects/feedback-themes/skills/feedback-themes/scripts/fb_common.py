@@ -73,7 +73,7 @@ def quote_in(quote, comment):
     return True
 
 
-NEGATIVE = re.compile(r"(?:\b(?:not|never|no|none|nobody|nothing|without|unless|if|cant|cannot|dont|didnt|doesnt|isnt|wasnt|wont|hardly)|n't)\s+$", re.I)
+NEGATIVE = re.compile(r"(?:\b(?:not|never|no|none|nobody|nothing|without|unless|if|cannot|(?:ca|do|did|does|is|was|were|wo|would|could|should|have|has|had|are)nt|hardly)|n't)\s+$", re.I)
 
 
 def after_negative(quote, comment):
@@ -82,6 +82,43 @@ def after_negative(quote, comment):
     first = next((p.strip() for p in same(quote).split("...") if p.strip()), "")
     at = same(comment).find(first) if first else -1
     return at > 0 and bool(NEGATIVE.search(same(comment)[:at]))
+
+
+DROPPED = re.compile(r"\b(?:not|never|no|none|nobody|nothing|without|unless|if|cannot|(?:ca|do|did|does|is|was|were|wo|would|could|should|have|has|had|are)nt|hardly)\b|n't\b", re.I)
+
+
+def drops_negative(quote, comment):
+    """True when the "..." in a quote stands for words that hold a "not", a "nobody" or an "if"."""
+    q, c, at = same(quote), same(comment), 0
+    for i, p in enumerate(x.strip() for x in q.split("...") if x.strip()):
+        start = c.find(p, at)
+        if start < 0:
+            return False
+        if i and DROPPED.search(c[at:start]):
+            return True
+        at = start + len(p)
+    return False
+
+
+def cut_warning(quote, comment):
+    """Why a word-for-word quote may say the opposite of its comment, or None."""
+    if not quote_in(quote, comment):
+        return None
+    if after_negative(quote, comment):
+        return "starts straight after a negative"
+    last = [p.strip() for p in same(quote).split("...") if p.strip()][-1]
+    if re.match(r"[\s,]*(?:but )?(?:if|unless|except)\b", same(comment)[same(comment).rfind(last) + len(last):], re.I):
+        return "stops just before an 'if'"
+    return "leaves out a negative at the '...'" if drops_negative(quote, comment) else None
+
+
+# Words in italics with a comment number: *words* (C4). Not bold.
+_ITALIC = re.compile(r"(?<![*_\w])[*_]([^*_\"\u201c\u201d]+)[*_](?![*_\w])\s*[(\[](C\d+)\b")
+
+
+def italic_quotes(line):
+    """Every (words, comment id) written in italics with a number and no quotation marks."""
+    return [(m.group(1).strip(), m.group(2)) for m in _ITALIC.finditer(line)]
 
 
 # A quote with its comment number: "words" (C4), also in italics, in single marks, as [C4] or - C4,
@@ -123,7 +160,11 @@ def wrong_part(words, comment, prose=False):
 
 def loose_quotes(line, texts, at_least=3):
     """Words in double quotation marks, with no comment number, that are in no comment."""
-    numbered = [q for q, _ in numbered_quotes(line)]
+    numbered = []
+    for q, _ in numbered_quotes(line):
+        if re.search(r"[\"\u201c\u201d]", q) and not any(quote_in(q, t) for t in texts):
+            q = re.split(r"[\"\u201c\u201d]", q)[-1]  # an earlier quote on the line has no number of its own
+        numbered.append(q)
     out = []
     for q in re.findall(r"[\"\u201c]([^\"\u201c\u201d]+)[\"\u201d]", line):
         if (len(q.split()) >= at_least and not any(q.strip(" *_") in n for n in numbered)
@@ -211,6 +252,37 @@ def load(path):
     if dupes:
         data[DUPLICATES] = dupes
     return data
+
+
+CLOSE = 2  # comments: another reading could move this many, so a lead this small is not a ranking
+
+
+def close_behind(counts):
+    """The themes one or two comments behind the largest, when nothing ties with it. counts: id to number
+    of comments, without Other and Act today."""
+    ranked = sorted(counts.values(), reverse=True)
+    if len(ranked) < 2 or ranked[0] == ranked[1]:
+        return []
+    return [t for t, n in counts.items() if n and 0 < ranked[0] - n <= CLOSE]
+
+
+def label(last, last_total, this, this_total, step=5, least=2):
+    """new, gone, rising, falling or steady. Rising and falling need a move in the exact share of "step"
+    points and of "least" comments' worth in the smaller period, so one comment never makes a trend."""
+    if not last and this:
+        return "new"
+    if last and not this:
+        return "gone"
+    move = 100 * this / this_total - 100 * last / last_total
+    if abs(move) < step - 1e-9 or abs(move) < 100 * least / min(last_total, this_total) - 1e-9:
+        return "steady"
+    return "rising" if move > 0 else "falling"
+
+
+def moved(last, last_total, this, this_total, step=5, least=2):
+    """label() for Other and Act today, which are never new or gone."""
+    tiny = 1e-12
+    return label(last or tiny, last_total, this or tiny, this_total, step, least)
 
 
 def pct(n, total):

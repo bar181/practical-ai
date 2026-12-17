@@ -1,5 +1,5 @@
 """check_reply.py COMMENTS REPLY.md [--lines] [--skip N] [--saved] [--looked-at C6,C20] [--strict]
-               [--json] [--save DIGEST.json]
+               [--block LAST.md] [--json] [--save DIGEST.json]
 
 Checks a digest a chatbot wrote in Markdown (the Level 1 or Level 2 reply) against the comments it
 was given, with the same rules as check_digest.py. Use it to check a chat reply before you rely on it.
@@ -11,19 +11,31 @@ match the reply's: C1 is the first comment. REPLY.md may be "-" to read standard
 It rebuilds the digest in the feedback-themes/1 format from the bold headline, the Act today table,
 the themes table, the "Every comment, sorted" lines and the tally, and runs check_digest.py's checks on
 it. It also checks:
-  E5  the number written on a sorted line, and the Other row, against the comments listed; a count it
+  E5  the number written on a sorted line, the "of N" in a row, and the Other row with its share, against the comments listed; a count it
       cannot read ("14 comments, 31%" for "14 (31%)") is an error
   E7  every quote with a comment number, anywhere in the reply; and in the themes table's "In their
       words", every quote it cannot read or that has no number and is in no comment
-  E9  every Act today row quotes its comment
+  E9  every Act today row names a comment and quotes it
   E10 there is one headline, with the right totals, share and tie; the tally's numbers are those of the
       lines above it, and add up
+  E10 (also) a "just ahead of" in the headline that does not match the themes one or two comments behind
   E14 the "Last time" line of a saved theme list in the reply has this digest's counts, total and urgent total.
-      Next week's comparison rests on that line alone
+      Next week's comparison rests on that line alone, so a list without one fails. Each theme in the list
+      is in the digest
+  E15 with --block, the saved list as it was before this reply: every line the person keeps (the source, each
+      theme, "Urgent for us", "Replies") is in the new one word for word, each saved theme is in the digest, and any
+      other theme is marked "(new)". Leave --block out when they asked for a change to the list
+  E16 with --block, a "Since last time" table: last time's counts, this digest's, the labels, and no theme left
+      out. When the comparison was a second message, put the two messages in one file
 Warnings of its own (errors with --strict):
   W7  a part is missing: Act today, Keep doing, Worth watching or Notes
-  W11 a longer bar on a smaller theme
-  W12 a "Since last time" table, which this script does not check: use compare_digests.py
+  W13 a theme's row has no next step
+  W11 a longer bar on a smaller theme, or one far out of proportion
+  W17 one biggest theme is named while another is level, or one or two comments behind, and the headline does
+      not say so
+  W20 words outside the quotation marks in Act today's "Their words"
+  W18 a saved list that marks a theme "(new)", or leaves out the number of comments or of urgent ones
+  W12 a "Since last time" table that could not be checked, because --block was not given or has no counts
   W14 out of order: a smaller theme above a larger one, Other not last, or the parts not in their order
 
 Elsewhere, words in double quotation marks with no number, three words or more and in no comment, are a
@@ -41,8 +53,8 @@ import re
 import sys
 
 from check_digest import check
-from fb_common import (FORMAT, OTHER, URGENT, cannot_read, load, loose_quotes, numbered_quotes, options, pct, quote_in, read_text,
-                       wrong_part)
+from fb_common import (FORMAT, OTHER, URGENT, cannot_read, close_behind, cut_warning, label, load, loose_quotes, moved, norm, numbered_quotes, options, pct,
+                       quote_in, read_text, wrong_part)
 from number_comments import from_text, number
 
 ROW = re.compile(r"^\s*\|(.+?)(?<!\\)\|?\s*$")
@@ -108,18 +120,28 @@ def act_today_quotes(cell):
     return (whole.group(1) if whole else cell), pieces
 
 
+WORDS = {w: str(i) for i, w in enumerate("one two three four five six seven eight nine ten".split(), 1)}
+
+
+def digits(text):
+    """"four others" as "4 others"."""
+    return re.sub(r"^(\w+)(?= others?$)", lambda m: WORDS.get(m.group(1).lower(), m.group(1)), text)
+
+
 def parse(reply):
     d = {"themes": [], "coding": {}, "urgent": [], "headline": {}, "_problems": [], "_warnings": []}
     wrong = d["_problems"].append
     h = re.search(r"\*\*(\d+) comments read\. (None|\d+) needs? action today\. The biggest theme: (.+?) "
-                  r"\((\d+) of (\d+)(?: each)?, (\d+)\s*%(?: each)?\)\.?\*\*", reply)
-    top_name = tied = None
+                  r"\((\d+) of (\d+)(?: each)?, (\d+)\s*%(?: each)?\)(?:,? tied with (.+?))?(?:, just ahead of (.+?))?\.?\*\*", reply)
+    top_name = tied = ahead = None
     if h:
         d["headline"] = {"total": int(h.group(1)), "urgent": 0 if h.group(2) == "None" else int(h.group(2)),
                          "top_count": int(h.group(4))}
         d["_headline"] = (int(h.group(5)), int(h.group(6)))
         top_name, *rest = re.split(r",? tied with ", h.group(3).strip())
-        tied = rest[0] if rest else None
+        rest = rest[0] if rest else h.group(7)  # "X, tied with Y (3 of 17, 18%)" or "X (3 of 17, 18%), tied with Y"
+        tied = digits(rest) if rest else None
+        ahead = digits(h.group(8)) if h.group(8) else None
     else:
         wrong("E10 no bold headline in the form '**N comments read. U need action today. "
               "The biggest theme: X (n of N, p%).**'")
@@ -134,7 +156,7 @@ def parse(reply):
             continue
         found = True
         name = m.group(1).strip().rstrip(":").strip()
-        reserved = {"other": OTHER, "act today": URGENT}.get(key(name))
+        reserved = {"other": OTHER, "act today": URGENT, "act today only": URGENT}.get(key(name))
         if not reserved and key(name) in ids:
             wrong(f"E11 two sorted lines are for {name!r}")
         tid = reserved or ids.setdefault(key(name), f"T{len(ids) + 1}")
@@ -146,6 +168,7 @@ def parse(reply):
             if cid in d["coding"]:
                 wrong(f"E3 {cid} is listed under two themes in 'Every comment, sorted'")
             d["coding"][cid] = {"theme": tid}
+    d["_sorted"] = dict(ids)
     if not found:
         raise LookupError("no 'Every comment, sorted' lines found, in the form '<Theme> (n): C1, C4'")
     tally = re.search(r"((?:\d+\s*\+\s*)+\d+)\s*=\s*(\d+)", "\n".join(section(reply, "Every comment")).replace("*", ""))
@@ -168,7 +191,9 @@ def parse(reply):
         name = re.sub(r"\*", "", r[0]).strip()
         other = key(name) == "other"
         how, words = r[1] if len(r) > 1 else "", r[3] if len(r) > 3 else ""
-        cnt = re.search(r"(\d+)(?:\s+of\s+\d+)?\s*\((\d+)\s*%\)", how)
+        cnt = re.search(r"(\d+)(?:\s+of\s+(\d+))?\s*\((\d+)\s*%\)", how)
+        if cnt and cnt.group(2) and int(cnt.group(2)) != len(d["coding"]):
+            wrong(f"E5 the row for {name!r} says 'of {cnt.group(2)}'; {len(d['coding'])} comments are sorted")
         quotes = [{"comment": c, "text": q} for q, c in numbered_quotes(words)]
         if not cnt:
             wrong(f"E5 the count for {name!r} cannot be read: {how!r}. Write it as 12 (30%)")
@@ -190,6 +215,8 @@ def parse(reply):
             listed = sum(e["theme"] == OTHER for e in d["coding"].values())
             if cnt and int(cnt.group(1)) != listed:
                 wrong(f"E5 the Other row says {cnt.group(1)} comments; the sorted lines give {listed}")
+            elif cnt and int(cnt.group(3)) != pct(listed, len(d["coding"])):
+                wrong(f"E5 the Other row says {cnt.group(3)}%; {listed} of {len(d['coding'])} is {pct(listed, len(d['coding']))}%")
             continue
         if key(name).startswith("act today"):
             wrong(f"E5 {name!r} is a row in the themes table: an urgent comment that fits no theme is shown once, "
@@ -198,16 +225,21 @@ def parse(reply):
         tid = find(ids, name) or ids.setdefault(key(name), f"T{len(ids) + 1}")
         t = {"id": tid, "name": name, "quotes": quotes}
         if cnt:
-            t["count"], t["percent"] = int(cnt.group(1)), int(cnt.group(2))
+            t["count"], t["percent"] = int(cnt.group(1)), int(cnt.group(3))
         if len(r) > 2:
             t["mood"] = r[2].lower()
         if len(r) > 4:
             t["next_step"] = r[4]
+        if len(r) < 5 or not re.search(r"\w", r[4]):
+            d["_warnings"].append(f"W13 the row for {name!r} has no next step")
         d["themes"].append(t)
     for n, size, name in bars:
         longer = next((b for b in bars if b[0] > n and b[1] < size), None)
         if longer:
             d["_warnings"].append(f"W11 the bar for {name!r} ({n}) is longer than the bar for {longer[2]!r} ({longer[0]})")
+        most, long = max(b[0] for b in bars), max(b[1] for b in bars)
+        if not longer and most and abs(size - long * n / most) > 1 + long / 8:
+            d["_warnings"].append(f"W11 the bar for {name!r} has {size} blocks; {n} beside {most} at {long} is about {round(long * n / most)}")
     order = d.pop("_order", [])
     for (o1, n1, _), (o2, n2, b) in zip(order, order[1:]):
         if o1 or (not o2 and n2 > n1):
@@ -222,10 +254,20 @@ def parse(reply):
     if tied:
         counts = {t["id"]: t.get("count") for t in d["themes"]}
         level = [i for i, n in counts.items() if n == d["headline"]["top_count"]]
+        listed = named(d, tied)
         others = re.match(r"^(\d+) others?$", tied)
-        if (others and int(others.group(1)) != len(level) - 1) or (not others and find(ids, tied) not in level):
+        if (others and int(others.group(1)) != len(level) - 1) or (
+                not others and (not listed or not listed <= set(level) or len(listed) != len(level) - 1)):
             wrong(f"E10 the headline says 'tied with {tied}', but {len(level)} theme{'s have' if len(level) != 1 else ' has'} "
                   f"{d['headline']['top_count']} comments")
+
+    elif h:
+        level = [t["name"] for t in d["themes"] if t.get("count") == d["headline"]["top_count"]]
+        if len(level) > 1:
+            d["_warnings"].append(f"W17 the headline names one biggest theme, but {len(level)} are level at {d['headline']['top_count']}: "
+                                  "say 'tied with ...'")
+    if h:
+        check_close(d, ids, ahead, wrong)
 
     act = section(reply, "Act today")
     rows = table(act)
@@ -238,6 +280,12 @@ def parse(reply):
             d["urgent"].append({"comment": cid, "why": r[2] if len(r) > 2 else "", "move": r[3] if len(r) > 3 else ""})
         if cids:
             d["_act_quotes"].append((cids, r[1] if len(r) > 1 else ""))
+            outside = re.sub(r"[\"\u201c][^\"\u201c\u201d]*[\"\u201d]|\(?C\d+\)?", " ", r[1] if len(r) > 1 else "")
+            if outside != r[1] and len(re.findall(r"[^\W\d_]{2,}", re.sub(r"<br\s*/?>", " ", outside))) > 2:
+                d["_warnings"].append(f"W20 the Act today row for {cids[0]} has words outside the quotation marks under "
+                                      f"'Their words': {' '.join(outside.split())!r}")
+        elif any(re.search(r"\w{2}", c) for c in r):
+            wrong(f"E9 an Act today row names no comment: {' | '.join(r)[:80]!r}")
     d["_missing"] = [p for p in PARTS if part(reply, p) is None]
     for field, title in (("keep_doing", "Keep doing"), ("quiet_signal", "Worth watching")):
         if part(reply, title):
@@ -250,12 +298,133 @@ def parse(reply):
         d["notes"] = notes
     if rows and re.search(r"^\W*None found\b", "\n".join(act), re.M | re.I):
         wrong("E9 Act today says 'None found' above a table of urgent comments")
-    block = re.search(r"^Last time \(([^)]*)\):(.*)$", reply, re.M)
+    saved = saved_block(reply)
+    block = LAST.search(saved)
+    if saved and not block:
+        wrong("E14 the saved list has no 'Last time (..., N comments, U urgent in all): <Theme> <n>; ...' line: next week "
+              "cannot be compared")
     if block:
-        check_block(d, ids, block.group(1), block.group(2), wrong)
+        check_block(d, ids, block.group(1), block.group(2).replace("*", ""), wrong)
+        for name in block_themes(saved):
+            if find(ids, name) is None:
+                wrong(f"E14 the saved list has a theme {name!r} that is not in this digest's sorted lines")
+        if re.search(r"\(new\)", saved, re.I):
+            d["_warnings"].append("W18 the saved list marks a theme '(new)': next week it is not new")
     if re.search(r"^\s*(?:#+\s*|\*\*)" + r"Since last", reply, re.M | re.I):
-        d["_warnings"].append("W12 the 'Since last time' table is not checked here: save both digests and run compare_digests.py")
+        d["_since"] = table(section(reply, "Since last"))
     return d
+
+
+def named(d, text):
+    """The themes whose names are in a line such as "X (7) and Y (7)". Longest first, so "Late" is not found in "Late pick-ups"."""
+    left, out = " " + key(re.sub(r"\(\d+\)", " ", text)) + " ", set()
+    for t in sorted(d["themes"], key=lambda t: -len(key(t["name"]))):
+        for k in (key(t["name"]), key(t["name"], loose=True)):
+            if k and f" {k} " in left:
+                left = left.replace(f" {k} ", " | ", 1)
+                out.add(t["id"])
+                break
+    return out if not set(left.split()) - {"|", "and"} else set()
+
+
+def check_close(d, ids, ahead, wrong):
+    """The headline's "just ahead of" against the themes: a lead of one or two comments is not a ranking."""
+    counts = {t["id"]: t.get("count", 0) for t in d["themes"]}
+    near = close_behind(counts)
+    names = {t["id"]: t["name"] for t in d["themes"]}
+    if ahead is None:
+        if near:
+            d["_warnings"].append("W17 the headline names one biggest theme, but "
+                                  + (f"{names[near[0]]!r} is" if len(near) == 1 else f"{len(near)} others are")
+                                  + " one or two comments behind: add 'just ahead of ...'")
+        return
+    several = re.match(r"^(\d+) others?$", ahead)
+    if several:
+        good = int(several.group(1)) == len(near)
+    else:
+        said = [int(n) for n in re.findall(r"\((\d+)\)", ahead)]
+        good = named(d, ahead) == set(near) and (not said or sorted(said) == sorted(counts[t] for t in near))
+    if not good:
+        wrong(f"E10 the headline says 'just ahead of {ahead}', but the themes one or two comments behind are: "
+              + (", ".join(f"{names[t]} ({counts[t]})" for t in near) or "none"))
+
+
+def own_lines(block):
+    """A saved list's lines that belong to the person: not its title, its "Last time" or "Watching" line or its fences.
+    Theme numbers and a "(new)" mark may change."""
+    out = []
+    for l in block.splitlines():
+        l = re.sub(r"\s*\(new\)", "", re.sub(r"^\d+[.)]\s*", "", norm(l).strip("`")), flags=re.I).strip()
+        if l and not re.match(r"^(?:My feedback themes|Last time|Watching:|Example:)", l.strip("* ")):
+            out.append(l)
+    return out
+
+
+def saved_block(text):
+    """The saved theme list in a reply or a file, from its title to its "Last time" line or a closing fence."""
+    m = re.search(r"^\W*My feedback themes \(saved.*?(?=^\s*```|\Z)", text, re.M | re.S)
+    return m.group(0) if m else ""
+
+
+LAST = re.compile(r"^[ \t*_>-]*Last time[*_]*\s*\(([^)]*)\)[*_]*:[*_]*(.*)$", re.M)
+
+
+def block_themes(block):
+    """The theme names of a saved list: "1. <Theme>: <what belongs in it>"."""
+    return [m.group(1).replace("*", "").strip() for m in re.finditer(r"^\s*\d+[.)]\s*(.+?)\s*[*_]*:(?:\s|\*|$)", block, re.M)]
+
+
+def check_against_last(d, before, wrong):
+    """With --block: the themes used are the saved ones or marked new, and a "Since last time" table has last
+    time's counts, this digest's, and the right labels."""
+    old = {key(n): n for n in block_themes(before)}
+    now = {key(t["name"]): t for t in d["themes"]}
+    sorted_names = d.get("_sorted", {})
+    for k, n in old.items():
+        if k not in now and k not in sorted_names:
+            wrong(f"E15 the saved theme {n!r} is missing: a quiet one stays in the sorted list, at 0")
+    for k, t in now.items():
+        if k not in old and not re.search(r"\bnew\b", t["name"], re.I):
+            wrong(f"E15 the theme {t['name']!r} is not in the saved list and is not marked (new)")
+    last = LAST.search(before)
+    if not d.get("_since"):
+        return
+    if not last or not re.search(r"(\d+) comments", last.group(1)):
+        d["_warnings"].append("W12 the 'Since last time' table was not checked: last time's list has no counts")
+        return
+    total = int(re.search(r"(\d+) comments", last.group(1)).group(1))
+    was = {key(m.group(1)): int(m.group(2)) for p in re.split(r";|(?<=\d),", last.group(2).replace("*", ""))
+           if (m := re.match(r"^\s*(.+?)\s+(\d+)\s*\.?$", p))}
+    tally = {}
+    for e in d["coding"].values():
+        tally[e["theme"]] = tally.get(e["theme"], 0) + 1
+    this = {**{k: tally.get(i, 0) for k, i in sorted_names.items()}, "other": tally.get(OTHER, 0), "act today": tally.get(URGENT, 0)}
+    size, seen = len(d["coding"]), set()
+    for r in d["_since"]:
+        k = key(r[0], loose=True)
+        if k not in this and k not in was:
+            if k not in ("total", "all comments", "comments", "urgent in all"):
+                wrong(f"E16 the 'Since last time' table has a theme {r[0]!r} that is in neither list")
+            continue
+        seen.add(k)
+        a, b = was.get(k, 0), this.get(k, 0)
+        said = [int(m.group(1)) for c in r[1:3] if (m := re.match(r"^\D*(\d+)\s*(?:of \d+\s*)?\(", c))]
+        if len(said) == 2 and said != [a, b]:
+            wrong(f"E16 'Since last time' gives {r[0]!r} {said[0]} then {said[1]}; the lists give {a} then {b}")
+        elif len(said) < 2:
+            said = [int(m.group(1)) for c in r[1:3] if (m := re.match(r"^\D*(\d+)\s*%", c))]
+            if said and said != [pct(a, total), pct(b, size)]:
+                wrong(f"E16 'Since last time' gives {r[0]!r} {'% then '.join(map(str, said))}%; the lists give "
+                      f"{pct(a, total)}% then {pct(b, size)}%")
+            elif not said:
+                d["_warnings"].append(f"W12 the 'Since last time' row for {r[0]!r} was not checked: write it as 4 (25%)")
+                continue
+        label_ = (moved if k in ("other", "act today") else label)(a, total, b, size)
+        words = re.findall(r"\b(new|rising|falling|gone|steady)\b", " ".join(r[3:]).lower())
+        if words and words[0] != label_:
+            wrong(f"E16 'Since last time' calls {r[0]!r} {words[0]}; {a} of {total} then {b} of {size} is {label_}")
+    for k in sorted({k for k, n in {**was, **this}.items() if was.get(k) or this.get(k)} - seen):
+        wrong(f"E16 the 'Since last time' table leaves out {k!r}")
 
 
 def check_block(d, ids, about, counts, wrong):
@@ -280,6 +449,8 @@ def check_block(d, ids, about, counts, wrong):
     if total and int(total.group(1)) != len(d["coding"]):
         wrong(f"E14 the saved list says {total.group(1)} comments; this digest has {len(d['coding'])}")
     urgent = re.search(r"(\d+|none|no) urgent", about, re.I)
+    if not total or not urgent:
+        d["_warnings"].append("W18 the saved list's 'Last time' line does not say how many comments, or how many urgent in all")
     if urgent and (int(urgent.group(1)) if urgent.group(1).isdigit() else 0) != len(d["urgent"]):
         wrong(f"E14 the saved list says {urgent.group(1)} urgent in all; this digest has {len(d['urgent'])}")
 
@@ -319,19 +490,29 @@ def load_comments(path, lines=False, skip=0):
 
 
 def main(argv):
-    args, opts = options(argv, ("--lines", "--saved", "--strict", "--json"), ("--skip", "--save", "--looked-at"), __doc__)
+    args, opts = options(argv, ("--lines", "--saved", "--strict", "--json"), ("--skip", "--save", "--looked-at", "--block"), __doc__)
     if len(args) != 2:
         print(__doc__, file=sys.stderr)
         return 2
     if not str(opts.get("--skip", 0)).isdigit():
         cannot_read("--skip", "give a number of lines")
     comments = load_comments(args[0], "--lines" in opts, int(opts.get("--skip", 0)))
-    reply = read_text(args[1])
+    reply = re.sub("[\u00a0\u2007\u202f]", " ", read_text(args[1]))
     try:
         d = parse(reply)
     except LookupError as e:
         print(f"CANNOT READ: {e}")
         return 2
+    if "--block" in opts:
+        before, now = saved_block(read_text(opts["--block"])), saved_block(reply)
+        if not before:
+            cannot_read(opts["--block"], "no saved list in it: it starts 'My feedback themes (saved ...)'")
+        kept = own_lines(now)
+        check_against_last(d, before, d["_problems"].append)
+        d["_problems"] += ([f"E15 the saved list lost or changed a line the person keeps: {l!r}" for l in own_lines(before)
+                            if l not in kept] if now else ["E15 the reply does not give the saved list again"])
+    elif d.get("_since"):
+        d["_warnings"].append("W12 the 'Since last time' table was not checked: give last time's saved list with --block")
     text = {c["id"]: c["text"] for c in comments}
     act_problems, checked = check_act_today(d, text)
     d.update({"format": FORMAT, "source": args[0], "comments": comments})
@@ -358,6 +539,8 @@ def main(argv):
                 errors.append(f"E7 the reply quotes {cid}, which is not a comment")
             elif bad and not said:
                 errors.append(f"E7 quote is not word for word in {cid}: {bad!r}")
+            elif cut_warning(q, text[cid]) and not any(repr(q) in w for w in warnings):
+                warnings.append(f"W8 quote {cut_warning(q, text[cid])} in {cid}: {q!r}")
     for name, words in private.get("_loose", []):
         errors += [f"E7 the row for {name!r} quotes words that are in no comment: {q!r}"
                    for q in loose_quotes(words, text.values(), at_least=1)]

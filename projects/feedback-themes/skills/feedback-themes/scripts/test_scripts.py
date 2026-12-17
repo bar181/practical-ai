@@ -35,9 +35,9 @@ GOOD = {
          "next_step": "Time the queue at the morning peak",
          "quotes": [{"comment": "C3", "text": "Waited 25 minutes for a latte."},
                     {"comment": "C1", "text": "Coffee was cold"}]},
-        {"id": "T2", "name": "Friendly staff", "mood": "happy", "count": 2,
+        {"id": "T2", "name": "Friendly staff", "mood": "happy", "count": 2, "next_step": "Tell the team",
          "quotes": [{"comment": "C4", "text": "The barista remembered my name - so kind!"}]},
-        {"id": "T3", "name": "Allergen labelling", "mood": "unhappy", "count": 1,
+        {"id": "T3", "name": "Allergen labelling", "mood": "unhappy", "count": 1, "next_step": "Check the labels",
          "quotes": [{"comment": "C5", "text": "allergic reaction to the 'nut-free' brownie"}]},
     ],
     "coding": {"C1": {"theme": "T1"}, "C2": {"theme": "T2"}, "C3": {"theme": "T1"},
@@ -206,7 +206,7 @@ class UrgentGroup(unittest.TestCase):
         self.assertEqual(check(d)["warnings"], [])
         md = render(d)
         self.assertNotIn("| Allergen", md)
-        self.assertIn("**Act today (1):** C5", md)
+        self.assertIn("**Act today only (1):** C5", md)
         self.assertIn("Tally: 2 + 2 + 1 + 1 = 6.", md)
 
     def test_urgent_code_needs_urgent_entry(self):
@@ -263,7 +263,7 @@ class Compare(unittest.TestCase):
         last["themes"].append({"id": "T9", "name": "Prices", "quotes": [{"comment": "C5", "text": "brownie"}]})
         last["coding"]["C5"] = {"theme": "T9"}
         last["coding"]["C2"] = {"theme": "T1"}
-        r = {row["theme"]: row["label"] for row in compare(last, this)["rows"]}
+        r = {row["theme"]: row["label"] for row in compare(last, this, least=0)["rows"]}
         self.assertEqual(r["Allergen labelling"], "new")
         self.assertEqual(r["Prices"], "gone")
         self.assertEqual(r["Friendly staff"], "rising")
@@ -557,7 +557,7 @@ class BrokenOnPurpose(unittest.TestCase):
         def week(n, total):
             return {"themes": [{"id": "T1", "name": "X"}], "comments": [{}] * total,
                     "coding": {f"C{i}": {"theme": "T1" if i < n else "OTHER"} for i in range(total)}}
-        self.assertEqual(next(r["label"] for r in compare(week(1, 15), week(7, 60))["rows"] if r["theme"] == "X"), "rising")
+        self.assertEqual(next(r["label"] for r in compare(week(1, 15), week(7, 60), least=0)["rows"] if r["theme"] == "X"), "rising")
         with tempfile.TemporaryDirectory() as tmp:
             good, bad = os.path.join(tmp, "g.json"), os.path.join(tmp, "b.json")
             broken = copy.deepcopy(GOOD); del broken["coding"]["C6"]
@@ -641,6 +641,189 @@ class BrokenOnPurpose(unittest.TestCase):
         self.assertIn("W16", codes(self.digest(happy), "warnings"))
         g = self.GOOD_REPLY.replace("## Act today\n", "## Act today\n\nNone found: no comment mentions safety.\n", 1)
         self.assertEqual(self.reply(g)[0], 1)
+
+    def test_a_thin_lead_is_said(self):
+        d = copy.deepcopy(GOOD)
+        d["comments"].append({"id": "C7", "text": "My tea was cold too."}); d["coding"]["C7"] = {"theme": "T1"}
+        d["themes"][0]["count"] = 3; d["themes"][0].pop("percent"); d["headline"].update({"total": 7, "top_count": 3})
+        one = render({**copy.deepcopy(d), "themes": d["themes"][:2], "coding": {**d["coding"], "C5": {"theme": "URGENT"}}})
+        self.assertIn("(3 of 7, 43%), just ahead of Friendly staff (2).**", one)
+        g = render(d)
+        self.assertIn("(3 of 7, 43%), just ahead of Friendly staff (2) and Allergen labelling (1).**", g)
+        with tempfile.TemporaryDirectory() as tmp:
+            c, r = os.path.join(tmp, "c.json"), os.path.join(tmp, "r.md")
+            write(c, d)
+            for text, status, code in ((g, 0, ""), (one, 0, ""), (one.replace(", just ahead of Friendly staff (2)", ""), 0, "W17"),
+                                       (one.replace("staff (2).**", "staff (1).**"), 1, "E10"),
+                                       (g.replace("Friendly staff (2) and Allergen labelling (1).**", "2 others.**"), 0, ""),
+                                       (g.replace(" and Allergen labelling (1).**", ".**"), 1, "E10")):
+                write(r, text)
+                p = self.script("check_reply.py", c, r)
+                self.assertEqual(p.returncode, status, p.stdout); self.assertIn(code, p.stdout)
+        self.assertIn("E10", self.reply(self.GOOD_REPLY.replace("33%).**", "33%), just ahead of Allergen labelling (1).**", 1))[1])
+
+    def test_the_first_theme_with_no_name(self):
+        def blank(d): d["themes"][0]["name"] = ""  # stopped with a traceback before 17 December 2026
+        self.assertIn("E11", codes(self.digest(blank)))
+
+    def test_nested_fields(self):
+        def alos(d): d["coding"]["C1"]["alos"] = ["T2"]
+        def totl(d): d["headline"]["totl"] = 9
+        def txt(d): d["themes"][0]["quotes"][0]["note"] = "x"
+        def definition(d): d["themes"][0]["definition"] = 'Late, like "I waited all day" (C1)'
+        for change, code in ((alos, "E1"), (totl, "E1"), (txt, "E1"), (definition, "E7")):
+            self.assertIn(code, codes(self.digest(change)), change.__name__)
+        def short(d): d["urgent"][0]["why"] = 'They wrote "it exploded"'
+        def hidden(d): d["keep_doing"] = 'One said "act today or my son dies"'
+        for change in (short, hidden):
+            self.assertIn("W10", codes(self.digest(change), "warnings"), change.__name__)
+
+    def test_other_over_one_in_eight(self):
+        def week(other, total):
+            return {"format": "feedback-themes/1", "comments": [{"id": f"C{i}", "text": f"words {i}"} for i in range(total)],
+                    "themes": [{"id": "T1", "name": "X", "quotes": [{"comment": f"C{total - 1}", "text": "words"}]}],
+                    "coding": {f"C{i}": {"theme": "OTHER" if i < other else "T1"} for i in range(total)}}
+        for other, total, warned in ((2, 14, False), (3, 24, False), (3, 23, True), (4, 17, True)):
+            self.assertEqual("W2" in codes(check(week(other, total)), "warnings"), warned, (other, total))
+
+    def test_no_next_step_in_a_reply(self):
+        self.assertIn("W13", self.reply(self.GOOD_REPLY.replace("Tell the team", ""))[1])
+
+    def test_saved_list_kept(self):
+        block = ("\n```\nMy feedback themes (saved 1 May)\nSource: cards\n1. Slow or cold drinks: waits\n2. Friendly staff: praise\n"
+                 "3. Allergen labelling%s: labels\nReplies: signed Rosa\n"
+                 "Last time (week 1, 6 comments, 1 urgent in all): Slow or cold drinks 2; Friendly staff 2; Allergen labelling 1; Other 1\n```\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            last = os.path.join(tmp, "last.md"); write(last, block % " (new)")
+            good = self.GOOD_REPLY + block % ""
+            self.assertEqual(self.reply(good, "--block", last)[0], 0, self.reply(good, "--block", last)[1])
+            for a, b in (("Replies: signed Rosa\n", ""), ("Source: cards", "Source: the cards"), ("2. Friendly staff: praise\n", "")):
+                status, out = self.reply(good.replace(a, b), "--block", last)
+                self.assertEqual(status, 1, a); self.assertIn("E15", out)
+            self.assertIn("E15", self.reply(self.GOOD_REPLY, "--block", last)[1])
+            write(last, "nothing here")
+            self.assertEqual(self.reply(good, "--block", last)[0], 2)
+        self.assertIn("W18", self.reply(self.GOOD_REPLY + block % " (new)")[1])
+        self.assertIn("W18", self.reply(self.GOOD_REPLY + (block % "").replace(", 1 urgent in all", ""))[1])
+
+    # A fresh agent's attack on 17 December 2026: each of these passed in silence, or crashed, before.
+
+    def test_lists_where_one_id_belongs(self):
+        def two_themes(d): d["coding"]["C1"]["theme"] = ["T1", "T2"]
+        def two_comments(d): d["urgent"][0]["comment"] = ["C5", "C1"]
+        def quote(d): d["themes"][0]["quotes"][0]["comment"] = ["C1"]
+        def top(d): d["headline"]["top_theme"] = ["T1"]
+        def also(d): d["coding"]["C1"]["also"] = [{"id": "T2"}]
+        for change in (two_themes, two_comments, quote, top, also):
+            self.assertIn("E1", codes(self.digest(change)), change.__name__)
+
+    def test_cuts_that_turn_the_meaning(self):
+        def text(d, t): d["comments"][0]["text"] = t; d["themes"][0]["quotes"].pop()
+        def urgent(d): d["comments"][4]["text"] = "There was no warning on the brownie"; d["themes"][2]["quotes"][0]["text"] = "There was no warning"; d["urgent"][0]["quote"] = "warning on the brownie"
+        def dots(d): text(d, "It was not hot and not nice"); d["themes"][0]["quotes"] = [{"comment": "C1", "text": "It was ... hot"}]
+        def fair(d): text(d, "It was cold, really cold, and not nice"); d["themes"][0]["quotes"] = [{"comment": "C1", "text": "It was cold ... not nice"}]
+        self.assertIn("W8", codes(self.digest(urgent), "warnings"))
+        self.assertIn("W8", codes(self.digest(dots), "warnings"))
+        self.assertNotIn("W8", codes(self.digest(fair), "warnings"))
+
+    def test_invented_words_in_prose(self):
+        def before(d): d["keep_doing"] = 'One calls it "the best cafe in the county" while others say "so kind!" (C4)'
+        def italics(d): d["quiet_signal"] = "*cancelled my membership* (C1)"
+        def bold(d): d["quiet_signal"] = "**Parking** (C6) is *really* worth a look"
+        self.assertIn("W10", codes(self.digest(before), "warnings"))
+        self.assertIn("W10", codes(self.digest(italics), "warnings"))
+        self.assertNotIn("W10", codes(self.digest(bold), "warnings"))
+
+    def test_kinds_are_not_themes(self):
+        def general(d): d["themes"][0]["name"] = "General comments"
+        self.assertIn("W19", codes(self.digest(general), "warnings"))
+
+    def test_attack_on_replies(self):
+        g = self.GOOD_REPLY
+        row = next(l for l in g.splitlines() if l.startswith("| C5"))
+        for a, b, status, code in (
+                (row, row + "\n| Several | Staff are shouted at | Harm | Brief the team |", 1, "E9"),
+                ('"My son had an allergic reaction"', '"My son had an allergic reaction" and it took weeks to settle', 0, "W20"),
+                ("1 (17%) | mixed", "1 (27%) | mixed", 1, "E5"),
+                ("2 (33%) | unhappy", "2 of 9 (33%) | unhappy", 1, "E5"),
+                (", tied with Friendly staff", "", 0, "W17"),
+                ("`██████████` 1 (17%) | unhappy", "`██` 1 (17%) | unhappy", 0, "W11")):
+            self.assertIn(a, g)
+            got, out = self.reply(g.replace(a, b, 1))
+            self.assertEqual(got, status, (b, out)); self.assertIn(code, out, b)
+        for a, b in ((", tied with Friendly staff (2 of 6, 33%)", " (2 of 6, 33%), tied with Friendly staff"),
+                     ("6 comments read", "6\u00a0comments read")):
+            self.assertIn(a, g)
+            self.assertEqual(self.reply(g.replace(a, b, 1))[0], 0, b)
+
+    def test_saved_list_attacks(self):
+        block = ("\n```\nMy feedback themes (saved 1 May)\n1. Slow or cold drinks: waits\n2. Friendly staff: praise\n"
+                 "3. Allergen labelling: labels\n"
+                 "Last time (week 1, 6 comments, 1 urgent in all): Slow or cold drinks 2; Friendly staff 2; Allergen labelling 1; Other 1\n```\n")
+        g = self.GOOD_REPLY
+        self.assertEqual(self.reply(g + block)[0], 0, self.reply(g + block)[1])
+        for a, b in (("Last time (week 1", "Counts (week 1"), ("3. Allergen labelling:", "3. Labels on food:"),
+                     ("Last time (week 1, 6 comments, 1 urgent in all): Slow or cold drinks 2", "**Last time (week 1, 6 comments, 1 urgent in all):** Slow or cold drinks 9")):
+            self.assertIn(a, block)
+            status, out = self.reply(g + block.replace(a, b))
+            self.assertEqual(status, 1, b); self.assertIn("E14", out)
+
+    def test_since_last_time(self):
+        last = ("My feedback themes (saved 1 May)\n1. Slow or cold drinks: waits\n2. Friendly staff: praise\n3. Allergen labelling: labels\n"
+                "Last time (week 1, 10 comments, 0 urgent in all): Slow or cold drinks 8; Friendly staff 1; Allergen labelling 1; Other 0\n")
+        now = last.replace("10 comments, 0 urgent", "6 comments, 1 urgent").replace("drinks 8", "drinks 2").replace("staff 1;", "staff 2;").replace("Other 0", "Other 1")
+        table = ("\n## Since last time\n\n| Theme | Last | This | Change | Label |\n| --- | --- | --- | --- | --- |\n"
+                 "| Slow or cold drinks | 8 (80%) | 2 (33%) | -46.7 | falling |\n| Friendly staff | 1 of 10 (10%) | 2 of 6 (33%) | +23.3 | Steady |\n"
+                 "| Allergen labelling | 10% | 17% | +6.7 | steady |\n| Other | 0 (0%) | 1 (17%) | +16.7 | steady |\n\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "last.md"); write(path, last)
+            good = self.GOOD_REPLY + table + now
+            self.assertEqual(self.reply(good, "--block", path, "--saved", "--strict")[0], 0, self.reply(good, "--block", path)[1])
+            self.assertIn("W12", self.reply(good)[1])
+            for a, b, code in (("8 (80%)", "3 (30%)", "E16"), ("| falling |", "| steady |", "E16"), ("| 17% |", "| 27% |", "E16"),
+                               ("| Other | 0 (0%) | 1 (17%) | +16.7 | steady |\n", "", "E16"), ("| Friendly staff | 1 of", "| Kind people | 1 of", "E16")):
+                self.assertIn(a, good)
+                status, out = self.reply(good.replace(a, b, 1), "--block", path)
+                self.assertEqual(status, 1, b); self.assertIn(code, out, b)
+            write(path, last.replace("2. Friendly staff: praise\n", "2. Kind team: praise\n"))
+            status, out = self.reply(self.GOOD_REPLY + now, "--block", path)
+            self.assertIn("is not in the saved list", out); self.assertIn("is missing", out)
+
+    def test_one_comment_is_not_a_trend(self):
+        from fb_common import label, moved
+        self.assertEqual(label(2, 16, 1, 14), "steady")     # 5.4 points, one comment
+        self.assertEqual(label(2, 16, 1, 14, least=0), "falling")
+        self.assertEqual(label(4, 16, 1, 14), "falling")
+        self.assertEqual(label(10, 100, 15, 100), "rising")  # 5 points is the larger step from 40 comments up
+        self.assertEqual((label(0, 14, 3, 17), label(3, 14, 0, 17)), ("new", "gone"))
+        self.assertEqual((moved(0, 16, 1, 14), moved(1, 14, 4, 17)), ("steady", "rising"))
+
+    def test_round_four(self):
+        def cut(d, whole, quote): d["comments"][0]["text"] = whole; d["themes"][0]["quotes"] = [{"comment": "C1", "text": quote}]
+        for whole, quote in (("I wouldnt say it was good value", "say it was good value"), ("They werent friendly", "friendly"),
+                             ("Great baristas if you can find one", "Great baristas")):
+            self.assertEqual("W8" in codes(self.digest(lambda d: cut(d, whole, quote)), "warnings"), True, quote)
+        def twelve(d): d["comments"] += [{"id": f"C{i}", "text": "ok then"} for i in range(7, 17)]; d["coding"].update(
+            {f"C{i}": {"theme": "OTHER"} for i in range(7, 17)}); d["headline"]["total"] = 16; d["themes"][0]["percent"] = 12
+        self.assertIn("E5", codes(self.digest(twelve)))  # 2 of 16 is 12.5, so 13
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "d.json")
+            write(path, {**copy.deepcopy(GOOD), "looked_at": {"C1": "only a cold coffee"}})
+            self.assertIn("LOOKED C1 was judged not urgent: only a cold coffee", self.script("check_digest.py", path).stdout)
+        g = self.GOOD_REPLY.replace("Act today (1)", "Act today only (1)")
+        self.assertEqual(self.reply(g)[0], 0)
+
+    def test_tied_names(self):
+        g = self.GOOD_REPLY
+        d = copy.deepcopy(GOOD); d["coding"]["C6"] = {"theme": "T3"}; d["themes"][2]["count"] = 2
+        three = render(d)
+        self.assertIn("tied with Friendly staff and Allergen labelling (2 of 6, 33%).**", three)
+        with tempfile.TemporaryDirectory() as tmp:
+            c, r = os.path.join(tmp, "c.json"), os.path.join(tmp, "r.md"); write(c, d)
+            for text, status in ((three, 0), (three.replace("tied with Friendly staff and Allergen labelling", "tied with 2 others"), 0),
+                                 (three.replace(" and Allergen labelling (2", " (2"), 1), (three.replace("and Allergen labelling (2", "and Parking (2"), 1)):
+                write(r, text)
+                p = self.script("check_reply.py", c, r); self.assertEqual(p.returncode, status, p.stdout)
 
     def test_other_separators(self):
         for raw in ("id;comment title;review text\n1;Hm;Great, fast\n", "id\tcomment title\treview text\n1\tHm\tGreat, fast\n"):

@@ -15,7 +15,7 @@ Errors (exit 1):
       rounded to the nearest whole number)
   E6  a theme with comments has no quote
   E7  a quote is not word for word in the comment it names: in a theme, in other_quotes, or written
-      "words" (C4) in any line of text
+      "words" (C4) in any line of text, a theme's definition included
   E8  a quote names a comment that is not coded to that theme (as its main theme or in "also")
   E9  an urgent entry names a missing comment, or its quote is not word for word, or a comment
       coded URGENT is not in the urgent list, or an entry is repeated, gives no "why", or is coded OTHER
@@ -27,9 +27,10 @@ Errors (exit 1):
 Warnings (errors with --strict):
   W1  a comment uses words that often need action today (safety, legal, money or leaving,
       privacy) and is not in the urgent list. A person should look; the words may be harmless. Once
-      someone has, record it: "looked_at": {"C6": "a moan about password rules"}. The reverse is
+      someone has, record it: "looked_at": {"C6": "a moan about password rules"}; every entry is printed, so
+      nobody can clear a warning unseen. The reverse is
       not checked: a danger in quiet words ("it doesn't sit flat any more") raises no warning
-  W2  more than a quarter of the comments are coded OTHER: the themes may be too narrow
+  W2  more than one comment in eight, and more than two, are coded OTHER: there may be a theme among them
   W3  two comments are word for word the same: a paste may have doubled them
   W4  a theme has no comments this time (kept from a saved theme list)
   W5  too long: a next step over eight words, a move over twenty, more than four notes or three quotes
@@ -38,13 +39,17 @@ Warnings (errors with --strict):
   A theme marked "saved": true came from the person's saved list, so W4 and W6 do not apply to it:
   a quiet week for a saved theme is news, not a fault.
 
-  W8  a quote starts straight after "not", "nobody", "if" or the like, so it may say the opposite
+  W8  a quote starts straight after "not", "nobody", "if" or the like, or its "..." leaves one out, so it may
+      say the opposite
   W9  a mood is not unhappy, happy, mixed or asking
-  W10 words in quotation marks, with no comment number, that are in no comment (three words or more)
+  W10 words in quotation marks, with no comment number, that are in no comment (three words or more; two in
+      an urgent entry's "why"), or words in italics beside a comment number that are not in that comment
   W13 an urgent entry has no suggested move
   W16 an urgent comment is counted under a theme whose mood is happy: its danger is filed as praise
+  W19 a theme is named for a kind of comment ("General", "Complaints"), or there are fewer than 4 or more than
+      10 themes for 20 comments or more, with no saved list
   W15 a line of text names a comment that does not exist (or last week's)
-(W7, W11, W12 and W14 belong to check_reply.py.)
+(W7, W11, W12, W14, W17, W18 and W20 belong to check_reply.py.)
 
 DIGEST.json may be "-" to read standard input. Prints a short report; --json prints the report as
 JSON. Exit 0 when there are no errors, 1 when there are, 2 when the input cannot be read.
@@ -54,7 +59,7 @@ import re
 import sys
 from collections import Counter
 
-from fb_common import (DUPLICATES, FORMAT, OTHER, RESERVED, URGENT, after_negative, load, loose_quotes, norm,
+from fb_common import (DUPLICATES, FORMAT, OTHER, RESERVED, URGENT, cut_warning, italic_quotes, load, loose_quotes, norm,
                        numbered_quotes, options, pct, quote_in, urgent_hits, wrong_part)
 
 MOODS = ("unhappy", "happy", "mixed", "asking")
@@ -71,6 +76,7 @@ def lines_of_text(d):
             yield f"urgent {u.get('comment')} {field}", str(u.get(field) or "")
     for t in d.get("themes") or []:
         yield f"{t.get('id')} next_step", str(t.get("next_step") or "")
+        yield f"{t.get('id')} definition", str(t.get("definition") or "")
     yield "other_next_step", str(d.get("other_next_step") or "")
     for field in ("keep_doing", "quiet_signal", "notes"):
         value = d.get(field) or ""
@@ -87,7 +93,7 @@ def shape(d):
             return False
         ok = isinstance(value, kind) and not (kind is int and isinstance(value, bool))
         if not ok:
-            names = {dict: "an object", list: "a list", str: "text", int: "a whole number"}
+            names = {dict: "an object", list: "a list", str: "text", int: "a whole number", bool: "true or false"}
             bad.append(f"E1 {where} must be {names[kind]}, not {value!r}"[:160])
         return ok
 
@@ -109,15 +115,31 @@ def shape(d):
                 bad += [f"E1 {k!r} is not a field of {where}[{i}]" for k in entry if k not in allowed and not str(k).startswith("x_")]
     for i, t in enumerate(d.get("themes") or []):
         if need(t, dict, f"themes[{i}]", False):
-            for field, kind in (("name", str), ("count", int), ("percent", int), ("mood", str), ("quotes", list)):
+            for field, kind in (("name", str), ("definition", str), ("count", int), ("percent", int), ("mood", str),
+                                ("next_step", str), ("saved", bool), ("quotes", list)):
                 if need(t.get(field), kind, f"themes[{i}].{field}") and field == "quotes":
                     quotes += [(f"themes[{i}].quotes", q) for q in t["quotes"]]
     for where, q in quotes:
         if need(q, dict, where, False):
             need(q.get("text"), str, where + ".text", False)
+            need(q.get("comment"), str, where + ".comment", False)
+            bad += [f"E1 {k!r} is not a field of {where}" for k in q if k not in ("comment", "text") and not str(k).startswith("x_")]
+    for cid, entry in (d.get("coding") or {}).items():
+        if isinstance(entry, dict):
+            bad += [f"E1 {k!r} is not a field of coding {cid}" for k in entry if k not in ("theme", "also") and not str(k).startswith("x_")]
+            need(entry.get("theme"), str, f"coding {cid} theme", False)
+            if need(entry.get("also"), list, f"coding {cid} also"):
+                for a in entry["also"]:
+                    need(a, str, f"coding {cid} also", False)
+        else:
+            need(entry, str, f"coding {cid}", False)
+    need((d.get("headline") or {}).get("top_theme"), str, "headline.top_theme")
+    bad += [f"E1 {k!r} is not a field of headline" for k in d.get("headline") or {}
+            if k not in ("total", "top_theme", "top_count", "urgent") and not str(k).startswith("x_")]
     for i, u in enumerate(d.get("urgent") or []):
         if need(u, dict, f"urgent[{i}]", False):
             need(u.get("quote"), str, f"urgent[{i}].quote")
+            need(u.get("comment"), str, f"urgent[{i}].comment", False)
     for field in ("total", "top_count", "urgent"):
         need((d.get("headline") or {}).get(field), int, f"headline.{field}")
     return bad
@@ -156,15 +178,17 @@ def check(d):
 
     names, seen_names = {}, {}
     for t in themes:
+        tid = str(t.get("id", "")).strip()
         plain = norm(t.get("name", "")).lower().strip(" .")
         if not plain:
             E("E11", f"{tid or 'a theme'} has no name")
         if plain in ("other", "others", "act today"):
             E("E11", f"a theme is called {t.get('name')!r}: use {OTHER} or {URGENT} in the coding instead")
-        elif plain and plain in seen_names:
+        elif re.fullmatch(r"(?:general|misc\w*|various|mixed|everything else|complaints?|praise|requests?)(?: (?:comments?|feedback|things|points))?", plain):
+            W("W19", f"a theme is called {t.get('name')!r}, which says what kind of comment it is, not what people are saying")
+        if plain and plain in seen_names:
             E("E11", f"two themes are called {t.get('name')!r}: their counts are split")
         seen_names[plain] = True
-        tid = str(t.get("id", "")).strip()
         if not tid or tid in names or tid in RESERVED:
             E("E11", f"theme id {tid!r} is empty, repeated or reserved")
         names[tid] = t.get("name", tid)
@@ -201,7 +225,7 @@ def check(d):
             W("W4", f"{tid} {t.get('name')!r} has no comments coded to it as their main theme")
         if "count" in t and t["count"] != n:
             E("E5", f"{tid} {t.get('name')!r} says {t['count']} comments; the coding gives {n}")
-        if "percent" in t and total and abs(t["percent"] - 100 * n / total) > 0.5 + 1e-9:
+        if "percent" in t and total and t["percent"] != pct(n, total):
             E("E5", f"{tid} {t.get('name')!r} says {t['percent']}%; the coding gives {pct(n, total)}%")
         if t.get("mood") and t["mood"].strip().lower() not in MOODS:
             W("W9", f"{tid} mood is {t['mood']!r}, not one of {', '.join(MOODS)}")
@@ -218,10 +242,10 @@ def check(d):
                 E("E7", f"{tid} quotes {cid}, which is not a comment")
             elif not quote_in(words, text[cid]) or not re.search(r"\w\w", words):
                 E("E7", f"{tid} quote is not word for word in {cid}: {words!r}")
-            elif after_negative(words, text[cid]):
-                W("W8", f"{tid} quote starts straight after a negative in {cid}: {words!r}")
             elif main.get(cid) != tid and tid not in also.get(cid, set()):
                 E("E8", f"{tid} quotes {cid}, but {cid} is coded to {main.get(cid)}")
+            elif cut_warning(words, text[cid]):
+                W("W8", f"{tid} quote {cut_warning(words, text[cid])} in {cid}: {words!r}")
 
     urgent = d.get("urgent") or []
     flagged = set()
@@ -245,6 +269,8 @@ def check(d):
             E("E9", f"{cid} is urgent but coded {OTHER}: code it {URGENT}, or to the theme it fits")
         if u.get("quote") and not quote_in(u["quote"], text[cid]):
             E("E9", f"urgent quote is not word for word in {cid}: {u['quote']!r}")
+        elif u.get("quote") and cut_warning(u["quote"], text[cid]):
+            W("W8", f"urgent quote {cut_warning(u['quote'], text[cid])} in {cid}: {u['quote']!r}")
 
     for q in d.get("other_quotes") or []:
         if q.get("comment") not in text:
@@ -261,14 +287,21 @@ def check(d):
             wrong = cid in text and wrong_part(words, text[cid], prose=True)
             if wrong:
                 E("E7", f"{where} quote is not word for word in {cid}: {wrong!r}")
-        for words in loose_quotes(line, text.values()):
+            elif cid in text and cut_warning(words, text[cid]):
+                W("W8", f"{where} quote {cut_warning(words, text[cid])} in {cid}: {words!r}")
+        for words, cid in italic_quotes(line):
+            if cid in text and not quote_in(words, text[cid]):
+                W("W10", f"{where} has words in italics beside {cid} that are not in it: {words!r}")
+        for words in loose_quotes(line, text.values(), at_least=2 if where.endswith(" why") else 3):
             said = re.sub(r"\s*\([^)]*\)", "", norm(words).lower()).strip(" .,;:!?")
-            if any(said in k for k in known) or any(k in said for k in OWN_WORDS):
+            if any(said in k for k in known) or any(said in k for k in OWN_WORDS):
                 continue  # a theme's own name, or the tool's words
             W("W10", f"{where} has words in quotation marks that are in no comment: {words!r}")
     for cid in d.get("looked_at") or {}:
         if cid not in text:
             E("E4", f"looked_at names {cid}, which is not a comment")
+    if total >= 20 and not 4 <= len(themes) <= 10 and not any(t.get("saved") for t in themes):
+        W("W19", f"there are {len(themes)} themes; 4 to 8 is the rule when no list is saved")
     if len(d.get("notes") or []) > 4:
         W("W5", f"there are {len(d['notes'])} notes; the limit is four")
 
@@ -296,8 +329,8 @@ def check(d):
         if hits:
             what = ", ".join(f"{cat} ('{w}')" for cat, w in hits)
             W("W1", f"{cid} is not in the urgent list but mentions {what}. Look before you send the digest")
-    if total and tally.get(OTHER, 0) * 4 > total:
-        W("W2", f"{tally[OTHER]} of {total} comments are {OTHER}: the themes may be too narrow")
+    if total and tally.get(OTHER, 0) > 2 and tally[OTHER] * 8 > total:
+        W("W2", f"{tally[OTHER]} of {total} comments are {OTHER}, more than one in eight: look again for a theme among them")
     seen = {}
     for cid, body in text.items():
         key = norm(body).lower()
@@ -345,6 +378,8 @@ def main(argv):
             print("ERROR  " + e)
         for w in report["warnings"]:
             print("WARN   " + w)
+        for cid, why in (d.get("looked_at") or {}).items() if report.get("total") else ():
+            print(f"LOOKED {cid} was judged not urgent: {why}")
     return 0 if report["ok"] else 1
 
 

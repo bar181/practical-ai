@@ -2434,7 +2434,7 @@ const feedbackThemes: Tool = {
     alt: "Played once: 26 invented plant shop reviews, numbered C1 to C26, become a reply. The headline: 26 comments read, 2 need action today, the biggest theme is delivery took too long, 5 of 26. A red Act today card lifts out a cat at the emergency vet and a customer charged twice. Themes with bars and a quote each follow, and the tally 5 + 4 + 3 + 2 + 2 + 2 + 2 + 2 + 2 + 2 = 26, every comment counted once.",
   },
   gets: [
-    { gain: "Saves time", title: "Every comment read", text: "Dozens of reviews or answers sorted and counted in one reply, not an afternoon." },
+    { gain: "Saves time", title: "Every comment read", text: "Dozens of reviews or answers sorted, counted and quoted in one reply." },
     { gain: "Fewer mistakes", title: "Urgent comes first", text: "The one comment about an allergy, a double charge or someone's data is lifted to the top, however few said it." },
     { gain: "Better quality", title: "Real counts, real words", text: "Every quote is copied from a numbered comment, and the tally adds up so you can check it." },
   ],
@@ -2452,9 +2452,9 @@ const feedbackThemes: Tool = {
     "Not a judge of safety or law. Its urgent list is a prompt for you to look.",
   ],
   status: {
-    date: "16 December 2026",
+    date: "17 December 2026",
     label: "Draft",
-    text: "Built by AI on 1 December 2026, improved and reviewed again on 16 December 2026: fresh AI sessions ran it on five invented inputs, and a script checked the counts and numbered quotes. Not yet tried by a person.",
+    text: "Built by AI on 1 December 2026, last improved and reviewed on 17 December 2026: fresh AI sessions ran it on six invented inputs, and a script checked the counts and numbered quotes. Not yet tried by a person.",
   },
   readme: "https://github.com/bar181/practical-ai/tree/main/projects/feedback-themes",
   skill: "skills/feedback-themes/SKILL.md",

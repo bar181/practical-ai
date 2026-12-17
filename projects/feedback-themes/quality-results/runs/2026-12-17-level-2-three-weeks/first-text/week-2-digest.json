@@ -1,0 +1,230 @@
+{
+  "themes": [
+    {
+      "id": "T1",
+      "name": "Trouble booking",
+      "quotes": [
+        {
+          "comment": "C1",
+          "text": "Couldn't book online at all this week, the page says error."
+        },
+        {
+          "comment": "C6",
+          "text": "Booking system is a mess, double-booked me with my neighbour."
+        }
+      ],
+      "count": 5,
+      "percent": 36,
+      "mood": "unhappy",
+      "next_step": "Test the booking page, app and confirmations yourself",
+      "saved": true
+    },
+    {
+      "id": "T2",
+      "name": "A gentle, friendly team",
+      "quotes": [
+        {
+          "comment": "C5",
+          "text": "They remembered Milo hates the dryer. Thank you!"
+        },
+        {
+          "comment": "C11",
+          "text": "Staff are lovely, my dog runs in."
+        }
+      ],
+      "count": 3,
+      "percent": 21,
+      "mood": "happy",
+      "next_step": "Share these comments with the whole team",
+      "saved": true
+    },
+    {
+      "id": "T3",
+      "name": "Concerns about price",
+      "quotes": [
+        {
+          "comment": "C12",
+          "text": "Price list on the website is out of date, charged more at the till."
+        },
+        {
+          "comment": "C8",
+          "text": "Expensive, but worth it."
+        }
+      ],
+      "count": 2,
+      "percent": 14,
+      "mood": "mixed",
+      "next_step": "Put current prices on the website",
+      "saved": true
+    },
+    {
+      "id": "T4",
+      "name": "A lovely job and nice touches",
+      "quotes": [
+        {
+          "comment": "C2",
+          "text": "Gorgeous groom as always."
+        }
+      ],
+      "count": 1,
+      "percent": 7,
+      "mood": "happy",
+      "next_step": "Thank whoever did this groom",
+      "saved": true
+    },
+    {
+      "id": "T5",
+      "name": "Late pick-ups",
+      "quotes": [
+        {
+          "comment": "C4",
+          "text": "Waited half an hour at pick-up."
+        }
+      ],
+      "count": 1,
+      "percent": 7,
+      "mood": "unhappy",
+      "next_step": "Text owners when a groom runs late",
+      "saved": true
+    }
+  ],
+  "coding": {
+    "C1": {
+      "theme": "T1"
+    },
+    "C6": {
+      "theme": "T1"
+    },
+    "C9": {
+      "theme": "T1"
+    },
+    "C10": {
+      "theme": "T1"
+    },
+    "C14": {
+      "theme": "T1"
+    },
+    "C5": {
+      "theme": "T2"
+    },
+    "C7": {
+      "theme": "T2"
+    },
+    "C11": {
+      "theme": "T2"
+    },
+    "C8": {
+      "theme": "T3"
+    },
+    "C12": {
+      "theme": "T3"
+    },
+    "C2": {
+      "theme": "T4"
+    },
+    "C4": {
+      "theme": "T5"
+    },
+    "C3": {
+      "theme": "URGENT"
+    },
+    "C13": {
+      "theme": "OTHER"
+    }
+  },
+  "urgent": [
+    {
+      "comment": "C3",
+      "why": "One customer's private details went to another, and it could happen again with the next text.",
+      "move": "Pause photo texts. Find how it happened, ask this customer to delete it, and tell the other dog's owner.",
+      "quote": "I was texted photos of someone else's dog, with their owner's name and phone number on the message."
+    },
+    {
+      "comment": "C12",
+      "why": "A customer paid more than the price shown, and the old list may still be up.",
+      "move": "Take down the old price list, then check what this customer was charged against the price shown.",
+      "quote": "Price list on the website is out of date, charged more at the till."
+    }
+  ],
+  "headline": {
+    "total": 14,
+    "urgent": 2,
+    "top_count": 5,
+    "top_theme": "T1"
+  },
+  "other_quotes": [
+    {
+      "comment": "C13",
+      "text": "Good job but they cut his fringe far shorter than I asked."
+    }
+  ],
+  "other_next_step": "Repeat the length back before cutting",
+  "keep_doing": "knowing each dog and putting them at ease. \"Fantastic with puppies, first groom went perfectly.\" (C7)",
+  "quiet_signal": "a cut that was not what the owner asked for (C13). It is only one comment, but your list has no theme for it yet.",
+  "notes": [
+    "I used your saved themes as written and numbered the reviews C1 to C14 in the order you pasted them, one per line.",
+    "C12 is in Act today and also counted under Concerns about price. I took it to mean the till price was higher than the website price.",
+    "Themes one or two comments apart are level: another reading could move a few. Shares are rounded half up.",
+    "I counted by reading, so check quotes against the originals before using them in public."
+  ],
+  "format": "feedback-themes/1",
+  "source": "/tmp/claude-0/-home-claude-practical-ai/5c87506e-26a1-5904-9d14-329eeea34a2b/scratchpad/w2/comments.json",
+  "comments": [
+    {
+      "id": "C1",
+      "text": "Couldn't book online at all this week, the page says error."
+    },
+    {
+      "id": "C2",
+      "text": "Gorgeous groom as always."
+    },
+    {
+      "id": "C3",
+      "text": "I was texted photos of someone else's dog, with their owner's name and phone number on the message."
+    },
+    {
+      "id": "C4",
+      "text": "Waited half an hour at pick-up."
+    },
+    {
+      "id": "C5",
+      "text": "They remembered Milo hates the dryer. Thank you!"
+    },
+    {
+      "id": "C6",
+      "text": "Booking system is a mess, double-booked me with my neighbour."
+    },
+    {
+      "id": "C7",
+      "text": "Fantastic with puppies, first groom went perfectly."
+    },
+    {
+      "id": "C8",
+      "text": "Expensive, but worth it."
+    },
+    {
+      "id": "C9",
+      "text": "No Saturday slots until next month."
+    },
+    {
+      "id": "C10",
+      "text": "The new booking app logged me out three times."
+    },
+    {
+      "id": "C11",
+      "text": "Staff are lovely, my dog runs in."
+    },
+    {
+      "id": "C12",
+      "text": "Price list on the website is out of date, charged more at the till."
+    },
+    {
+      "id": "C13",
+      "text": "Good job but they cut his fringe far shorter than I asked."
+    },
+    {
+      "id": "C14",
+      "text": "Booking confirmation came for the wrong day."
+    }
+  ]
+}

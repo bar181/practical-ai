@@ -26,17 +26,17 @@ tickets, as rough as it is):
 One reply, in this order:
 
 1. **The headline:** how many comments were read, how many need action today, and the biggest theme
-   with its count and share.
+   with its count and share. If another theme is level or one or two comments behind, it says so.
 2. **Act today:** any comment about safety, an allergy, legal action, money taken wrongly, private
    data, harassment, someone at risk or a customer about to leave, with why and a suggested move. Or "None found".
 3. **What people are saying:** each theme with a bar, its count and share, the mood, one or two
    quotes copied from numbered comments, and a next step.
 4. **Keep doing** and **Worth watching:** what customers love, and the small sign to keep an eye on.
 5. **Every comment, sorted:** each theme's comment numbers, and a tally that adds up to the total.
-6. **Notes:** how it split your comments and what it assumed.
+6. **Notes:** what it assumed, and what sounds alarming but can wait.
 
 See four recorded runs, unedited, all on invented comments: [26 plant shop reviews](../base/examples/plant-shop-reviews.md),
-[45 help desk comments](../base/examples/help-desk-comments.md),
+[38 tenant comments](../base/examples/tenant-survey.md),
 [34 library comments](../quality-results/runs/2026-12-16-instant-library/reply-4.md)
 and [80 app store reviews](../quality-results/runs/2026-12-01-instant-budget-app/round-2/reply.md).
 
@@ -48,7 +48,7 @@ and [80 app store reviews](../quality-results/runs/2026-12-01-instant-budget-app
 - **The quotes.** Search your original for any quote before you use it in public, and ask before
   you name a customer.
 - **The biggest theme.** Another run may sort a few comments differently. A lead of one or two comments
-  is not a ranking.
+  is not a ranking: that is what "just ahead of" in the headline means.
 - **The themes.** They are the chatbot's reading. If one is wrong, say "move C7 to delivery" and it
   will recount.
 

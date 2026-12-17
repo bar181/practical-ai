@@ -8,8 +8,8 @@
 
 Feedback themes is a feedback reader inside the chatbot you already use. Paste your reviews, survey
 answers or support tickets; get every comment sorted into a handful of themes, each counted, in your
-customers' own words, with the one comment that cannot wait at the top. An afternoon of reading
-becomes one message, and the rare urgent complaint is not lost.
+customers' own words. Any comment that cannot wait goes to the top, however few said it and however
+cheerfully they put it.
 
 ## Three ways to use Feedback themes
 
@@ -37,13 +37,14 @@ tickets, as rough as it is):
 **You get** a bold headline with the count and the biggest theme, then Act today, then every theme
 with a bar, its count and its customers' words, and a tally that adds up. See
 two recorded runs, unedited: [26 plant shop reviews](base/examples/plant-shop-reviews.md), and
-[45 help desk comments](base/examples/help-desk-comments.md) with three dangers hidden in thank-yous. Your chatbot cannot open links?
+[38 tenant comments](base/examples/tenant-survey.md) with three dangers hidden in cheerful words. Your chatbot cannot open links?
 Paste [`base/INSTANT.md`](base/INSTANT.md) in place of the link.
 
 ## What you get
 
-- **Saves time.** Dozens of comments read, sorted and counted in one reply, not an afternoon.
-- **Fewer mistakes.** The one comment about an allergy or a double charge comes first, however few said it.
+- **Saves time.** The sorting, counting and quoting are done. With 40 comments or fewer the reply is longer
+  than what you pasted, so the gain there is what it finds, not less to read.
+- **Fewer mistakes.** The one comment about an allergy or a double charge is looked for first, however few said it.
 - **Better quality.** Real counts and real words: every quote is copied from a numbered comment you can check.
 
 ## Works best with
@@ -77,15 +78,16 @@ does this compare with last week?". The list carries last week's counts, so a ne
 
 Load [`skills/feedback-themes/`](skills/feedback-themes/), or in Claude Code run
 `/plugin marketplace add bar181/practical-ai`, then `/plugin install feedback-themes@practical-ai`.
-Its checker proves every count and numbered quote in any pipeline; see the [engineer guide](guides/3-engineers.md).
+Its checker tests every count, and each quote written in double marks with its comment number; see the [engineer guide](guides/3-engineers.md).
 
 ### Can I trust the counts?
 
 Each count is a count of comments, and the reply lists every comment's number under its theme, so
 you can check the tally yourself. The sorting is a reading, though: ask twice and a few comments may
-move, so treat themes one or two comments apart as level. In three runs on the same 45 comments the
-urgent list was the same each time and the biggest theme was not. For a team that needs proof, Level 3
-includes a script that checks a reply: every numbered quote word for word, every comment counted once.
+move. In three runs on the same 45 comments the urgent list was the same each time and the biggest theme
+was not, so the headline now says when another theme is level or "just ahead of" it by one or two. For a team that needs proof, Level 3
+includes a script that checks a reply: numbered quotes word for word, every comment counted once. It cannot tell
+you that a comment is under the right theme, or that a quiet danger was missed.
 
 ### Which AI tools does it work in?
 
@@ -109,7 +111,7 @@ urgent list is a prompt for you to look, not a legal or safety judgement.
 
 ## Status
 
-Draft, built by AI on 1 December 2026, improved and reviewed again on 16 December 2026; not yet tried
+Draft, built by AI on 1 December 2026, last improved and reviewed on 17 December 2026; not yet tried
 by a person. All example content is
 invented. [What was checked, and what was not](quality-results/README.md).
 

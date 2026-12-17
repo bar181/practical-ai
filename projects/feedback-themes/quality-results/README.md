@@ -4,7 +4,7 @@ What has been checked for each level, who ran it, and where the raw evidence is.
 is edited after the run that made it. Each level's summary is also in `_build/site.json` under
 `evidence`, which the README's status and the website show.
 
-Everything here was done by AI sessions on 1 and 16 December 2026, on invented inputs. **No person has
+Everything here was done by AI sessions on 1, 16 and 17 December 2026, on invented inputs. **No person has
 tried any level yet.** No real chat app has fetched the Level 1 link (it opens only after merge), and no
 real assistant platform has run Level 2.
 
@@ -15,9 +15,9 @@ quality pass (`projects/agentic-process/base/LEVELS.md`).
 
 | Level | Structure (`check_project.py`) | Function: what ran, who ran it, what the tool's checks found | Quality: who judged it, and the verdict | Raw evidence |
 | --- | --- | --- | --- | --- |
-| 1 | Layout ok | Fresh Claude sessions, each given only the README's message and the text of `INSTANT.md` (standing in for the link), wrote 26 replies on five inputs, the last four on the shipped file. `check_reply.py` passes 25: the first 80-review reply left out the last comment, and the rerun read all 80. Every run found every urgent comment. On 16 December the two new piles, 34 library and 45 help desk comments, were written by a session that had not seen the tool, with three dangers each in cheerful words. Three runs on the same pile gave the same urgent list, not the same biggest theme. A separate session judged six earlier replies: one comment in 208 under a theme that did not fit. The round 3 reviewer found none in 169 in the last four | Three reviewer sessions that did not build it. Immediate value 82, 86, 87, then 89 at the recheck: worth keeping, but the biggest theme moves between runs. Zero configuration 85, 86, 86: the link is untested | [checks, 16 Dec](runs/2026-12-16-checks.md), [library](runs/2026-12-16-instant-library/), [help desk](runs/2026-12-16-instant-helpdesk/), [theme fit](runs/2026-12-16-theme-fit-check.md); [plant shop](runs/2026-12-01-instant-plant-shop/), [evening class](runs/2026-12-01-instant-evening-class/), [budget app](runs/2026-12-01-instant-budget-app/), [checks, 1 Dec](runs/function-checks.md) |
-| 2 | Layout ok | Simulated outside any platform. 1 December: four rounds of the test scripts. 16 December: three weeks in a row, each a new session with only `ASSISTANT.md` and the theme list the week before handed over. On the shipped file all three digests pass, and both comparisons, made from the saved list alone, match `compare_digests.py` on every count, label and urgent total | Same reviewers. Business value 80, 82, 83, then 86; assistant usability 66, 68, 71, then 73, because no platform is tested and a person must save the list each week | [three weeks](runs/2026-12-16-level-2-three-weeks/), [1 Dec runs](runs/2026-12-01-level-2-simulated/), [test scripts](level-2-tests.md) |
-| 3 | Layout ok; `check_skills.py` ok | Two coding agents new to the project followed `guides/3-engineers.md`; both digests passed and met the contract. Wrong digests and replies that passed in silence: the second agent's, 37 of 52 before the fixes and 9 after; the round 3 reviewer's, 38 of 50 before and 11 after, then 17 of 21 new ones. The worst of those are fixed. 70 unit tests pass. The last version has had no fresh attack | Same reviewers. Engineering utility 84, 87, 85, then 87; integration flexibility 78, 83, 84, then 86 | [16 Dec report](runs/2026-12-16-level-3/break-report.md), [replay](runs/2026-12-16-level-3/replay-after-fixes.md); [1 Dec run](runs/2026-12-01-level-3/), [break attempts](runs/2026-12-01-level-3/break-attempts.md) |
+| 1 | Layout ok | Fresh Claude sessions, each given only the README's message and the text of `INSTANT.md` (standing in for the link), wrote 33 replies on six inputs, the last three on the shipped file. `check_reply.py` passes 32: the first 80-review reply left out the last comment, and the rerun read all 80. Every run found every urgent comment, including three dangers in cheerful words in each of three piles written by sessions that had not seen the tool (34 library, 45 help desk and 38 tenant comments). No false alarm in the five tenant runs. On the shipped file the round 4 reviewer found one misfit in 100 placings. The biggest theme still moves between runs, and the headline now says when the lead is thin | Four reviewer sessions that did not build it. Immediate value 82, 86, 87 and then, by a stricter reviewer, 72, and 75 after the fixes: it finds the danger a tired reader would miss, but at 40 comments the reply is longer than the input. Zero configuration 85, 86, 86, 82: the link is untested in a chat app | [checks, 17 Dec](runs/2026-12-17-checks.md), [tenants](runs/2026-12-17-instant-tenants/), [help desk](runs/2026-12-16-instant-helpdesk/), [library](runs/2026-12-16-instant-library/), [checks, 16 Dec](runs/2026-12-16-checks.md), [theme fit](runs/2026-12-16-theme-fit-check.md); [plant shop](runs/2026-12-01-instant-plant-shop/), [evening class](runs/2026-12-01-instant-evening-class/), [budget app](runs/2026-12-01-instant-budget-app/), [checks, 1 Dec](runs/function-checks.md) |
+| 2 | Layout ok | Simulated outside any platform. 1 December: four rounds of the test scripts. 16 and 17 December: three weeks in a row, each a new session with only `ASSISTANT.md`, the skill and the theme list the week before handed over. On the shipped file all three digests pass, both comparisons match `compare_digests.py` on every count, label and urgent total, and week 3 asks whether week 2's two urgent comments were put right. It does not link a second bad trim to the first | Same four. Business value 80, 82, 83, then 66 and 69; assistant usability 66, 68, 71, then 55, because no platform is tested and a person must save the list each week | [three weeks, 17 Dec](runs/2026-12-17-level-2-three-weeks/), [16 Dec](runs/2026-12-16-level-2-three-weeks/), [1 Dec runs](runs/2026-12-01-level-2-simulated/), [test scripts](level-2-tests.md) |
+| 3 | Layout ok; `check_skills.py` ok | Three coding agents new to the project followed `guides/3-engineers.md`; every digest passed and met the contract. Each new attacker got many wrong inputs past the checker in silence: 37 of 52 and 38 of 50 on 16 December, 26 of 40 (and 2 crashes) on 17 December, then 36 of 37 aimed at gaps the round 4 reviewer had read in the code. All 12 plain slips it tried failed. What each attack found was mostly fixed afterwards; most of the last 36 were not. 86 unit tests pass | Same four. Engineering utility 84, 87, 85, then 73 and 74; integration flexibility 78, 83, 84, then 66 | [17 Dec report](runs/2026-12-17-level-3/break-report.md), [before and after](runs/2026-12-17-level-3/before-and-after.md); [16 Dec report](runs/2026-12-16-level-3/break-report.md), [replay](runs/2026-12-16-level-3/replay-after-fixes.md); [1 Dec run](runs/2026-12-01-level-3/), [break attempts](runs/2026-12-01-level-3/break-attempts.md) |
 
 ## Level 2 on each platform
 
@@ -26,7 +26,7 @@ platform; "simulated" means an AI session followed the same instructions outside
 
 | Platform | Kind | Tested | Who, when, which scripts |
 | --- | --- | --- | --- |
-| Claude | Chatbot | not tested | Simulated outside any platform: four rounds, 1 Dec 2026; three weeks in a row, 16 Dec 2026 |
+| Claude | Chatbot | not tested | Simulated outside any platform: four rounds, 1 Dec 2026; three weeks in a row, 16 and 17 Dec 2026 |
 | ChatGPT | Chatbot | not tested | |
 | Gemini | Chatbot | not tested | |
 | Grok | Chatbot | not tested | |
@@ -39,28 +39,28 @@ The test scripts: [`level-2-tests.md`](level-2-tests.md).
 
 Scored by reviewers who did not build it, with evidence for each line
 (`projects/agentic-process/base/LEVELS.md`). A tool does not pass because it has three guides.
-Round 1 scored the files after the first fixes, and rounds 2 and 3, each by a different reviewer, after the
-fixes before them. The last column is round 3's reviewer looking again after its own findings were fixed:
-not a fresh or blind review.
+Each round had a different reviewer. Rounds 3 and 4 have a recheck: the same reviewer looking again after its findings
+were fixed, not fresh or blind. Round 4's reviewer fixed its scores before it opened the earlier rounds.
 
-| Criterion | Target | Round 1 | Round 2 | Round 3 | Recheck |
-| --- | --- | --- | --- | --- | --- |
-| Level 1: immediate value | 95 | 82 | 86 | 87 | 89 |
-| Level 1: zero configuration | 100 | 85 | 86 | 86 | 86 |
-| Level 2: practical business value | 90 | 80 | 82 | 83 | 86 |
-| Level 2: personal assistant usability | 90 | 66 | 68 | 71 | 73 |
-| Level 3: engineering utility | 90 | 84 | 87 | 85 | 87 |
-| Level 3: integration flexibility | 90 | 78 | 83 | 84 | 86 |
-| Differentiation between levels | 95 | 86 | 90 | 91 | 91 |
-| Consistency with the tool's purpose | 95 | 72 | 88 | 86 | 89 |
-| Overall | | 79 | 84 | 84 | 86 |
+| Criterion | Target | Round 1 | Round 2 | Round 3 | Recheck | Round 4 | Recheck |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Level 1: immediate value | 95 | 82 | 86 | 87 | 89 | 72 | 75 |
+| Level 1: zero configuration | 100 | 85 | 86 | 86 | 86 | 82 | 82 |
+| Level 2: practical business value | 90 | 80 | 82 | 83 | 86 | 66 | 69 |
+| Level 2: personal assistant usability | 90 | 66 | 68 | 71 | 73 | 55 | 55 |
+| Level 3: engineering utility | 90 | 84 | 87 | 85 | 87 | 73 | 74 |
+| Level 3: integration flexibility | 90 | 78 | 83 | 84 | 86 | 66 | 66 |
+| Differentiation between levels | 95 | 86 | 90 | 91 | 91 | 84 | 84 |
+| Consistency with the tool's purpose | 95 | 72 | 88 | 86 | 89 | 88 | 88 |
+| Overall | | 79 | 84 | 84 | 86 | 73 | 74 |
 
-Two criteria stay more than 10 points below target, so the pull request is a draft: **zero configuration**
-(86 of 100), because no chat app has yet opened the link, which works only after merge; and **personal
-assistant usability** (73 of 90), because no assistant platform has run Level 2. Both need a person or a
-real platform.
+**The drop in round 4 is a stricter reviewer, not a worse tool**, in its own words: it weighs more that nobody has used the
+tool, that the replies are longer than short inputs, and that weekly labels were noise at small sizes. Read the lower
+score as the current one. Seven of the eight criteria are more than 10 points below target, so the pull request is a draft. The
+reviewer says more AI-only rounds are not worth doing: what is missing is a person, a real chat app and a real platform.
 
-Reviews: [round 1](review-round-1.md) · [round 2](review-round-2.md) · [round 3 and its recheck](review-round-3.md).
+Reviews: [round 1](review-round-1.md) · [round 2](review-round-2.md) · [round 3 and its recheck](review-round-3.md) ·
+[round 4 and its recheck](review-round-4.md).
 
 ## What changed after each check
 
@@ -75,25 +75,24 @@ Reviews: [round 1](review-round-1.md) · [round 2](review-round-2.md) · [round 
 | Fresh runs, 16 Dec | An urgent comment counted in different places from run to run; an extra row for it at Level 2; a theme's name that did not fit its comments; people long gone in Act today | One rule for where an urgent comment is counted; names must be true of every comment; "would waiting until tomorrow make it worse?" |
 | Level 2, 16 Dec | A new chat could not compare without the old digest | The saved theme list carries last week's counts |
 | Engineer agent, 16 Dec | 37 of 52 wrong digests passed, most often because a quote the checker could not read was skipped in silence; 16 of 30 legitimate layouts were refused | What cannot be read is an error; `--comments`, `looked_at`, `--strict` for replies; a failed reply is never saved |
-
 | Reviewer, round 3, 16 Dec | The saved list lost some of the urgent comments; a quote cut so it read backwards; the biggest theme moves between runs; "Other" left large; unnumbered invented quotes passed; the documents claimed more than the checker does | The list holds the urgent total and the person's reply rules; cuts keep the "not" or "if"; every reply says close themes are level; the one in eight rule at Level 2; more checks; claims corrected. Then run again on the shipped text |
+| Fresh attacker, 17 Dec | 26 of 40 wrong inputs silent, 2 crashes; a correct "Since last time" table always failed `--strict` | Ties and thin leads, cuts that drop a "not", words in italics, Act today rows with no number, saved lists with no counts; `--block` checks the list and the comparison |
+| Reviewer, round 4, 17 Dec | Replies longer than the comments; one comment made a trend; last week's urgent comments forgotten; claims past the evidence | Shorter replies, named ties, two comments' worth for a label, a "Watching" line, claims corrected. Run again on the shipped text |
 
 ## Not yet checked
 
 - Any person, on any level.
 - A real chat app fetching the Level 1 link, in Claude, ChatGPT, Gemini or Grok.
 - Level 2 on any platform, and whether a person saves the new theme list each week. In the simulation the builder did.
-- The last version of the checker, by an agent that has not attacked it before.
-- The script changes made after the recheck, by anyone but their own tests.
+- The script changes made after round 4, by anyone but their own tests.
 
 ## Known and left open
 
-- **"Falling" for one comment.** In a week of 14 to 17 comments, one comment is worth 6 or 7 points and the step is
-  5, so any single comment earns a label, while the notes call themes one or two apart level. Whether a
-  label should also need a move of two comments is the owner's choice.
-- The saved list keeps "(new)" in a new theme's name, and may date itself without saying the date is assumed.
-- The bold first line names one biggest theme even when the next is a comment behind.
-- "Other" can still be the longest bar in a small week.
+- With about 40 comments or fewer, the reply is longer than the comments.
+- The biggest theme can move between runs, and one misplaced comment can decide it.
+- The "Watching" line holds one small sign, and it may be the wrong one. Week 2 chose late pick-ups over a short fringe.
+- **What counts as a trend** is the owner's choice. It is now 5 points and two comments' worth; `--least 0` brings back 5 points alone.
+- The checker reads one reply layout, and quotes in double marks. Most of round 4's 36 silent inputs are still silent.
 - More than 80 comments in one message.
 - A plugin install by a person (`/plugin install feedback-themes@practical-ai`).
 - Real feedback: every input here was invented.
