@@ -17,7 +17,7 @@ from compare_digests import compare  # noqa: E402
 from fb_common import norm, quote_in, urgent_hits  # noqa: E402
 from number_comments import from_csv, from_text, number  # noqa: E402
 from render_digest import render  # noqa: E402
-from check_reply import key, parse  # noqa: E402
+from check_reply import key, parse, watching_themes  # noqa: E402
 
 GOOD = {
     "format": "feedback-themes/1",
@@ -705,6 +705,24 @@ class BrokenOnPurpose(unittest.TestCase):
             self.assertEqual(self.reply(good, "--block", last)[0], 2)
         self.assertIn("W18", self.reply(self.GOOD_REPLY + block % " (new)")[1])
         self.assertIn("W18", self.reply(self.GOOD_REPLY + (block % "").replace(", 1 urgent in all", ""))[1])
+
+    def test_watching_holds_signs_with_no_theme(self):
+        block = ("\n```\nMy feedback themes (saved 1 May)\nSource: cards\n1. Slow or cold drinks: waits\n2. Friendly staff: praise\n"
+                 "3. Allergen labelling: labels\nReplies: signed Rosa\nWatching: %s\n"
+                 "Last time (week 1, 6 comments, 1 urgent in all): Slow or cold drinks 2; Friendly staff 2; Allergen labelling 1; Other 1\n```\n")
+        for line in ("cold drinks, 2 comments then 1", "staff friendly again (C2)"):
+            status, out = self.reply(self.GOOD_REPLY + block % line)
+            self.assertIn("W21", out, line)
+            self.assertEqual(self.reply(self.GOOD_REPLY + block % line, "--strict")[0], 1, line)
+        for line in ("a chipped mug (C5, week 1); urgent: allergen labels missing on the cake", "urgent: cold drinks spilt on a child",
+                     "nothing yet", "the card machine was slow once"):
+            self.assertNotIn("W21", self.reply(self.GOOD_REPLY + block % line)[1], line)
+        # The 17 December slip: a counted theme on the line, in other words
+        self.assertEqual(watching_themes("1. Pick-up runs late: dogs not ready\nWatching: late pick-ups, 2 in week 1"),
+                         [("late pick-ups, 2 in week 1", "Pick-up runs late")])
+        self.assertEqual(watching_themes("1. Pick-up runs late: dogs not ready\nWatching: fringe cut too short (C13, week 2)"), [])
+        # A reviewer's false alarm on 18 December: "pick-up" counted as two words in common
+        self.assertEqual(watching_themes("1. Pick-up runs late: dogs not ready\nWatching: loose dog at pick-up, gate open"), [])
 
     # A fresh agent's attack on 17 December 2026: each of these passed in silence, or crashed, before.
 

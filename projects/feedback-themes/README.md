@@ -111,7 +111,7 @@ urgent list is a prompt for you to look, not a legal or safety judgement.
 
 ## Status
 
-Draft, built by AI on 1 December 2026, last improved and reviewed on 17 December 2026; not yet tried
+Draft, built by AI on 1 December 2026, last improved and reviewed on 18 December 2026; not yet tried
 by a person. All example content is
 invented. [What was checked, and what was not](quality-results/README.md).
 

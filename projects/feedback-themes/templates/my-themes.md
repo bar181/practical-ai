@@ -16,6 +16,6 @@ Source: <where the comments come from, for example "Google reviews and the comme
 Urgent for us also includes: <anything beyond safety, legal, money, privacy and leaving,
 for example "any mention of a named member of staff">
 Replies: <how you sign off, and anything you never promise, for example "never offer refunds in writing">
-Watching: <leave empty; the assistant notes last time's small sign and urgent comments here>
+Watching: <leave empty; the assistant notes small signs that fit none of your themes, and urgent comments, here>
 Last time (<period>, <N> comments, <U> urgent in all): <leave empty; the assistant fills in each theme's count>
 ```

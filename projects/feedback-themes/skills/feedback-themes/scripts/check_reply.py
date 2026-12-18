@@ -35,6 +35,8 @@ Warnings of its own (errors with --strict):
       not say so
   W20 words outside the quotation marks in Act today's "Their words"
   W18 a saved list that marks a theme "(new)", or leaves out the number of comments or of urgent ones
+  W21 a saved list whose "Watching" line holds one of its own themes: a theme's count already tracks it, so
+      the line is for small signs that have no theme. It matches words, so a theme in other words passes
   W12 a "Since last time" table that could not be checked, because --block was not given or has no counts
   W14 out of order: a smaller theme above a larger one, Other not last, or the parts not in their order
 
@@ -310,6 +312,9 @@ def parse(reply):
                 wrong(f"E14 the saved list has a theme {name!r} that is not in this digest's sorted lines")
         if re.search(r"\(new\)", saved, re.I):
             d["_warnings"].append("W18 the saved list marks a theme '(new)': next week it is not new")
+        for sign, theme in watching_themes(saved):
+            d["_warnings"].append(f"W21 the saved list's 'Watching' line has {sign!r}, which is the theme {theme!r}: its "
+                                  "count already tracks it. Watch a sign that has no theme of its own")
     if re.search(r"^\s*(?:#+\s*|\*\*)" + r"Since last", reply, re.M | re.I):
         d["_since"] = table(section(reply, "Since last"))
     return d
@@ -372,6 +377,39 @@ LAST = re.compile(r"^[ \t*_>-]*Last time[*_]*\s*\(([^)]*)\)[*_]*:[*_]*(.*)$", re
 def block_themes(block):
     """The theme names of a saved list: "1. <Theme>: <what belongs in it>"."""
     return [m.group(1).replace("*", "").strip() for m in re.finditer(r"^\s*\d+[.)]\s*(.+?)\s*[*_]*:(?:\s|\*|$)", block, re.M)]
+
+
+SMALL = set("a an and are as at by for from in is it its of on or our the their they to too was were with not no "
+            "when who what about after before over under get got any all one two this that last week weeks time "
+            "comment comments said says".split())
+
+
+def stems(text):
+    """The words that carry the meaning, with a plain plural "s" dropped and hyphens joined: "late pick-ups" is
+    {late, pickup}. It reads words, not meaning: a theme in other words ("dogs kept waiting") passes."""
+    return {w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
+            for w in re.findall(r"[a-z]+", re.sub(r"(?<=[a-z])-(?=[a-z])", "", text.lower())) if w not in SMALL and len(w) > 1}
+
+
+def watching_themes(block):
+    """The small signs on a saved list's "Watching" line that are already one of its themes: two meaning words in
+    common, or every meaning word of the sign in the theme's name. The urgent ones are left out: an urgent comment
+    may sit in a theme and still be watched."""
+    m = re.search(r"^[ \t*_>-]*Watching[*_]*:(.*)$", block, re.M)
+    if not m:
+        return []
+    found = []
+    for sign in re.split(r";", m.group(1)):
+        sign = re.sub(r"\(.*?\)", "", sign).strip(" .*_")
+        if not sign or re.match(r"^(?:urgent\b|none\b|nothing\b)", sign, re.I):
+            continue
+        words = stems(re.split(r",", sign)[0])
+        for name in block_themes(block):
+            common = words & stems(name)
+            if words and (len(common) >= 2 or common == words):
+                found.append((sign, name))
+                break
+    return found
 
 
 def check_against_last(d, before, wrong):

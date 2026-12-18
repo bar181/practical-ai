@@ -27,8 +27,7 @@ comment it names, and no comment that needs action today is left out of the firs
 ## Value for business people
 
 Reading feedback is a job many people repeat every week: an owner with reviews, a teacher after a
-course, a support lead with tickets, a product team with issues. Reading forty comments and sorting
-them by hand is slow work. A plain request to a chatbot ("summarise these reviews") is fast,
+course, a support lead with tickets. Sorting forty comments by hand is slow. A plain request to a chatbot ("summarise these reviews") is fast,
 but its counts are not shown, its quotes may be tidied into words nobody wrote, and a single serious
 comment can sink into a paragraph about parking.
 
@@ -60,9 +59,6 @@ someone records that they did. `check_reply.py` reads a chat reply in Markdown b
 Level 1 or Level 2 reply can be checked after the fact. Given last week's saved list, it also checks this week's list
 and the comparison table.
 
-Breaking it taught more than using it. At first a quote the checker could not read was skipped in silence. In the
-themes table that is now an error; elsewhere quotes in other marks still pass.
-
 It composes with the other tools in the repository: a digest can feed a weekly status update, be
 scored by the rubric reviewer, or have a recurring theme logged in the learnings database.
 
@@ -82,7 +78,7 @@ Its second job is to make the count and the quotes checkable.
 
 ## Evidence
 
-All of this was done by AI sessions between 1 and 17 December 2026, on invented inputs. No person has tried
+All of this was done by AI sessions between 1 and 18 December 2026, on invented inputs. No person has tried
 any level yet.
 
 **Level 1.** Fresh sessions, each given only the README's message and the text of `INSTANT.md`, wrote 33
@@ -91,23 +87,23 @@ rerun read them all. Three inputs (library, help desk and tenant comments) were 
 seen the tool. Each hid three dangers in cheerful words, such as a boiler flame turned "a pretty orange colour"
 in a flat where the dog gets sleepy by teatime. Every run on them found all three.
 
-**The sorting moves.** Five runs on the same 38 comments gave the same three dangers, and two different answers for the
-biggest theme. The headline now says when another theme is level or close behind. On the shipped text a reviewer found one
-misfit in 100 placings, and that one comment decided a headline.
+**The sorting moves.** Five runs on the same 38 comments found the same three dangers but two different biggest themes.
+The headline now says when another theme is level or close behind.
 
 **Level 2.** Simulated outside any platform: three weeks in a row, each a new session with only the standing
 instructions, the skill and the theme list the week before had handed over. Both comparisons matched
 `compare_digests.py` on every count, label and urgent total, and week 3 asked whether week 2's urgent comments were put
-right. It did not link a second bad trim to the first.
+right. A first version kept a counted theme on the list's "Watching" line and missed a second bad trim. After a fix on
+18 December, one new three-week run linked the two.
 
-**Level 3.** The scripts have 86 unit tests. Two engineer agents and two reviewers attacked the checker on 16 and 17 December,
+**Level 3.** The scripts have 87 unit tests. Two engineer agents and two reviewers attacked the checker on 16 and 17 December,
 and each got most of its wrong inputs through in silence: 37 of 52, 38 of 50, 26 of 40, then 36 of 37 aimed at gaps the
 attacker had read in the code. Twelve plain slips, such as a miscount or a tidied quote,
 all failed. Most of what the first three found is fixed. Most of the last 36 are not.
 
 **Quality.** Four reviewer sessions that did not build it scored the level rubric: 79, 84, 84 and 73 overall. The fourth
 was stricter, and gave 74 after its findings were fixed: immediate value 75 (target 95), zero configuration 82 (100),
-business value 69 (90), assistant usability 55 (90), engineering utility 74 (90), integration flexibility 66 (90),
+business value 69 (90; 73 from a fifth session on 18 December, that line only), assistant usability 55 (90), engineering utility 74 (90), integration flexibility 66 (90),
 differentiation 84 (95), consistency 88 (95). No target is met. It judged that more AI-only rounds are not worth doing.
 
 **Limits of this evidence.** AI sessions, not people. Invented inputs, not real feedback. No chat app
@@ -117,8 +113,7 @@ saved the list each week in a person's place.
 ## Limits and later steps
 
 It does not reply to anyone, decide what to change, or know customers beyond what is pasted. The urgent
-list is a prompt for a person to look, not a safety or legal judgement, and no script can tell that a
-quiet danger was left out of it. Theming is the model's reading: the checker proves the arithmetic and the
+list is a prompt for a person to look, not a safety or legal judgement. Theming is the model's reading: the checker proves the arithmetic and the
 numbered quotes, not that a comment sits under the best theme.
 
 Next: send the exact prompt in Claude, ChatGPT and Gemini once the link is live; run the Level 2 test

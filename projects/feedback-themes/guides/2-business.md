@@ -99,7 +99,7 @@ How does this compare with last week?
 Ask it in any chat that has your theme list: last week's counts are on the list's last line. It
 knows last week's counts, not last week's comments. It sets each theme's share beside last week's,
 because the number of comments changes: a theme is rising or falling when its share moves by 5 points and by two comments' worth or more, so one
-comment never makes it rise or fall. "New" and "gone" need only a theme that had no comments in one of the two weeks. The list's "Watching" line brings back last week's small sign. Level 3's
+comment never makes it rise or fall. "New" and "gone" need only a theme that had no comments in one of the two weeks. The list's "Watching" line keeps the small signs that fit none of your themes, such as one haircut shorter than asked, for three weeks, so a second one is linked to the first. Level 3's
 `compare_digests.py` does the same arithmetic exactly, for a team that keeps the JSON.
 
 ## Draft replies

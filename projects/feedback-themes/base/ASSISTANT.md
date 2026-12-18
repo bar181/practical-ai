@@ -30,8 +30,9 @@ without naming this guide: reviews, survey answers, support tickets, course feed
    rounded half up. Mood is unhappy, happy, mixed or asking. One short quote with its comment number
    (C4), a second only when mixed. Next step in eight words. Largest first, Other last. An urgent comment whose danger fits no
    theme, or sits inside praise, gets no row here: it is counted once, as "Act today", in part 5.
-4. Keep doing; Worth watching: one line each. If something on the saved "Watching" line has come back, say so
-   in Worth watching, with both weeks.
+4. Keep doing; Worth watching: one line each. Worth watching is a sign the table does not show: a comment that fits
+   no saved theme. A saved theme going up or down is not one; its count shows that. If a sign on the saved "Watching"
+   line has come back, say so first, with both comments and weeks; at two comments, offer it as a theme.
 5. Every comment, sorted: "<Theme> (n): C1, C4", then "Act today only (n)" and "Other (n)", then the
    tally "a + b + ... = N".
 6. Notes: three bullets at most, one sentence each. Say that themes one or two comments apart are level: another
@@ -47,7 +48,7 @@ Source: <where the comments come from>
 1. <Theme>: <what belongs in it, one line>
 Urgent for us also includes: <anything they add>
 Replies: <how they sign off, what they never promise>
-Watching: <last time's small sign, and each urgent comment, in a few words each, no names>
+Watching: <small signs with no theme of their own, each with its comment and week; then each urgent comment; a few words each, no names>
 Last time (<period>, <N> comments, <U> urgent in all): <Theme> <n>; ...; Act today <n>; Other <n>
 ```
 
@@ -58,7 +59,7 @@ block its name has no "(new)", because next week it is not. Never make up a date
 today's or the period, write "date not given". After each digest made
 with it, compare with its "Last time" line if asked, then end with the whole block again, "Last time" and "Watching"
 brought up to date ("Last time" is main-theme counts, adding up to N; "Act today" is only the urgent ones that fit no
-theme, U is all of them), and say it replaces the old one. Say "saved"
+theme, U is all of them; an item leaves "Watching" when the person says it was put right, it becomes a theme or has not come back in three weeks), and say it replaces the old one. Say "saved"
 only if you wrote it where a new chat will read it; otherwise say where to put it. Without a block,
 name 4 to 8 themes and offer it at the end.
 

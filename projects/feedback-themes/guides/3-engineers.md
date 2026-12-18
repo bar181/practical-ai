@@ -6,7 +6,7 @@
 - **For:** agentic developers and coding agents: Claude Code, Codex and others.
 - **You need:** an agent that loads Agent Skills, or any agent that can read a Markdown file; Python 3
   for the scripts, standard library only. No key, no network.
-- **Tested:** the scripts' 86 unit tests pass. Three agents new to the tool followed this guide on invented
+- **Tested:** the scripts' 87 unit tests pass. Three agents new to the tool followed this guide on invented
   files and then tried to break the checker, and reviewers tried again after the fixes. Every attack by someone
   new got many wrong digests past it. What got through, before and after the fixes, is on the [evidence page](../quality-results/README.md).
   Not yet installed as a plugin by a person.
@@ -26,7 +26,7 @@ mistakes visible to a program, so a digest can be blocked before a person reads 
 | Reply checker | [`scripts/check_reply.py`](../skills/feedback-themes/scripts/check_reply.py) | Reads a chat reply in Markdown back into the format and applies the same checks, plus every numbered quote anywhere in the reply, the quotes in the themes table and Act today, the headline, the saved list's counts, the number on each sorted line and the tally line. `--saved` for a reply made with a saved theme list, and `--block` with last time's list to check that nothing the person wrote was lost and that a "Since last time" table is right; `--save` writes a reply that passes back as JSON. Exit 2 if the reply cannot be read |
 | Renderer | [`scripts/render_digest.py`](../skills/feedback-themes/scripts/render_digest.py) | The Level 1 Markdown from a checked JSON, with counts taken from the coding, never from stated numbers. Refuses a digest with errors |
 | Comparison | [`scripts/compare_digests.py`](../skills/feedback-themes/scripts/compare_digests.py) | Each theme's share last time and this time, matched by name, labelled new, rising, falling, gone or steady from the exact shares: a move of 5 points (`--step`) and of two comments' worth (`--least`), and how many points one comment is worth. Refuses a digest with errors |
-| Tests | [`scripts/test_scripts.py`](../skills/feedback-themes/scripts/test_scripts.py) | 86 unit tests, standard library only |
+| Tests | [`scripts/test_scripts.py`](../skills/feedback-themes/scripts/test_scripts.py) | 87 unit tests, standard library only |
 
 ## Install the skill
 

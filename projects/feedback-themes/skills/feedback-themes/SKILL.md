@@ -83,8 +83,9 @@ saved list aside. Say each thing once. In this order, first thing on the screen:
    happy, mixed or asking (a request). Next step is one thing a person could do, in eight words or
    fewer.
 4. **Keep doing:** what customers like most, with one quote.
-5. **Worth watching:** one small theme or single comment that may be an early sign. If something on the saved
-   list's "Watching" line has come back, say that instead, with both weeks.
+5. **Worth watching:** one small theme or single comment that may be an early sign. With a saved list, it is a
+   comment that fits no saved theme: a saved theme going up or down is in its count, not here. If a sign on the saved
+   list's "Watching" line has come back, say that first, with both comments and weeks; at two comments, offer it as a theme.
 6. **Every comment, sorted:** one line per theme, "<Theme> (n): C1, C4, C9", then "Act today only (n)"
    for urgent comments that fit no theme, then "Other (n)", then the tally: "12 + 8 + ... = N. Every
    comment counted once."
@@ -126,7 +127,7 @@ Source: <where the comments come from>
 2. ...
 Urgent for us also includes: <anything they add, or "(nothing added)">
 Replies: <how they sign off and anything they never promise, or "(nothing added)">
-Watching: <last time's small sign, and each urgent comment, in a few words each, no names>
+Watching: <small signs with no theme of their own, each with its comment and week; then each urgent comment; a few words each, no names>
 Last time (<period or date>, <N> comments, <U> urgent in all): <Theme> <n>; <Theme> <n>; Act today <n>; Other <n>
 ```
 
@@ -138,7 +139,8 @@ first has it, and goes into the block without the mark: next week it is not new.
 if you do not know today's or the period, write "date not given".
 
 When they paste it back or it is in the project's files, use it as step 3 says. After each new digest
-made with a saved list, give the whole block again with "Last time" and "Watching" brought up to date, and say it
+made with a saved list, give the whole block again with "Last time" and "Watching" brought up to date (an item leaves "Watching" when the person says it was put right, it
+becomes a theme or has not come back in three weeks; `check_reply.py` warns, W21, when the line holds a saved theme), and say it
 replaces the old one; compare first, against the old line. When they rename, merge or add a theme,
 show the whole new block to save, with "Last time" recounted to match. Never say it is saved unless
 you wrote it somewhere a new chat will read: otherwise say where they should put it.

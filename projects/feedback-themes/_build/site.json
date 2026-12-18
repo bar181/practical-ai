@@ -93,7 +93,7 @@
           "name": "Claude",
           "kind": "chatbot",
           "tested": "not tested",
-          "note": "Written for a Claude Project; simulated outside any platform, most recently three weeks in a row on 17 December 2026; not yet run in Claude itself"
+          "note": "Written for a Claude Project; simulated outside any platform, most recently three weeks in a row on 18 December 2026; not yet run in Claude itself"
         },
         {
           "name": "ChatGPT",
@@ -135,10 +135,11 @@
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Simulated outside any platform: four rounds on 1 December 2026, and three weeks in a row on 16 and 17 December, each week a new AI session with only ASSISTANT.md, the skill and the theme list the week before had handed over. The builder stood in for the person and saved the list. No platform has run the test scripts, and no person.",
-        "function": "On the shipped file all three weekly digests pass check_reply.py, and both comparisons, made from the saved list alone, match compare_digests.py on every count, label and urgent total (15 of 15 rows). Week 3 found a dog that got out through a faulty gate inside a happy review, and asked whether week 2's two urgent comments were put right. The person's own rule for replies was kept through all three lists. It did not link a second bad trim to the first.",
-        "quality": "Four reviewer sessions that did not build it. Business value 80, 82, 83, then 66 from a stricter fourth and 69 after its fixes; assistant usability 66, 68, 71, 55 (target 90: no platform tested, and a person must save the new list each week).",
+        "text": "Simulated outside any platform: four rounds on 1 December 2026, and three weeks in a row on 16, 17 and 18 December, each week a new AI session with only ASSISTANT.md, the skill and the theme list the week before had handed over. The builder stood in for the person and saved the list. No platform has run the test scripts, and no person.",
+        "function": "On the shipped file all three weekly digests pass check_reply.py, and both comparisons, made from the saved list alone, match compare_digests.py on every count, label and urgent total (15 of 15 rows). Week 3 found a dog that got out through a faulty gate inside a happy review, and asked whether week 2's two urgent comments were put right. The person's own rule for replies was kept through all three lists. On 18 December, after the \"Watching\" line was kept for signs with no theme, all three digests passed again, and week 3 linked an uneven trim to week 2's short fringe and offered it as a theme.",
+        "quality": "Four reviewer sessions that did not build it. Business value 80, 82, 83, then 66 from a stricter fourth, 69 after its fixes, and 73 from a fifth on 18 December after the \"Watching\" fix; assistant usability 66, 68, 71, 55 (target 90: no platform tested, and a person must save the new list each week).",
         "runs": [
+          "quality-results/runs/2026-12-18-level-2-three-weeks/week-3-message-1.md",
           "quality-results/runs/2026-12-17-level-2-three-weeks/week-3-message-1.md",
           "quality-results/runs/2026-12-17-level-2-three-weeks/week-3-message-2.md",
           "quality-results/runs/2026-12-17-level-2-three-weeks/week-3-message-3.md",
@@ -209,7 +210,7 @@
       "evidence": {
         "status": "partly tested",
         "text": "Three coding agents new to the project followed guides/3-engineers.md, on invented issues, help desk and library comments (1, 16 and 17 December 2026), and then tried to break the checker. Two reviewers tried too. Not yet installed as a plugin by a person.",
-        "function": "86 tests pass. Every agent's digest passed the checker and met the contract. Each new attacker got many wrong inputs past it in silence: 37 of 52 and 38 of 50 on 16 December, 26 of 40 on 17 December, then 36 of 37 aimed at gaps read in the code, while all 12 plain slips failed. Most of what the first three found is fixed; most of the last 36 are not.",
+        "function": "87 tests pass. Every agent's digest passed the checker and met the contract. Each new attacker got many wrong inputs past it in silence: 37 of 52 and 38 of 50 on 16 December, 26 of 40 on 17 December, then 36 of 37 aimed at gaps read in the code, while all 12 plain slips failed. Most of what the first three found is fixed; most of the last 36 are not.",
         "quality": "Four reviewer sessions that did not build it. Engineering utility 84, 87, 85, then 73 from a stricter fourth and 74 after its fixes; integration flexibility 78, 83, 84, 66.",
         "runs": [
           "quality-results/runs/2026-12-17-level-3/break-report.md",

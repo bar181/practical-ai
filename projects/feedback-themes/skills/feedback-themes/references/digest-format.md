@@ -120,7 +120,8 @@ Every digest, in a chat or from `render_digest.py`, has these parts in this orde
 3. **What people are saying**: one row per theme, largest first: the count and share with a bar,
    the mood, one or two quotes with their comment numbers, and a next step.
 4. **Keep doing**: one line on what customers like most, with a quote.
-5. **Worth watching**: one small theme or comment that may be an early sign.
+5. **Worth watching**: one small theme or comment that may be an early sign. With a saved list, a comment that fits no saved theme;
+   a saved theme's rise or fall is in its count. A sign on the list's "Watching" line that comes back is named first.
 6. **Every comment, sorted**: each theme's comment numbers, then "Act today only" and "Other", and the
    tally, which adds up to the total.
 7. **Notes**: three short bullets at most (the checker warns above four): what was assumed, and what to check
