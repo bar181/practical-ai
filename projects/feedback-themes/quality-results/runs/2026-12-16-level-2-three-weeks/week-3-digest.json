@@ -1,0 +1,271 @@
+{
+  "themes": [
+    {
+      "id": "T1",
+      "name": "Gentle, friendly care",
+      "quotes": [
+        {
+          "comment": "C4",
+          "text": "so gentle with my nervous rescue"
+        },
+        {
+          "comment": "C17",
+          "text": "nobody else can get near my terrier with clippers"
+        }
+      ],
+      "count": 3,
+      "percent": 18,
+      "mood": "happy",
+      "next_step": "Keep giving nervous dogs breaks",
+      "saved": true
+    },
+    {
+      "id": "T2",
+      "name": "Deposit (new)",
+      "quotes": [
+        {
+          "comment": "C3",
+          "text": "Whats this new £10 deposit about?"
+        },
+        {
+          "comment": "C16",
+          "text": "Deposit is fair enough if it stops people not turning up"
+        }
+      ],
+      "count": 3,
+      "percent": 18,
+      "mood": "mixed",
+      "next_step": "Explain the deposit; check for other double payments"
+    },
+    {
+      "id": "T3",
+      "name": "Booking problems",
+      "quotes": [
+        {
+          "comment": "C7",
+          "text": "cant get a saturday slot for love nor money"
+        },
+        {
+          "comment": "C13",
+          "text": "Nobody picks up the phone"
+        }
+      ],
+      "count": 2,
+      "percent": 12,
+      "mood": "unhappy",
+      "next_step": "Cover the phone; show more months online",
+      "saved": true
+    },
+    {
+      "id": "T4",
+      "name": "Lovely results and finishing touches",
+      "quotes": [
+        {
+          "comment": "C1",
+          "text": "Best groom hes ever had"
+        },
+        {
+          "comment": "C6",
+          "text": "She looks incredible, 10/10"
+        }
+      ],
+      "count": 2,
+      "percent": 12,
+      "mood": "happy",
+      "next_step": "Thank them; pass the praise to staff",
+      "saved": true
+    },
+    {
+      "id": "T5",
+      "name": "Late pick-ups",
+      "quotes": [
+        {
+          "comment": "C2",
+          "text": "Told 2pm, he wasnt ready till 3.15"
+        }
+      ],
+      "count": 1,
+      "percent": 6,
+      "mood": "unhappy",
+      "next_step": "Call owners when a groom overruns",
+      "saved": true
+    },
+    {
+      "id": "T6",
+      "name": "Prices",
+      "quotes": [
+        {
+          "comment": "C5",
+          "text": "Price went up again"
+        },
+        {
+          "comment": "C5",
+          "text": "£52 for a small dog is getting silly"
+        }
+      ],
+      "count": 1,
+      "percent": 6,
+      "mood": "unhappy",
+      "next_step": "Tell regulars before prices go up",
+      "saved": true
+    }
+  ],
+  "coding": {
+    "C4": {
+      "theme": "T1"
+    },
+    "C15": {
+      "theme": "T1"
+    },
+    "C17": {
+      "theme": "T1"
+    },
+    "C3": {
+      "theme": "T2"
+    },
+    "C10": {
+      "theme": "T2"
+    },
+    "C16": {
+      "theme": "T2"
+    },
+    "C7": {
+      "theme": "T3"
+    },
+    "C13": {
+      "theme": "T3"
+    },
+    "C1": {
+      "theme": "T4"
+    },
+    "C6": {
+      "theme": "T4"
+    },
+    "C2": {
+      "theme": "T5"
+    },
+    "C5": {
+      "theme": "T6"
+    },
+    "C9": {
+      "theme": "URGENT"
+    },
+    "C8": {
+      "theme": "OTHER"
+    },
+    "C11": {
+      "theme": "OTHER"
+    },
+    "C12": {
+      "theme": "OTHER"
+    },
+    "C14": {
+      "theme": "OTHER"
+    }
+  },
+  "urgent": [
+    {
+      "comment": "C9",
+      "why": "A dog seems to have got out, and it could happen again tomorrow near moving cars.",
+      "move": "Secure the back gate and keep dogs away from it now. Then ask staff what happened and get it fixed.",
+      "quote": "She was already out in the car park when I pulled up ... The girl said the back gate doesnt always catch."
+    }
+  ],
+  "headline": {
+    "total": 17,
+    "urgent": 1,
+    "top_count": 3,
+    "top_theme": "T1"
+  },
+  "other_quotes": [
+    {
+      "comment": "C8",
+      "text": "one ear longer than the other"
+    },
+    {
+      "comment": "C14",
+      "text": "great if the text didnt arrive 40 mins after I'd already collected him"
+    }
+  ],
+  "other_next_step": "Reply to C8 first; check text timing",
+  "keep_doing": "taking your time with nervous dogs: \"they let her have breaks and didnt rush\" (C4).",
+  "quiet_signal": "online deposit payments. One was taken twice (C10). You refunded it straight away, but check whether it happened to anyone else.",
+  "notes": [
+    "Themes one or two comments apart are level. Another reading could move a few comments.",
+    "Other is large this week. I looked again, but its four comments share no subject: a cut that went wrong (C8), \"ok\" (C11), a customer who moved away (C12) and a late text (C14).",
+    "C8 is the unhappiest comment after the gate: an uneven cut, paid for in full. It can wait until tomorrow, but do reply.",
+    "Each comment is counted once, under its main point. C17 also says you are \"Bit pricey and always running late\", and C15 says the nails \"could of been shorter\"."
+  ],
+  "format": "feedback-themes/1",
+  "source": "Invented reviews of a dog-grooming salon",
+  "comments": [
+    {
+      "id": "C1",
+      "text": "Best groom hes ever had, looks like a teddy bear"
+    },
+    {
+      "id": "C2",
+      "text": "Told 2pm, he wasnt ready till 3.15. I had the kids in the car the whole time"
+    },
+    {
+      "id": "C3",
+      "text": "Whats this new £10 deposit about? Been coming 4 years and never missed an appointment"
+    },
+    {
+      "id": "C4",
+      "text": "so gentle with my nervous rescue, they let her have breaks and didnt rush"
+    },
+    {
+      "id": "C5",
+      "text": "Price went up again. Lovely job but £52 for a small dog is getting silly"
+    },
+    {
+      "id": "C6",
+      "text": "I had an absolute heart attack when she came out, I thought they'd given me somebody elses dog!! She looks incredible, 10/10"
+    },
+    {
+      "id": "C7",
+      "text": "cant get a saturday slot for love nor money"
+    },
+    {
+      "id": "C8",
+      "text": "Asked for a short all over trim and she came back with a fluffy head and one ear longer than the other. Staff were nice about it but I'd still paid full price"
+    },
+    {
+      "id": "C9",
+      "text": "Gorgeous cut on our spaniel and she smells amazing. She was already out in the car park when I pulled up, bless her, tail going like mad. The girl said the back gate doesnt always catch. Will be booking again in six weeks"
+    },
+    {
+      "id": "C10",
+      "text": "Tried to pay the deposit online and it took it twice, rang and they refunded one straight away so fair play"
+    },
+    {
+      "id": "C11",
+      "text": "ok"
+    },
+    {
+      "id": "C12",
+      "text": "We used to bring our old lab here every month but we moved away two years ago. Nice memories, hope you're all doing well"
+    },
+    {
+      "id": "C13",
+      "text": "Nobody picks up the phone and the online booking only shows next month"
+    },
+    {
+      "id": "C14",
+      "text": "They text you when the dog is nearly ready which would be great if the text didnt arrive 40 mins after I'd already collected him"
+    },
+    {
+      "id": "C15",
+      "text": "He comes out happy every time, that tells you everything. Nails could of been shorter though"
+    },
+    {
+      "id": "C16",
+      "text": "Deposit is fair enough if it stops people not turning up, I actually got a slot this week for once"
+    },
+    {
+      "id": "C17",
+      "text": "Bit pricey and always running late but honestly nobody else can get near my terrier with clippers"
+    }
+  ]
+}

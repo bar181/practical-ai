@@ -1,0 +1,33 @@
+Find the themes in this feedback with Feedback themes:
+https://raw.githubusercontent.com/bar181/practical-ai/main/projects/feedback-themes/base/INSTANT.md
+Count them, quote people's own words, and
+put anything urgent first.
+
+The feedback (reviews, survey answers,
+tickets, as rough as it is):
+End of term survey, "Spreadsheets for small business" evening class, 8 weeks, question: "What should we keep or change?"
+
+1. Keep the worked examples with real-looking shop data, they made it click.
+2. Week 3 onwards went too fast for me. Pivot tables in one evening was a lot.
+3. The room is freezing after 8pm, I wore my coat every week.
+4. Sam is a great teacher, patient and funny.
+5. Please record the sessions. I missed week 5 for work and never caught up.
+6. More time to practise in class, less slides.
+7. Honestly the best course I've done at the college.
+8. Too fast. I felt stupid asking the same question twice.
+9. Could we have the files before class so we can follow along?
+10. A man in the back row keeps making comments about my accent when I ask questions. I nearly didn't come back after week 4. I don't want to make a fuss but it is not ok.
+11. Loved the VLOOKUP week. Want an advanced course!
+12. The heating. Please.
+13. Recordings would help, I have two kids and can't make every Tuesday.
+14. Sam explains things in plain English, no jargon. Keep that.
+15. Pace was fine for me but I can see others struggling.
+16. More exercises with our own business data please, I run a cleaning company.
+17. Parking at the college is a nightmare at 6.30.
+18. The handouts had errors in week 6 (formula in step 4 was wrong), took me ages to work out.
+19. Fantastic value for £120.
+20. More breaks, 2.5 hours straight is long after a work day.
+21. Keep the small group size.
+22. Slow down after the break, everyone is tired.
+23. Would love the slides sent out after each session.
+24. Teacher was great, the room was cold, the coffee machine was broken all term.

@@ -1,0 +1,235 @@
+{
+  "themes": [
+    {
+      "id": "T1",
+      "name": "Booking problems",
+      "quotes": [
+        {
+          "comment": "C2",
+          "text": "Couldn't get a Saturday slot for three weeks."
+        },
+        {
+          "comment": "C7",
+          "text": "The online booking page kept crashing on my phone."
+        }
+      ],
+      "count": 4,
+      "percent": 25,
+      "mood": "unhappy",
+      "next_step": "Test booking on a phone; check confirmations send"
+    },
+    {
+      "id": "T2",
+      "name": "Lovely results and finishing touches",
+      "quotes": [
+        {
+          "comment": "C5",
+          "text": "Great cut, fair price."
+        },
+        {
+          "comment": "C11",
+          "text": "The bandana and the photo they text you are such a nice touch."
+        }
+      ],
+      "count": 4,
+      "percent": 25,
+      "mood": "happy",
+      "next_step": "Keep the bandana and the photo text"
+    },
+    {
+      "id": "T3",
+      "name": "Gentle, friendly care",
+      "quotes": [
+        {
+          "comment": "C1",
+          "text": "the groomer was so gentle with her"
+        },
+        {
+          "comment": "C16",
+          "text": "my old boy is 14 and they took it slow"
+        }
+      ],
+      "count": 3,
+      "percent": 19,
+      "mood": "happy",
+      "next_step": "Tell the team what owners noticed"
+    },
+    {
+      "id": "T4",
+      "name": "Late pick-ups",
+      "quotes": [
+        {
+          "comment": "C10",
+          "text": "Waited 40 minutes past the pick-up time with no call."
+        },
+        {
+          "comment": "C14",
+          "text": "Pick-up was late again, second time this month."
+        }
+      ],
+      "count": 2,
+      "percent": 13,
+      "mood": "unhappy",
+      "next_step": "Text owners as soon as you run late"
+    },
+    {
+      "id": "T5",
+      "name": "Prices",
+      "quotes": [
+        {
+          "comment": "C9",
+          "text": "A bit pricey for a small dog but the result was perfect."
+        },
+        {
+          "comment": "C15",
+          "text": "Prices went up by £8 without notice."
+        }
+      ],
+      "count": 2,
+      "percent": 13,
+      "mood": "mixed",
+      "next_step": "Tell customers before the next price rise"
+    }
+  ],
+  "coding": {
+    "C2": {
+      "theme": "T1"
+    },
+    "C4": {
+      "theme": "T1"
+    },
+    "C7": {
+      "theme": "T1"
+    },
+    "C12": {
+      "theme": "T1"
+    },
+    "C5": {
+      "theme": "T2"
+    },
+    "C8": {
+      "theme": "T2"
+    },
+    "C11": {
+      "theme": "T2"
+    },
+    "C13": {
+      "theme": "T2"
+    },
+    "C1": {
+      "theme": "T3"
+    },
+    "C3": {
+      "theme": "T3"
+    },
+    "C16": {
+      "theme": "T3"
+    },
+    "C10": {
+      "theme": "T4"
+    },
+    "C14": {
+      "theme": "T4"
+    },
+    "C9": {
+      "theme": "T5"
+    },
+    "C15": {
+      "theme": "T5"
+    },
+    "C6": {
+      "theme": "URGENT"
+    }
+  },
+  "urgent": [
+    {
+      "comment": "C6",
+      "why": "A dog was hurt, and the owner found out at home",
+      "move": "Find and call the owner: how is the ear? Vet if still bleeding. Then ask the groomer what happened.",
+      "quote": "My spaniel came home with a small cut on her ear that was still bleeding. Nobody mentioned it at pick-up."
+    }
+  ],
+  "headline": {
+    "total": 16,
+    "urgent": 1,
+    "top_count": 4,
+    "top_theme": "T1"
+  },
+  "keep_doing": "taking it gently with nervous and older dogs; owners notice (C3, C16).",
+  "quiet_signal": "late pick-ups. Only two comments, but one owner says it is the \"second time this month\" (C14).",
+  "notes": [
+    "C1 to C16 follow the order you pasted. Your heading, which calls the salon invented, is not counted.",
+    "Themes one or two comments apart are level: another reading could move a few comments.",
+    "C5 and C9 each mention both price and result. I counted C5 under results and C9 under prices.",
+    "C6 gives no name, so you may need to look through this week's spaniel appointments.",
+    "I found no saved themes in this project, so I named these five from the reviews. Say \"Keep these themes\" and I will give you a block to save, so next week is sorted the same way and can be compared with this one."
+  ],
+  "format": "feedback-themes/1",
+  "source": "Invented reviews of a dog-grooming salon",
+  "comments": [
+    {
+      "id": "C1",
+      "text": "Bella looks amazing, the groomer was so gentle with her."
+    },
+    {
+      "id": "C2",
+      "text": "Couldn't get a Saturday slot for three weeks."
+    },
+    {
+      "id": "C3",
+      "text": "Lovely team, my anxious rescue actually wagged when we arrived."
+    },
+    {
+      "id": "C4",
+      "text": "Booked online but the confirmation email never came, turned up and they had no record."
+    },
+    {
+      "id": "C5",
+      "text": "Great cut, fair price."
+    },
+    {
+      "id": "C6",
+      "text": "My spaniel came home with a small cut on her ear that was still bleeding. Nobody mentioned it at pick-up."
+    },
+    {
+      "id": "C7",
+      "text": "The online booking page kept crashing on my phone."
+    },
+    {
+      "id": "C8",
+      "text": "Always a lovely job, been coming two years."
+    },
+    {
+      "id": "C9",
+      "text": "A bit pricey for a small dog but the result was perfect."
+    },
+    {
+      "id": "C10",
+      "text": "Waited 40 minutes past the pick-up time with no call."
+    },
+    {
+      "id": "C11",
+      "text": "The bandana and the photo they text you are such a nice touch."
+    },
+    {
+      "id": "C12",
+      "text": "Phone line always engaged, had to drive in to book."
+    },
+    {
+      "id": "C13",
+      "text": "Teddy smelled gorgeous for a week."
+    },
+    {
+      "id": "C14",
+      "text": "Pick-up was late again, second time this month."
+    },
+    {
+      "id": "C15",
+      "text": "Prices went up by £8 without notice."
+    },
+    {
+      "id": "C16",
+      "text": "Friendly, patient, my old boy is 14 and they took it slow."
+    }
+  ]
+}
