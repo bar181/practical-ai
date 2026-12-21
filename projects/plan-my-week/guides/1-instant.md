@@ -49,6 +49,8 @@ are invented.
 ## Check before you use it
 
 - The fixed commitments, against your real calendar.
+- A public holiday in the week: the plan leaves the day out unless you say you work it. Check the dates
+  of anything you booked on it, and who else is closed.
 - The hours marked "est.": they are the chatbot's estimates. Correct any that are wrong and ask it
   to redo the week.
 - The "Does not fit" moves. They are suggestions: you decide what to drop, cut or hand off, and

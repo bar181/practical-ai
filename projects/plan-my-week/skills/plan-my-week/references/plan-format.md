@@ -40,7 +40,7 @@ a program.
 | --- | --- |
 | `format` | Always `plan-my-week/1` |
 | `week_of` | The Monday of the week, `YYYY-MM-DD`. Used only for calendar dates |
-| `working_hours` | `default` applies Monday to Friday. Any day can be given as `[start, end]` or `null` for a day off. Saturday and Sunday are off unless given. One window per day: put a lunch break in `fixed` |
+| `working_hours` | `default` applies Monday to Friday. Any day can be given as `[start, end]` or `null` for a day off, a public holiday included: the checker does not know the calendar, so it cannot tell you one was missed. Saturday and Sunday are off unless given. One window per day: put a lunch break in `fixed` |
 | `buffer_share` | Optional. The share of free time to leave unplanned, from 0 to 1. The checker rounds it up to the half hour, as the skill does, and warns when less is left |
 | `buffer_reason` | Optional. Why `buffer_share` is below the skill's 0.15, in a few words: "the set-up says 10%". A smaller share is the person's choice, never the planner's |
 | `fixed` | Commitments that do not move: `day` (`mon` to `sun`), `start`, `end` (24-hour `HH:MM`), `title`, and `assumed: true` if the planner assumed it (a lunch hour, the part of a day on call). Keep "(assumed)" out of the title: the title can go into a calendar |

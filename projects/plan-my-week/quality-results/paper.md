@@ -84,7 +84,7 @@ hidden: a task gone, an estimate shrunk, or a block on top of a meeting.
 
 ## Evidence
 
-Everything was run by AI sessions between 30 November and 15 December 2026, on invented inputs. No
+Everything was run by AI sessions between 30 November and 21 December 2026, on invented inputs. No
 person has tried any level.
 
 **Structure.** The repository's project and link checkers pass.
@@ -92,15 +92,20 @@ person has tried any level.
 **Function, Level 1.** Each run was a fresh Claude session playing a chat app, given only the
 message and `INSTANT.md` as the content of the link. After the first day, every input was written
 by a separate session that never saw the instructions. A separate session checked each reply with
-the checker. Every run from 7 December kept every task and invented none. On 15 December a fifth unseen week, from a dental nurse, ran three times, and two earlier weeks twice
-each. All seven runs passed `--strict` with every must on time, and verdicts for the same message
-differed by at most half an hour. A fallback for a legal deadline, 20 minutes short the day before,
-added up. The last nurse and HR runs used the final text; the HR run gave one latest time 20 minutes
-too early. A real chat app fetching the link is not proven: it resolves only after merge.
+the checker. Every run from 7 December kept every task and invented none. On 15 December seven runs of
+three weeks passed `--strict` with every must on time, and verdicts for the same message differed by
+at most half an hour.
 
-**Function, Level 2.** Simulated by Claude sessions outside any app on nine days, set up with the
+On 21 December an unseen week held Christmas Day. Two runs counted it as nearly seven free hours, and
+one finished a tax return on it: the text had no rule for public holidays. With a rule added, two runs
+left the day out and finished every must before it. A person who works Thanksgiving kept the shift,
+and an ordinary week was given no holiday. Three of those four passed `--strict`. The fourth left out a
+garage visit that its spare time at work could not hold, which the format cannot say. No chat app has
+opened the link.
+
+**Function, Level 2.** Simulated by Claude sessions outside any app on ten days, set up with the
 standing instructions, the skill and a saved set-up. Between 7 and 10 December reviewers judged all
-nine test scripts a pass. On 15 December the first script passed on the changed skill. No real
+nine test scripts a pass. One Christmas week ran on 21 December, judged by the builder only. No real
 Project or assistant has run them.
 
 **Function, Level 3.** 58 tests pass. Coding-agent and reviewer sessions followed the engineer guide
@@ -124,13 +129,13 @@ level rubric:
 
 Three criteria meet their targets: immediate value, engineering utility and practical business value.
 Round 13 held 90, judged that all three levels deliver distinct value, Level 2 only in simulation, and
-said more AI rounds are not worth doing before a person tries it. The opening was shortened afterwards
-and has not been scored again.
+said more AI rounds are not worth doing before a person tries it. Later changes, the holiday rule
+included, have not been scored.
 
 ## Limits and later steps
 
 - No person, no real chat app and no assistant platform has run it. Next: the
-  Level 1 prompt in two chat apps after merge, and the Level 2 scripts in a real Project.
+  Level 1 prompt in two chat apps, and the Level 2 scripts in a real Project.
 - The verdict rests on the model's estimates. Near the line between two verdicts, one
   message gave both "fits only if nothing goes wrong" and "3 h over". Every reply says how many
   hours are its estimates; the person corrects them.
@@ -141,7 +146,7 @@ and has not been scored again.
 - The format holds one working window a day, the plan itself carries no time zone, and no calendar
   app has imported the export.
 - The checker checks arithmetic and order, not judgement. It cannot tell whether the person or the
-  planner chose a move.
+  planner chose a move, and it does not know the calendar: a holiday the plan missed passes.
 
 ## Try it
 

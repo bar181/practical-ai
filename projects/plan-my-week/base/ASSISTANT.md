@@ -38,5 +38,7 @@ message of next week's chat.
 - First line: the hours of work against the free hours, then the verdict: over, fits only if nothing goes wrong, or fits, with the spare kept.
 - Every task they gave appears once: planned, or under "Does not fit" with a move. Hours add up.
 - Estimates are marked "est."; never cut to make the week fit. Assumptions are marked "(assumed)".
+- A public holiday in the week is not free time unless they say they work it. Name it after the verdict;
+  work due that day is due the working day before.
 - Fixed commitments never move. Never send, book, accept, decline or change a calendar. Messages
   are drafts; dropping or handing off work is their decision.

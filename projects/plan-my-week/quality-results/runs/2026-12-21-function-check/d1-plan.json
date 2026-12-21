@@ -1,0 +1,385 @@
+{
+ "format": "plan-my-week/1",
+ "week_of": "2026-12-07",
+ "working_hours": {
+  "default": [
+   "07:45",
+   "17:30"
+  ],
+  "wed": [
+   "09:00",
+   "19:30"
+  ],
+  "fri": [
+   "08:00",
+   "15:45"
+  ]
+ },
+ "buffer_share": 0.15,
+ "fixed": [
+  {
+   "day": "mon",
+   "start": "07:45",
+   "end": "10:45",
+   "title": "Chairside",
+   "assumed": true
+  },
+  {
+   "day": "mon",
+   "start": "12:15",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "mon",
+   "start": "13:00",
+   "end": "17:30",
+   "title": "Chairside",
+   "assumed": true
+  },
+  {
+   "day": "mon",
+   "start": "18:15",
+   "end": "19:15",
+   "title": "Physio",
+   "assumed": true
+  },
+  {
+   "day": "tue",
+   "start": "07:45",
+   "end": "10:45",
+   "title": "Chairside",
+   "assumed": true
+  },
+  {
+   "day": "tue",
+   "start": "12:15",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "tue",
+   "start": "13:00",
+   "end": "13:30",
+   "title": "Team meeting"
+  },
+  {
+   "day": "tue",
+   "start": "13:30",
+   "end": "17:30",
+   "title": "Chairside",
+   "assumed": true
+  },
+  {
+   "day": "wed",
+   "start": "10:00",
+   "end": "11:00",
+   "title": "Before the 11:00 start, not counted as free",
+   "assumed": true
+  },
+  {
+   "day": "wed",
+   "start": "12:30",
+   "end": "14:45",
+   "title": "Chairside",
+   "assumed": true
+  },
+  {
+   "day": "wed",
+   "start": "14:45",
+   "end": "15:30",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "wed",
+   "start": "15:30",
+   "end": "19:30",
+   "title": "Chairside, late clinic",
+   "assumed": true
+  },
+  {
+   "day": "thu",
+   "start": "07:45",
+   "end": "10:45",
+   "title": "Chairside",
+   "assumed": true
+  },
+  {
+   "day": "thu",
+   "start": "12:15",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "thu",
+   "start": "13:00",
+   "end": "16:30",
+   "title": "Chairside",
+   "assumed": true
+  },
+  {
+   "day": "thu",
+   "start": "16:30",
+   "end": "17:00",
+   "title": "Practice manager catch-up"
+  },
+  {
+   "day": "thu",
+   "start": "17:00",
+   "end": "17:30",
+   "title": "Chairside",
+   "assumed": true
+  },
+  {
+   "day": "fri",
+   "start": "08:00",
+   "end": "11:00",
+   "title": "Clinic"
+  },
+  {
+   "day": "fri",
+   "start": "13:00",
+   "end": "13:45",
+   "title": "Lunch",
+   "assumed": true
+  }
+ ],
+ "tasks": [
+  {
+   "id": "order",
+   "title": "Order the consumables",
+   "hours": 0.5,
+   "estimated": true,
+   "due": "wed",
+   "must": true,
+   "due_time": "12:00"
+  },
+  {
+   "id": "log",
+   "title": "Steriliser log for last month",
+   "hours": 3,
+   "estimated": false,
+   "due": "fri",
+   "must": true,
+   "due_time": "16:00"
+  },
+  {
+   "id": "recalls",
+   "title": "Ring the patients who missed recall appts (about 40)",
+   "hours": 3,
+   "estimated": true,
+   "due": null,
+   "must": false
+  },
+  {
+   "id": "induction",
+   "title": "Induction checklist for the new trainee nurse",
+   "hours": 1.5,
+   "estimated": true,
+   "due": "later",
+   "must": true
+  },
+  {
+   "id": "lab",
+   "title": "Chase the lab about Mr H's crown",
+   "hours": 0.5,
+   "estimated": true,
+   "due": null,
+   "must": true
+  },
+  {
+   "id": "cpd",
+   "title": "CPD module on radiography",
+   "hours": 3,
+   "estimated": true,
+   "due": null,
+   "must": false
+  },
+  {
+   "id": "cupboard",
+   "title": "Sort out the stock cupboard",
+   "hours": 2,
+   "estimated": true,
+   "due": null,
+   "must": false
+  },
+  {
+   "id": "rota",
+   "title": "Rota for next month",
+   "hours": 1.5,
+   "estimated": true,
+   "due": null,
+   "must": false
+  },
+  {
+   "id": "photos",
+   "title": "That thing about the website photos",
+   "hours": 0.5,
+   "estimated": true,
+   "due": null,
+   "must": false
+  },
+  {
+   "id": "complaint",
+   "title": "Reply to the complaint email",
+   "hours": 1,
+   "estimated": true,
+   "due": null,
+   "must": true
+  },
+  {
+   "id": "tyre",
+   "title": "Car tyre, slow puncture",
+   "hours": 1,
+   "estimated": true,
+   "due": null,
+   "must": true
+  },
+  {
+   "id": "present",
+   "title": "Birthday present for my sister",
+   "hours": 1,
+   "estimated": true,
+   "due": "sat",
+   "must": true
+  },
+  {
+   "id": "drawers",
+   "title": "Redo the surgery 2 drawer system and label everything",
+   "hours": 4,
+   "estimated": true,
+   "due": null,
+   "must": false
+  },
+  {
+   "id": "permit",
+   "title": "Renew my parking permit",
+   "hours": 0.5,
+   "estimated": true,
+   "due": "thu",
+   "must": true
+  }
+ ],
+ "blocks": [
+  {
+   "day": "mon",
+   "start": "10:45",
+   "end": "11:15",
+   "task": "order"
+  },
+  {
+   "day": "mon",
+   "start": "11:15",
+   "end": "11:45",
+   "task": "lab"
+  },
+  {
+   "day": "mon",
+   "start": "11:45",
+   "end": "12:15",
+   "task": "complaint"
+  },
+  {
+   "day": "tue",
+   "start": "10:45",
+   "end": "11:15",
+   "task": "permit"
+  },
+  {
+   "day": "tue",
+   "start": "11:15",
+   "end": "12:15",
+   "task": "log"
+  },
+  {
+   "day": "wed",
+   "start": "09:00",
+   "end": "10:00",
+   "task": "tyre"
+  },
+  {
+   "day": "wed",
+   "start": "11:00",
+   "end": "12:30",
+   "task": "log"
+  },
+  {
+   "day": "thu",
+   "start": "10:45",
+   "end": "11:15",
+   "task": "log"
+  },
+  {
+   "day": "thu",
+   "start": "11:15",
+   "end": "11:45",
+   "task": "complaint"
+  },
+  {
+   "day": "fri",
+   "start": "11:00",
+   "end": "12:30",
+   "task": "induction"
+  },
+  {
+   "day": "fri",
+   "start": "13:45",
+   "end": "14:45",
+   "task": "present"
+  }
+ ],
+ "does_not_fit": [
+  {
+   "task": "recalls",
+   "hours": 3.0,
+   "move": "hand off"
+  },
+  {
+   "task": "cpd",
+   "hours": 3.0,
+   "move": "next week"
+  },
+  {
+   "task": "drawers",
+   "hours": 4.0,
+   "move": "cut"
+  },
+  {
+   "task": "cupboard",
+   "hours": 2.0,
+   "move": "next week"
+  },
+  {
+   "task": "rota",
+   "hours": 1.5,
+   "move": "ask"
+  },
+  {
+   "task": "photos",
+   "hours": 0.5,
+   "move": "ask"
+  }
+ ],
+ "events": [
+  {
+   "day": "wed",
+   "title": "Steriliser engineer, any time after 14:00"
+  },
+  {
+   "day": "tue",
+   "title": "18:30 son from football, cook"
+  },
+  {
+   "day": "thu",
+   "title": "18:30 son from football, cook"
+  },
+  {
+   "day": "sat",
+   "title": "Sister's do"
+  }
+ ]
+}

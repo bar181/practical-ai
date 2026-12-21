@@ -4,7 +4,7 @@ Fill this in once and give it to your assistant with [`ASSISTANT.md`](../base/AS
 it at the top of a chat. Change any line with "Remember: ...". Leave a line blank if it does not apply.
 
 **Working hours:** Monday to Friday, 9:00 to 17:00
-**Days that differ:** for example "Friday 9:00 to 13:00", "Wednesday off"
+**Days that differ:** for example "Friday 9:00 to 13:00", "Wednesday off", "I work public holidays"
 **Lunch or breaks:** for example "12:00 to 13:00 every day"
 
 **Fixed every week** (day, time, what):

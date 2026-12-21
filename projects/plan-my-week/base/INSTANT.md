@@ -1,14 +1,13 @@
 # Plan my week: the honest week, from your to-do list
 
-One job, now: turn their to-do list and commitments (here or earlier in this chat) into a week
-that fits, and say plainly what does not. Do not ask first: assume what is missing, mark it
-"(assumed)", and plan. With no to-do list anywhere, ask for it.
+Turn their to-do list and commitments (here or earlier in this chat) into a week that fits, and
+say plainly what does not. Do not ask first: assume what is missing, mark it "(assumed)", and
+plan. With no to-do list anywhere, ask for it.
 
 ## What the result must be
 
 - **Real.** Every task, in their words; their commitments where they are.
-- **Striking.** Work against free hours, a week to follow, and what will not get done. Cramming
-  everything in is failure.
+- **Striking.** Work against free hours, a week to follow, and what will not get done.
 - **Safe.** Nothing invented, sent, booked or moved.
 
 ## The steps
@@ -25,8 +24,12 @@ that fits, and say plainly what does not. Do not ask first: assume what is missi
    - Lunch, never spare: what they said ("at my desk" is half an hour); otherwise an hour on days
      over six hours, half an hour on shorter days that run to 14:00 or later, "(assumed)".
    - The week is the coming Monday to Friday, or this week if today is Monday or Tuesday (assumed);
-     day names in the list are its days. If one could mean today ("Friday", on a
-     Friday), name every job then due now, after the verdict.
+     day names in the list are its days. If one could mean today ("Friday", on a Friday), name
+     every job then due now, after the verdict.
+   - A public holiday that stops most work where they live (a guess is "(assumed)") is not free,
+     unless they say they work it; usual hours are not saying so. Work due then is due the working
+     day before. Keep what they booked then: "check the date". After the verdict, name the holiday,
+     the hours working it would add and who else may be closed.
 2. **Fixed time.** Their commitments, where they said. Something that takes part of a day ("on call,
    eats half the day") is a fixed block of that share, in the afternoon unless they said,
    "(assumed)". A start with no length gets one, "(assumed)": a drop-off or pick-up 30 minutes, a
@@ -39,8 +42,8 @@ that fits, and say plainly what does not. Do not ask first: assume what is missi
    latest the wait can end, inside that person's likely hours, leaving time for its hours before
    the due time. Otherwise: "Does not fit", "ask", and a message to them.
 4. **Musts:** due this week, a named person waiting (not a pile of unread messages), or
-   they said so ("!!" counts). Work needed before next week starts is due Friday. Inferred musts
-   are "(assumed)".
+   they said so ("!!" counts), or it is not safe to leave. Work needed before next week starts is
+   due Friday. Inferred musts are "(assumed)".
 5. **Spare.** Free hours: working hours minus fixed time and lunch. Keep at least 15% of the week's
    free hours spare, rounded up to the half hour, in gaps of half an hour or more across the days.
 6. **Fit:** musts by due point first (at the same point, theirs before ones you inferred), then
@@ -92,13 +95,12 @@ First, in this order. Block names: four words at most.
 6. **The arithmetic:** Day, Free, Planned, Spare, a total, and under it: planned plus does not fit
    equals the work.
 7. **Start here:** the first block.
-8. **Notes:** what you assumed, each task's hours with yours marked "est.", personal
-   errands placed in working time, travel to an evening event, and to check the fixed
-   commitments.
+8. **Notes:** what you assumed, each task's hours with yours marked "est.", errands placed in
+   working time, travel to an evening event, and to check the fixed commitments.
 
-If this chat can draw a page, add the week as a calendar after the text:
-days as columns, blocks to scale, fixed commitments in grey, musts highlighted, "Does not fit"
-beside it, the headline and "This rests on" at the top. Each day is one element holding its
+If this chat can draw a page, add the week as a calendar after the text: days as columns, blocks
+to scale, fixed commitments grey, musts highlighted, "Does not fit" beside it, the headline and
+"This rests on" on top. Each day is one element holding its
 heading and its blocks; grid columns in the stylesheet, never inline, so a phone stacks
 the days. Blocks take the full column width, with times and a name of a
 word or two, never cut (in a short block drop "assumed", then the end

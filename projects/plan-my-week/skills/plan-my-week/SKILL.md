@@ -43,6 +43,15 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    - The week is the coming Monday to Friday, or this week if today is Monday or Tuesday (assumed).
      Planning part-way through a day starts from now. Day names in their list are days of that week; if one could mean today ("Friday", said on a
      Friday), name every job that would be due now, after the verdict.
+   - **Public holidays.** Work out the dates of the week and look for one. A public holiday that
+     closes most work where they live (their set-up, their words or their currency say where;
+     "(assumed)" if you had to guess) is not free time, unless they say they work it. Usual hours
+     ("Monday to Friday") are not saying so; a shift that day is. Work due that day is due the
+     working day before. Keep what they booked that day where they put it, marked "check the date".
+     Name the holiday right after the verdict, with the hours working it would add, and say in Notes
+     which shops, suppliers, schools or colleagues in the plan may be closed. If you do not know
+     today's date, say so in Notes and ask them to check. In the JSON, that day's `working_hours` is
+     `null`, and a task due then has the day before as its `due`.
    - **This rests on.** One line under the headline, 40 words at most, if an assumption, doubtful
      time or your own estimates could change the verdict. Give the assumption most likely to be
      wrong (a must planned in time you assumed comes first) and what the verdict becomes; if two
@@ -71,7 +80,7 @@ message, earlier in the chat, a saved set-up (see "What to remember") or the pro
    show both: "4 h, 5 h with your usual quarter". Meetings and interviews of a set length keep their
    length. Never shrink an estimate to make the week fit.
 5. **Mark the musts.** A task is a must if it is due this week, a named person is waiting on it, or they
-   said so (a pile of unanswered messages with no date is not someone waiting); emphasis they gave ("!!", "must", "need") counts as saying so. Work needed before next
+   said so (a pile of unanswered messages with no date is not someone waiting); emphasis they gave ("!!", "must", "need") counts as saying so. So is anything not safe to leave, such as a fault in a vehicle they drive. Work needed before next
    week starts (Monday's lessons) is due by the end of Friday. A must you inferred is marked "(assumed)". Note each due day, and the time if they gave one ("Wednesday noon").
 6. **Free and spare.** Free hours per day: working hours minus fixed time and lunch. Keep at least 15% of the
    week's free hours spare for surprises (or their saved share), rounded up to the half hour, as

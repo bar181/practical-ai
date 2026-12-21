@@ -1,0 +1,299 @@
+{
+ "format": "plan-my-week/1",
+ "week_of": "2026-12-21",
+ "working_hours": {
+  "default": [
+   "08:00",
+   "16:30"
+  ],
+  "wed": [
+   "08:00",
+   "14:45"
+  ]
+ },
+ "buffer_share": 0.15,
+ "fixed": [
+  {
+   "day": "mon",
+   "start": "08:00",
+   "end": "16:00",
+   "title": "Primary school, emergency lights"
+  },
+  {
+   "day": "tue",
+   "start": "09:00",
+   "end": "10:30",
+   "title": "Barn, Colin's architect"
+  },
+  {
+   "day": "tue",
+   "start": "12:00",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "tue",
+   "start": "19:00",
+   "end": "20:00",
+   "title": "5 a side",
+   "assumed": true
+  },
+  {
+   "day": "wed",
+   "start": "12:10",
+   "end": "13:10",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "wed",
+   "start": "15:15",
+   "end": "15:45",
+   "title": "School pick up",
+   "assumed": true
+  },
+  {
+   "day": "thu",
+   "start": "08:00",
+   "end": "16:30",
+   "title": "Priya's consumer unit swap",
+   "assumed": true
+  },
+  {
+   "day": "fri",
+   "start": "11:20",
+   "end": "12:00",
+   "title": "Dentist",
+   "assumed": true
+  },
+  {
+   "day": "fri",
+   "start": "12:00",
+   "end": "13:00",
+   "title": "Lunch",
+   "assumed": true
+  },
+  {
+   "day": "sat",
+   "start": "14:00",
+   "end": "16:00",
+   "title": "Isla's party"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "quote",
+   "title": "Quote for Maureen kitchen rewire",
+   "hours": 1.5,
+   "estimated": false,
+   "due": "wed",
+   "must": true
+  },
+  {
+   "id": "barn",
+   "title": "Finish 2nd fix at the barn conversion (Colin)",
+   "hours": 8.5,
+   "estimated": true,
+   "due": null,
+   "must": false,
+   "days": [
+    "wed",
+    "thu",
+    "fri"
+   ]
+  },
+  {
+   "id": "eicr",
+   "title": "EICR cert for the flat on Tanner St",
+   "hours": 0.75,
+   "estimated": false,
+   "due": "tue",
+   "must": true,
+   "due_time": "12:00"
+  },
+  {
+   "id": "order",
+   "title": "Order consumer unit + cable for Priya's job",
+   "hours": 0.5,
+   "estimated": true,
+   "due": "tue",
+   "must": true,
+   "due_time": "16:00"
+  },
+  {
+   "id": "vat",
+   "title": "VAT return",
+   "hours": 3,
+   "estimated": false,
+   "due": "fri",
+   "must": true
+  },
+  {
+   "id": "receipts",
+   "title": "Sort receipts",
+   "hours": 2,
+   "estimated": true,
+   "due": null,
+   "must": true
+  },
+  {
+   "id": "oakfold",
+   "title": "Chase Oakfold Lettings for the £640",
+   "hours": 0.5,
+   "estimated": true,
+   "due": null,
+   "must": false
+  },
+  {
+   "id": "van",
+   "title": "Van, noise when braking",
+   "hours": 0.5,
+   "estimated": true,
+   "due": null,
+   "must": true
+  },
+  {
+   "id": "dev",
+   "title": "Ring Dev back",
+   "hours": 0.5,
+   "estimated": true,
+   "due": null,
+   "must": true
+  },
+  {
+   "id": "rx",
+   "title": "Mum's prescription",
+   "hours": 0.5,
+   "estimated": true,
+   "due": "tue",
+   "must": true,
+   "due_time": "17:30"
+  },
+  {
+   "id": "website",
+   "title": "Website",
+   "hours": 2,
+   "estimated": true,
+   "due": null,
+   "must": false
+  },
+  {
+   "id": "light",
+   "title": "Mr Hallam's outside light, with driving",
+   "hours": 1.1667,
+   "estimated": false,
+   "due": null,
+   "must": true
+  },
+  {
+   "id": "course",
+   "title": "Book regs update course",
+   "hours": 0.5,
+   "estimated": true,
+   "due": null,
+   "must": false
+  },
+  {
+   "id": "present",
+   "title": "Bday present for Isla",
+   "hours": 1,
+   "estimated": true,
+   "due": "sat",
+   "must": true
+  }
+ ],
+ "blocks": [
+  {
+   "day": "mon",
+   "start": "16:00",
+   "end": "16:30",
+   "task": "van"
+  },
+  {
+   "day": "tue",
+   "start": "08:00",
+   "end": "08:45",
+   "task": "eicr"
+  },
+  {
+   "day": "tue",
+   "start": "10:30",
+   "end": "12:00",
+   "task": "quote"
+  },
+  {
+   "day": "tue",
+   "start": "13:00",
+   "end": "13:30",
+   "task": "order"
+  },
+  {
+   "day": "tue",
+   "start": "13:30",
+   "end": "14:00",
+   "task": "dev"
+  },
+  {
+   "day": "tue",
+   "start": "14:00",
+   "end": "14:30",
+   "task": "rx"
+  },
+  {
+   "day": "tue",
+   "start": "14:30",
+   "end": "16:30",
+   "task": "receipts"
+  },
+  {
+   "day": "wed",
+   "start": "08:00",
+   "end": "11:00",
+   "task": "vat"
+  },
+  {
+   "day": "wed",
+   "start": "11:00",
+   "end": "12:10",
+   "task": "light"
+  },
+  {
+   "day": "wed",
+   "start": "13:10",
+   "end": "14:10",
+   "task": "present"
+  },
+  {
+   "day": "fri",
+   "start": "08:00",
+   "end": "08:30",
+   "task": "oakfold"
+  },
+  {
+   "day": "fri",
+   "start": "08:30",
+   "end": "09:00",
+   "task": "course"
+  },
+  {
+   "day": "fri",
+   "start": "09:00",
+   "end": "11:00",
+   "task": "website"
+  }
+ ],
+ "does_not_fit": [
+  {
+   "task": "barn",
+   "hours": 8.5,
+   "move": "ask"
+  }
+ ],
+ "events": [
+  {
+   "day": "tue",
+   "title": "Plasterers due out of the barn"
+  }
+ ]
+}
