@@ -107,7 +107,8 @@ until you correct them. It does not know your real calendar unless you paste it.
 ## Status
 
 Draft, built by AI on 30 November 2026 and reviewed by AI on 30 November and 2, 3, 4, 7, 8, 9, 10, 11, 14 and 15 December 2026, with
-a public holiday rule added and run on 21 December; not yet tried by a person. All example content
+a public holiday rule added and run on 21 December, and Levels 1 to 3 run and reviewed again on 22
+December; not yet tried by a person. All example content
 is invented. [What was checked, and what was not](quality-results/README.md).
 
 Made by **Bradley Ross**. Part of [Practical AI](https://github.com/bar181/practical-ai). Free under [Apache 2.0](LICENSE).

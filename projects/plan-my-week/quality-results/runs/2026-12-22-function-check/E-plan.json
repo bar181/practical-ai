@@ -1,0 +1,46 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2026-12-28",
+  "working_hours": { "default": ["09:00", "16:00"], "fri": null },
+  "buffer_share": 0.15,
+  "fixed": [
+    { "day": "mon", "start": "10:00", "end": "10:30", "title": "Agency standup" },
+    { "day": "wed", "start": "10:00", "end": "10:30", "title": "Agency standup" },
+    { "day": "mon", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "tue", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "wed", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "thu", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true }
+  ],
+  "tasks": [
+    { "id": "t1", "title": "finish the checkout page for the bakery site", "hours": 6, "estimated": false, "due": "thu", "must": true },
+    { "id": "t2", "title": "call with jo (designer) to get the final logo files for the bakery site", "hours": 1, "estimated": true, "due": "thu", "must": true },
+    { "id": "t3", "title": "write the quote for the booking app lead", "hours": 2, "estimated": true, "due": "wed", "must": true },
+    { "id": "t4", "title": "portfolio site about page", "hours": 2, "estimated": true, "due": null, "must": false },
+    { "id": "t5", "title": "fix the nav bug on small screens on the portfolio site", "hours": 1, "estimated": false, "due": null, "must": false },
+    { "id": "t6", "title": "plugin updates + backups on the 4 maintenance sites", "hours": 2, "estimated": false, "due": null, "must": false },
+    { "id": "t7", "title": "domain renewal for the yoga studio", "hours": 0.5, "estimated": true, "due": "thu", "must": true },
+    { "id": "t8", "title": "send invoices for last month's work", "hours": 1, "estimated": true, "due": "thu", "must": true },
+    { "id": "t9", "title": "sort receipts for my accountant", "hours": 1.5, "estimated": true, "due": null, "must": false },
+    { "id": "t10", "title": "read up on the new framework version", "hours": 2, "estimated": false, "due": null, "must": false },
+    { "id": "t11", "title": "reply to the guy who emailed about a site rebuild", "hours": 0.5, "estimated": true, "due": "thu", "must": true }
+  ],
+  "blocks": [
+    { "day": "mon", "start": "09:00", "end": "10:00", "task": "t2" },
+    { "day": "mon", "start": "10:30", "end": "11:30", "task": "t5" },
+    { "day": "mon", "start": "13:00", "end": "16:00", "task": "t1" },
+    { "day": "tue", "start": "09:00", "end": "12:00", "task": "t1" },
+    { "day": "tue", "start": "13:00", "end": "15:00", "task": "t3" },
+    { "day": "wed", "start": "10:30", "end": "12:00", "task": "t9" },
+    { "day": "wed", "start": "13:00", "end": "13:30", "task": "t7" },
+    { "day": "wed", "start": "13:30", "end": "14:30", "task": "t8" },
+    { "day": "wed", "start": "14:30", "end": "15:00", "task": "t11" },
+    { "day": "thu", "start": "09:00", "end": "11:00", "task": "t6" },
+    { "day": "thu", "start": "13:00", "end": "15:00", "task": "t10" }
+  ],
+  "events": [
+    { "day": "thu", "title": "Bakery demo" }
+  ],
+  "does_not_fit": [
+    { "task": "t4", "hours": 2, "move": "ask", "note": "Waits on the client's copy. Next week, or this week's spare if the copy arrives by Tuesday", "needs": "the client's copy" }
+  ]
+}

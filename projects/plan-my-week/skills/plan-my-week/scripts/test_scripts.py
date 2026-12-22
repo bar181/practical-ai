@@ -216,6 +216,46 @@ class CheckPlan(unittest.TestCase):
         p["does_not_fit"][-1]["person_chose"] = "yes"
         self.assertTrue(any("person_chose must be true or false" in e for e in check(p)[0]))
 
+    def test_work_that_needs_what_the_spare_cannot_give(self):
+        # 21 December function check, c1: an oil change slipped while 11.5 h of desk time sat
+        # spare. That spare is time at work, not at a garage. "needs" says so, and stays visible.
+        p = copy.deepcopy(PLAN)
+        del p["does_not_fit"][0]["person_chose"]
+        self.assertTrue(any("plan it in" in e for e in check(p, strict=True)[0]))
+        self.assertFalse(any('"needs"' in e for e in check(p, strict=True)[0]))  # the error does not suggest the way out
+        p["does_not_fit"][0]["needs"] = "the new supplier prices, due next week"
+        errors, warnings, _ = check(p, strict=True)
+        self.assertEqual(errors, [])
+        self.assertTrue(any("needs the new supplier prices" in w and "check that the spare" in w for w in warnings))
+        # In the room-left-empty rule only: a must's warning says it is still counted.
+        # One word is no reason (round 14: "x", "time" and "focus" passed).
+        for word in ("x", "time", "focus", "  "):
+            p["does_not_fit"][0]["needs"] = word
+            self.assertTrue(any("two words or more" in e for e in check(p)[0]))
+        # Round 14: a must is never excused. Drop the newsletter from a near-empty week: still an error.
+        p = copy.deepcopy(PLAN)
+        p["blocks"] = [b for b in p["blocks"] if b["task"] != "t1"]
+        p["does_not_fit"].append({"task": "t1", "hours": 3, "move": "next week", "needs": "a clear day"})
+        self.assertTrue(any("plan the must into it" in e for e in check(p, strict=True)[0]))
+        self.assertTrue(any("It is a must, so the spare rules still count it" in w for w in check(p)[1]))
+        # A fix may not add "needs" against a whole-plan baseline, or grow its hours; --new lets it add one.
+        base = copy.deepcopy(PLAN)
+        base["tasks"][1]["hours"] = 4
+        base["blocks"] = [b for b in base["blocks"] if b["task"] != "t2"]
+        base["does_not_fit"].append({"task": "t2", "hours": 4, "move": "next week"})
+        p = copy.deepcopy(base)
+        p["does_not_fit"][-1]["needs"] = "a garage slot"
+        self.assertTrue(any("needs is not in the baseline" in e for e in check(p, baseline=base)[0]))
+        self.assertFalse(any("needs is not in the baseline" in e for e in check(p, baseline=base, new=["t2"])[0]))
+        base2 = copy.deepcopy(base)
+        base2["does_not_fit"][-1] = {"task": "t2", "hours": 1, "move": "next week", "needs": "a garage slot"}
+        base2["blocks"].append({"day": "fri", "start": "09:00", "end": "12:00", "task": "t2"})
+        self.assertFalse(any("may not grow it" in e for e in check(base2, baseline=base2)[0]))
+        self.assertTrue(any("may not grow it" in e for e in check(p, baseline=base2)[0]))
+        # A task list as the baseline has no moves to compare, so a first plan may say what work needs.
+        self.assertFalse(any("needs is not in the baseline" in e
+                             for e in check(p, baseline={"tasks": copy.deepcopy(base["tasks"])})[0]))
+
     def test_the_empty_room_message_adds_up(self):
         # Review round 6: the message printed the excess as if it were the total. Now it gives the
         # week's usable spare, the excess over the minimum, and the part before the due point.

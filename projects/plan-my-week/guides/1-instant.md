@@ -50,7 +50,8 @@ are invented.
 
 - The fixed commitments, against your real calendar.
 - A public holiday in the week: the plan leaves the day out unless you say you work it. Check the dates
-  of anything you booked on it, and who else is closed.
+  of anything you booked on it, and who else is closed. If your message gives no clue to where you
+  are, it leaves out only 1 January and 25 December and says so: tell it where.
 - The hours marked "est.": they are the chatbot's estimates. Correct any that are wrong and ask it
   to redo the week.
 - The "Does not fit" moves. They are suggestions: you decide what to drop, cut or hand off, and

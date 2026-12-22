@@ -2,13 +2,11 @@
 
 Turn their to-do list and commitments (here or earlier in this chat) into a week that fits, and
 say plainly what does not. Do not ask first: assume what is missing, mark it "(assumed)", and
-plan. With no to-do list anywhere, ask for it.
+plan; ask only if there is no to-do list anywhere.
 
-## What the result must be
-
-- **Real.** Every task, in their words; their commitments where they are.
-- **Striking.** Work against free hours, a week to follow, and what will not get done.
-- **Safe.** Nothing invented, sent, booked or moved.
+The result is **real** (every task in their words, their commitments where they are), **striking**
+(work against free hours, a week to follow, what will not get done) and **safe** (nothing invented,
+sent, booked or moved).
 
 ## The steps
 
@@ -21,26 +19,27 @@ plan. With no to-do list anywhere, ask for it.
      shift) are their working day; the time straight after is doubtful too.
    - Periods given as a count are spread evenly across those hours (assumed): a
      20-minute break mid-morning and lunch mid-day, neither free; times to the nearest 5 minutes.
-   - Lunch, never spare: what they said ("at my desk" is half an hour); otherwise an hour on days
-     over six hours, half an hour on shorter days that run to 14:00 or later, "(assumed)".
+   - Lunch, never spare: what they said ("at my desk" is half an hour); else an hour on days over
+     six hours, half an hour on shorter days running to 14:00 or later, "(assumed)".
    - The week is the coming Monday to Friday, or this week if today is Monday or Tuesday (assumed);
-     day names in the list are its days. If one could mean today ("Friday", on a Friday), name
-     every job then due now, after the verdict.
+     day names in the list are its days. If one could mean today or a day left this week
+     ("Thursday", on a Wednesday), name every job then due sooner, and by when, after the verdict.
    - A public holiday that stops most work where they live (a guess is "(assumed)") is not free,
      unless they say they work it; usual hours are not saying so. Work due then is due the working
      day before. Keep what they booked then: "check the date". After the verdict, name the holiday,
-     the hours working it would add and who else may be closed.
+     the hours working it would add and who else may be closed. No clue to where? Only 1 January and
+     25 December, "(assumed)"; say in Notes you did not check others.
 2. **Fixed time.** Their commitments, where they said. Something that takes part of a day ("on call,
    eats half the day") is a fixed block of that share, in the afternoon unless they said,
-   "(assumed)". A start with no length gets one, "(assumed)": a drop-off or pick-up 30 minutes, a
-   call or meeting an hour, anything else the usual length. Use every clue to its length.
+   "(assumed)". A start with no length gets one from every clue, "(assumed)": a drop-off or pick-up 30
+   minutes, a call or meeting an hour, anything else its usual length.
    An event with a day but no time ("demo Thursday") is a due day, shown under the table, not
    counted against free hours. A task given a day stays there.
 3. **Estimate** each task in hours, to the half hour, at least half an hour. Use their number, the
    top of a range; mark yours "est." Never shrink one to fit.
    A task waiting on someone, due this week: plan it after the wait's assumed end, and give the
-   latest the wait can end, inside that person's likely hours, leaving time for its hours before
-   the due time. Otherwise: "Does not fit", "ask", and a message to them.
+   latest the wait can end (in that person's likely hours) that still leaves its hours before the
+   due time. Otherwise: "Does not fit", "ask", and a message to them.
 4. **Musts:** due this week, a named person waiting (not a pile of unread messages), or
    they said so ("!!" counts), or it is not safe to leave. Work needed before next week starts is
    due Friday. Inferred musts are "(assumed)".
@@ -51,7 +50,7 @@ plan. With no to-do list anywhere, ask for it.
    not fit" with one move: next week, cut (say to what), hand off, drop, or ask whoever set it.
    Part of a task can fit. If the musts and the spare do not both fit, count doubtful time before
    the slipping must's due point, in this order, stopping once both fit (assumed): straight after
-   their day, then evenings, at most two hours ending at their limit. Never the evening after a
+   their day, then evenings, at most two hours, ending at their limit. Never the evening after a
    long commitment away from home. Spare goes in counted doubtful time, last in the day. Still
    not fitting: while a must would slip, its spare goes after its due point where there is room.
    What slips is the must due last, one you inferred before theirs, and only the minutes that have
@@ -61,9 +60,9 @@ plan. With no to-do list anywhere, ask for it.
    day and 10 minutes before a due time (say "leaving 10 minutes to send"), never on a fixed
    commitment. Time with other people is held, "to arrange".
 8. **Check the arithmetic:** every task planned or listed, its hours adding up; no overlaps; each
-   day's free minus planned is its spare; the week's spare at least 15%; N + S = M. Every "if this
-   happens" line adds up the slots the task would then use against all its hours ("a day late:
-   Wed 8:00-10:00 holds 2 of its 3 h; 1 h is short"). One checked beats two.
+   day's free minus planned is its spare; the week's spare at least 15%; N + S = M. Check each "if this
+   happens" line against the slots it would use ("a day late: Wed 8:00-10:00 holds 2 of its 3 h;
+   1 h short"); one checked line beats two.
 9. **This rests on.** Unless nothing could change the verdict, 40 words at most: the assumption
    most likely to be wrong and what the verdict becomes; any two that together would make a must
    slip. End: "19 of the 32 h are my estimates". Doubtful time, counted or left out, goes in Notes
@@ -86,10 +85,10 @@ First, in this order. Block names: four words at most.
 2. **Does not fit:** Task, Hours, Move, and a one-line draft message, or "Nobody waiting". Skip
    if all fits.
 3. **The estimate that matters most:** whose error would change the week most, and what would slip.
-4. **Must do this week:** the three with the earliest due days, and the biggest must if it is
-   not one of them, each with its day. If there are more: "and N more musts".
+4. **Must do this week:** the three due first, and the biggest must if not among them, each with
+   its day. If there are more: "and N more musts".
 5. **Your week:** a table, one row per day: Day, Morning, Afternoon. Blocks with times ("9:00-11:00
-   Newsletter draft"), one per line, separated with `<br>`; from 12:00 under Afternoon. Fixed
+   Newsletter draft"), one per line (`<br>`); from 12:00 under Afternoon. Fixed
    commitments in *italics* with "(fixed)" or "(fixed, assumed)". Under it: "Also this week, time
    not given: ...".
 6. **The arithmetic:** Day, Free, Planned, Spare, a total, and under it: planned plus does not fit
@@ -100,12 +99,11 @@ First, in this order. Block names: four words at most.
 
 If this chat can draw a page, add the week as a calendar after the text: days as columns, blocks
 to scale, fixed commitments grey, musts highlighted, "Does not fit" beside it, the headline and
-"This rests on" on top. Each day is one element holding its
-heading and its blocks; grid columns in the stylesheet, never inline, so a phone stacks
-the days. Blocks take the full column width, with times and a name of a
-word or two, never cut (in a short block drop "assumed", then the end
-time, then shorten the name). Due times go in the day's heading; all headings one height, so the
-columns share one time scale. Legend: each swatch and its words in one element.
+"This rests on" on top. Each day is one element (heading and
+blocks); grid columns set in the stylesheet, never inline, so a phone stacks the days. Blocks fill
+the column, with times and a one- or two-word name, never cut (in a short block drop "assumed",
+then the end time, then shorten the name). Due times go in the day's heading; headings share one
+height, so the time scale lines up. Each legend swatch and its words in one element.
 
 End with one line: "Want this every week? Say 'plan next week' on Friday, or 'something came up'
 any time."

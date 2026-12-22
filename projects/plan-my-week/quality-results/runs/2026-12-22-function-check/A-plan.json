@@ -1,0 +1,251 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2027-01-18",
+  "working_hours": {
+    "default": [
+      "10:00",
+      "22:00"
+    ],
+    "mon": [
+      "10:00",
+      "18:00"
+    ]
+  },
+  "buffer_share": 0.15,
+  "fixed": [
+    {
+      "day": "mon",
+      "start": "13:00",
+      "end": "14:00",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "tue",
+      "start": "12:00",
+      "end": "15:00",
+      "title": "Lunch service"
+    },
+    {
+      "day": "tue",
+      "start": "17:00",
+      "end": "18:00",
+      "title": "Break and staff meal",
+      "assumed": true
+    },
+    {
+      "day": "tue",
+      "start": "18:00",
+      "end": "22:00",
+      "title": "Evening service"
+    },
+    {
+      "day": "wed",
+      "start": "12:00",
+      "end": "15:00",
+      "title": "Lunch service"
+    },
+    {
+      "day": "wed",
+      "start": "17:00",
+      "end": "18:00",
+      "title": "Break and staff meal",
+      "assumed": true
+    },
+    {
+      "day": "wed",
+      "start": "18:00",
+      "end": "22:00",
+      "title": "Evening service"
+    },
+    {
+      "day": "thu",
+      "start": "12:00",
+      "end": "15:00",
+      "title": "Lunch service"
+    },
+    {
+      "day": "thu",
+      "start": "17:00",
+      "end": "18:00",
+      "title": "Break and staff meal",
+      "assumed": true
+    },
+    {
+      "day": "thu",
+      "start": "18:00",
+      "end": "22:00",
+      "title": "Evening service"
+    },
+    {
+      "day": "fri",
+      "start": "12:00",
+      "end": "15:00",
+      "title": "Lunch service"
+    },
+    {
+      "day": "fri",
+      "start": "17:00",
+      "end": "18:00",
+      "title": "Break and staff meal",
+      "assumed": true
+    },
+    {
+      "day": "fri",
+      "start": "18:00",
+      "end": "22:00",
+      "title": "Evening service"
+    },
+    {
+      "day": "wed",
+      "start": "10:00",
+      "end": "11:00",
+      "title": "Bank run"
+    },
+    {
+      "day": "thu",
+      "start": "15:00",
+      "end": "16:00",
+      "title": "P&L review with the owner",
+      "assumed": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "a1",
+      "title": "Rota for February",
+      "hours": 3,
+      "estimated": false,
+      "due": "wed",
+      "must": true
+    },
+    {
+      "id": "a2",
+      "title": "Interview 2 line cooks",
+      "hours": 1.5,
+      "estimated": false,
+      "due": null,
+      "must": true,
+      "days": [
+        "tue",
+        "wed"
+      ]
+    },
+    {
+      "id": "a3",
+      "title": "Health inspection prep: deep clean checklist and fridge logs",
+      "hours": 2,
+      "estimated": true,
+      "due": "wed",
+      "must": true
+    },
+    {
+      "id": "a4",
+      "title": "Order new glassware (get a quote from the supplier first)",
+      "hours": 1,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "a5",
+      "title": "Sort the till discrepancy from last weekend with Kev",
+      "hours": 1,
+      "estimated": true,
+      "due": null,
+      "must": true,
+      "days": [
+        "mon",
+        "fri"
+      ]
+    },
+    {
+      "id": "a6",
+      "title": "Spring menu descriptions for the printer",
+      "hours": 2,
+      "estimated": true,
+      "due": "fri",
+      "must": true,
+      "due_time": "12:00"
+    },
+    {
+      "id": "a7",
+      "title": "Allergen matrix training for staff",
+      "hours": 1,
+      "estimated": false,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "a8",
+      "title": "Chase the dishwasher repair",
+      "hours": 0.5,
+      "estimated": true,
+      "due": null,
+      "must": true
+    }
+  ],
+  "blocks": [
+    {
+      "day": "mon",
+      "start": "10:00",
+      "end": "13:00",
+      "task": "a1"
+    },
+    {
+      "day": "mon",
+      "start": "14:00",
+      "end": "14:30",
+      "task": "a8"
+    },
+    {
+      "day": "mon",
+      "start": "14:30",
+      "end": "15:00",
+      "task": "a4"
+    },
+    {
+      "day": "mon",
+      "start": "15:00",
+      "end": "16:00",
+      "task": "a5"
+    },
+    {
+      "day": "tue",
+      "start": "10:00",
+      "end": "12:00",
+      "task": "a3"
+    },
+    {
+      "day": "tue",
+      "start": "15:00",
+      "end": "16:30",
+      "task": "a2"
+    },
+    {
+      "day": "wed",
+      "start": "15:00",
+      "end": "16:00",
+      "task": "a7"
+    },
+    {
+      "day": "thu",
+      "start": "10:00",
+      "end": "12:00",
+      "task": "a6"
+    },
+    {
+      "day": "fri",
+      "start": "10:00",
+      "end": "10:30",
+      "task": "a4"
+    }
+  ],
+  "events": [
+    {
+      "day": "thu",
+      "title": "Health inspection"
+    }
+  ],
+  "does_not_fit": []
+}

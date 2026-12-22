@@ -5,6 +5,7 @@ it at the top of a chat. Change any line with "Remember: ...". Leave a line blan
 
 **Working hours:** Monday to Friday, 9:00 to 17:00
 **Days that differ:** for example "Friday 9:00 to 13:00", "Wednesday off", "I work public holidays"
+**Where I work:** for example "England" or "Ontario", so the plan knows your public holidays
 **Lunch or breaks:** for example "12:00 to 13:00 every day"
 
 **Fixed every week** (day, time, what):

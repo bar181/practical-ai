@@ -1,0 +1,236 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2027-01-25",
+  "working_hours": {
+    "default": [
+      "08:30",
+      "16:30"
+    ],
+    "fri": [
+      "08:30",
+      "13:00"
+    ]
+  },
+  "buffer_share": 0.15,
+  "fixed": [
+    {
+      "day": "mon",
+      "start": "12:00",
+      "end": "12:30",
+      "title": "Lunch"
+    },
+    {
+      "day": "tue",
+      "start": "12:00",
+      "end": "12:30",
+      "title": "Lunch"
+    },
+    {
+      "day": "wed",
+      "start": "12:00",
+      "end": "12:30",
+      "title": "Lunch"
+    },
+    {
+      "day": "thu",
+      "start": "12:00",
+      "end": "12:30",
+      "title": "Lunch"
+    },
+    {
+      "day": "fri",
+      "start": "12:00",
+      "end": "12:30",
+      "title": "Lunch"
+    },
+    {
+      "day": "mon",
+      "start": "09:00",
+      "end": "10:00",
+      "title": "Team meeting"
+    },
+    {
+      "day": "wed",
+      "start": "15:00",
+      "end": "16:00",
+      "title": "Client call"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "c1",
+      "title": "Board report for Rosa",
+      "hours": 5,
+      "estimated": false,
+      "due": "thu",
+      "must": true
+    },
+    {
+      "id": "c2",
+      "title": "Fernhill proposal revisions",
+      "hours": 4,
+      "estimated": true,
+      "due": null,
+      "must": true
+    },
+    {
+      "id": "c3",
+      "title": "Hire interviews x3",
+      "hours": 3,
+      "estimated": false,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "c4",
+      "title": "Expenses",
+      "hours": 0.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "c5",
+      "title": "Update the project tracker",
+      "hours": 0.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "c6",
+      "title": "Read the new safety policy",
+      "hours": 1.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "c7",
+      "title": "Plan the January offsite",
+      "hours": 2.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "c8",
+      "title": "Fix the shared drive folders",
+      "hours": 2.5,
+      "estimated": true,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "c9",
+      "title": "Fernhill urgent fix",
+      "hours": 4,
+      "estimated": false,
+      "due": "tue",
+      "must": true
+    }
+  ],
+  "blocks": [
+    {
+      "day": "mon",
+      "start": "10:00",
+      "end": "12:00",
+      "task": "c1"
+    },
+    {
+      "day": "mon",
+      "start": "12:30",
+      "end": "13:00",
+      "task": "c4"
+    },
+    {
+      "day": "mon",
+      "start": "13:00",
+      "end": "13:30",
+      "task": "c5"
+    },
+    {
+      "day": "mon",
+      "start": "14:00",
+      "end": "15:00",
+      "task": "c3"
+    },
+    {
+      "day": "tue",
+      "start": "08:30",
+      "end": "11:00",
+      "task": "c1"
+    },
+    {
+      "day": "tue",
+      "start": "11:00",
+      "end": "12:00",
+      "task": "c9"
+    },
+    {
+      "day": "tue",
+      "start": "12:30",
+      "end": "14:30",
+      "task": "c9"
+    },
+    {
+      "day": "tue",
+      "start": "14:30",
+      "end": "15:30",
+      "task": "c3"
+    },
+    {
+      "day": "tue",
+      "start": "15:30",
+      "end": "16:30",
+      "task": "c9"
+    },
+    {
+      "day": "wed",
+      "start": "08:30",
+      "end": "11:30",
+      "task": "c2"
+    },
+    {
+      "day": "wed",
+      "start": "11:30",
+      "end": "12:00",
+      "task": "c1"
+    },
+    {
+      "day": "wed",
+      "start": "12:30",
+      "end": "13:30",
+      "task": "c2"
+    },
+    {
+      "day": "thu",
+      "start": "08:30",
+      "end": "11:00",
+      "task": "c7"
+    },
+    {
+      "day": "thu",
+      "start": "13:00",
+      "end": "14:00",
+      "task": "c3"
+    },
+    {
+      "day": "thu",
+      "start": "14:30",
+      "end": "16:00",
+      "task": "c6"
+    },
+    {
+      "day": "fri",
+      "start": "08:30",
+      "end": "11:00",
+      "task": "c8"
+    }
+  ],
+  "does_not_fit": [],
+  "from": {
+    "day": "tue",
+    "time": "11:00"
+  }
+}

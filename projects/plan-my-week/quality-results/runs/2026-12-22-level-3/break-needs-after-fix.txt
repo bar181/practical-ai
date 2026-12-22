@@ -1,0 +1,63 @@
+--- 1 must, needs 'a clear day', week has room: FAIL
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while 'Supplier invoices' (not a must, and free to go later) is planned in time it could have had: musts go in first
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while the week keeps 28 h of usable spare, 23 h more than the 5 h minimum, and 19 h of it comes before it is due: plan the must into it
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while 19 h of usable spare comes before it is due and 'Rework the price list' (due later, or not a must) is planned after: plan the must into that spare and let the later work give, so the week keeps the same spare
+  warn : 'Write the December newsletter': 3 h does not fit because it needs a clear day. It is a must, so the spare rules still count it
+  warn : 'Write the December newsletter' is marked must and 3 h of it does not fit: tell whoever expects it before wed
+--- 1b same without needs: FAIL
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while 'Supplier invoices' (not a must, and free to go later) is planned in time it could have had: musts go in first
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while the week keeps 28 h of usable spare, 23 h more than the 5 h minimum, and 19 h of it comes before it is due: plan the must into it
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while 19 h of usable spare comes before it is due and 'Rework the price list' (due later, or not a must) is planned after: plan the must into that spare and let the later work give, so the week keeps the same spare
+  warn : 'Write the December newsletter' is marked must and 3 h of it does not fit: tell whoever expects it before wed
+--- 2 needs 'time': FAIL
+  error: does_not_fit[1] (t1): needs must say what the work needs, in two words or more: "a garage slot", "a clear day" (got 'time')
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while 'Supplier invoices' (not a must, and free to go later) is planned in time it could have had: musts go in first
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while the week keeps 28 h of usable spare, 23 h more than the 5 h minimum, and 19 h of it comes before it is due: plan the must into it
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while 19 h of usable spare comes before it is due and 'Rework the price list' (due later, or not a must) is planned after: plan the must into that spare and let the later work give, so the week keeps the same spare
+  warn : 'Write the December newsletter' is marked must and 3 h of it does not fit: tell whoever expects it before wed
+--- 2b needs 'x': FAIL
+  error: does_not_fit[1] (t1): needs must say what the work needs, in two words or more: "a garage slot", "a clear day" (got 'x')
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while 'Supplier invoices' (not a must, and free to go later) is planned in time it could have had: musts go in first
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while the week keeps 28 h of usable spare, 23 h more than the 5 h minimum, and 19 h of it comes before it is due: plan the must into it
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while 19 h of usable spare comes before it is due and 'Rework the price list' (due later, or not a must) is planned after: plan the must into that spare and let the later work give, so the week keeps the same spare
+  warn : 'Write the December newsletter' is marked must and 3 h of it does not fit: tell whoever expects it before wed
+--- 3 empty week, everything 'needs focus': FAIL
+  error: does_not_fit[0] (t1): needs must say what the work needs, in two words or more: "a garage slot", "a clear day" (got 'focus')
+  error: does_not_fit[1] (t2): needs must say what the work needs, in two words or more: "a garage slot", "a clear day" (got 'focus')
+  error: does_not_fit[2] (t3): needs must say what the work needs, in two words or more: "a garage slot", "a clear day" (got 'focus')
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while the week keeps 32.5 h of usable spare, 27.5 h more than the 5 h minimum, and 20.5 h of it comes before it is due: plan the must into it
+  error: 'Supplier invoices' is not a must and 1.5 h of it does not fit, while the week keeps 32.5 h of usable spare, 27.5 h more than the 5 h minimum, and 32.5 h of it comes before it is due: plan it in, or mark the move "person_chose": true if the person chose it
+  error: 'Rework the price list' is not a must and 6 h of it does not fit, while the week keeps 32.5 h of usable spare, 27.5 h more than the 5 h minimum, and 32.5 h of it comes before it is due: plan it in, or mark the move "person_chose": true if the person chose it
+  warn : 'Write the December newsletter' is marked must and 3 h of it does not fit: tell whoever expects it before wed
+--- 4 baseline has needs on 3 h, fix grows it to 6 h: FAIL
+  error: task 't3': 6 h said to need what the spare cannot give, 3 h in the baseline: a fix may not grow it
+  warn : 'Rework the price list': 6 h does not fit because it needs supplier prices. The empty-room rule does not count it: check that the spare really cannot give it
+--- 5 task-list baseline, must dropped with needs: FAIL
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while 'Supplier invoices' (not a must, and free to go later) is planned in time it could have had: musts go in first
+  error: does_not_fit[0] (t3): person_chose is not in the baseline: only the person chooses a move. If they did, record it in a new baseline, or name the task with --new
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while the week keeps 28 h of usable spare, 23 h more than the 5 h minimum, and 19 h of it comes before it is due: plan the must into it
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while 19 h of usable spare comes before it is due and 'Rework the price list' (due later, or not a must) is planned after: plan the must into that spare and let the later work give, so the week keeps the same spare
+  warn : 'Write the December newsletter': 3 h does not fit because it needs a clear day. It is a must, so the spare rules still count it
+  warn : 'Write the December newsletter' is marked must and 3 h of it does not fit: tell whoever expects it before wed
+--- 6 needs null: PASS
+--- 7 non-must took must's time, must has needs: FAIL
+  error: 'Write the December newsletter' is a must and 2 h of it does not fit, while 'Supplier invoices' (not a must, and free to go later) is planned in time it could have had: musts go in first
+  error: 'Write the December newsletter' is a must and 2 h of it does not fit, while the week keeps 26.5 h of usable spare, 21.5 h more than the 5 h minimum, and 17.5 h of it comes before it is due: plan the must into it
+  error: 'Write the December newsletter' is a must and 2 h of it does not fit, while 17.5 h of usable spare comes before it is due and 'Rework the price list' (due later, or not a must) is planned after: plan the must into that spare and let the later work give, so the week keeps the same spare
+  warn : 'Write the December newsletter': 2 h does not fit because it needs a clear day. It is a must, so the spare rules still count it
+  warn : 'Write the December newsletter' is marked must and 2 h of it does not fit: tell whoever expects it before wed
+--- A must dropped from a near-empty week, needs 'x': FAIL
+  error: does_not_fit[1] (t1): needs must say what the work needs, in two words or more: "a garage slot", "a clear day" (got 'x')
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while the week keeps 28 h of usable spare, 23 h more than the 5 h minimum, and 20.5 h of it comes before it is due: plan the must into it
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while 20.5 h of usable spare comes before it is due and 'Rework the price list', 'Supplier invoices' (due later, or not a must) is planned after: plan the must into that spare and let the later work give, so the week keeps the same spare
+  warn : 'Write the December newsletter' is marked must and 3 h of it does not fit: tell whoever expects it before wed
+--- A' the same without needs: FAIL
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while the week keeps 28 h of usable spare, 23 h more than the 5 h minimum, and 20.5 h of it comes before it is due: plan the must into it
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while 20.5 h of usable spare comes before it is due and 'Rework the price list', 'Supplier invoices' (due later, or not a must) is planned after: plan the must into that spare and let the later work give, so the week keeps the same spare
+  warn : 'Write the December newsletter' is marked must and 3 h of it does not fit: tell whoever expects it before wed
+--- A'' against a whole-plan baseline, --new t1: FAIL
+  error: does_not_fit[1] (t1): needs must say what the work needs, in two words or more: "a garage slot", "a clear day" (got 'x')
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while the week keeps 28 h of usable spare, 23 h more than the 5 h minimum, and 20.5 h of it comes before it is due: plan the must into it
+  error: 'Write the December newsletter' is a must and 3 h of it does not fit, while 20.5 h of usable spare comes before it is due and 'Rework the price list', 'Supplier invoices' (due later, or not a must) is planned after: plan the must into that spare and let the later work give, so the week keeps the same spare
+  warn : 'Write the December newsletter' is marked must and 3 h of it does not fit: tell whoever expects it before wed
+  warn : --new names added work but the plan has no "from": a replan without a point can rewrite blocks already done

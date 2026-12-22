@@ -1,0 +1,43 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2026-12-21",
+  "working_hours": { "default": ["08:30", "17:00"], "fri": null },
+  "buffer_share": 0.15,
+  "fixed": [
+    { "day": "mon", "start": "09:30", "end": "10:30", "title": "Team meeting" },
+    { "day": "mon", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "tue", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "wed", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "thu", "start": "12:00", "end": "13:00", "title": "Lunch", "assumed": true },
+    { "day": "thu", "start": "14:00", "end": "15:00", "title": "1:1 with manager", "assumed": true }
+  ],
+  "tasks": [
+    { "id": "t1", "title": "quarterly review deck for hollis foods", "hours": 3, "estimated": false, "due": "thu", "must": true },
+    { "id": "t2", "title": "chase dana for the updated pricing sheet", "hours": 0.5, "estimated": true, "due": "mon", "must": true },
+    { "id": "t3", "title": "renewal paperwork for kestrel supplies", "hours": 1.5, "estimated": true, "due": "thu", "must": true },
+    { "id": "t4", "title": "reply to the pile of client emails i flagged last week", "hours": 1, "estimated": false, "due": null, "must": false },
+    { "id": "t5", "title": "intro call with the new contact at fernway", "hours": 0.5, "estimated": false, "due": null, "must": false },
+    { "id": "t6", "title": "fix the typo in the fernway contract and resend", "hours": 0.5, "estimated": true, "due": null, "must": false },
+    { "id": "t7", "title": "update the client tracker spreadsheet", "hours": 2, "estimated": false, "due": null, "must": false },
+    { "id": "t8", "title": "expenses from last month", "hours": 1, "estimated": false, "due": null, "must": false },
+    { "id": "t9", "title": "prep notes for onboarding marco", "hours": 1.5, "estimated": true, "due": "tue", "must": true },
+    { "id": "t10", "title": "book a site visit with oakridge for next week", "hours": 0.5, "estimated": true, "due": "thu", "must": true }
+  ],
+  "blocks": [
+    { "day": "mon", "start": "08:30", "end": "09:00", "task": "t2" },
+    { "day": "mon", "start": "09:00", "end": "09:30", "task": "t6" },
+    { "day": "mon", "start": "10:30", "end": "12:00", "task": "t9" },
+    { "day": "mon", "start": "13:00", "end": "15:00", "task": "t1" },
+    { "day": "mon", "start": "15:00", "end": "16:00", "task": "t4" },
+    { "day": "tue", "start": "08:30", "end": "10:00", "task": "t3" },
+    { "day": "tue", "start": "10:00", "end": "12:00", "task": "t7" },
+    { "day": "tue", "start": "13:00", "end": "14:00", "task": "t8" },
+    { "day": "tue", "start": "14:00", "end": "14:30", "task": "t5" },
+    { "day": "wed", "start": "08:30", "end": "09:00", "task": "t10" },
+    { "day": "wed", "start": "09:00", "end": "10:00", "task": "t1" }
+  ],
+  "events": [
+    { "day": "wed", "title": "Marco starts" }
+  ],
+  "does_not_fit": []
+}

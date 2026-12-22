@@ -32,6 +32,11 @@ does the part a language model gets wrong: the hours. It checks that
   - a move the person chose ("person_chose": true on a does_not_fit entry: "Sam does payroll this
     week") is theirs: the three rules above do not count it, and with --baseline a fix or replan
     may not add one the baseline did not have (unless the task is named with --new),
+  - work that is not a must and needs what the plan's spare cannot give ("needs": "a garage slot"
+    on a does_not_fit entry: a place, a clear day, someone who is away; two words at least) is not
+    counted by the room-left-empty rule. A must gets no such pass: its spare rules still count it.
+    "needs" is always a warning, never passed silently, and with --baseline a whole plan a fix
+    cannot add one, or more hours of one, than the baseline had (unless the task is named with --new),
   - every "does not fit" entry says what happens to it (next week, cut, hand off, drop or ask),
   - with --baseline EARLIER.json (the first plan, or the task list as the person confirmed it): no
     task from the baseline is missing, no estimate is lower than it was there, no task's title, due
@@ -75,7 +80,7 @@ KNOWN = {
     "fixed": {"day", "start", "end", "title", "assumed"},
     "blocks": {"day", "start", "end", "task", "kind"},
     "events": {"day", "title"},
-    "does_not_fit": {"task", "hours", "move", "note", "person_chose"},
+    "does_not_fit": {"task", "hours", "move", "note", "person_chose", "needs"},
 }
 RULES = ("title", "due", "due_time", "on", "days", "must")
 
@@ -276,6 +281,7 @@ def check(plan, baseline=None, strict=False, new=None):
 
     moved = {tid: 0.0 for tid in tasks}
     slipped = {tid: 0.0 for tid in tasks}  # moved by the planner, not by the person's own choice
+    elsewhere = {tid: 0.0 for tid in tasks}  # of that, what needs something the spare cannot give
     for i, d in items(plan, "does_not_fit", errors, warnings, strict):
         tid = d.get("task")
         where = f"does_not_fit[{i}] ({tid})"
@@ -294,6 +300,18 @@ def check(plan, baseline=None, strict=False, new=None):
             errors.append(f"{where}: person_chose must be true or false (got {chose!r})")
         elif chose is not True:
             slipped[tid] += h
+        needs = d.get("needs")
+        if needs is not None and (not isinstance(needs, str) or len(needs.split()) < 2):
+            errors.append(f"{where}: needs must say what the work needs, in two words or more: "
+                          f"\"a garage slot\", \"a clear day\" (got {needs!r})")
+        elif needs is not None and chose is not True:
+            if is_must(tasks[tid]):  # a must is never excused: the spare rules still count it
+                warnings.append(f"'{tasks[tid].get('title', tid)}': {h:g} h does not fit because it needs {needs.strip()}. "
+                                "It is a must, so the spare rules still count it")
+            else:
+                elsewhere[tid] += h
+                warnings.append(f"'{tasks[tid].get('title', tid)}': {h:g} h does not fit because it needs {needs.strip()}. "
+                                "The empty-room rule does not count it: check that the spare really cannot give it")
         t = tasks[tid]
         if t.get("must") or t.get("due") in DAYS:
             why = "is marked must" if t.get("must") else f"is due {t.get('due')}"
@@ -408,8 +426,9 @@ def check(plan, baseline=None, strict=False, new=None):
         # Room left empty (breaks K3 and R8): work slips while usable spare before its due point is
         # more than the plan's minimum by half an hour or more. The spare floor is not a ceiling.
         room_week = total["usable"] - need
+        spare_slip = {tid: slipped[tid] - elsewhere[tid] for tid in tasks}  # what the spare could have taken
         for tid, t in tasks.items():
-            if slipped[tid] <= EPS or room_week < 30:
+            if spare_slip[tid] <= EPS or room_week < 30:
                 continue
             last, by = due_point(t)
             if last >= len(DAYS):  # no due day this week: all of Sunday counts
@@ -427,7 +446,7 @@ def check(plan, baseline=None, strict=False, new=None):
             room = min(room_week, before)
             # A must counts from half an hour. Work that is not a must counts only when the room holds a
             # real block: an hour, or all of what slipped if that is less. Half an hour of a gym session is no plan.
-            least = 30 if is_must(t) else max(30, min(60, round(slipped[tid] * 60)))
+            least = 30 if is_must(t) else max(30, min(60, round(spare_slip[tid] * 60)))
             if room >= least:
                 kind = "is a must" if is_must(t) else "is not a must"
                 fix = "plan the must into it" if is_must(t) else \
@@ -441,7 +460,7 @@ def check(plan, baseline=None, strict=False, new=None):
         # rest still usable (or the gap used whole) and the week's minimum kept. Always a warning: a
         # person may prefer the round figure.
         for tid, t in tasks.items():
-            if not is_must(t) or slipped[tid] <= EPS or not 0 <= room_week < 30:
+            if not is_must(t) or spare_slip[tid] <= EPS or not 0 <= room_week < 30:
                 continue
             last, by = due_point(t)
             if last >= len(DAYS):
@@ -460,10 +479,10 @@ def check(plan, baseline=None, strict=False, new=None):
                     size = ge - gs
                     if size < 30:  # a sliver is no usable spare, so the must's own block may grow into it
                         if (day, gs) in own or ((day, ge) in own and (i < last or ge <= by)):
-                            best = max(best, min(size, (min(ge, by) if i == last else ge) - gs, round(slipped[tid] * 60)))
+                            best = max(best, min(size, (min(ge, by) if i == last else ge) - gs, round(spare_slip[tid] * 60)))
                         continue
                     reach = (min(ge, by) if i == last else ge) - gs  # minutes of the gap before the due time
-                    best = max(best, min(room_week, size - 30, reach, round(slipped[tid] * 60)))
+                    best = max(best, min(room_week, size - 30, reach, round(spare_slip[tid] * 60)))
             if best >= 15:
                 warnings.append(
                     f"'{t.get('title', tid)}' is a must and {slipped[tid]:g} h of it does not fit, while {best:g} minutes "
@@ -473,7 +492,7 @@ def check(plan, baseline=None, strict=False, new=None):
         # them keeps the week's spare the same and keeps the earlier must. The rule above cannot see
         # this when the spare is spread across days and no more than the week's minimum.
         for tid, t in tasks.items():
-            if not is_must(t) or slipped[tid] <= EPS:
+            if not is_must(t) or spare_slip[tid] <= EPS:
                 continue
             last, by = due_point(t)
             if last >= len(DAYS):
@@ -509,7 +528,7 @@ def check(plan, baseline=None, strict=False, new=None):
                 for sp in spans:
                     rest.remove(sp)
                 after += usable_gaps(rest, hrs) - usable_gaps(taken, hrs)
-            swap = min(before, after, round(slipped[tid] * 60))
+            swap = min(before, after, round(spare_slip[tid] * 60))
             if swap >= 30:
                 (errors if strict else warnings).append(
                     f"'{t.get('title', tid)}' is a must and {slipped[tid]:g} h of it does not fit, while {hours(before):g} h of "
@@ -546,6 +565,24 @@ def compare_baseline(plan, baseline, tasks, blocks, point, new, errors):
         if isinstance(d, dict) and d.get("person_chose") is True and d.get("task") not in was_chosen and d.get("task") not in new:
             errors.append(f"does_not_fit[{i}] ({d.get('task')}): person_chose is not in the baseline: only the person chooses a move. "
                           "If they did, record it in a new baseline, or name the task with --new")
+    # Work said to need what the spare cannot give: a fix may not add that to dodge the spare rules.
+    if "format" in baseline:
+        def needs_hours(entries):
+            out = {}
+            for d in entries or []:
+                if isinstance(d, dict) and d.get("needs") is not None and number(d.get("hours")):
+                    out[d.get("task")] = out.get(d.get("task"), 0) + d["hours"]
+            return out
+        had, has = needs_hours(baseline.get("does_not_fit")), needs_hours(plan.get("does_not_fit"))
+        for tid, h in sorted(has.items(), key=lambda x: str(x[0])):
+            if tid in new:
+                continue
+            if tid not in had:
+                errors.append(f"task '{tid}': needs is not in the baseline: a fix may not excuse a slip it was asked "
+                              "to plan. If the need is real, tell the person, or name the task with --new")
+            elif h > had[tid] + EPS:
+                errors.append(f"task '{tid}': {h:g} h said to need what the spare cannot give, {had[tid]:g} h in the "
+                              "baseline: a fix may not grow it")
     if "format" not in baseline:
         return  # a task list only: nothing more to compare
     key = lambda f: (f.get("day"), f.get("start"), f.get("end"), f.get("title"))

@@ -21,20 +21,19 @@ list, with no task lost and no estimate quietly shrunk.
   meetings, spare time, how your estimates usually run). Then say "plan my week", "something came
   up", "what should I do now?" or "Friday review".
 - **Level 3, engineering toolkit:** a JSON plan format, a checker for the time arithmetic with exact
-  behaviour, a JSON Schema, a calendar file export and 58 tests. An agent writes the plan; a script checks it
+  behaviour, a JSON Schema, a calendar file export and 59 tests. An agent writes the plan; a script checks it
   before a person sees it.
 
 ## Value for business people
 
 Planning a week is a job almost everyone repeats, and the usual failure is quiet: a list that does
 not fit the week, discovered on Friday as a missed promise. A chatbot asked to "plan my week" will
-usually produce a tidy schedule. It rarely says that the list is bigger than the week, and it can
-drop a task or squeeze an estimate to make the schedule look complete.
+usually produce a tidy schedule that hides that the list is bigger than the week.
 
 Plan my week puts the overload first, as a number. Then it names what will not happen, with a
 choice for each (next week, cut, hand off, drop, or ask whoever set it) and a one-line message ready
 for anyone who expects the work. It also names the one estimate that would change the week most if
-it is wrong. The time saved is the Monday shuffle and the replans; it has not been measured.
+it is wrong. The time saved, the Monday shuffle and the replans, has not been measured.
 
 The person still checks three things: the fixed commitments against their real calendar, the hours
 marked "est.", which are the chatbot's guesses, and the "does not fit" choices, which are theirs to
@@ -55,14 +54,12 @@ arithmetic then passes. The checker's `--baseline` option closes those routes. P
 once its tasks have been compared with the person's list, and a later plan fails if it drops, adds
 or cuts a task, loosens a deadline or a given day, moves a fixed commitment, changes the hours or
 lowers the spare. A replan names what came up with `--new` and sets a `from` point, and blocks
-before it must stay as they were. Most of these guards exist because a coding-agent session broke the
-checker 12 times in 22 attempts.
+before it must stay as they were. Most of these guards exist because agent sessions broke the checker.
 
-The calendar export gives each event an ID built from the week, the task and its block number, and
-a `SEQUENCE`, so a replan's file updates the events it moved; with `--previous`, it reads the file
-the person last imported, raises the `SEQUENCE` and cancels the blocks a replan removed. With `--tz`, times are read in the person's time zone and
-written in UTC, and a time the clocks skip or repeat is refused rather than guessed. It runs on Python 3 with the standard library, and the
-skill installs as a Claude Code plugin or as a folder in any agent that reads skills.
+The calendar export gives each event a stable ID and a `SEQUENCE`, so a replan's file updates the
+events it moved and cancels the ones it removed. With `--tz`, times are written in UTC, and a time
+the clocks skip or repeat is refused. It runs on Python 3 with the standard library, and the skill
+installs as a Claude Code plugin or as a folder in any agent that reads skills.
 
 ## How it works
 
@@ -84,53 +81,53 @@ hidden: a task gone, an estimate shrunk, or a block on top of a meeting.
 
 ## Evidence
 
-Everything was run by AI sessions between 30 November and 21 December 2026, on invented inputs. No
+Everything was run by AI sessions between 30 November and 22 December 2026, on invented inputs. No
 person has tried any level.
 
 **Structure.** The repository's project and link checkers pass.
 
 **Function, Level 1.** Each run was a fresh Claude session playing a chat app, given only the
-message and `INSTANT.md` as the content of the link. After the first day, every input was written
-by a separate session that never saw the instructions. A separate session checked each reply with
-the checker. Every run from 7 December kept every task and invented none. On 15 December seven runs of
+message and `INSTANT.md` as the content of the link. Most inputs were written by a separate
+session that never saw the instructions; another checked each reply with the checker. Every run from 7 December kept every task and invented none. On 15 December seven runs of
 three weeks passed `--strict` with every must on time, and verdicts for the same message differed by
 at most half an hour.
 
-On 21 December an unseen week held Christmas Day. Two runs counted it as nearly seven free hours, and
-one finished a tax return on it: the text had no rule for public holidays. With a rule added, two runs
-left the day out and finished every must before it. A person who works Thanksgiving kept the shift,
-and an ordinary week was given no holiday. Three of those four passed `--strict`. The fourth left out a
-garage visit that its spare time at work could not hold, which the format cannot say. No chat app has
-opened the link.
+On 21 December an unseen week held Christmas Day, and two runs planned work on it: the text had no
+rule for public holidays. With a rule added, runs left the day out, a person who works Thanksgiving
+kept the shift, and an ordinary week was given no holiday. On 22 December four more weeks passed `--strict`, two of
+them unseen and with no clue to the country: Christmas Day and New Year's Day were left out as
+assumed holidays. No chat app has opened the link.
 
 **Function, Level 2.** Simulated by Claude sessions outside any app on ten days, set up with the
 standing instructions, the skill and a saved set-up. Between 7 and 10 December reviewers judged all
-nine test scripts a pass. One Christmas week ran on 21 December, judged by the builder only. No real
-Project or assistant has run them.
+nine test scripts a pass. On 22 December all nine ran again. With no country in the set-up, the
+first text named another country's holiday and missed a real one; the set-up now asks where they
+work. No real Project or assistant has run them.
 
-**Function, Level 3.** 58 tests pass. Coding-agent and reviewer sessions followed the engineer guide
-and wrote broken plans to find holes; each hole they named was closed with a test. On 15 December
-a reviewer found four faults in two new pieces; they were fixed that day, not reviewed again.
+**Function, Level 3.** 59 tests pass. Coding-agent and reviewer sessions followed the engineer guide
+and wrote broken plans to find holes; each hole they named was closed with a test. On 22 December the
+format gained `needs`, for work that is not a must and that spare time at a desk cannot hold, such as
+a garage visit. A reviewer excused a must with it; that was closed the same day.
 
-**Quality.** Thirteen reviewer sessions that did not build the tool scored it against the repository's
+**Quality.** Fourteen reviewer sessions that did not build the tool scored it against the repository's
 level rubric:
 
-| Criterion | Target | R1 | R4 | R12 | R13 |
+| Criterion | Target | R1 | R4 | R13 | R14 |
 | --- | --- | --- | --- | --- | --- |
-| Level 1: immediate value | 95 | 70 | 89 | 94 | 95 |
-| Level 1: zero configuration | 100 | 75 | 83 | 84 | 85 |
-| Level 2: practical business value | 90 | 78 | 85 | 90 | 90 |
-| Level 2: personal assistant usability | 90 | 66 | 73 | 84 | 84 |
-| Level 3: engineering utility | 90 | 80 | 89 | 93 | 93 |
-| Level 3: integration flexibility | 90 | 76 | 85 | 89 | 89 |
-| Differentiation between levels | 95 | 84 | 90 | 91 | 91 |
-| Consistency with the tool's purpose | 95 | 72 | 86 | 94 | 94 |
+| Level 1: immediate value | 95 | 70 | 89 | 95 | 95 |
+| Level 1: zero configuration | 100 | 75 | 83 | 85 | 85 |
+| Level 2: practical business value | 90 | 78 | 85 | 90 | 91 |
+| Level 2: personal assistant usability | 90 | 66 | 73 | 84 | 85 |
+| Level 3: engineering utility | 90 | 80 | 89 | 93 | 92 |
+| Level 3: integration flexibility | 90 | 76 | 85 | 89 | 90 |
+| Differentiation between levels | 95 | 84 | 90 | 91 | 92 |
+| Consistency with the tool's purpose | 95 | 72 | 86 | 94 | 93 |
 | Overall | | 73 | 85 | 90 | 90 |
 
-Three criteria meet their targets: immediate value, engineering utility and practical business value.
-Round 13 held 90, judged that all three levels deliver distinct value, Level 2 only in simulation, and
-said more AI rounds are not worth doing before a person tries it. Later changes, the holiday rule
-included, have not been scored.
+Four criteria meet their targets: immediate value, business value, engineering utility and
+integration. Round 14 held 90 for the fourth time, judged that all three levels deliver distinct
+value, Level 2 only in simulation, and said more AI rounds are not worth doing before a person tries
+it. Its two fixes, made afterwards, have not been scored.
 
 ## Limits and later steps
 
@@ -139,14 +136,13 @@ included, have not been scored.
 - The verdict rests on the model's estimates. Near the line between two verdicts, one
   message gave both "fits only if nothing goes wrong" and "3 h over". Every reply says how many
   hours are its estimates; the person corrects them.
-- What the plan contains still moves between runs, even when the verdict holds, and some smaller
-  figures are off. When late hours are counted, the verdict can sound mild: "0.5 h over" in one
-  simulated week hid 8 h over in the person's own hours.
+- What the plan contains still moves between runs, and some smaller figures are off. With late hours
+  counted, a verdict can sound mild: "0.5 h over" hid 8 h over in the person's own hours.
 - Every input was written by AI. Real weeks come next.
 - The format holds one working window a day, the plan itself carries no time zone, and no calendar
   app has imported the export.
-- The checker checks arithmetic and order, not judgement. It cannot tell whether the person or the
-  planner chose a move, and it does not know the calendar: a holiday the plan missed passes.
+- The checker checks arithmetic and order, not judgement: not who chose a move, whether a `needs`
+  reason is true, or whether a holiday was missed.
 
 ## Try it
 

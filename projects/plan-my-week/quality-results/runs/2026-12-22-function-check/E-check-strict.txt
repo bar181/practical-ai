@@ -1,0 +1,9 @@
+19.5 h of tasks, 23 h free. 17.5 h planned, 5.5 h left as buffer, 2 h do not fit.
+day  free  planned  buffer
+mon   5.5        5     0.5
+tue     6        5       1
+wed   5.5      3.5       2
+thu     6        4       2
+warning: 'portfolio site about page': 2 h does not fit because it needs the client's copy. The empty-room rule does not count it: check that the spare really cannot give it
+ok
+exit code: 0

@@ -1,0 +1,10 @@
+15.5 h of tasks, 26.5 h free. 14.5 h planned, 12 h left as buffer, 1 h do not fit.
+day  free  planned  buffer
+mon  7.25      4.5    2.75
+tue  6.75      3.5    3.25
+wed  6.25        4    2.25
+thu     0        0       0
+fri  6.25      2.5    3.75
+error: 'Oil change' is not a must and 1 h of it does not fit, while the week keeps 11.5 h of usable spare, 7.5 h more than the 4 h minimum, and 11.5 h of it comes before it is due: plan it in, mark the move "person_chose": true if the person chose it, or say with "needs" what the spare cannot give (a garage slot, a clear day)
+1 error(s)
+exit code: 1

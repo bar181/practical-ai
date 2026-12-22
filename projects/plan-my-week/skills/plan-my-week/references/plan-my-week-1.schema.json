@@ -226,6 +226,11 @@
           "person_chose": {
             "type": "boolean",
             "description": "True when the person chose this move themselves (\"Sam does payroll this week\"). The checker's musts and empty-room rules do not count it. Never set it for a move the planner chose."
+          },
+          "needs": {
+            "type": "string",
+            "pattern": "\\S+\\s+\\S+",
+            "description": "For work that is not a must: what it needs that the plan's spare cannot give, in two words or more (\"a garage slot\", \"a clear day\"). The checker's empty-room rule does not count these hours, and it always warns, so the reason is checked. A must gets no such pass."
           }
         },
         "additionalProperties": false

@@ -1,0 +1,216 @@
+{
+  "format": "plan-my-week/1",
+  "week_of": "2027-01-18",
+  "working_hours": {
+    "default": [
+      "09:00",
+      "17:00"
+    ],
+    "mon": null
+  },
+  "buffer_share": 0.15,
+  "fixed": [
+    {
+      "day": "mon",
+      "start": "13:00",
+      "end": "15:00",
+      "title": "Office hours"
+    },
+    {
+      "day": "tue",
+      "start": "09:30",
+      "end": "10:45",
+      "title": "Teaching"
+    },
+    {
+      "day": "tue",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "wed",
+      "start": "07:00",
+      "end": "08:00",
+      "title": "Pilates",
+      "assumed": true
+    },
+    {
+      "day": "wed",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Mentor lunch",
+      "assumed": true
+    },
+    {
+      "day": "thu",
+      "start": "09:30",
+      "end": "10:45",
+      "title": "Teaching"
+    },
+    {
+      "day": "thu",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Lunch",
+      "assumed": true
+    },
+    {
+      "day": "thu",
+      "start": "14:00",
+      "end": "15:00",
+      "title": "Lab meeting"
+    },
+    {
+      "day": "fri",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Lunch",
+      "assumed": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "b1",
+      "title": "Grant progress report to the funder",
+      "hours": 5,
+      "estimated": false,
+      "due": "wed",
+      "must": true
+    },
+    {
+      "id": "b2",
+      "title": "Review 2 manuscripts for the journal",
+      "hours": 6,
+      "estimated": false,
+      "due": "fri",
+      "must": true
+    },
+    {
+      "id": "b3",
+      "title": "Lab meeting slides",
+      "hours": 1.5,
+      "estimated": true,
+      "due": "thu",
+      "must": true,
+      "due_time": "14:00"
+    },
+    {
+      "id": "b4",
+      "title": "Approve the $1,200 reagent order",
+      "hours": 0.5,
+      "estimated": true,
+      "due": "tue",
+      "must": true,
+      "due_time": "12:00"
+    },
+    {
+      "id": "b5",
+      "title": "Meet each of my 3 grad students",
+      "hours": 1.5,
+      "estimated": false,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "b6",
+      "title": "Finish reference letter for Maya",
+      "hours": 1,
+      "estimated": true,
+      "due": "tue",
+      "must": true
+    },
+    {
+      "id": "b7",
+      "title": "Update IRB amendment",
+      "hours": 2,
+      "estimated": false,
+      "due": null,
+      "must": false
+    },
+    {
+      "id": "b8",
+      "title": "Clean out email",
+      "hours": 2,
+      "estimated": true,
+      "due": "fri",
+      "must": true
+    }
+  ],
+  "blocks": [
+    {
+      "day": "tue",
+      "start": "10:45",
+      "end": "11:15",
+      "task": "b4"
+    },
+    {
+      "day": "tue",
+      "start": "13:00",
+      "end": "14:00",
+      "task": "b6"
+    },
+    {
+      "day": "tue",
+      "start": "14:00",
+      "end": "17:00",
+      "task": "b1"
+    },
+    {
+      "day": "wed",
+      "start": "09:00",
+      "end": "11:00",
+      "task": "b1"
+    },
+    {
+      "day": "wed",
+      "start": "11:00",
+      "end": "12:00",
+      "task": "b3"
+    },
+    {
+      "day": "wed",
+      "start": "13:00",
+      "end": "13:30",
+      "task": "b3"
+    },
+    {
+      "day": "wed",
+      "start": "13:30",
+      "end": "16:30",
+      "task": "b2"
+    },
+    {
+      "day": "thu",
+      "start": "11:00",
+      "end": "12:00",
+      "task": "b5"
+    },
+    {
+      "day": "thu",
+      "start": "13:00",
+      "end": "13:30",
+      "task": "b5"
+    },
+    {
+      "day": "thu",
+      "start": "15:00",
+      "end": "17:00",
+      "task": "b8"
+    },
+    {
+      "day": "fri",
+      "start": "09:00",
+      "end": "12:00",
+      "task": "b2"
+    },
+    {
+      "day": "fri",
+      "start": "13:00",
+      "end": "15:00",
+      "task": "b7"
+    }
+  ],
+  "does_not_fit": []
+}

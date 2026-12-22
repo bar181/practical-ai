@@ -48,7 +48,7 @@ a program.
 | `blocks` | Planned work: `day`, `start`, `end`, `task` (an id from `tasks`). Buffer time is left empty, never written as a block |
 | `events` | Optional. Things with a day but no time ("demo Thursday"): `day` and `title`. Not counted against free hours |
 | `from` | Optional, for a replan: `{"day": "wed", "time": "10:00"}`, the point it starts from. Free hours and the spare are counted from here. Blocks that started before it are the past: with `--baseline` each must stay as it was, or end at the point if it was still running |
-| `does_not_fit` | Hours of a task that are not planned this week: `task`, `hours`, `move` (`next week`, `cut`, `hand off`, `drop` or `ask`), an optional `note`, and an optional `person_chose` (true when the person chose this move themselves: "Sam does payroll this week". Never set it for a move the planner chose) |
+| `does_not_fit` | Hours of a task that are not planned this week: `task`, `hours`, `move` (`next week`, `cut`, `hand off`, `drop` or `ask`), an optional `note`, an optional `person_chose` (true when the person chose this move themselves: "Sam does payroll this week". Never set it for a move the planner chose), and an optional `needs` (what work that is not a must needs that the plan's spare cannot give, in two words or more: "a garage slot", "a clear day") |
 
 ## What the checker enforces
 
@@ -71,7 +71,13 @@ error when the plan could have kept it:
 The last rule holds for other work too, once the room holds a real block: work that is not a must
 and slips while the week keeps an hour or more of usable spare beyond the minimum before it is due
 (or all of what slipped, if that is under an hour) is a warning (an error with `--strict`). The spare is a floor, not a place to leave work out of an empty week. A move the person
-chose (`"person_chose": true`) is theirs, so none of these rules counts it. With `--baseline`, a fix
+chose (`"person_chose": true`) is theirs, so none of these rules counts it. Work that is not a must
+and needs what the spare cannot give (`"needs": "a garage slot"`: a place, a clear day, someone who
+is away; two words at least) is not counted by the empty-room rule either, since spare at a desk is
+no use to it. A must gets no such pass. The checker always warns, so a person sees the reason. With
+`--baseline` a whole plan, a fix may not add a `needs` the baseline did not have, or give it more
+hours, unless the task is named with `--new`. A first plan checked against the task list alone has
+no moves to compare, so read its `needs` reasons with the person. With `--baseline`, a fix
 or replan may not add `person_chose` to a task the baseline did not mark (name the task with `--new`
 if the person made the move since). A task given a day, or one whose `days` all fall on or before a
 must's due day, had nowhere later to go, so it is not counted as taking the must's time.

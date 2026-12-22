@@ -14,7 +14,7 @@
    or a personal assistant's standing instructions, and add the skill,
    [`SKILL.md`](../skills/plan-my-week/SKILL.md), as a file or knowledge if it takes files.
 2. Say "set me up" and answer its one message of questions, or fill in
-   [`templates/my-week.md`](../templates/my-week.md) yourself: your hours, your fixed weekly meetings,
+   [`templates/my-week.md`](../templates/my-week.md) yourself: your hours, where you work (for public holidays), your fixed weekly meetings,
    your best focus time, the spare you keep, and how your estimates usually run. You get back one
    block, "My week set-up". Paste it into the same place as the instructions.
 

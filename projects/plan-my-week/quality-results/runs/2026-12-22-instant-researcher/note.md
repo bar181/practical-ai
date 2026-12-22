@@ -1,0 +1,16 @@
+# Tester notes
+
+- **Week chosen:** today is Friday 15 Jan 2027, so the week is Mon 18 to Fri 22 Jan.
+- **Holiday:** Mon 18 Jan 2027 is MLK Day (third Monday). I guessed the person is in the US from "IRB", "$" and "funder", and marked that (assumed). Whether MLK Day "stops most work" is a judgement call. Many private employers stay open, but most US universities and schools close, and this person is an academic with kids. So I treated Monday as not free. Their "office hours mon 1-3" are usual hours, which the spec says is not saying they work the holiday. I kept the office hours with "check the date". The verdict holds either way: working Monday would add 5 h of spare.
+- **"Friday" today:** "due fri" (the manuscripts) could mean today, so I named it after the verdict as the spec asks. I planned them for 22 Jan.
+- **Mentor lunch Wed:** this has a day but no time, and the spec says to list those under the table, not counted. But a "lunch" implies a time. I put it in the lunch slot at 12:00-13:00 (assumed), which costs no free hours either way. I also listed it under the table. One hour is assumed; it could run longer.
+- **Musts:** "clean out email!!!" is a must from their "!!" rule, but it has no date. I gave it Friday (assumed), the due point for "before next week". The grad meetings aren't musts: the students aren't named and there's no date. I placed them as "unblocks others". The IRB amendment isn't a must: there's no date.
+- **Estimates:** email at 2 h is a pure guess for a task with no clear end. The spec says never shrink, but it gives no guidance on a task like this. My estimates total 5 h: slides 1.5, reagent 0.5, letter 1, email 2.
+- **Breaks:** I added no 20-minute break. I read that rule as only for periods "given as a count", like school periods.
+- **Lunch rule:** "days over six hours". Tue and Thu run 9-17, but teaching cuts their free time to under 6 h. I used the length of the working day, so each got 1 h of lunch.
+- **15-minute gap:** Thu 10:45-11:00 is a 15-minute leftover. It counts in the day's spare but not toward the 4 h minimum in half-hour gaps. Without it there are 4.75 h of spare in gaps of 30 minutes or more, so the rule still passes.
+- **"This rests on":** the 40-word limit is unclear on whether the required closing sentence counts. I counted it, which made exactly 40. In the "a must slips" pair, the overrun is +5 h on the grant and +4 h on email, 9 h in total. The absorbable room is 5 h of spare plus moving the IRB (2 h) and the grad meetings (1.5 h) out, 8.5 h. So the musts alone (25 h) exceed the free 24.5 h. That is before counting any doubtful evening time, which the spec would allow at up to 2 h an evening. I took "slip" to mean "won't fit in their hours". This is where the instructions pull two ways.
+- **Order of the top section:** the spec says to put the due-now line and the holiday line "after the verdict", and then "This rests on". I put them between the verdict and "This rests on".
+- **Spare in the table:** I showed spare blocks in the table so each day's spare can be checked.
+- **Reagent due time:** the reagent order is due before Tue 12:00. Its block ends at 11:15, well before the 10-minute margin, so I didn't add the "leaving 10 minutes" wording.
+- **No calendar:** the chat can't draw pages, so I left out the calendar.
