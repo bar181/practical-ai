@@ -59,7 +59,8 @@ Open `site.config.ts`, the only place the address is set.
   `"/"` and the address to your domain.
 
 **For AI agents:** in the same file, set `siteName` and `siteSummary` to yours, and check
-`contentSignals`: what AI systems may do with your pages. Then write your own `public/llms.txt`, a
+`contentSignals`: what AI systems may do with your pages. It comes set to yes for
+search, answers and training, which is Bradley's choice, not a default for you. Then write your own `public/llms.txt`, a
 short index of your pages ([the format](https://llmstxt.org/)): the footer links to it. These
 were added on 22 December 2026 and have not been tried by anyone following this guide.
 

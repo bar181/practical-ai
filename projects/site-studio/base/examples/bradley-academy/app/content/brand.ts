@@ -53,7 +53,7 @@ export const works = [
 export const brand = {
   metaTitle: "Bradley Ross, senior agentic engineer and research lead",
   metaDescription:
-    "Bradley Ross: 25 years architecting and building software, from MVP to global production. Specialist in data prediction and advanced data science. Creator of AISP and BAR Observatory, and a teacher at every level.",
+    "Bradley Ross: 25 years architecting and building software, from MVP to global production. Creator of AISP and BAR Observatory, researcher and teacher.",
 
   hero: {
     kicker: "Senior agentic engineer and research lead",

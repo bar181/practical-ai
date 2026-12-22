@@ -6,7 +6,7 @@ import { SceneImage } from "../components/Scene";
 import { SmartLink } from "../components/SmartLink";
 import { SplitText } from "../components/SplitText";
 import { Works } from "../components/Works";
-import { faqJsonLd, pageMeta, personJsonLd } from "../lib/meta";
+import { faqJsonLd, pageMeta, personJsonLd, siteJsonLd } from "../lib/meta";
 import { Questions, asQuestions } from "../components/Questions";
 import { media } from "../lib/paths";
 import { site } from "../content/site";
@@ -14,7 +14,7 @@ import { getTool } from "../content/tools";
 
 const faq = asQuestions(brand.faq);
 
-export const meta: Route.MetaFunction = () => [...pageMeta(brand.metaTitle, brand.metaDescription, "/"), personJsonLd, ...faqJsonLd(faq)];
+export const meta: Route.MetaFunction = () => [...pageMeta(brand.metaTitle, brand.metaDescription, "/"), personJsonLd, siteJsonLd, ...faqJsonLd(faq)];
 
 /** The picture on each door: a drawing for research, Bradley's photograph for the architect, three tool outputs for the tools. */
 function DoorArt({ id }: { id: string }) {

@@ -126,7 +126,7 @@ export const about = {
   },
   whyHeading: "Connect",
   contactButton: "Connect on LinkedIn",
-  metaDescription: "Bradley Ross is a senior agentic engineer and research lead: 25 years architecting and building software, a specialist in data prediction, creator of AISP and BAR Observatory, and a teacher at every level.",
+  metaDescription: "About Bradley Ross, senior agentic engineer and research lead: 25 years building software, a specialist in data prediction, and a teacher at every level.",
   pipeline: <Step[]>[
     {
       step: "Open core",

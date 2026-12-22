@@ -15,13 +15,15 @@ export const wisegeoUrl = (process.env.SITE_WISEGEO_URL ?? "https://wisegeo.com"
 export const siteName = "Bradley Academy";
 export const siteSummary = "Bradley Ross, his research in deterministic AI, and Practical AI: free, open-source tools for everyday work.";
 
-// What AI systems may do with the pages, written to robots.txt and the site's manifest. "search" is
-// listing the site in search; "ai-input" is reading a page to answer someone's question. "ai-train"
-// (training a model on the pages) is not stated, which neither allows nor refuses it: that choice is
-// the owner's. To state it, add "ai-train": "yes" or "no".
-export const contentSignals: Record<string, "yes" | "no"> = { search: "yes", "ai-input": "yes" };
+// What AI systems may do with the pages, written to robots.txt and the site's manifest: list them in
+// search ("search"), read them to answer someone's question ("ai-input"), and train models on them
+// ("ai-train"). All yes: Bradley's decision, 22 December 2026. Choose your own before you copy this.
+export const contentSignals: Record<string, "yes" | "no"> = { search: "yes", "ai-input": "yes", "ai-train": "yes" };
 
-// The crawlers robots.txt names: AI search, and assistants fetching a page someone asked about.
+// The AI crawlers robots.txt names, by what they do. Every other crawler is allowed too.
 export const aiCrawlers = [
+  // AI search, and assistants fetching a page someone asked about
   "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
+  // Training
+  "GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "meta-externalagent", "Amazonbot",
 ];

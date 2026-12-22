@@ -18,6 +18,18 @@ export const personJsonLd = {
   },
 };
 
+/** Structured data for the site itself, so a search result shows its name. */
+export const siteJsonLd = {
+  "script:ld+json": {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.brand,
+    url: `${site.url}/`,
+    inLanguage: "en",
+    author: { "@type": "Person", name: "Bradley Ross", url: `${site.url}/about/` },
+  },
+};
+
 /**
  * Title, description and link-preview tags for one page. `card` is a 1200 by 630 picture under
  * media/ made for link previews; with it the preview is the large kind.

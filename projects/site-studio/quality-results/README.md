@@ -17,11 +17,11 @@ scan, or an AI agent using the new files.
 
 | Check | Result |
 | --- | --- |
-| Every address in `arw.json`, `ai-catalog.json`, the skills index, `llms.txt` and the 22 Markdown pages | 224 addresses on this site, all present in the build |
-| The checksum of each of the 16 skills | All match the published file |
+| `check_built_site.py`: every address in the sitemaps, the agent files, `llms.txt` and the Markdown pages, and each skill's checksum | 41 pages listed, 22 with Markdown, 16 skills, no problems. Run on both addresses (`bradley.academy` and the default). It fails, as it should, on a copy broken on purpose |
+| Lighthouse 13.9.1, phone settings: home, Research, About | 100 in all five categories, agentic browsing included. Research layout shift 0.189 to 0.001 |
 | Links inside the site's own pages that redirect | None. Before, every link to a page did |
 | The upload's own packing options, with and without hidden files | `.well-known/` is dropped without the new setting, kept with it |
-| Seven pages at 390 and 1280 pixels wide, headless Chrome | No sideways scrolling, no console errors, menus and in-page links work |
+| Eleven pages at 390 and 1280 pixels wide, headless Chrome | No sideways scrolling, no console errors, menus and in-page links work |
 
 The full list, with what was left out and why, is in
 [the plan](../../../workshop/plans/site-studio/agent-readiness-2026-12-22.md).

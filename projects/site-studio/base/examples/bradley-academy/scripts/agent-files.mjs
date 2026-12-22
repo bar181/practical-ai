@@ -3,7 +3,7 @@
 //   /skills/<name>/SKILL.md                     the tools' skills, copied from the project folders
 //   /.well-known/arw.json                       the site, its pages and its skills (ARW 1.0)
 //   /.well-known/agent-skills/index.json        the skills, each with a checksum (Agent Skills Discovery 0.2.0)
-//   /.well-known/ai-catalog.json                llms.txt and the skills (AI Catalog 0.9)
+//   /.well-known/ai-catalog.json                the skills again, for AI Catalog readers (AI Catalog 0.9)
 // This is a site to read. It has no API, MCP server, login or payments, so none is declared here: add
 // one only when it exists. A .well-known file works only at the root of a domain.
 import { execFileSync } from "node:child_process";
@@ -39,6 +39,19 @@ function converter(pageUrl) {
   });
   return td;
 }
+
+// What people ask for when they need the skill: the phrases its description quotes, five at most. Two
+// descriptions quote none, so theirs are here, in the description's own words.
+const ASKS = {
+  "agentic-process": ["turn this idea into a tool", "build a tool from this plan", "package this spec as a tool"],
+  "rare-find": ["play Rare Find", "play today's Rare Find", "play a trivia game where rare answers win"],
+};
+const asksFor = (name, description) => {
+  const quoted = [...description.matchAll(/"([^"]+)"/g)].map((m) => m[1]).slice(0, 5);
+  const asks = quoted.length ? quoted : ASKS[name];
+  if (!asks) throw new Error(`${name}: quote what people ask for in the skill's description, or add it to ASKS`);
+  return asks;
+};
 
 /** The SKILL.md of every project that has one, and its folder when the skill needs other files. */
 function findSkills(repo) {
@@ -99,7 +112,7 @@ export function writeAgentFiles({ client, repo, paths }) {
     version: "1.0",
     profile: "ARW-1",
     site: { name: siteName, description: siteSummary, homepage: `${siteUrl}/` },
-    content_signals: Object.fromEntries(Object.entries(contentSignals).map(([k, v]) => [k.replace("-", "_"), v])),
+    content_signals: Object.fromEntries(Object.entries(contentSignals).map(([k, v]) => [k.replaceAll("-", "_"), v])),
     content,
     ...(skills.length ? { skills: skills.map(({ name, description, doc }) => ({ name, description, skill_doc: doc.url, digest: doc.digest, tools_required: [] })) } : {}),
   });
@@ -110,8 +123,7 @@ export function writeAgentFiles({ client, repo, paths }) {
     specVersion: "0.9",
     host: { displayName: siteName, documentationUrl: `${siteUrl}/llms.txt` },
     entries: [
-      { identifier: `urn:air:${host}:llms-txt`, displayName: `${siteName}: the index for AI agents`, type: "text/plain", url: `${siteUrl}/llms.txt` },
-      ...skills.map((s) => ({ identifier: `urn:air:${host}:${s.name}:skill`, displayName: s.name, type: s.media, description: s.description, url: s.url })),
+      ...skills.map((s) => ({ identifier: `urn:air:${host}:${s.name}:skill`, displayName: s.name, type: s.media, description: s.description, representativeQueries: asksFor(s.name, s.description), url: s.url })),
     ],
   });
   return { pages: content.length, skills: skills.length };

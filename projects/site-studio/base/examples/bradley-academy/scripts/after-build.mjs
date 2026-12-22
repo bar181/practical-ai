@@ -28,15 +28,17 @@ writeFileSync(
     .map((p) => `  <url><loc>${siteUrl}${p}</loc></url>`)
     .join("\n")}\n</urlset>\n`,
 );
+const repo = join(client, "..", "..", "..", "..", "..", "..", "..");
+// In the repository, workshop/tools/build_site.py adds the published pages and their own sitemap.
+const inRepo = existsSync(join(repo, "workshop", "tools", "build_site.py"));
 // A crawler obeys only the group that names it, so both groups carry the whole policy.
 const policy = `Content-Signal: ${Object.entries(contentSignals).map(([k, v]) => `${k}=${v}`).join(", ")}\nAllow: /\n`;
 writeFileSync(join(client, "robots.txt"), `# Every crawler may read this site.
 User-agent: *
 ${policy}
-# AI search, and assistants reading a page for the person who asked.
+# AI crawlers and assistants are welcome: search, answers and training.
 ${aiCrawlers.map((bot) => `User-agent: ${bot}\n`).join("")}${policy}
 Sitemap: ${siteUrl}/sitemap.xml
-`);
-const repo = join(client, "..", "..", "..", "..", "..", "..", "..");
+${inRepo ? `Sitemap: ${siteUrl}/sitemap-examples.xml\n` : ""}`);
 const agent = writeAgentFiles({ client, repo, paths });
 console.log(`after-build: 404.html, sitemap.xml with ${paths.length} pages, robots.txt, ${agent.pages} pages as Markdown, ${agent.skills} skills, .well-known`);
