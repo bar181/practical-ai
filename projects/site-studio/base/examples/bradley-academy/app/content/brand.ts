@@ -3,7 +3,8 @@
 // prediction, agentic research), then the systems he built with evidence a reader can inspect,
 // then teaching at every level and his public roles. Services are on WiseGeo.
 // Research boundary: github.com/bar181/aisp-open-core and github.com/bar181/bar-observatory are
-// public, so anything in them may be used, with a link and its limits. Nothing beyond them: no
+// public, so anything in them may be used, with a link and its limits; so is the ACL gist
+// (gist.github.com/bar181/ecbc597fc9885810678e83f28e19b6a0). Nothing beyond them: no
 // proprietary architecture, learning processes, orchestration, optimisation, formulas, thresholds,
 // settings or unpublished results. That work is discussed with research partners, never here.
 // Position: senior agentic engineer and research lead (Bradley, 22 November 2026). He also allows
@@ -18,8 +19,9 @@ export const contact = {
   partnerLine: "Additional research capabilities and technical findings are available for discussion with qualified research partners.",
 };
 
-// The research in brief: three bodies of work, two or three lines each, and whether each is open.
-// Shown on the home page and on Research. Only what the two public repositories already say.
+// The research in brief: four bodies of work, two or three lines each, and whether each is open.
+// Shown on the home page and on Research. Only what the two public repositories and the ACL gist already say.
+// ACL added 22 December 2026 (Bradley). Its figure is from the gist's own "Limits" section: keep the limit with it.
 export const works = [
   {
     id: "aisp",
@@ -29,6 +31,15 @@ export const works = [
     line: "A language for AI-to-AI instructions, written in formal mathematics. Its grammar gives every well-formed instruction exactly one parse.",
     proof: "The specification, a paper draft and a validator are public.",
     link: { href: "https://github.com/bar181/aisp-open-core", label: "View the open core" },
+  },
+  {
+    id: "acl",
+    name: "ACL",
+    status: "Open guide",
+    open: true,
+    line: "Agentic Common Language: plain, exact English for work between people and AI agents. Like air traffic control, ordinary words, with agreed ways to say them.",
+    proof: "A public guide with a prompt to paste and an optional checker. In my own small test, the checker held 36 of 48 planted mistakes. Not yet tested by an independent group.",
+    link: { href: "https://gist.github.com/bar181/ecbc597fc9885810678e83f28e19b6a0", label: "Read the guide" },
   },
   {
     id: "bar",
@@ -105,7 +116,7 @@ export const brand = {
   // Questions a search engine or an AI assistant asks about Bradley, each answered first. Facts only from these pages.
   faq: [
     { q: "Who is Bradley Ross?", a: "Bradley Ross is a senior agentic engineer and research lead. He leads research in deterministic AI and builds agentic systems on it, after twenty-five years architecting software from the first MVP to global production. He is a Harvard ALM graduate and was a Harvard CS50 Teaching Fellow for ten terms." },
-    { q: "What does Bradley Ross research?", a: "Deterministic AI: agents that read an instruction one way, leave a record of what they did, and keep what they learn. He created AISP, a language for AI-to-AI instructions written in formal mathematics, and BAR Observatory, a flight recorder and memory for coding agents. His primary research is closed." },
+    { q: "What does Bradley Ross research?", a: "Deterministic AI: agents that read an instruction one way, leave a record of what they did, and keep what they learn. He created AISP, a language for AI-to-AI instructions written in formal mathematics, ACL, plain and exact English for people and AI agents, and BAR Observatory, a flight recorder and memory for coding agents. His primary research is closed." },
     { q: "What has he built that I can try?", a: "Practical AI: seventeen free, open-source tools that make the AI you already use do a job to a standard, from meeting notes to website audits. Each is a prompt you paste into Claude, ChatGPT or Gemini. AISP and BAR Observatory are open to view on GitHub." },
     { q: "How can a company work with Bradley Ross?", a: "Research partners can discuss the closed research: connect on LinkedIn with a short note on your group and your interest. For agentic software, his company WiseGeo builds it with startups, from MVP to production." },
   ],
@@ -116,7 +127,7 @@ export const brand = {
 };
 
 // Research: a short page for a business reader. What the work is, what is open to inspect, what is
-// closed, and a few results a technical reviewer can check. Nothing beyond the two public repositories.
+// closed, and a few results a technical reviewer can check. Nothing beyond the two public repositories and the ACL gist.
 export const research = {
   metaTitle: "Research: agents you can predict and inspect",
   metaDescription:
@@ -153,8 +164,9 @@ export const research = {
   faq: [
     { q: "What is deterministic AI?", a: "In Bradley Ross's research, deterministic AI means agents you can predict and inspect: an agent reads an instruction one way, leaves a record of what it did, and keeps what it learns for the next problem. AISP covers the first, BAR Observatory the second, and the closed research the third." },
     { q: "What is AISP?", a: "AISP is a language for AI-to-AI instructions, written in 512 symbols from formal mathematics. Its grammar gives every well-formed document exactly one parse, and its paper draft states 15 theorems. The open core, with the specification, a validator and the evidence, is on GitHub under the MIT licence." },
+    { q: "What is ACL, Agentic Common Language?", a: "ACL is a way of writing plain, exact English for work between people and AI agents: one claim per sentence, exact values, and a clear mark on what is known, reported or assumed. It sits beside AISP: AISP is for formal rules and proofs, and ACL is for text that people read too. The guide is a free public gist. It has not been tested by an independent group." },
     { q: "What is BAR Observatory?", a: "BAR Observatory is a local-first flight recorder and memory for Claude Code. It records what an agent did, reports it without AI, and lets the next agent ask what was already tried. It is sixteen Rust crates on crates.io, and its reports rebuild byte for byte from the same record." },
-    { q: "Is the research open source?", a: "Partly. The AISP open core and BAR Observatory are public and free to inspect. The primary research, agents that keep what they learn and carry it into new problems, is closed. Additional findings are available for discussion with qualified research partners." },
+    { q: "Is the research open source?", a: "Partly. The AISP open core, the ACL guide and BAR Observatory are public and free to inspect. The primary research, agents that keep what they learn and carry it into new problems, is closed. Additional findings are available for discussion with qualified research partners." },
   ],
   contact: {
     heading: "The primary research is closed",

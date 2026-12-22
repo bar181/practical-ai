@@ -14,7 +14,7 @@ export const personJsonLd = {
     sameAs: [site.linkedin, "https://github.com/bar181"],
     worksFor: { "@type": "Organization", name: "WiseGeo Inc." },
     alumniOf: { "@type": "CollegeOrUniversity", name: "Harvard University" },
-    knowsAbout: ["Agentic AI", "Deterministic AI", "AISP", "AI education"],
+    knowsAbout: ["Agentic AI", "Deterministic AI", "AISP", "Agentic Common Language (ACL)", "AI education"],
   },
 };
 

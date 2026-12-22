@@ -711,8 +711,8 @@ td { color: var(--ivory-dim); }
 .network { padding-block: clamp(3rem, 2rem + 3vw, 5rem); }
 .network-h { font: italic 500 var(--step-2)/1.2 var(--display); color: var(--brass); margin: 0 0 2rem; letter-spacing: 0; }
 .roles { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.75rem; }
-@media (min-width: 800px) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; } }
-@media (min-width: 1200px) { .roles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 700px) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .roles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .roles li { border-top: 1px solid var(--crimson-hi); padding-top: 1rem; }
 .role-org { margin: 0; font: 600 var(--step-1)/1.2 var(--display); }
 .role-name { margin: 0.2rem 0 0.4rem; color: var(--brass); }
@@ -910,10 +910,11 @@ td { color: var(--ivory-dim); }
 .guide-doc > .table-wrap table a { font-weight: 700; }
 
 /* ===== 29 November 2026: more pictures, fewer words ===== */
-/* The research in brief: three bodies of work, each with a small drawing and whether it is open */
+/* The research in brief: four bodies of work, each with a small drawing and whether it is open */
 .works-section, .doors-section, .openline-section { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); border-top: 1px solid var(--line); }
 .works { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
-@media (min-width: 900px) { .works { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
+@media (min-width: 700px) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
+@media (min-width: 1200px) { .works { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .work { display: flex; flex-direction: column; padding: clamp(1.2rem, 0.9rem + 1.2vw, 1.75rem); border-radius: var(--radius); background: var(--velvet-2); border: 1px solid var(--line); }
 .work-closed { background: rgb(0 0 0 / 0.22); border-style: dashed; border-color: rgb(217 173 85 / 0.4); }
 .work-art { display: block; width: 100%; max-width: 14rem; height: auto; margin-bottom: 1.1rem; }
