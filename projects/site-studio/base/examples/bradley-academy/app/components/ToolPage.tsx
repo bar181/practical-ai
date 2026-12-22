@@ -168,7 +168,7 @@ function Overview({ t, prompt, guides, questions, levels }: { t: Tool; prompt: s
           <a href="#how">How it works</a>
           {t.tabs.some((x) => x.id === "examples") ? <a href="#examples">Worked examples</a> : null}
           {t.pairs.length ? <a href="#pairs">Works best with</a> : null}
-          <a href="#faq">Questions</a>
+          <a href="#faq-h">Questions</a>
           <a href={t.readme}>GitHub</a>
         </nav>
       ) : null}

@@ -118,6 +118,8 @@ the repository in Claude Code is offered the same set.
 - [x] **Hosting:** GitHub Pages through GitHub Actions. Custom domain left open.
 - [x] **UX review (22 November 2026):** three lenses scored before and after, the findings ranked, and what was fixed versus left for later: [`ux-review-2026-11-22.md`](ux-review-2026-11-22.md). Reviewed by an AI agent only; no person has checked it yet.
 - [x] **Agent readiness (22 December 2026):** an outside scan reviewed item by item, what was fixed, what does not apply and what GitHub Pages cannot do: [`agent-readiness-2026-12-22.md`](agent-readiness-2026-12-22.md). Built and checked locally by Claude; not yet live.
+- [x] **Positioning (Bradley, 22 December 2026):** the profile pages lead with deterministic AI, then research, client work and teaching together. They show standing with checkable work, and claim no rank.
+- [ ] **Outside proof, needed from Bradley:** a talk recording, a named client result, a testimonial or an independent test of AISP, each with permission to publish; and a speaking or studio portrait for About.
 - [x] **ACL on Research (Bradley, 22 December 2026):** a card, a question and a line in `llms.txt`, linked to the public gist, with its own limits.
 - [x] **AI training (Bradley, 22 December 2026):** yes. AI systems may search, read and train on the pages.
 - [ ] **Owner review of voice and look** (step 4).

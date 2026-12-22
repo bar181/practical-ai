@@ -658,7 +658,6 @@ td { color: var(--ivory-dim); }
 .network-text a { color: var(--ivory); font-weight: 700; display: inline-flex; min-height: 44px; align-items: center; }
 .early .narrow { text-align: left; }
 .early-note { margin: 0.75rem 0 0; color: var(--ivory-dim); font-size: 0.95rem; }
-#early-access { scroll-margin-top: 5rem; }
 .office-hours .credits-inner { align-items: start; }
 #office-hours { scroll-margin-top: 5rem; }
 .work-with { margin: 2rem 0 0; color: var(--ivory-dim); max-width: 62ch; }
@@ -1051,11 +1050,6 @@ td { color: var(--ivory-dim); }
 
 /* 29 November 2026, after the independent review */
 /* Home: three real outputs under the opening buttons */
-.hero-outputs { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; max-width: 40rem; }
-.hero-outputs a { display: block; color: var(--ivory); text-decoration: none; }
-.hero-outputs img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid rgb(244 235 221 / 0.25); box-shadow: 0 16px 40px rgb(0 0 0 / 0.45); transition: border-color 300ms, transform 300ms var(--ease); }
-.hero-outputs a:hover img, .hero-outputs a:focus-visible img { border-color: var(--brass); transform: translateY(-3px); }
-.hero-outputs span { display: block; margin-top: 0.4rem; font-size: 0.85rem; line-height: 1.3; color: var(--ivory-dim); min-height: 44px; }
 .btn-text { display: inline-flex; align-items: center; min-height: 48px; padding: 0 0.4rem; color: var(--ivory); font-weight: 700; text-decoration: underline; text-decoration-color: var(--crimson-hi); text-underline-offset: 0.25em; }
 .works-lead { margin: -1rem 0 2rem; max-width: 58ch; font: italic 500 var(--step-1)/1.45 var(--display); }
 /* Tabs wrap onto a second line on a phone, so none is cut off */

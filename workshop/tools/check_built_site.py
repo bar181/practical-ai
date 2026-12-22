@@ -3,7 +3,7 @@
 What a search engine or an AI agent relies on must be true: every address in the sitemaps, the
 .well-known files, llms.txt and the Markdown pages exists; every skill's checksum matches its file; every
 listed page has a title, a description, a canonical address and one language; no listed page is
-marked noindex; and no link inside the site is a redirect or missing.
+marked noindex; and no link inside the site is a redirect, missing, or aimed at a part of a page that is gone.
 Standard library only. Run it after build_site.py and the React build are both in FOLDER.
 """
 import hashlib, html, json, os, re, sys
@@ -80,7 +80,12 @@ for rel in ("arw", "ai-catalog", "describedby"):
 
 # 3. Links inside the site's own pages
 for page in manifest["content"]:
-    for href in re.findall(r'<a [^>]*href="([^"]+)"', read(file_of(page["url"]))): need(urljoin(page["url"], html.unescape(href)), file_of(page["url"]))
+    for href in re.findall(r'<a [^>]*href="([^"]+)"', read(file_of(page["url"]))):
+        address, where = urljoin(page["url"], html.unescape(href)), file_of(page["url"])
+        need(address, where)
+        target, part = file_of(address), urlsplit(address).fragment
+        if target and target.endswith(".html") and part and os.path.isfile(os.path.join(ROOT, target)) and not re.search(rf'id="(panel-)?{re.escape(unquote(part))}"', read(target)):  # a tab opens from its panel's name
+            problems.append(f"{where}: {address} points to a part of the page that does not exist")
 
 print(f"{len(listed)} pages listed, {len(manifest['content'])} with Markdown, {len(skills)} skills, {len(set(problems))} problems")
 for p in sorted(set(problems)): print("-", p)
