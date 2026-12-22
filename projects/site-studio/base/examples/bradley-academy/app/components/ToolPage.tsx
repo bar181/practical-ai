@@ -125,7 +125,7 @@ function Overview({ t, prompt, guides, questions, levels }: { t: Tool; prompt: s
               if (!other) return null;
               return (
                 <li key={p.slug} data-cine-item>
-                  <Link to={`/tools/${other.slug}`} viewTransition>
+                  <Link to={`/tools/${other.slug}/`} viewTransition>
                     <Glyph slug={other.slug} className="glyph glyph-sm" />
                     <span><strong>{other.name}</strong><span>{p.text}</span></span>
                   </Link>
@@ -209,7 +209,7 @@ export function ToolPage({ t, prompt, guides, questions, levels = null }: { t: T
       <section className="tool-hero" aria-labelledby="tool-h">
         <div className="wrap tool-hero-grid">
           <div className="tool-hero-top">
-            <p className="crumb" data-cine-after="0"><Link to="/tools" viewTransition>Tools</Link></p>
+            <p className="crumb" data-cine-after="0"><Link to="/tools/" viewTransition>Tools</Link></p>
             {/* One heading holds the name and the promise: the name alone says nothing to a search engine or a screen reader. */}
             <h1 id="tool-h">
               <span className="tool-title" data-cine-after="0"><Glyph slug={t.slug} /><span>{t.name}</span></span>

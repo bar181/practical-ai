@@ -9,6 +9,23 @@ What was checked, by whom, and what was not.
 The site is live on GitHub Pages since the pull requests were merged. The checks below were run by
 Claude or by fresh Claude agents, on the dates shown.
 
+## 22 December 2026: agent readiness
+
+An outside scan (ARW AX Score) of the live site gave 4 out of 10. The fixes were built and checked by
+Claude on a local copy, served as GitHub Pages serves it. **Not yet checked:** the live site, a second
+scan, or an AI agent using the new files.
+
+| Check | Result |
+| --- | --- |
+| Every address in `arw.json`, `ai-catalog.json`, the skills index, `llms.txt` and the 22 Markdown pages | 224 addresses on this site, all present in the build |
+| The checksum of each of the 16 skills | All match the published file |
+| Links inside the site's own pages that redirect | None. Before, every link to a page did |
+| The upload's own packing options, with and without hidden files | `.well-known/` is dropped without the new setting, kept with it |
+| Seven pages at 390 and 1280 pixels wide, headless Chrome | No sideways scrolling, no console errors, menus and in-page links work |
+
+The full list, with what was left out and why, is in
+[the plan](../../../workshop/plans/site-studio/agent-readiness-2026-12-22.md).
+
 ## 22 November 2026: the publish-a-website lesson
 
 What was checked, by Claude only:

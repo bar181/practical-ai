@@ -89,6 +89,8 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          # Without this the upload drops .well-known/, the files AI agents look for.
+          include-hidden-files: true
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

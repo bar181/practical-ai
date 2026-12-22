@@ -50,7 +50,7 @@ export function Works({ contactHref = "/research#contact", compact = false }: { 
           <p className="work-line">{w.line}</p>
           {compact ? null : <p className="work-proof">{w.proof}</p>}
           <p className="work-link">
-            {w.open ? <SmartLink href={w.link.href}>{w.link.label}</SmartLink> : <a href={contactHref}>{w.link.label}</a>}
+            {w.open ? <SmartLink href={w.link.href}>{w.link.label}</SmartLink> : <SmartLink href={contactHref}>{w.link.label}</SmartLink>}
           </p>
         </li>
       ))}

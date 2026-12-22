@@ -18,6 +18,10 @@ import bodyFont from "@fontsource/atkinson-hyperlegible-next/files/atkinson-hype
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.svg`, type: "image/svg+xml" },
+  // For AI agents: the manifest, the catalog and the index. scripts/agent-files.mjs writes the first two.
+  { rel: "arw", href: `${import.meta.env.BASE_URL}.well-known/arw.json`, type: "application/json" },
+  { rel: "ai-catalog", href: `${import.meta.env.BASE_URL}.well-known/ai-catalog.json`, type: "application/ai-catalog+json" },
+  { rel: "describedby", href: `${import.meta.env.BASE_URL}llms.txt`, type: "text/plain" },
   { rel: "preload", href: displayFont, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
   { rel: "preload", href: bodyFont, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
 ];

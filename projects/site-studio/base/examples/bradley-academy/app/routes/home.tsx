@@ -65,7 +65,7 @@ export default function Home() {
               const t = getTool(slug);
               return t ? (
                 <li key={slug}>
-                  <Link to={`/tools/${slug}`} viewTransition>
+                  <Link to={`/tools/${slug}/`} viewTransition>
                     <img src={media(`${slug}/card.webp`)} alt="" width={640} height={480} decoding="async" />
                     <span>{t.name}</span>
                   </Link>

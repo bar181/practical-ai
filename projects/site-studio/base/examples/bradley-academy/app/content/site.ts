@@ -26,6 +26,7 @@ export const site = {
     seeTools: "See the tools",
     toolsListName: "Every tool",
     sourceLink: "The tools on GitHub",
+    agentsLink: "For AI agents (llms.txt)",
     builtWith: "Built with Site Studio, in React, published by GitHub Pages.",
     operator: "Bradley Academy is operated by WiseGeo Inc., a federally incorporated Canadian company.",
     // A tool page: the output on the first screen, then two actions.

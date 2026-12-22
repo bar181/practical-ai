@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { site } from "../content/site";
+import { pageHref } from "../lib/paths";
 
 // The brand, with every word after the first set in italic brass.
 const [brandFirst, ...brandRest] = site.brand.split(" ");
 const Brand = () => <>{brandFirst} <em>{brandRest.join(" ")}</em></>;
 
 const navLinks = [
-  { to: "/research", label: "Research" },
-  { to: "/tools", label: "Tools" },
-  { to: "/about", label: "About" },
+  { to: "/research/", label: "Research" },
+  { to: "/tools/", label: "Tools" },
+  { to: "/about/", label: "About" },
 ];
 
 export function Header() {
@@ -78,13 +79,14 @@ export function Footer() {
         <div className="footer-grid">
           {onTools ? <p>{site.labels.licence}</p> : <p>Based in Toronto, working on US Eastern time.</p>}
           <ul className="footer-links">
-            <li><Link to="/research" viewTransition>Research</Link></li>
-            <li><Link to="/tools" viewTransition>Tools</Link></li>
-            <li><Link to="/about" viewTransition>About</Link></li>
-            <li><Link to="/privacy" viewTransition>Privacy</Link></li>
+            <li><Link to="/research/" viewTransition>Research</Link></li>
+            <li><Link to="/tools/" viewTransition>Tools</Link></li>
+            <li><Link to="/about/" viewTransition>About</Link></li>
+            <li><Link to="/privacy/" viewTransition>Privacy</Link></li>
             <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
             <li><a href={site.wisegeo} rel="noopener">WiseGeo</a></li>
             <li><a href={site.source} rel="noopener">{site.labels.sourceLink}</a></li>
+            <li><a href={pageHref("/llms.txt")}>{site.labels.agentsLink}</a></li>
           </ul>
         </div>
         <p className="footer-small">{site.labels.operator} {site.labels.builtWith}</p>

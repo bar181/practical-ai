@@ -37,7 +37,7 @@ export function Consent() {
   };
   return (
     <div className="consent" role="region" aria-label="Analytics choice">
-      <p>May this site count your visit with Google Analytics? It sets cookies only if you say yes. <Link to="/privacy" viewTransition>Privacy</Link></p>
+      <p>May this site count your visit with Google Analytics? It sets cookies only if you say yes. <Link to="/privacy/" viewTransition>Privacy</Link></p>
       <p className="consent-actions">
         <button type="button" className="btn btn-light btn-sm" onClick={() => decide(true)}>Yes, count my visit</button>
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => decide(false)}>No thanks</button>
