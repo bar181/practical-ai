@@ -58,6 +58,12 @@ Open `site.config.ts`, the only place the address is set.
 - **A user site** (a repository named `YOUR-NAME.github.io`) or **your own domain:** set the base to
   `"/"` and the address to your domain.
 
+**For AI agents:** in the same file, set `siteName` and `siteSummary` to yours, and check
+`contentSignals`: what AI systems may do with your pages. It comes set to yes for
+search, answers and training, which is Bradley's choice, not a default for you. Then write your own `public/llms.txt`, a
+short index of your pages ([the format](https://llmstxt.org/)): the footer links to it. These
+were added on 22 December 2026 and have not been tried by anyone following this guide.
+
 ### 4. Run it on your computer (5 minutes)
 
 ```sh
@@ -123,6 +129,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: build/client
+          include-hidden-files: true   # keeps .well-known/, which AI agents read
   deploy:
     needs: build
     runs-on: ubuntu-latest

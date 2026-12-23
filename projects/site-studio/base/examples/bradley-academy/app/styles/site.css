@@ -658,7 +658,6 @@ td { color: var(--ivory-dim); }
 .network-text a { color: var(--ivory); font-weight: 700; display: inline-flex; min-height: 44px; align-items: center; }
 .early .narrow { text-align: left; }
 .early-note { margin: 0.75rem 0 0; color: var(--ivory-dim); font-size: 0.95rem; }
-#early-access { scroll-margin-top: 5rem; }
 .office-hours .credits-inner { align-items: start; }
 #office-hours { scroll-margin-top: 5rem; }
 .work-with { margin: 2rem 0 0; color: var(--ivory-dim); max-width: 62ch; }
@@ -711,8 +710,8 @@ td { color: var(--ivory-dim); }
 .network { padding-block: clamp(3rem, 2rem + 3vw, 5rem); }
 .network-h { font: italic 500 var(--step-2)/1.2 var(--display); color: var(--brass); margin: 0 0 2rem; letter-spacing: 0; }
 .roles { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.75rem; }
-@media (min-width: 800px) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; } }
-@media (min-width: 1200px) { .roles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 700px) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .roles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .roles li { border-top: 1px solid var(--crimson-hi); padding-top: 1rem; }
 .role-org { margin: 0; font: 600 var(--step-1)/1.2 var(--display); }
 .role-name { margin: 0.2rem 0 0.4rem; color: var(--brass); }
@@ -910,10 +909,11 @@ td { color: var(--ivory-dim); }
 .guide-doc > .table-wrap table a { font-weight: 700; }
 
 /* ===== 29 November 2026: more pictures, fewer words ===== */
-/* The research in brief: three bodies of work, each with a small drawing and whether it is open */
+/* The research in brief: four bodies of work, each with a small drawing and whether it is open */
 .works-section, .doors-section, .openline-section { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); border-top: 1px solid var(--line); }
 .works { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
-@media (min-width: 900px) { .works { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
+@media (min-width: 700px) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
+@media (min-width: 1200px) { .works { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .work { display: flex; flex-direction: column; padding: clamp(1.2rem, 0.9rem + 1.2vw, 1.75rem); border-radius: var(--radius); background: var(--velvet-2); border: 1px solid var(--line); }
 .work-closed { background: rgb(0 0 0 / 0.22); border-style: dashed; border-color: rgb(217 173 85 / 0.4); }
 .work-art { display: block; width: 100%; max-width: 14rem; height: auto; margin-bottom: 1.1rem; }
@@ -1050,11 +1050,6 @@ td { color: var(--ivory-dim); }
 
 /* 29 November 2026, after the independent review */
 /* Home: three real outputs under the opening buttons */
-.hero-outputs { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; max-width: 40rem; }
-.hero-outputs a { display: block; color: var(--ivory); text-decoration: none; }
-.hero-outputs img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid rgb(244 235 221 / 0.25); box-shadow: 0 16px 40px rgb(0 0 0 / 0.45); transition: border-color 300ms, transform 300ms var(--ease); }
-.hero-outputs a:hover img, .hero-outputs a:focus-visible img { border-color: var(--brass); transform: translateY(-3px); }
-.hero-outputs span { display: block; margin-top: 0.4rem; font-size: 0.85rem; line-height: 1.3; color: var(--ivory-dim); min-height: 44px; }
 .btn-text { display: inline-flex; align-items: center; min-height: 48px; padding: 0 0.4rem; color: var(--ivory); font-weight: 700; text-decoration: underline; text-decoration-color: var(--crimson-hi); text-underline-offset: 0.25em; }
 .works-lead { margin: -1rem 0 2rem; max-width: 58ch; font: italic 500 var(--step-1)/1.45 var(--display); }
 /* Tabs wrap onto a second line on a phone, so none is cut off */
@@ -1148,8 +1143,8 @@ td { color: var(--ivory-dim); }
 /* Playing: the explainer brings its own controls under its picture, so the frame grows to hold them.
    Under 720 pixels wide the explainer turns its picture upright, so the frame grows taller still. */
 .screen-on { aspect-ratio: auto; container-type: inline-size; }
-.screen-on iframe { display: block; width: 100%; height: calc(56.25cqw + 250px); border: 0; background: #05060a; }
-@container (max-width: 720px) { .screen-on iframe { height: calc(155.6cqw + 300px); } }
+.screen-on iframe { display: block; width: 100%; height: calc(56.25cqw + 350px); border: 0; background: #05060a; }
+@container (max-width: 720px) { .screen-on iframe { height: calc(155.6cqw + 670px); } }
 
 .featured { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem); background: radial-gradient(70% 80% at 25% 40%, var(--velvet-3), var(--velvet) 70%); border-block: 1px solid var(--line); }
 .featured-grid { display: grid; gap: 2rem; align-items: center; }

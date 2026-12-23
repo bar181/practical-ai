@@ -40,13 +40,16 @@ Vercel settings and its own rules. Bradley Academy links to it through `SITE_WIS
 | Structured data | `toolJsonLd` in `app/lib/meta.ts` gives every tool page plain facts for search engines and assistants: what it is, that it is free, the licence, who made it. No ratings and no counts |
 | A page's questions | A tool page's come from its README's `## Questions` section, one `### question` each: `scripts/sync.mjs` reads them into `app/content/generated/questions.json`, and the tools page reads the repository README's. Home and Research keep theirs in `faq` in `app/content/brand.ts`. `app/components/Questions.tsx` shows them, and `faqJsonLd` in `app/lib/meta.ts` gives them to search engines and AI assistants as FAQPage structured data |
 | A tool's guides (one per level: `1-instant.md`, `2-business.md`, `3-engineers.md`) | `projects/<tool>/guides/*.md`, plain Markdown. `scripts/sync.mjs` reads each into blocks, `app/components/Guide.tsx` draws them, and each becomes a tab. A link to another guide becomes a tab link, a link to the README the overview, a link to another tool that tool's page, and any other file opens on GitHub. A code block with no language is a prompt; `sh`, `json` and `text` are labelled as a terminal command, a settings file and a format. HTML inside a guide stops the build |
+| The files for AI agents | `scripts/agent-files.mjs` writes them after each build, from the built pages and the projects' `SKILL.md` files: every page as Markdown (`/index.md`, `/tools/<slug>.md`), the skills (`/skills/<name>/SKILL.md`), and `/.well-known/` (`arw.json`, `agent-skills/index.json`, `ai-catalog.json`). `app/root.tsx`, `app/lib/meta.ts` and the footer link to them. Declare an API, an MCP server or payments only when the site really has one. What was fixed, left out and why: [`agent-readiness-2026-12-22.md`](../../workshop/plans/site-studio/agent-readiness-2026-12-22.md) |
+| What AI crawlers may do | `contentSignals` and `aiCrawlers` in `site.config.ts`, written to `robots.txt` and `arw.json`. All yes, training included (Bradley, 22 December 2026) |
+| Search tags on the pages outside the app | [`workshop/tools/build_site.py`](../../workshop/tools/build_site.py) adds them and keeps invented samples out of search (`SAMPLES`). [`check_built_site.py`](../../workshop/tools/check_built_site.py) checks the assembled site before it is published |
 | The look | `app/styles/site.css`: colour and type tokens at the top. A night at the cinema: velvet, ivory, Harvard crimson and brass, Bodoni Moda titles |
 | The motion | `app/lib/cinema.ts`: GSAP ScrollTrigger and Lenis, driven by `data-cine="..."` attributes on the pages. Off when the reader asks for reduced motion; every page reads fully without it |
 | The large pictures | `app/content/images.ts`: one slot per picture, each one of the owner's own photographs with its alt text. `scripts/make_webp.py` makes light WebP copies (1600 and 800 pixels wide) in `../../_build/photos-webp/`; the page serves those with `srcset` |
 | The research in brief | `works` in `app/content/brand.ts`: each body of work in two or three lines, whether it is open, and one link. `app/components/Works.tsx` draws them, with a small drawing each, on the home page and on Research |
 | Analytics and Search Console | Off unless set at build time: `SITE_GA_ID` (a Google Analytics 4 ID) shows a consent banner and loads analytics only after Yes; `SITE_GSC` adds the Search Console verification tag. The Privacy page (`/privacy`) says which is on |
 | The pages | `app/routes/`: home (Bradley), research, practical-ai (the `/tools` page), one tool page, featured (the featured explainer), About Bradley, privacy, not found |
-| The featured explainer | A band on home and the `/tools` page (`app/components/Featured.tsx`) and its own page, `/featured/cosmic-zoom` (`app/routes/featured.tsx`): the hook, the explainer behind one play control, and the prompt to build one. The words are `featured` in `site.ts`, from the plan [`workshop/plans/cinematic-explainer/`](../../workshop/plans/cinematic-explainer/README.md). `scripts/sync.mjs` copies the explainer to `/featured/cosmic-zoom.html` and its pictures to `media/featured/`, and reads the prompt from the plan's `## Try it now`. Change the plan first |
+| The featured explainer | A band on the `/tools` page (`app/components/Featured.tsx`) and its own page, `/featured/cosmic-zoom` (`app/routes/featured.tsx`): the hook, the explainer behind one play control, and the prompt to build one. The words are `featured` in `site.ts`, from the plan [`workshop/plans/cinematic-explainer/`](../../workshop/plans/cinematic-explainer/README.md). `scripts/sync.mjs` copies the explainer to `/featured/cosmic-zoom.html` and its pictures to `media/featured/`, and reads the prompt from the plan's `## Try it now`. Change the plan first |
 | How it is published | [`.github/workflows/pages.yml`](../../.github/workflows/pages.yml) and [`workshop/tools/build_site.py`](../../workshop/tools/build_site.py) |
 | The plan, with a definition of done for each step | [`workshop/plans/site-studio/`](../../workshop/plans/site-studio/README.md) |
 
@@ -90,13 +93,14 @@ Vercel settings and its own rules. Bradley Academy links to it through `SITE_WIS
    its light copies.
 5. **Phone first.** Check every change at 390 pixels wide: no sideways scrolling, 44 pixel tap
    targets, readable with motion off. Pre-rendered pages must read fully before any script runs.
-6. **Add a tool** by adding its slug to `app/content/slugs.ts` and to a group in `site.ts`, its glyph to
+6. **Link to a page with its closing slash** (`/tools/rare-find/`). GitHub Pages answers the address without it with a redirect. `SmartLink` adds it; a plain `Link` needs it written.
+7. **Add a tool** by adding its slug to `app/content/slugs.ts` and to a group in `site.ts`, its glyph to
    `app/components/Glyph.tsx`, its entry to `tools.ts`, and its
    README heading to `scripts/sync.mjs`. The page, the home card and the sitemap follow. Then make its card
    picture (`python3 workshop/tools/make_cards.py <slug>`) and its tile in the repository README
    (`python3 workshop/tools/make_readme_art.py`), which reads the new entry.
-7. A person approves anything that is published or merged.
-8. **Protect the research.** aisp-open-core and bar-observatory are public (Bradley, 23 November
+8. A person approves anything that is published or merged.
+9. **Protect the research.** aisp-open-core and bar-observatory are public (Bradley, 23 November
    2026), so anything in them may appear, verbatim or summarised, with a link. Research is shown to
    showcase the work for a business reader (Bradley, 29 November 2026), not as a checklist for
    reviewers: each figure is stated exactly as its public source states it ("stated in the paper

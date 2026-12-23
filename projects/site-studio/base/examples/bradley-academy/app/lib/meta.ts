@@ -1,5 +1,6 @@
 import { site } from "../content/site";
 import type { Tool } from "../content/types";
+import { markdownPath } from "./markdown-path";
 
 /** Structured data (schema.org) about Bradley, for search engines and AI assistants. Facts from About. */
 export const personJsonLd = {
@@ -13,7 +14,19 @@ export const personJsonLd = {
     sameAs: [site.linkedin, "https://github.com/bar181"],
     worksFor: { "@type": "Organization", name: "WiseGeo Inc." },
     alumniOf: { "@type": "CollegeOrUniversity", name: "Harvard University" },
-    knowsAbout: ["Agentic AI", "Deterministic AI", "AISP", "AI education"],
+    knowsAbout: ["Agentic AI", "Deterministic AI", "AISP", "Agentic Common Language (ACL)", "AI education"],
+  },
+};
+
+/** Structured data for the site itself, so a search result shows its name. */
+export const siteJsonLd = {
+  "script:ld+json": {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.brand,
+    url: `${site.url}/`,
+    inLanguage: "en",
+    author: { "@type": "Person", name: "Bradley Ross", url: `${site.url}/about/` },
   },
 };
 
@@ -28,6 +41,7 @@ export function pageMeta(title: string, description: string, path: string, card?
     { title },
     { name: "description", content: description },
     { tagName: "link", rel: "canonical", href: url },
+    { tagName: "link", rel: "alternate", type: "text/markdown", href: `${site.url}${markdownPath(path)}` },
     { property: "og:type", content: "website" },
     { property: "og:site_name", content: site.brand },
     { property: "og:title", content: title },

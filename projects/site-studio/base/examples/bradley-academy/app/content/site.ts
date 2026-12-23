@@ -26,6 +26,7 @@ export const site = {
     seeTools: "See the tools",
     toolsListName: "Every tool",
     sourceLink: "The tools on GitHub",
+    agentsLink: "For AI agents (llms.txt)",
     builtWith: "Built with Site Studio, in React, published by GitHub Pages.",
     operator: "Bradley Academy is operated by WiseGeo Inc., a federally incorporated Canadian company.",
     // A tool page: the output on the first screen, then two actions.
@@ -98,16 +99,16 @@ export const practical = {
   classroom: { text: "My open-source teaching work: the tools I build from what I teach.", link: "About Bradley" },
 };
 
-// The featured explainer: a band on the home page and the tools page, and its own page. Facts come from
+// The featured explainer: a band on the tools page, and its own page. Facts come from
 // the plan, workshop/plans/cinematic-explainer/README.md; the prompt is read from it by scripts/sync.mjs.
 export const featured = {
   path: "/featured/cosmic-zoom",
   explainer: "/featured/cosmic-zoom.html",
-  start: "#planck-length",
+  start: "",
   plan: "https://github.com/bar181/practical-ai/tree/main/workshop/plans/cinematic-explainer",
   kicker: "Featured: a cinematic explainer",
   hook: "How small can anything be? Zoom from the Planck length to the edge of the observable universe.",
-  lead: "38 stops, a narrator at each one, and every picture drawn in code, in one page made with AI. Watch it, then build one about your own topic.",
+  lead: "38 stops, a narrator you can hear, music made in your browser, and every picture drawn in code, in one page made with AI. Watch it, then build one about your own topic.",
   play: "Start the journey",
   build: "Build one like it",
   fullScreen: "Open it full screen",
@@ -120,8 +121,8 @@ export const featured = {
     heading: "What you are watching",
     points: [
       { title: "One journey, 38 stops", text: "From 1.6 × 10⁻³⁵ m to about 93 billion light-years, every stop compared with you, at 1.7 m." },
-      { title: "Every picture drawn in code", text: "No image files: the page draws all 38 pictures itself, the same every time, in one 60 KB file." },
-      { title: "You set the pace", text: "Pause, step, jump to any stop or share a link to one. It works on a phone and with motion off." },
+      { title: "Drawn and scored in code", text: "No image or sound files: the page draws all 38 pictures and plays its own music, in one 83 KB file." },
+      { title: "You set the pace", text: "Pause, step, jump to any stop or share a link to one. Narration and music start only when you ask. It works on a phone and with motion off." },
     ],
   },
   how: {
@@ -140,21 +141,21 @@ export const featured = {
     ],
     planLink: "The plan, with the workflow, picture options and skills",
   },
-  status: { label: "Plan", text: "A plan for a new tool. The example is finished; the starter prompt has not yet been run in a fresh chat or tried by a person." },
+  status: { label: "Plan", text: "A plan for a new tool. The example is finished, and its figures were checked against sources by AI on 23 December 2026. The starter prompt has not yet been tried by a person." },
 };
 
 type Step = { step: string; title: string; text: string; link?: { href: string; label: string } };
 
 export const about = {
   title: "Bradley Ross",
-  role: "Senior agentic engineer and research lead. Twenty-five years architecting and building software, from the first MVP to global production.",
+  role: "I lead research in deterministic AI, build agentic systems with companies, and teach at every level. Behind it are twenty-five years of software, from the first MVP to global production.",
   lead: "Bradley Ross is a Harvard University graduate and a software architect and developer of twenty-five years, a specialist in data prediction and advanced data science, and today an agentic engineer who leads research in deterministic AI and teaches it at every level.",
   specialty: "My specialties are data prediction and deterministic AI, with research into AI that keeps what it learns and carries it into new problems.",
   // One line of work, from open code to the classroom.
   kicker: "About",
-  pathHeading: "From open code, to research, to the classroom",
-  pathLead: "One line of work. What I build in the open becomes what I research, and what I research becomes what I teach.",
-  pathButton: "From research to the classroom",
+  pathHeading: "Research it. Build it. Teach it.",
+  pathLead: "One line of work. What I research shapes what I build with companies, and both become what I teach.",
+  pathButton: "See the work",
   credentialsHeading: "Credentials",
   record: {
     heading: "The path here",
@@ -170,7 +171,7 @@ export const about = {
   },
   whyHeading: "Connect",
   contactButton: "Connect on LinkedIn",
-  metaDescription: "Bradley Ross is a senior agentic engineer and research lead: 25 years architecting and building software, a specialist in data prediction, creator of AISP and BAR Observatory, and a teacher at every level.",
+  metaDescription: "About Bradley Ross: research lead in deterministic AI, builder of agentic systems with companies, and teacher at every level, with 25 years in software.",
   pipeline: <Step[]>[
     {
       step: "Open core",
@@ -185,7 +186,13 @@ export const about = {
       link: { href: "https://github.com/bar181/bar-observatory", label: "BAR Observatory on GitHub" },
     },
     {
-      step: "Instruction",
+      step: "Client work",
+      title: "Agentic systems, from MVP to production",
+      text: "I founded WiseGeo in 2016, first for targeted marketing tools and customer data platforms, now for agentic software and practical AI. We build with startups, and help companies find, build and adopt what works.",
+      link: { href: __WISEGEO_URL__, label: "Work with WiseGeo" },
+    },
+    {
+      step: "Teaching",
       title: "Teaching both ends of the field",
       text: "Teaching at every level: Practical AI for business people, my open-source tools and 14 courses delivered to more than 900 students across over 40 cohorts; ten terms as a Harvard CS50 Teaching Fellow; and advanced agentic engineering for senior engineers, through the Agentics Foundation and Agentic Learning Labs.",
     },
@@ -197,7 +204,7 @@ export const about = {
     { title: "WiseGeo", text: "Founder, since 2016. WiseGeo helps companies find, build and adopt practical AI. Bradley Academy is operated by WiseGeo Inc., a federally incorporated Canadian company." },
     { title: "Twenty-five years", text: "Software architecture and development from MVP to global production, data prediction and advanced data science, now agentic engineering. A former CMA." },
   ],
-  why: "Founding Director of the Agentics Foundation, a global community of more than 100,000 agentic developers, researchers and builders. Unpublished results are shared with my connections and research partners on request, once each is verified. Connect on LinkedIn with a short note.",
+  why: "Founding Director of the Agentics Foundation, a global community of more than 100,000 agentic developers, researchers and builders. Additional research capabilities and technical findings are available for discussion with qualified research partners. Connect on LinkedIn with a short note.",
   contact: "More information, training or feedback: connect on LinkedIn.",
   workWith: "Building agentic software? WiseGeo, my company, builds it with startups, from MVP to production.",
   workWithLink: "Work with WiseGeo",

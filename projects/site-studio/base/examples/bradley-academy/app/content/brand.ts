@@ -3,7 +3,8 @@
 // prediction, agentic research), then the systems he built with evidence a reader can inspect,
 // then teaching at every level and his public roles. Services are on WiseGeo.
 // Research boundary: github.com/bar181/aisp-open-core and github.com/bar181/bar-observatory are
-// public, so anything in them may be used, with a link and its limits. Nothing beyond them: no
+// public, so anything in them may be used, with a link and its limits; so is the ACL gist
+// (gist.github.com/bar181/ecbc597fc9885810678e83f28e19b6a0). Nothing beyond them: no
 // proprietary architecture, learning processes, orchestration, optimisation, formulas, thresholds,
 // settings or unpublished results. That work is discussed with research partners, never here.
 // Position: senior agentic engineer and research lead (Bradley, 22 November 2026). He also allows
@@ -12,14 +13,19 @@
 // two or three lines for each body of work: what is open to view, and that the primary research is
 // closed, with a way to ask. The notation walk-through is gone.
 
+// 22 December 2026 (Bradley): the pages lead with deterministic AI, then show the three parts together:
+// research, client work and teaching. Show the standing with work and numbers a reader can check; never
+// claim a rank such as "world leader" without an outside source for it.
+
 export const contact = {
   linkedin: { href: "https://www.linkedin.com/in/bradaross/", label: "Connect on LinkedIn" },
   note: "Send a short note on your group and your interest.",
   partnerLine: "Additional research capabilities and technical findings are available for discussion with qualified research partners.",
 };
 
-// The research in brief: three bodies of work, two or three lines each, and whether each is open.
-// Shown on the home page and on Research. Only what the two public repositories already say.
+// The research in brief: four bodies of work, two or three lines each, and whether each is open.
+// Shown on the home page and on Research. Only what the two public repositories and the ACL gist already say.
+// ACL added 22 December 2026 (Bradley). Its figure is from the gist's own "Limits" section: keep the limit with it.
 export const works = [
   {
     id: "aisp",
@@ -29,6 +35,15 @@ export const works = [
     line: "A language for AI-to-AI instructions, written in formal mathematics. Its grammar gives every well-formed instruction exactly one parse.",
     proof: "The specification, a paper draft and a validator are public.",
     link: { href: "https://github.com/bar181/aisp-open-core", label: "View the open core" },
+  },
+  {
+    id: "acl",
+    name: "ACL",
+    status: "Open guide",
+    open: true,
+    line: "Agentic Common Language: plain, exact English for work between people and AI agents. Like air traffic control, ordinary words, with agreed ways to say them.",
+    proof: "A public guide with a prompt to paste and an optional checker. In my own small test, the checker held 36 of 48 planted mistakes. Not yet tested by an independent group.",
+    link: { href: "https://gist.github.com/bar181/ecbc597fc9885810678e83f28e19b6a0", label: "Read the guide" },
   },
   {
     id: "bar",
@@ -51,14 +66,14 @@ export const works = [
 ] as const;
 
 export const brand = {
-  metaTitle: "Bradley Ross, senior agentic engineer and research lead",
+  metaTitle: "Bradley Ross: deterministic AI research, systems and teaching",
   metaDescription:
-    "Bradley Ross: 25 years architecting and building software, from MVP to global production. Specialist in data prediction and advanced data science. Creator of AISP and BAR Observatory, and a teacher at every level.",
+    "Bradley Ross leads research in deterministic AI, builds agentic systems with companies, and teaches at every level. Creator of AISP, ACL and BAR Observatory.",
 
   hero: {
     kicker: "Senior agentic engineer and research lead",
     title: "Bradley Ross",
-    lead: "I lead research in deterministic AI and build agentic systems on it. Twenty-five years architecting software, from the first MVP to global production.",
+    lead: "I work on making AI agents predictable. I lead research in deterministic AI, build agentic systems with companies, and teach at every level, from business teams to senior engineers.",
     actions: [
       { href: "/research", label: "Explore research" },
       { href: "/tools", label: "See the tools" },
@@ -67,22 +82,23 @@ export const brand = {
   },
 
   proof: [
-    { strong: "Creator", rest: "of AISP and BAR Observatory" },
+    { strong: "Creator", rest: "of AISP, ACL and BAR Observatory" },
     { strong: "Research lead", rest: "in deterministic AI" },
-    { strong: "25 years", rest: "software architect and developer" },
-    { strong: "Data prediction", rest: "and advanced data science" },
-    { strong: "Harvard University", rest: "ALM graduate, 4.0 GPA" },
+    { strong: "25 years", rest: "architecting production software" },
+    { strong: "900+ students", rest: "14 courses, over 40 cohorts" },
+    { strong: "Harvard University", rest: "ALM, and ten terms teaching CS50" },
+    { strong: "Keynote speaker", rest: "on deterministic AI" },
   ],
 
-  // Three doors, each with a picture of what is behind it: the researcher, the architect, and the tools as proof.
+  // Three doors: the research, the systems built with it, and the teaching. The tools are the teaching, open.
   doors: {
-    heading: "What I do",
+    heading: "Research it. Build it. Teach it.",
     items: [
-      { id: "research", title: "AI research", text: "Deterministic AI: agents you can predict, inspect, and that keep what they learn.", link: { href: "/research", label: "See the research" } },
-      { id: "architect", title: "Agentic architecture", text: "Twenty-five years architecting software, from the first MVP to global production. Today, agentic systems.", link: { href: "/about", label: "Career and credentials" } },
-      { id: "tools", title: "Practical AI tools", text: "The proof in practice: seventeen free tools that make the AI you already use do a job to a standard.", link: { href: "/tools", label: "See the tools" } },
+      { id: "research", title: "Research", text: "Deterministic AI: agents that read an instruction one way, leave a record, and keep what they learn.", link: { href: "/research", label: "See the research" } },
+      { id: "architect", title: "Client work", text: "Agentic systems built with startups, from MVP to production, through my company, WiseGeo. Behind them are twenty-five years of software architecture.", link: { href: "/about", label: "See my background" } },
+      { id: "tools", title: "Teaching", text: "Business teams, Harvard's CS50 and senior engineers. Seventeen free tools put what I teach to work.", link: { href: "/tools", label: "Try the tools" } },
     ],
-    // The three tool outputs shown on the tools door.
+    // The three tool outputs shown on the teaching door.
     toolCards: ["meeting-notes-to-actions", "artifact-studio", "website-audit"],
   },
 
@@ -104,8 +120,8 @@ export const brand = {
 
   // Questions a search engine or an AI assistant asks about Bradley, each answered first. Facts only from these pages.
   faq: [
-    { q: "Who is Bradley Ross?", a: "Bradley Ross is a senior agentic engineer and research lead. He leads research in deterministic AI and builds agentic systems on it, after twenty-five years architecting software from the first MVP to global production. He is a Harvard ALM graduate and was a Harvard CS50 Teaching Fellow for ten terms." },
-    { q: "What does Bradley Ross research?", a: "Deterministic AI: agents that read an instruction one way, leave a record of what they did, and keep what they learn. He created AISP, a language for AI-to-AI instructions written in formal mathematics, and BAR Observatory, a flight recorder and memory for coding agents. His primary research is closed." },
+    { q: "Who is Bradley Ross?", a: "Bradley Ross is a senior agentic engineer and research lead. He leads research in deterministic AI, builds agentic systems with companies through WiseGeo, and teaches at every level, after twenty-five years architecting software from the first MVP to global production. He is a Harvard ALM graduate and was a Harvard CS50 Teaching Fellow for ten terms." },
+    { q: "What does Bradley Ross research?", a: "Deterministic AI: agents that read an instruction one way, leave a record of what they did, and keep what they learn. He created AISP, a language for AI-to-AI instructions written in formal mathematics, ACL, plain and exact English for people and AI agents, and BAR Observatory, a flight recorder and memory for coding agents. His primary research is closed." },
     { q: "What has he built that I can try?", a: "Practical AI: seventeen free, open-source tools that make the AI you already use do a job to a standard, from meeting notes to website audits. Each is a prompt you paste into Claude, ChatGPT or Gemini. AISP and BAR Observatory are open to view on GitHub." },
     { q: "How can a company work with Bradley Ross?", a: "Research partners can discuss the closed research: connect on LinkedIn with a short note on your group and your interest. For agentic software, his company WiseGeo builds it with startups, from MVP to production." },
   ],
@@ -116,7 +132,7 @@ export const brand = {
 };
 
 // Research: a short page for a business reader. What the work is, what is open to inspect, what is
-// closed, and a few results a technical reviewer can check. Nothing beyond the two public repositories.
+// closed, and a few results a technical reviewer can check. Nothing beyond the two public repositories and the ACL gist.
 export const research = {
   metaTitle: "Research: agents you can predict and inspect",
   metaDescription:
@@ -128,14 +144,15 @@ export const research = {
     actions: { open: "See the work", contact: "Contact me for details" },
   },
   works: { heading: "The work, in brief" },
-  // What the work shows: each figure exactly as its public source states it, with a link to it.
+  // What the work shows: each figure exactly as its public source states it, with a link to it. The
+  // result a business reader can grasp comes first, with who scored it.
   shows: {
     heading: "What the work shows",
     items: [
-      { big: "512 symbols", from: "a new language for AI instructions", text: "AISP is written in formal mathematics, so an agent reads an instruction one way.", href: "https://github.com/bar181/aisp-open-core" },
-      { big: "15 theorems", from: "stated in the AISP paper draft", text: "The formal foundations: theorems over twelve typed inference rules, with selected proofs.", href: "https://github.com/bar181/aisp-open-core/blob/main/formal-papers/aisp-protocol.md" },
-      { big: "72 of 72", from: "read across AI models, in a pilot", text: "Gemini and GPT-5.5 read AISP documents with no glossary and recovered every decision point.", href: "https://github.com/bar181/aisp-open-core/blob/main/evidence/head-to-head-llm-models/test-results-summary.md" },
-      { big: "16 crates", from: "BAR Observatory, in Rust", text: "Published on crates.io. Its reports rebuild byte for byte from the same record.", href: "https://github.com/bar181/bar-observatory" },
+      { big: "72 of 72", from: "two AI models, one meaning", text: "Gemini and GPT-5.5 read AISP documents with no glossary and recovered every decision point. A pilot, scored by the author.", href: "https://github.com/bar181/aisp-open-core/blob/main/evidence/head-to-head-llm-models/test-results-summary.md" },
+      { big: "512 symbols", from: "a new language for AI instructions", text: "AISP is written in formal mathematics, so every well-formed instruction parses exactly one way.", href: "https://github.com/bar181/aisp-open-core" },
+      { big: "15 theorems", from: "stated in the AISP paper draft", text: "The foundations are written as mathematics, with selected proofs, so other researchers can check them.", href: "https://github.com/bar181/aisp-open-core/blob/main/formal-papers/aisp-protocol.md" },
+      { big: "16 crates", from: "BAR Observatory, in Rust", text: "An audit trail for AI agents. Its reports rebuild byte for byte from the same record.", href: "https://github.com/bar181/bar-observatory" },
     ],
   },
   // The background a company looks for first.
@@ -153,11 +170,12 @@ export const research = {
   faq: [
     { q: "What is deterministic AI?", a: "In Bradley Ross's research, deterministic AI means agents you can predict and inspect: an agent reads an instruction one way, leaves a record of what it did, and keeps what it learns for the next problem. AISP covers the first, BAR Observatory the second, and the closed research the third." },
     { q: "What is AISP?", a: "AISP is a language for AI-to-AI instructions, written in 512 symbols from formal mathematics. Its grammar gives every well-formed document exactly one parse, and its paper draft states 15 theorems. The open core, with the specification, a validator and the evidence, is on GitHub under the MIT licence." },
+    { q: "What is ACL, Agentic Common Language?", a: "ACL is a way of writing plain, exact English for work between people and AI agents: one claim per sentence, exact values, and a clear mark on what is known, reported or assumed. It sits beside AISP: AISP is for formal rules and proofs, and ACL is for text that people read too. The guide is a free public gist. It has not been tested by an independent group." },
     { q: "What is BAR Observatory?", a: "BAR Observatory is a local-first flight recorder and memory for Claude Code. It records what an agent did, reports it without AI, and lets the next agent ask what was already tried. It is sixteen Rust crates on crates.io, and its reports rebuild byte for byte from the same record." },
-    { q: "Is the research open source?", a: "Partly. The AISP open core and BAR Observatory are public and free to inspect. The primary research, agents that keep what they learn and carry it into new problems, is closed. Additional findings are available for discussion with qualified research partners." },
+    { q: "Is the research open source?", a: "Partly. The AISP open core, the ACL guide and BAR Observatory are public and free to inspect. The primary research, agents that keep what they learn and carry it into new problems, is closed. Additional findings are available for discussion with qualified research partners." },
   ],
   contact: {
-    heading: "The primary research is closed",
+    heading: "For research partners",
     text: "Additional research capabilities and technical findings are available for discussion with qualified research partners.",
   },
 };

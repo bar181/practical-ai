@@ -14,10 +14,11 @@ stop, a picture of what you are looking at, and a pause button.
 
 ## The example: Cosmic Zoom
 
-[Cosmic Zoom](https://bar181.github.io/practical-ai/featured/cosmic-zoom.html#planck-length) zooms
+[Cosmic Zoom](https://bradley.academy/featured/cosmic-zoom.html#planck-length) zooms
 from the Planck length to the edge of the observable universe in 38 stops. It was made as a Claude
-artifact, and the copy in [`example/cosmic-zoom.html`](example/cosmic-zoom.html) is that page,
-unchanged. It is the outcome this project teaches people to make.
+artifact. The copy in [`example/cosmic-zoom.html`](example/cosmic-zoom.html) is that page with a
+narrator's voice and music added, and seven stops corrected after a check of every figure:
+[the source for each stop](example/sources.md). It is the outcome this project teaches people to make.
 
 | Part | In Cosmic Zoom | Why it works |
 | --- | --- | --- |
@@ -26,8 +27,9 @@ unchanged. It is the outcome this project teaches people to make.
 | A narrator | A caption types out at each stop | The reader is told what to notice, one idea at a time |
 | A yardstick | "You", at 1.7 m, and a "times smaller" or "times larger than you" line at every stop | Every number is tied to something the reader knows |
 | A camera | A smooth zoom on a log scale, with the old picture fading as the new one arrives | The jump between stops feels like travel, not a slide change |
-| Pictures drawn in code | Every picture is SVG drawn by the page itself, from a fixed seed | 38 pictures in one 60 KB file, the same every time, sharp at any size |
+| Pictures drawn in code | Every picture is SVG drawn by the page itself, from a fixed seed | 38 pictures in one 83 KB file, the same every time, sharp at any size |
 | Instruments | The power of ten, the frame width, a scale bar and a ruler with a marker | The reader always knows where they are |
+| Sound, when asked | A narrator's voice from the reader's own device, and music the page makes itself | No sound files, and nothing plays until the reader taps |
 | Control | Play and pause, previous and next, speed, a strip of stops, keys, and a link for each stop (#planck-length) | The reader sets the pace, and can share one exact moment |
 | For everyone | A phone layout, reduced motion respected, and a screen-reader line for each stop | It works on a phone, with motion off, and without sight |
 
@@ -78,7 +80,7 @@ Teachers, trainers, presenters and marketers, and anyone who explains a big idea
 
 | Route | Best for | Keeps one small file? | Watch for |
 | --- | --- | --- | --- |
-| Drawn in code, as SVG | Objects, diagrams, scales and processes. The example's route | Yes. Cosmic Zoom holds 38 pictures in 60 KB | Check each picture is recognisable; ask for a fixed seed so it draws the same every time |
+| Drawn in code, as SVG | Objects, diagrams, scales and processes. The example's route | Yes. Cosmic Zoom holds 38 pictures, its narration and its music in 83 KB | Check each picture is recognisable; ask for a fixed seed so it draws the same every time |
 | Your own photos | Real places, products, and people who agreed | Only if embedded, and the file grows | Permission, and the file size |
 | AI-generated images | Realistic scenes and textures | Only if embedded | Label them as generated, check them for invented details, and follow the image tool's terms |
 | Open-licence images | Real pictures of space, nature and history | With a credit for each | The licence and the credit, every time |
@@ -182,11 +184,13 @@ Level 2 and beyond are planned only after level 1 is in use.
 - Does the camera work as well for time, for a process and for the layers of a system as it does for
   size?
 - Is a recorded voice wanted, or is the typed narration enough?
-- Who checks the facts on a science topic? The example's figures are as the page states them; they
-  have not been checked against sources here.
+- Who checks the facts on a science topic? An AI session checked the example's figures against
+  sources on 23 December 2026 and seven stops were corrected ([the list](example/sources.md)). No
+  person has checked them.
 
 ## Status
 
-**Plan, 30 November 2026.** The example was made as a Claude artifact and is published on the
-website as the featured explainer. This plan and the starter guide were written by AI; neither has
-been run in a fresh chat or tried by a person.
+**Plan, 30 November 2026, updated 23 December 2026.** The example was made as a Claude artifact and
+is the featured explainer on the website's Tools page. Its figures were checked against sources by
+AI, not by a person. This plan and the starter guide were written by AI; neither has been run in a
+fresh chat or tried by a person.

@@ -42,6 +42,15 @@
   .strip .tp{font-size:10px;color:var(--dim)}
   .hint{font-size:12px;color:var(--dim)}
   button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  select{background:#141b2d;color:var(--fg);border:1px solid #2b3654;border-radius:8px;padding:7px 8px;font-size:14px;max-width:230px}
+  select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  button[aria-pressed="true"]{background:#1c3b3a;border-color:var(--acc);color:#dffff4}
+  .sound{margin-top:0;padding-top:10px;border-top:1px solid #1b2236}
+  .sound .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-right:2px}
+  .note{font-size:13px;color:#ffd58a}
+  .unmute{position:absolute;right:6%;top:4.5%;background:rgba(16,34,31,.85);border-color:var(--acc);color:#dffff4;font-size:max(13px,1.05cqw);box-shadow:0 0 0 4px rgba(127,255,212,.12)}
+  .unmute[hidden]{display:none}
+  input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
   .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   /* Phones and narrow panes: taller stage, scene letterboxed in the middle band,
      card above it and caption below it so nothing covers the zoom. */
@@ -53,9 +62,11 @@
     .v{font-size:13px;line-height:1.3}.sci{display:none}.vs{font-size:12px;margin-top:3px}
     .power{top:33.5%}.power .p{font-size:20px}.power .f{font-size:10px}
     .cc{left:3%;right:3%;top:calc(68.1% + 10px);bottom:auto}
+    .unmute{right:auto;left:50%;transform:translateX(-50%);top:auto;bottom:3%}
     .cc span{font-size:13px;line-height:1.5;padding:2px 6px}
     .controls{gap:8px}.controls button{min-height:44px}
     .stepn{margin-left:0;width:100%}
+    select{font-size:16px;max-width:100%}.sound label{flex-wrap:wrap}
   }
   @media (prefers-reduced-motion:reduce){.card{transition:none}.caret{animation:none}}
 </style>
@@ -131,6 +142,7 @@
     </div>
     <div class="cc" aria-hidden="true"><span id="cc"></span></div>
     <div class="sr-only" aria-live="polite" id="live"></div>
+    <button class="unmute" id="unmute" hidden>Start music</button>
   </div>
 
   <div class="controls">
@@ -141,8 +153,22 @@
     <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"> <span id="speedV">1×</span></label>
     <span class="stepn" id="stepn"></span>
   </div>
+  <div class="controls sound" id="nrow" role="group" aria-label="Narration">
+    <span class="lbl">Narration</span>
+    <button id="narr" aria-pressed="false" title="Read each step aloud (N)">Narration: off</button>
+    <label>Voice <select id="voice" aria-label="Narrator voice"><option value="">Device default</option></select></label>
+    <label>Pitch <input id="pitch" type="range" min="0.5" max="2" step="0.05" value="1.5" aria-label="Narrator pitch"> <span id="pitchV">1.50</span></label>
+    <label>Volume <input id="nvol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Narrator volume"></label>
+    <label><input id="ncmp" type="checkbox"> Also read the comparison</label>
+    <span class="note" id="nstat" aria-live="polite"></span><span class="note" id="vnote"></span>
+  </div>
+  <div class="controls sound" role="group" aria-label="Music">
+    <span class="lbl">Music</span>
+    <button id="music" aria-pressed="false" title="Documentary score generated in your browser (M)">Music: off</button>
+    <label>Volume <input id="mvol" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Music volume"></label>
+  </div>
   <div class="strip" id="strip"></div>
-  <div class="hint">Click any symbol to zoom straight to it. Keys: Left / Right to step, Home / End to jump to either end, Space to play or pause. Each step has its own link (for example #proton) you can share.</div>
+  <div class="hint">Click any symbol to zoom straight to it. Keys: Left / Right to step, Home / End to jump to either end, Space to play or pause, N for narration, M for music. Each step has its own link (for example #proton) you can share. Music starts on your first tap or key press; turn on narration with its button or N. The narrator speaks at 0.5× and 1× speed using voices built into your device: Daniel, Fred and Karen on Mac, iPhone and iPad, otherwise the best voices the device has (up to four). The music is composed live in your browser. Both are free and work offline.</div>
 </div>
 
 <script>
@@ -154,9 +180,9 @@ const LY = 9.4607e15;
 
 /* ---------- data: every step, smallest to largest ---------- */
 const STEPS = [
- {n:"Planck length", m:1.6e-35, h:"1.6 × 10⁻³⁵ m, the smallest meaningful length",
+ {n:"Planck length", m:1.6e-35, h:"1.6 × 10⁻³⁵ m, where known physics runs out",
   c:"Blow an atom up to the size of the observable universe and a Planck length would be about as tall as a skyscraper.",
-  s:"We begin at the Planck length, the smallest distance physics can describe. Down here, space itself may fizz with quantum uncertainty."},
+  s:"We begin at the Planck length, the scale where our theories of space and gravity stop working. Down here, space itself may fizz with quantum uncertainty."},
  {n:"Quark", m:1e-18, h:"Under 0.000000000000000001 m (no measurable size)",
   c:"At least 1,000 times smaller than the proton it lives in.",
   s:"A quark. As far as any experiment can tell, it has no size at all; we only know it's smaller than this. Quarks never appear alone."},
@@ -168,7 +194,7 @@ const STEPS = [
   s:"Protons and neutrons pack into a nucleus. This is carbon: six of each, squeezed tighter than anything you can picture."},
  {n:"Hydrogen atom", m:1.06e-10, h:"0.1 nanometres",
   c:"A million atoms side by side would span the thickness of a sheet of paper.",
-  s:"A huge jump. Hydrogen's nucleus, a single proton, shrinks to an invisible speck inside an electron cloud about 60,000 times wider. An atom is almost entirely empty space."},
+  s:"A huge jump. Hydrogen's nucleus, a single proton, shrinks to an invisible speck inside an electron cloud about 60,000 times wider. Nearly all of the atom's mass sits in that speck."},
  {n:"Water molecule", m:2.8e-10, h:"About 0.28 nanometres",
   c:"One drop of water holds about 1.7 sextillion of these.",
   s:"Two hydrogens and one oxygen share electrons to make water. Every living thing ahead of us depends on it."},
@@ -202,12 +228,12 @@ const STEPS = [
  {n:"Human", m:1.7, h:"About 1.7 metres",
   c:"The yardstick for every 'times smaller' and 'times larger' line in this tour.",
   s:"You. About 35 powers of ten above the Planck length and 27 below the edge of the observable universe. From here, everything gets bigger than you."},
- {n:"Blue whale", m:30, h:"Up to 30 metres",
+ {n:"Blue whale", m:30, h:"Around 30 metres long",
   c:"About two and a half school buses, end to end.",
-  s:"A blue whale, the largest animal known to have ever lived, longer and heavier than any dinosaur found so far."},
+  s:"A blue whale, the largest animal known to have ever lived, heavier than any known dinosaur, though a few dinosaurs were probably longer."},
  {n:"Eiffel Tower", m:330, h:"330 metres tall",
   c:"About 190 people standing on each other's heads.",
-  s:"The Eiffel Tower. For 41 years it was the tallest structure people had ever built."},
+  s:"The Eiffel Tower. For about 40 years it was the tallest structure people had ever built."},
  {n:"Mount Everest", m:8849, h:"8,849 metres above sea level",
   c:"Airliners cruise only a little higher than its summit.",
   s:"Mount Everest, the highest point on Earth's surface, still rising a few millimetres a year."},
@@ -240,13 +266,13 @@ const STEPS = [
   s:"The heliosphere, a bubble blown by the solar wind. Voyager 1 crossed its edge in 2012 and is now in interstellar space."},
  {n:"Oort Cloud", m:3e16, h:"Roughly 3 light-years across (estimated)",
   c:"A comet out here can take millions of years to finish one orbit.",
-  s:"The Oort Cloud, a vast thin shell of icy bodies. No one has seen it directly; we infer it from long-period comets."},
+  s:"The Oort Cloud, a vast thick shell of icy bodies. No one has seen it directly; we infer it from long-period comets."},
  {n:"Nearest star", lab:"Distance", m:4.01e16, h:"4.24 light-years to Proxima Centauri",
   c:"Voyager 1 would need about 75,000 years to get there.",
   s:"Our nearest neighbours, the Alpha Centauri stars. Their light is over four years old by the time it reaches you."},
  {n:"Our radio bubble", m:1.9e18, h:"About 200 light-years across",
-  c:"Our earliest radio broadcasts have travelled about 100 light-years in every direction.",
-  s:"Every star inside this sphere could, in principle, have picked up our oldest radio signals. Thousands of stars sit inside it."},
+  c:"Regular radio broadcasts began around 1920, so they have travelled just over 100 light-years in every direction.",
+  s:"Every star inside this sphere could, in principle, have picked up our early radio broadcasts. Thousands of stars sit inside it."},
  {n:"The Local Bubble", m:9.5e18, h:"About 1,000 light-years across",
   c:"Light crossing it set off around the year 1000.",
   s:"The Local Bubble, a pocket of hot, thin gas carved out by ancient supernovae. Our Sun drifts through it."},
@@ -261,7 +287,7 @@ const STEPS = [
   s:"The Virgo Supercluster, at least 100 groups and clusters of galaxies. Our Local Group sits out near its edge."},
  {n:"Laniakea Supercluster", m:4.9e24, h:"About 520 million light-years across",
   c:"Home to roughly 100,000 galaxies.",
-  s:"Laniakea, Hawaiian for 'immense heaven'. Its galaxies all drift toward a shared gravitational centre."},
+  s:"Laniakea, Hawaiian for 'immense heaven'. Set aside the expansion of space, and its galaxies drift toward a shared centre."},
  {n:"The cosmic web", m:2.8e25, h:"Billions of light-years",
   c:"Most of this volume is empty void; galaxies line the filaments.",
   s:"The cosmic web. Galaxies gather along threads and sheets wrapped around enormous empty voids, the largest pattern in nature."},
@@ -508,7 +534,9 @@ const SYM = [
 /* ---------- build the scene ---------- */
 const defs = $("defs");
 defs.insertAdjacentHTML("beforeend", starPattern() + galMini() + webCore());
-const symHTML = SYM.map((fn, i) => `<g id="s${i}">${fn()}</g>`).join("");
+const symSrc = SYM.map(fn => fn());
+const symHTML = symSrc.map((src, i) => `<g id="s${i}">${src}</g>`).join("");
+const stillSym = i => symSrc[i].replace(/<animate(Transform|Motion)?\b[^>]*\/>/g, "");
 defs.insertAdjacentHTML("beforeend", symHTML);
 
 const objG = $("objects");
@@ -530,7 +558,7 @@ const ry = z => RBOT - (z - ZMIN) / (ZMAX - ZMIN) * (RBOT - RTOP);
 const strip = $("strip");
 const btns = STEPS.map((st, i) => {
   const b = document.createElement("button");
-  b.innerHTML = `<svg viewBox="-125 -125 250 250" aria-hidden="true" focusable="false"><use href="#s${i}"/></svg><span class="tn">${st.n}</span><span class="tp">10${sup(Math.round(st.e))} m</span>`;
+  b.innerHTML = `<svg viewBox="-125 -125 250 250" aria-hidden="true" focusable="false">${stillSym(i)}</svg><span class="tn">${st.n}</span><span class="tp">10${sup(Math.round(st.e))} m</span>`;
   b.title = st.n; b.onclick = () => goTo(i); strip.appendChild(b); return b;
 });
 
@@ -594,21 +622,272 @@ function goTo(j) {
   j = clamp(j, 0, N - 1); if (j === idx && !tween) return;
   const d = Math.abs(STEPS[j].e - z);
   tween = { from: z, to: STEPS[j].e, t: 0, dur: Math.min(5.5, 1.5 + .14 * d) * (RM ? .35 : 1), j };
-  $("card").classList.add("out"); $("cc").innerHTML = ""; typed = 0;
+  $("card").classList.add("out"); $("cc").innerHTML = ""; typed = 0; stopSpeech(); riser(tween.dur / speed);
 }
-function arrive(j) { idx = j; tween = null; dwell = 0; typed = RM ? capText(j).length : 0; setCard(j); $("card").classList.remove("out"); }
+function arrive(j) { idx = j; tween = null; dwell = 0; typed = RM ? capText(j).length : 0; setCard(j); $("card").classList.remove("out"); speak(j); chime(); }
 const dwellFor = i => 3 + capText(i).length / 30;
-function setPlay(p) { playing = p; $("play").textContent = p ? "Pause" : (idx === N - 1 && !tween ? "Replay" : "Play"); }
+function setPlay(p) {
+  const was = playing; playing = p; $("play").textContent = p ? "Pause" : (idx === N - 1 && !tween ? "Replay" : "Play");
+  if (!p) stopSpeech();
+  else if (!was && !tween && tts.on && !tts.speaking) { dwell = 0; typed = 0; speak(idx); }
+}
 
+/* ---------- sound: both free, no files, no network ----------
+   Narration: the browser's Web Speech API reads each caption with an installed voice
+   (Daniel, Fred or Karen). It speaks only at tour speeds 0.5x and 1x.
+   Music: a Web Audio documentary score. Bowed string pad, celesta arpeggio, bass,
+   a soft pulse in the big realms, a riser while zooming and a low hit on arrival.
+   The chord changes on every step and every two bars, and each realm has its own
+   key, tempo, register and figure (small = high and bright, cosmic = low and wide). */
+const hasTTS = (() => { try { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; } catch (e) { return false; } })();
+const tts = { on: false, u: null, speaking: false, endT: 0, deadline: 0, voice: null, voices: [], pitch: 1.5, vol: 1, compare: false, resumeT: 0 };
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const VOICE_NAMES = ["Daniel", "Fred", "Karen"];
+const voiceSpeedOK = () => speed === .5 || speed === 1;
+let unlocked = false;
+const narrating = () => tts.on && hasTTS && voiceSpeedOK() && unlocked;
+const ttsRate = () => (speed === .5 ? .75 : 1);
+function loadVoices() {
+  if (!hasTTS) return;
+  const all = speechSynthesis.getVoices(), sel = $("voice");
+  const isEN = v => /^en(-|_|$)/i.test(v.lang);
+  const better = v => (/enhanced|premium/i.test(v.name) ? 0 : 1);
+  const named = VOICE_NAMES.map(n => all.filter(v => new RegExp("^" + n + "(\\b|$)", "i").test(v.name)).sort((a, b) => better(a) - better(b))[0]).filter(Boolean);
+  // Quality order for everything else: neural/natural/online voices, then well-known good ones, then installed ones.
+  const rank = v => (/natural|neural|online|premium|enhanced/i.test(v.name) ? 0 : /Google UK English|Google US English|Samantha|Serena|Moira|Aria|Jenny|Ryan|Libby|Sonia|Guy/i.test(v.name) ? 1 : v.localService ? 2 : 3);
+  const pool = all.filter(v => isEN(v) && !named.includes(v)).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+  const seen = new Set(named.map(v => v.name.split(/[ (]/)[0].toLowerCase())), extra = [];
+  for (const v of pool) { if (named.length + extra.length >= 4) break; const k = v.name.replace(/^(Microsoft|Google)\s+/i, "").split(/[ (]/)[0].toLowerCase(); if (seen.has(k)) continue; seen.add(k); extra.push(v); }
+  const list = named.concat(extra).slice(0, 4);
+  tts.voices = list;
+  const short = v => { const n = VOICE_NAMES.find(n => new RegExp("^" + n + "(\\b|$)", "i").test(v.name)); return (n || v.name.replace(/^(Microsoft|Google)\s+/i, "").replace(/\s*-\s*English.*$/i, "").replace(/\s*Online\s*\(Natural\)/i, " (natural)")) + " (" + String(v.lang) + ")"; };
+  if (!list.length) { sel.innerHTML = '<option value="">No English voice found</option>'; tts.voice = null; $("vnote").textContent = all.length ? "This device has no English voices installed." : ""; return; }
+  $("vnote").textContent = named.length ? "" : "Daniel, Fred and Karen are Apple voices; these are the best voices this device has.";
+  sel.innerHTML = list.map((v, i) => `<option value="${i}">${short(v).replace(/[<&]/g, "")}</option>`).join("");
+  const saved = store.get("cz-voice2"); let k = saved ? list.findIndex(v => v.name === saved) : -1; if (k < 0) k = 0;
+  sel.value = String(k); tts.voice = list[k];
+}
+function stopSpeech() {
+  if (!hasTTS) return; tts.u = null; tts.speaking = false; duck(false);
+  try { speechSynthesis.cancel(); } catch (e) {}
+}
+function speak(i) {
+  if (!narrating()) return;
+  stopSpeech();
+  const cap = capText(i), text = cap + (tts.compare ? " " + STEPS[i].c : ""), u = new SpeechSynthesisUtterance(text);
+  if (tts.voice) { u.voice = tts.voice; u.lang = tts.voice.lang; } else u.lang = "en";
+  u.rate = ttsRate(); u.pitch = tts.pitch; u.volume = tts.vol;
+  const done = () => { if (tts.u !== u) return; tts.speaking = false; tts.endT = performance.now(); duck(false); };
+  u.onend = done; u.onerror = done;
+  // Words the voice reaches push the typed caption forward, so text and speech stay together.
+  u.onboundary = e => { if (tts.u !== u || idx !== i) return; const k = e.charIndex + (e.charLength || 0); if (k > typed) typed = Math.min(cap.length, k); };
+  tts.u = u; tts.speaking = true; tts.endT = performance.now();
+  tts.deadline = performance.now() + (text.length / 11) * 1000 / u.rate + 4000; // fallback if onend never fires
+  duck(true);
+  try { speechSynthesis.speak(u); } catch (e) { done(); }
+}
+function readyToAdvance() {
+  if (!narrating()) return dwell > dwellFor(idx);
+  const now = performance.now();
+  if (tts.speaking && now < tts.deadline) return false;
+  return dwell > 1.5 && now - tts.endT > 1100;
+}
+function narrUI() {
+  const b = $("narr"); b.setAttribute("aria-pressed", String(tts.on)); b.textContent = "Narration: " + (tts.on ? "on" : "off");
+  $("nstat").textContent = tts.on && !voiceSpeedOK() ? `Silent at ${speed}×. The narrator speaks at 0.5× and 1×.` : "";
+}
+function respeak() { if (narrating() && !tween) { dwell = 0; speak(idx); } }
+function setNarration(on) {
+  tts.on = on && hasTTS; narrUI(); store.set("cz-narr3", tts.on ? "1" : "0"); gateUI();
+  if (tts.on) { loadVoices(); if (narrating() && !tween) { typed = 0; dwell = 0; speak(idx); } } else stopSpeech();
+}
+function onSpeedChange() {
+  narrUI(); if (!tts.on) return;
+  if (!voiceSpeedOK()) { clearTimeout(tts.resumeT); stopSpeech(); return; }
+  clearTimeout(tts.resumeT); tts.resumeT = setTimeout(() => { if (!tts.speaking) respeak(); }, 450);
+}
+
+/* ---------- documentary score ---------- */
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+// Each realm: tempo, four chords [bass, [voicing]], arpeggio figure (chord-tone index per eighth,
+// 4+ = an octave up, -1 = rest), arpeggio octave shift, and whether a low pulse drives it.
+const MUS = {
+  "Quantum realm":       { bpm: 68, oct: 12, pulse: false, arp: [3, -1, -1, 1, -1, -1, 2, -1], prog: [[38, [66, 69, 73, 76]], [38, [64, 67, 71, 74]], [38, [66, 69, 73, 78]], [38, [64, 67, 72, 76]]] },
+  "Atoms and molecules": { bpm: 92, oct: 12, pulse: false, arp: [0, 2, 1, 3, 0, 2, 1, 3], prog: [[45, [60, 64, 67, 71]], [41, [60, 64, 65, 69]], [48, [60, 64, 67, 72]], [43, [59, 62, 67, 69]]] },
+  "Microscopic life":    { bpm: 88, oct: 0, pulse: false, arp: [0, 1, 2, 3, 4, 3, 2, 1], prog: [[41, [60, 65, 69, 72]], [45, [60, 64, 69, 72]], [38, [62, 65, 69, 74]], [46, [62, 65, 70, 74]]] },
+  "Human scale":         { bpm: 84, oct: 0, pulse: false, arp: [0, 2, 3, 2, 1, 2, 3, 2], prog: [[36, [60, 64, 67, 72]], [47, [59, 62, 67, 71]], [45, [60, 64, 69, 72]], [41, [60, 65, 69, 72]]] },
+  "Planet Earth":        { bpm: 84, oct: 0, pulse: true,  arp: [0, 1, 2, 3, 2, 1, 2, 3], prog: [[43, [59, 62, 67, 71]], [42, [57, 62, 66, 69]], [40, [59, 64, 67, 71]], [36, [60, 64, 67, 72]]] },
+  "Solar System":        { bpm: 76, oct: 0, pulse: true,  arp: [0, 1, 2, 1, 0, 1, 3, 1], prog: [[38, [57, 62, 65, 69]], [34, [58, 62, 65, 70]], [41, [57, 60, 65, 69]], [36, [55, 60, 64, 67]]] },
+  "The stars":           { bpm: 66, oct: 12, pulse: false, arp: [0, -1, 2, -1, 4, -1, -1, -1], prog: [[35, [54, 59, 62, 66]], [31, [55, 59, 62, 67]], [38, [54, 57, 62, 66]], [33, [52, 57, 61, 64]]] },
+  "Galaxies":            { bpm: 72, oct: 0, pulse: true,  arp: [0, 2, 4, 2, 1, 3, 5, 3], prog: [[28, [55, 59, 64, 67]], [36, [55, 60, 64, 67]], [31, [55, 59, 62, 67]], [38, [54, 57, 62, 66]]] },
+  "Cosmic structure":    { bpm: 80, oct: 0, pulse: true,  arp: [0, 1, 2, 3, 4, 5, 6, 7], prog: [[28, [56, 59, 64, 68]], [37, [56, 61, 64, 68]], [33, [57, 61, 64, 69]], [35, [54, 59, 63, 66]]] }
+};
+const snd = { ctx: null, on: false, vol: .5, out: null, strBus: null, strFilt: null, arpBus: null, bassG: null, bassO: [], rev: null, voices: [], mus: MUS["Quantum realm"], realm: "", ci: 0, e8: 0, since: 0, nextT: 0, timer: 0, cut: 0, ducked: false, riser: null, noise: null };
+function sndInit() {
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+  let c; try { c = snd.ctx = new AC(); } catch (e) { return false; }
+  snd.out = c.createGain(); snd.out.gain.value = 0;
+  const hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 70; hp.Q.value = .7; // laptop and phone speakers cannot play below this
+  const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3; snd.out.connect(hp); hp.connect(comp); comp.connect(c.destination);
+  // hall reverb from decaying noise
+  const len = Math.floor(c.sampleRate * 4), ir = c.createBuffer(2, len, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+  snd.rev = c.createConvolver(); snd.rev.buffer = ir; const revG = c.createGain(); revG.gain.value = .55; snd.rev.connect(revG); revG.connect(snd.out);
+  // noise buffer for riser and hit
+  snd.noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); { const d = snd.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  // strings: 4 voices x (2 detuned saws + triangle), shared vibrato, lowpass
+  snd.strFilt = c.createBiquadFilter(); snd.strFilt.type = "lowpass"; snd.strFilt.frequency.value = 1800; snd.strFilt.Q.value = .9;
+  snd.strBus = c.createGain(); snd.strBus.gain.value = 1; snd.strFilt.connect(snd.strBus); snd.strBus.connect(snd.out); snd.strBus.connect(snd.rev);
+  const vib = c.createOscillator(), vibG = c.createGain(); vib.frequency.value = 5.2; vibG.gain.value = 7; vib.connect(vibG); vib.start();
+  snd.mus.prog[0][1].forEach((m, k) => {
+    const g = c.createGain(); g.gain.value = 0; g.connect(snd.strFilt);
+    const os = [["sawtooth", -8, .5], ["sawtooth", 8, .5], ["triangle", 0, .6]].map(([t, dt, a]) => {
+      const o = c.createOscillator(), og = c.createGain(); o.type = t; o.detune.value = dt; o.frequency.value = mtof(m); og.gain.value = a;
+      vibG.connect(o.detune); o.connect(og); og.connect(g); o.start(); return o;
+    });
+    snd.voices.push({ g, os });
+  });
+  // bass
+  snd.bassG = c.createGain(); snd.bassG.gain.value = 0; const bf = c.createBiquadFilter(); bf.type = "lowpass"; bf.frequency.value = 400;
+  snd.bassG.connect(bf); bf.connect(snd.out); bf.connect(snd.rev);
+  snd.bassO = [["triangle", 1, .7], ["sine", 2, .35]].map(([t, r, a]) => { const o = c.createOscillator(), og = c.createGain(); o.type = t; o.frequency.value = mtof(38) * r; og.gain.value = a; o.connect(og); og.connect(snd.bassG); o.start(); o._r = r; return o; });
+  // arpeggio bus
+  snd.arpBus = c.createGain(); snd.arpBus.gain.value = 1; const af = c.createBiquadFilter(); af.type = "lowpass"; af.frequency.value = 4200;
+  snd.arpBus.connect(af); af.connect(snd.out); const send = c.createGain(); send.gain.value = .8; af.connect(send); send.connect(snd.rev);
+  return true;
+}
+function applyChord(t) {
+  const ch = snd.mus.prog[snd.ci];
+  snd.voices.forEach((v, k) => {
+    v.os.forEach(o => o.frequency.setTargetAtTime(mtof(ch[1][k]), t, .05));
+    v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(.008, t, .05); v.g.gain.setTargetAtTime(k ? .034 : .04, t + .1, .9); // re-bow and swell
+  });
+  let b = ch[0]; while (b < 40) b += 12;   // E2 (82 Hz) and up
+  snd.bassO.forEach(o => o.frequency.setTargetAtTime(mtof(b) * o._r, t, .04));
+  snd.bassG.gain.cancelScheduledValues(t); snd.bassG.gain.setTargetAtTime(0, t, .04); snd.bassG.gain.setTargetAtTime(.12, t + .08, .5);
+  snd.since = 0;
+}
+function pluck(m, t, v) {
+  while (m > 96) m -= 12;
+  const c = snd.ctx, g = c.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + 1.6); g.connect(snd.arpBus);
+  [[1, "triangle", 1], [2, "sine", .28], [4.01, "sine", .06]].forEach(([r, ty, a]) => { const o = c.createOscillator(), og = c.createGain(); o.type = ty; o.frequency.value = mtof(m) * r; og.gain.value = a; o.connect(og); og.connect(g); o.start(t); o.stop(t + 1.7); });
+}
+function thump(m, t) {
+  const c = snd.ctx, o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.value = mtof(m);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .45);
+  o.connect(g); g.connect(snd.out); o.start(t); o.stop(t + .5);
+}
+function tick() {
+  if (!snd.on || !snd.ctx || snd.ctx.state !== "running") return;
+  const c = snd.ctx;
+  if (snd.nextT < c.currentTime) snd.nextT = c.currentTime + .05;
+  while (snd.nextT < c.currentTime + .25) {
+    const M = snd.mus, spb = 30 / M.bpm, t = snd.nextT, ch = M.prog[snd.ci], k = M.arp[snd.e8 % M.arp.length];
+    if (k >= 0) pluck(ch[1][k % 4] + 12 * Math.floor(k / 4) + M.oct, t, .075 * (snd.e8 % 8 === 0 ? 1 : .7 + Math.random() * .15));
+    if (M.pulse && snd.e8 % 2 === 0) thump(ch[0] + (ch[0] < 40 ? 24 : 12), t);
+    snd.e8++; snd.since++;
+    if (snd.since >= 16) { snd.ci = (snd.ci + 1) % M.prog.length; applyChord(t + spb); }   // new chord every two bars
+    snd.nextT += spb;
+  }
+}
+function sndUpdate() {
+  if (!snd.on || !snd.ctx) return;
+  const t = snd.ctx.currentTime, r = realmOf(z);
+  if (r !== snd.realm) { snd.realm = r; snd.mus = MUS[r] || snd.mus; snd.ci = 0; snd.e8 = 0; applyChord(t + .02); }
+  const cut = (tween ? 900 : 0) + 700 + 2400 * clamp(1 - (z + 36) / 64, 0, 1);  // brighter when small, opens while zooming
+  if (Math.abs(cut - snd.cut) > 15) { snd.cut = cut; snd.strFilt.frequency.setTargetAtTime(cut, t, .4); }
+}
+function stopRiser(t) { if (!snd.riser) return; const r = snd.riser; snd.riser = null; r.g.gain.cancelScheduledValues(t); r.g.gain.setTargetAtTime(0, t, .08); try { r.src.stop(t + .5); } catch (e) {} }
+function riser(sec) {
+  if (!snd.on || !snd.ctx) return;
+  const c = snd.ctx, t = c.currentTime; stopRiser(t);
+  const src = c.createBufferSource(); src.buffer = snd.noise; src.loop = true;
+  const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 3; bp.frequency.setValueAtTime(250, t); bp.frequency.exponentialRampToValueAtTime(3200, t + Math.max(.4, sec));
+  const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + Math.max(.4, sec));
+  src.connect(bp); bp.connect(g); g.connect(snd.out); g.connect(snd.rev); src.start(t);
+  snd.riser = { src, g };
+}
+function chime() {   // arrival: low cinematic hit and a fresh chord for the new step
+  if (!snd.on || !snd.ctx) return;
+  const c = snd.ctx, t = c.currentTime + .01; stopRiser(t);
+  const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(62, t + .6);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.2, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + 2.2);
+  o.connect(g); g.connect(snd.out); g.connect(snd.rev); o.start(t); o.stop(t + 2.3);
+  const n = c.createBufferSource(), lp = c.createBiquadFilter(), ng = c.createGain(); n.buffer = snd.noise; lp.type = "lowpass"; lp.frequency.value = 260;
+  ng.gain.setValueAtTime(.09, t); ng.gain.exponentialRampToValueAtTime(.0001, t + .5); n.connect(lp); lp.connect(ng); ng.connect(snd.out); n.start(t); n.stop(t + .6);
+  const nci = idx % snd.mus.prog.length; if (nci !== snd.ci) { snd.ci = nci; applyChord(t); } else snd.since = 0;
+  snd.e8 = 0; snd.nextT = t + .05;
+}
+function sndLevels() {
+  if (!snd.ctx) return; const t = snd.ctx.currentTime;
+  snd.out.gain.setTargetAtTime(snd.on ? snd.vol * 1.6 : 0, t, .35);
+  snd.strBus.gain.setTargetAtTime(snd.ducked ? .45 : 1, t, .25);
+  snd.arpBus.gain.setTargetAtTime(snd.ducked ? .4 : 1, t, .25);
+}
+function duck(on) { snd.ducked = on; sndLevels(); }
+function setMusic(on) {
+  if (on && !snd.ctx && !sndInit()) { $("music").disabled = true; $("music").textContent = "Music: unavailable"; return; }
+  snd.on = on; clearInterval(snd.timer);
+  if (on) { try { snd.ctx.resume(); } catch (e) {} snd.realm = ""; snd.nextT = 0; sndUpdate(); snd.timer = setInterval(tick, 50); }
+  else { stopRiser(snd.ctx.currentTime); setTimeout(() => { if (!snd.on && snd.ctx) try { snd.ctx.suspend(); } catch (e) {} }, 1500); }
+  sndLevels();
+  musicUI(on); store.set("cz-music2", on ? "1" : "0"); gateUI();
+}
+function musicUI(on) { const b = $("music"); b.setAttribute("aria-pressed", String(on)); b.textContent = "Music: " + (on ? "on" : "off"); }
+/* Narration and music default to on. Browsers only allow sound after the viewer's first
+   tap or key press, so both start then; a button on the stage invites that first tap. */
+let wantMusic = store.get("cz-music2") !== "0";
+function gateUI() {
+  const b = $("unmute"); b.hidden = unlocked || !(tts.on || wantMusic || snd.on);
+  b.textContent = tts.on && wantMusic ? "Start narration and music" : tts.on ? "Start narration" : "Start music";
+}
+function unlock() {
+  if (unlocked) return; unlocked = true;
+  ["pointerdown", "keydown", "touchend"].forEach(t => document.removeEventListener(t, unlock, true));
+  if (wantMusic && !snd.on) setMusic(true);
+  if (narrating() && !tween) { typed = 0; dwell = 0; speak(idx); }
+  gateUI();
+}
+
+$("narr").onclick = () => setNarration(!tts.on);
+$("music").onclick = () => { if (!unlocked) { wantMusic = !wantMusic; musicUI(wantMusic); store.set("cz-music2", wantMusic ? "1" : "0"); gateUI(); return; } wantMusic = !snd.on; setMusic(!snd.on); };
+$("unmute").onclick = e => { e.stopPropagation(); unlock(); };
+$("voice").onchange = e => { const v = tts.voices[+e.target.value]; tts.voice = v || null; if (v) store.set("cz-voice2", v.name); respeak(); };
+$("pitch").oninput = e => { tts.pitch = parseFloat(e.target.value); $("pitchV").textContent = tts.pitch.toFixed(2); };
+$("pitch").onchange = () => { store.set("cz-pitch2", String(tts.pitch)); respeak(); };
+$("nvol").oninput = e => { tts.vol = parseFloat(e.target.value); };
+$("nvol").onchange = () => { store.set("cz-nvol", String(tts.vol)); respeak(); };
+$("ncmp").onchange = e => { tts.compare = e.target.checked; store.set("cz-ncmp", tts.compare ? "1" : "0"); respeak(); };
+$("mvol").oninput = e => { snd.vol = parseFloat(e.target.value); sndLevels(); store.set("cz-vol", String(snd.vol)); };
+{
+  const num = (k, lo, hi) => { const v = parseFloat(store.get(k)); return v >= lo && v <= hi ? v : null; };
+  let v;
+  if ((v = num("cz-vol", 0, 1)) !== null) { snd.vol = v; $("mvol").value = String(v); }
+  if ((v = num("cz-pitch2", .5, 2)) !== null) { tts.pitch = v; $("pitch").value = String(v); $("pitchV").textContent = v.toFixed(2); }
+  if ((v = num("cz-nvol", 0, 1)) !== null) { tts.vol = v; $("nvol").value = String(v); }
+  if (store.get("cz-ncmp") === "1") { tts.compare = true; $("ncmp").checked = true; }
+}
+tts.on = hasTTS && store.get("cz-narr3") === "1"; narrUI(); musicUI(wantMusic);
+["pointerdown", "keydown", "touchend"].forEach(t => document.addEventListener(t, unlock, true));
+gateUI();
+if (hasTTS) { loadVoices(); try { speechSynthesis.addEventListener("voiceschanged", loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; } }
+else { $("narr").disabled = true; $("narr").textContent = "Narration: not supported here"; $("nrow").querySelectorAll("select,input").forEach(x => x.disabled = true); }
+document.addEventListener("visibilitychange", () => {
+  if (!snd.ctx) return;
+  try { if (document.hidden) snd.ctx.suspend(); else if (snd.on) snd.ctx.resume(); } catch (e) {}
+});
 $("play").onclick = () => { if (!playing && idx === N - 1 && !tween) { goTo(0); setPlay(true); return; } setPlay(!playing); };
 $("next").onclick = () => goTo((tween ? tween.j : idx) + 1);
 $("prev").onclick = () => goTo((tween ? tween.j : idx) - 1);
 $("restart").onclick = () => { z = STEPS[0].e; arrive(0); setPlay(true); };
-$("speed").oninput = e => { speed = parseFloat(e.target.value); $("speedV").textContent = speed + "×"; };
+$("speed").oninput = e => { speed = parseFloat(e.target.value); $("speedV").textContent = speed + "×"; onSpeedChange(); };
 document.addEventListener("keydown", e => {
-  if (e.target.tagName === "INPUT" || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.altKey || e.ctrlKey || e.metaKey) return;
   // Space or Enter on a focused button already activates that button; don't also toggle play.
   if ((e.key === " " || e.key === "Enter") && e.target.closest && e.target.closest("button")) return;
+  if (e.key === "n" || e.key === "N") { e.preventDefault(); $("narr").click(); return; }
+  if (e.key === "m" || e.key === "M") { e.preventDefault(); $("music").click(); return; }
   if (e.key === "Home") { e.preventDefault(); goTo(0); return; }
   if (e.key === "End") { e.preventDefault(); goTo(N - 1); return; }
   if (e.key === "ArrowRight") { e.preventDefault(); $("next").click(); }
@@ -662,16 +941,17 @@ function frame(now) {
     if (p >= 1) arrive(tween.j);
   } else {
     const txt = capText(idx);
-    if (typed < txt.length) { typed = Math.min(txt.length, typed + dt * Math.max(speed, .5) * 42); }
+    if (typed < txt.length) { const cps = narrating() ? 14 * ttsRate() : 42 * Math.max(speed, .5); typed = Math.min(txt.length, typed + dt * cps); }
     const shown = txt.slice(0, Math.floor(typed));
-    const html = `<span class="tag">[${STEPS[idx].n}]</span> ` + shown.replace(/&/g, "&amp;").replace(/</g, "&lt;") + (typed < txt.length ? '<span class="caret">▌</span>' : "");
+    const html = shown.replace(/&/g, "&amp;").replace(/</g, "&lt;") + (typed < txt.length ? '<span class="caret">▌</span>' : "");
     const cc = $("cc"); if (cc.dataset.k !== idx + ":" + Math.floor(typed)) { cc.innerHTML = html; cc.dataset.k = idx + ":" + Math.floor(typed); }
     if (playing) {
       dwell += dt * speed;
-      if (dwell > dwellFor(idx)) { if (idx < N - 1) goTo(idx + 1); else setPlay(false); }
+      if (readyToAdvance()) { if (idx < N - 1) goTo(idx + 1); else setPlay(false); }
     }
   }
   render();
+  sndUpdate();
   requestAnimationFrame(frame);
 }
 function fromHash() { const h = decodeURIComponent((location.hash || "").slice(1)); const j = STEPS.findIndex(st => st.id === h); return j; }

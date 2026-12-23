@@ -7,7 +7,7 @@ the recipe. Follow it in plain language, and never invent a fact.
 ## The example: Cosmic Zoom
 
 Cosmic Zoom zooms from the Planck length to the edge of the observable universe in 38 stops.
-Live: https://bar181.github.io/practical-ai/featured/cosmic-zoom.html#planck-length
+Live: https://bradley.academy/featured/cosmic-zoom.html#planck-length
 
 If you cannot open links, describe it from this table.
 
@@ -18,7 +18,7 @@ If you cannot open links, describe it from this table.
 | A narrator | A caption types out at each stop and says what to notice |
 | A yardstick | "You", at 1.7 m, with a "times smaller" or "times larger than you" line at every stop |
 | A camera | A smooth zoom on a log scale; the old picture fades as the new one arrives |
-| Pictures drawn in code | Every picture is SVG drawn by the page, from a fixed seed: 38 pictures in one 60 KB file |
+| Pictures drawn in code | Every picture is SVG drawn by the page, from a fixed seed: 38 pictures in one 83 KB file |
 | Instruments | The power of ten, the frame width, a scale bar and a ruler with a marker |
 | Control | Play and pause, previous and next, speed, a strip of stops, keys, and a link for each stop |
 | For everyone | A phone layout, reduced motion respected, and a screen-reader line for each stop |

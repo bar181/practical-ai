@@ -1,7 +1,16 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { featured } from "../content/site";
-import { media, pageHref } from "../lib/paths";
+import { media, pageHref, routeHref } from "../lib/paths";
+
+/** The explainer sets its own height, with its controls under the picture: the frame follows it, so nothing scrolls inside. */
+function fitFrame(frame: HTMLIFrameElement) {
+  const body = frame.contentDocument?.body;
+  if (!body) return;
+  const fit = () => { frame.style.height = `${body.scrollHeight}px`; };
+  fit();
+  new ResizeObserver(fit).observe(body);
+}
 
 /**
  * The explainer as a screen: its poster and one play control. Pressed, the live explainer takes the
@@ -13,7 +22,7 @@ export function Screen({ live = true }: { live?: boolean }) {
   if (on) {
     return (
       <div className="screen screen-on">
-        <iframe src={href} title={featured.frameTitle} allow="fullscreen" />
+        <iframe src={href} title={featured.frameTitle} allow="fullscreen" onLoad={(e) => fitFrame(e.currentTarget)} />
       </div>
     );
   }
@@ -29,13 +38,13 @@ export function Screen({ live = true }: { live?: boolean }) {
       {poster}
     </a>
   ) : (
-    <Link className="screen" to={featured.path} viewTransition aria-label={`${featured.play}: ${featured.frameTitle}`}>
+    <Link className="screen" to={routeHref(featured.path)} viewTransition aria-label={`${featured.play}: ${featured.frameTitle}`}>
       {poster}
     </Link>
   );
 }
 
-/** The featured explainer as a band: the screen, the hook and two actions. Home and the tools page show it. */
+/** The featured explainer as a band: the screen, the hook and two actions. The tools page shows it. */
 export function FeaturedBand() {
   return (
     <section className="featured" aria-labelledby="featured-h">
@@ -46,8 +55,8 @@ export function FeaturedBand() {
           <h2 id="featured-h" className="featured-hook">{featured.hook}</h2>
           <p className="featured-lead">{featured.lead}</p>
           <div className="actions">
-            <Link className="btn btn-light" to={featured.path} viewTransition>{featured.play}</Link>
-            <Link className="btn btn-ghost" to={`${featured.path}#build`} viewTransition>{featured.build}</Link>
+            <Link className="btn btn-light" to={routeHref(featured.path)} viewTransition>{featured.play}</Link>
+            <Link className="btn btn-ghost" to={routeHref(`${featured.path}#build`)} viewTransition>{featured.build}</Link>
           </div>
         </div>
       </div>

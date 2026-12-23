@@ -12,14 +12,20 @@ import { prefersReducedMotion, startCinema } from "./lib/cinema";
 import { freezeAnimatedImages } from "./lib/still";
 import { NotFoundMessage } from "./routes/not-found";
 
-// The two fonts every first screen uses, fetched early so the headline does not jump when they arrive.
+// The fonts every first screen uses, fetched early so the headline and the buttons do not jump when they arrive.
 import displayFont from "@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-normal.woff2?url";
 import bodyFont from "@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2?url";
+import boldFont from "@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-700-normal.woff2?url";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.svg`, type: "image/svg+xml" },
+  // For AI agents: the manifest, the catalog and the index. scripts/agent-files.mjs writes the first two.
+  { rel: "arw", href: `${import.meta.env.BASE_URL}.well-known/arw.json`, type: "application/json" },
+  { rel: "ai-catalog", href: `${import.meta.env.BASE_URL}.well-known/ai-catalog.json`, type: "application/ai-catalog+json" },
+  { rel: "describedby", href: `${import.meta.env.BASE_URL}llms.txt`, type: "text/plain" },
   { rel: "preload", href: displayFont, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
   { rel: "preload", href: bodyFont, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+  { rel: "preload", href: boldFont, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
 ];
 
 // Runs before the page paints: marks the page for motion, unless the reader asked for less.

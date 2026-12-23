@@ -6,8 +6,7 @@ import { SceneImage } from "../components/Scene";
 import { SmartLink } from "../components/SmartLink";
 import { SplitText } from "../components/SplitText";
 import { Works } from "../components/Works";
-import { FeaturedBand } from "../components/Featured";
-import { faqJsonLd, pageMeta, personJsonLd } from "../lib/meta";
+import { faqJsonLd, pageMeta, personJsonLd, siteJsonLd } from "../lib/meta";
 import { Questions, asQuestions } from "../components/Questions";
 import { media } from "../lib/paths";
 import { site } from "../content/site";
@@ -15,9 +14,9 @@ import { getTool } from "../content/tools";
 
 const faq = asQuestions(brand.faq);
 
-export const meta: Route.MetaFunction = () => [...pageMeta(brand.metaTitle, brand.metaDescription, "/"), personJsonLd, ...faqJsonLd(faq)];
+export const meta: Route.MetaFunction = () => [...pageMeta(brand.metaTitle, brand.metaDescription, "/"), personJsonLd, siteJsonLd, ...faqJsonLd(faq)];
 
-/** The picture on each door: a drawing for research, Bradley's photograph for the architect, three tool outputs for the tools. */
+/** The picture on each door: a drawing for research, Bradley's photograph for client work, three tool outputs for teaching. */
 function DoorArt({ id }: { id: string }) {
   if (id === "research") return <div className="door-art door-art-research"><Lattice /></div>;
   if (id === "tools") {
@@ -36,7 +35,7 @@ function DoorArt({ id }: { id: string }) {
 
 /**
  * Bradley's home page: a short profile for a business reader. Who he is, what he does as three doors
- * (AI research, agentic architecture, and the tools as proof), the research in two or three lines for
+ * (research, client work and teaching), the research in two or three lines for
  * each body of work, his roles, and one way to get in touch.
  */
 export default function Home() {
@@ -60,20 +59,6 @@ export default function Home() {
               <SmartLink key={a.href} href={a.href} className={i === 0 ? "btn btn-light" : i === 1 ? "btn btn-ghost" : "btn-text"}>{a.label}</SmartLink>
             ))}
           </div>
-          {/* What the tools make, on the first screen: real outputs, each one tap from its page */}
-          <ul className="hero-outputs" aria-label="What the tools make" data-cine-after="3">
-            {brand.doors.toolCards.map((slug) => {
-              const t = getTool(slug);
-              return t ? (
-                <li key={slug}>
-                  <Link to={`/tools/${slug}`} viewTransition>
-                    <img src={media(`${slug}/card.webp`)} alt="" width={640} height={480} decoding="async" />
-                    <span>{t.name}</span>
-                  </Link>
-                </li>
-              ) : null;
-            })}
-          </ul>
         </div>
       </section>
 
@@ -85,9 +70,6 @@ export default function Home() {
           ))}
         </ul>
       </section>
-
-      {/* The featured explainer, one click from its own page */}
-      <FeaturedBand />
 
       {/* Three doors, each with a picture of what is behind it */}
       <section className="doors-section" aria-labelledby="doors-h">
