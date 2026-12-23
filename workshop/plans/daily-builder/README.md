@@ -17,8 +17,12 @@ works. Its first two drafts, [Rubric reviewer](../../../projects/rubric-reviewer
 separate agent, and moved to `projects/` when Bradley merged them on 24 November 2026. From 24
 November it builds each new tool straight into `projects/<slug>/`, with a visual README (an
 animated how-it-works picture and a screenshot of the real result) and registration across the
-repository and the site, all in one pull request that Bradley reviews and merges. No person has
-reviewed its scoring of candidates yet.
+repository and the site, all in one pull request that Bradley reviews and merges.
+
+On 23 December 2026 Bradley closed four of its drafts unmerged as too easy and not valuable. The
+prompt now sets a bar before anything is built: a plain chatbot, given the job in one sentence, must
+clearly fall short, and a program must check part of the result. A project may grow over up to five
+runs, and a draft nobody has reviewed is left alone. No run has used the new prompt yet.
 
 ## Overview
 
