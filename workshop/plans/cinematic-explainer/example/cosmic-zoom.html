@@ -157,15 +157,15 @@
     <span class="lbl">Narration</span>
     <button id="narr" aria-pressed="false" title="Read each step aloud (N)">Narration: off</button>
     <label>Voice <select id="voice" aria-label="Narrator voice"><option value="">Device default</option></select></label>
-    <label>Pitch <input id="pitch" type="range" min="0.5" max="2" step="0.05" value="1.5" aria-label="Narrator pitch"> <span id="pitchV">1.50</span></label>
-    <label>Volume <input id="nvol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Narrator volume"></label>
+    <label>Pitch <input id="pitch" type="range" min="0.5" max="2" step="0.05" value="1.1" aria-label="Narrator pitch"> <span id="pitchV">1.10</span></label>
+    <label>Volume <input id="nvol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Narrator volume"></label>
     <label><input id="ncmp" type="checkbox"> Also read the comparison</label>
     <span class="note" id="nstat" aria-live="polite"></span><span class="note" id="vnote"></span>
   </div>
   <div class="controls sound" role="group" aria-label="Music">
     <span class="lbl">Music</span>
     <button id="music" aria-pressed="false" title="Documentary score generated in your browser (M)">Music: off</button>
-    <label>Volume <input id="mvol" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Music volume"></label>
+    <label>Volume <input id="mvol" type="range" min="0" max="1" step="0.05" value="0.4" aria-label="Music volume"></label>
   </div>
   <div class="strip" id="strip"></div>
   <div class="hint">Click any symbol to zoom straight to it. Keys: Left / Right to step, Home / End to jump to either end, Space to play or pause, N for narration, M for music. Each step has its own link (for example #proton) you can share. Music starts on your first tap or key press; turn on narration with its button or N. The narrator speaks at 0.5× and 1× speed using voices built into your device: Daniel, Fred and Karen on Mac, iPhone and iPad, otherwise the best voices the device has (up to four). The music is composed live in your browser. Both are free and work offline.</div>
@@ -640,7 +640,7 @@ function setPlay(p) {
    The chord changes on every step and every two bars, and each realm has its own
    key, tempo, register and figure (small = high and bright, cosmic = low and wide). */
 const hasTTS = (() => { try { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; } catch (e) { return false; } })();
-const tts = { on: false, u: null, speaking: false, endT: 0, deadline: 0, voice: null, voices: [], pitch: 1.5, vol: 1, compare: false, resumeT: 0 };
+const tts = { on: false, u: null, speaking: false, endT: 0, deadline: 0, voice: null, voices: [], pitch: 1.1, vol: .8, compare: false, resumeT: 0 };
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const VOICE_NAMES = ["Daniel", "Fred", "Karen"];
 const voiceSpeedOK = () => speed === .5 || speed === 1;
@@ -698,7 +698,7 @@ function narrUI() {
 }
 function respeak() { if (narrating() && !tween) { dwell = 0; speak(idx); } }
 function setNarration(on) {
-  tts.on = on && hasTTS; narrUI(); store.set("cz-narr3", tts.on ? "1" : "0"); gateUI();
+  tts.on = on && hasTTS; narrUI(); store.set("cz-narr4", tts.on ? "1" : "0"); gateUI();
   if (tts.on) { loadVoices(); if (narrating() && !tween) { typed = 0; dwell = 0; speak(idx); } } else stopSpeech();
 }
 function onSpeedChange() {
@@ -722,7 +722,7 @@ const MUS = {
   "Galaxies":            { bpm: 72, oct: 0, pulse: true,  arp: [0, 2, 4, 2, 1, 3, 5, 3], prog: [[28, [55, 59, 64, 67]], [36, [55, 60, 64, 67]], [31, [55, 59, 62, 67]], [38, [54, 57, 62, 66]]] },
   "Cosmic structure":    { bpm: 80, oct: 0, pulse: true,  arp: [0, 1, 2, 3, 4, 5, 6, 7], prog: [[28, [56, 59, 64, 68]], [37, [56, 61, 64, 68]], [33, [57, 61, 64, 69]], [35, [54, 59, 63, 66]]] }
 };
-const snd = { ctx: null, on: false, vol: .5, out: null, strBus: null, strFilt: null, arpBus: null, bassG: null, bassO: [], rev: null, voices: [], mus: MUS["Quantum realm"], realm: "", ci: 0, e8: 0, since: 0, nextT: 0, timer: 0, cut: 0, ducked: false, riser: null, noise: null };
+const snd = { ctx: null, on: false, vol: .4, out: null, strBus: null, strFilt: null, arpBus: null, bassG: null, bassO: [], rev: null, voices: [], mus: MUS["Quantum realm"], realm: "", ci: 0, e8: 0, since: 0, nextT: 0, timer: 0, cut: 0, ducked: false, riser: null, noise: null };
 function sndInit() {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
   let c; try { c = snd.ctx = new AC(); } catch (e) { return false; }
@@ -855,20 +855,20 @@ $("music").onclick = () => { if (!unlocked) { wantMusic = !wantMusic; musicUI(wa
 $("unmute").onclick = e => { e.stopPropagation(); unlock(); };
 $("voice").onchange = e => { const v = tts.voices[+e.target.value]; tts.voice = v || null; if (v) store.set("cz-voice2", v.name); respeak(); };
 $("pitch").oninput = e => { tts.pitch = parseFloat(e.target.value); $("pitchV").textContent = tts.pitch.toFixed(2); };
-$("pitch").onchange = () => { store.set("cz-pitch2", String(tts.pitch)); respeak(); };
+$("pitch").onchange = () => { store.set("cz-pitch3", String(tts.pitch)); respeak(); };
 $("nvol").oninput = e => { tts.vol = parseFloat(e.target.value); };
-$("nvol").onchange = () => { store.set("cz-nvol", String(tts.vol)); respeak(); };
+$("nvol").onchange = () => { store.set("cz-nvol2", String(tts.vol)); respeak(); };
 $("ncmp").onchange = e => { tts.compare = e.target.checked; store.set("cz-ncmp", tts.compare ? "1" : "0"); respeak(); };
-$("mvol").oninput = e => { snd.vol = parseFloat(e.target.value); sndLevels(); store.set("cz-vol", String(snd.vol)); };
+$("mvol").oninput = e => { snd.vol = parseFloat(e.target.value); sndLevels(); store.set("cz-vol2", String(snd.vol)); };
 {
   const num = (k, lo, hi) => { const v = parseFloat(store.get(k)); return v >= lo && v <= hi ? v : null; };
   let v;
-  if ((v = num("cz-vol", 0, 1)) !== null) { snd.vol = v; $("mvol").value = String(v); }
-  if ((v = num("cz-pitch2", .5, 2)) !== null) { tts.pitch = v; $("pitch").value = String(v); $("pitchV").textContent = v.toFixed(2); }
-  if ((v = num("cz-nvol", 0, 1)) !== null) { tts.vol = v; $("nvol").value = String(v); }
+  if ((v = num("cz-vol2", 0, 1)) !== null) { snd.vol = v; $("mvol").value = String(v); }
+  if ((v = num("cz-pitch3", .5, 2)) !== null) { tts.pitch = v; $("pitch").value = String(v); $("pitchV").textContent = v.toFixed(2); }
+  if ((v = num("cz-nvol2", 0, 1)) !== null) { tts.vol = v; $("nvol").value = String(v); }
   if (store.get("cz-ncmp") === "1") { tts.compare = true; $("ncmp").checked = true; }
 }
-tts.on = hasTTS && store.get("cz-narr3") === "1"; narrUI(); musicUI(wantMusic);
+tts.on = hasTTS && store.get("cz-narr4") !== "0"; narrUI(); musicUI(wantMusic);
 ["pointerdown", "keydown", "touchend"].forEach(t => document.addEventListener(t, unlock, true));
 gateUI();
 if (hasTTS) { loadVoices(); try { speechSynthesis.addEventListener("voiceschanged", loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; } }
