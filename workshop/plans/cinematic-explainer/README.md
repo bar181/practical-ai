@@ -5,7 +5,7 @@ share, made with the AI you already use.
 
 | Complexity | Research | Level 1 | Draft |
 | --- | --- | --- | --- |
-| Beginner to advanced | Partly: a review of this repository and a short landscape, 30 November 2026 | Drafted: [`STARTER.md`](STARTER.md), not yet run | None yet. The example is in [`example/`](example/) |
+| Beginner to advanced | [Landscape review](LANDSCAPE.md), 23 December 2026 | Built in the project: [`base/INSTANT.md`](../../../projects/cinematic-explainer/base/INSTANT.md). [`STARTER.md`](STARTER.md) stays for the website's prompt | Milestone 1 of 5: [the project](../../../projects/cinematic-explainer/) |
 
 **Think of it as:** a planetarium show you can make in a chat. One journey, a narrator at every
 stop, a picture of what you are looking at, and a pause button.
@@ -159,14 +159,15 @@ own topic with checked facts.
 
 ## Decisions to record during research
 
-- [ ] **Reuse check:** no single tool does the whole job (above). Decide whether this is its own
-      project or a recipe inside Artifact Studio
-- [ ] **Build or license:** the lean is to build the recipe and the stage template, and reuse
-      Artifact Studio's checks
+- [x] **Reuse check:** no single tool does the whole job ([the landscape review](LANDSCAPE.md),
+      23 December 2026). It is its own project, [`projects/cinematic-explainer/`](../../../projects/cinematic-explainer/),
+      because its core is a data format and a checker, not a look
+- [x] **Build or license:** built: the journey format, the checker, the builder and the stage
 - [ ] **Dependencies and pricing:** level 1 needs a chatbot that can make an interactive page, such
       as a Claude artifact or a canvas; what each one's free plan allows is not yet checked
-- [ ] **Where it lives:** the starter guide is at this plan's address, which the website's prompt
-      links to. When the project is built, keep a copy here or change the website's prompt
+- [ ] **Where it lives:** the starter guide stays at this plan's address, because the website's
+      featured prompt links to it. The project's Level 1 file, `base/INSTANT.md`, does the same job
+      with a check built in. Bradley decides whether the featured prompt moves to it
 
 ## First step
 
@@ -177,6 +178,18 @@ own topic with checked facts.
 3. Then build the project from [the template](../../../projects/agentic-process/base/template/).
 
 Level 2 and beyond are planned only after level 1 is in use.
+
+## Milestones
+
+Each leaves something a person can try. One is built per daily run, in the same pull request.
+
+| # | Milestone | A person can try | Where it stands |
+| --- | --- | --- | --- |
+| 1 | **The checked journey.** The journey format and schema, the checker (rules J1 to J9, with tests), the builder and the stage; Level 1's one-message guide with a check inside the page; Level 2's standing instructions and test scripts; a worked example | Send the Level 1 prompt; or run the checker and builder on the worked example | **Built, 23 December 2026, draft:** [project](../../../projects/cinematic-explainer/) |
+| 2 | **Pictures and a quiz worth remembering.** A picture kit for each kind of journey (a zoom for size, a timeline for time, a path for steps, a stack for layers), richer stage moments, and an optional check-yourself quiz drawn from the facts. Aimed at the blind reviewer's finding: the plain page was more striking | Rebuild the example; compare with the baseline again | Not started |
+| 3 | **Cosmic Zoom as a checked journey.** Its 38 stops in the journey format, with the sources already listed in [`example/sources.md`](example/sources.md), built on the stage, with a yardstick | Play it, open the facts panel, run the checker | Not started |
+| 4 | **Sources opened by an agent.** An optional step that opens each `url` source, finds the quote, and records the day, with a dated record | Run it on milestone 3's journey | Not started |
+| 5 | **Video export and live platform tests.** Record the page as a video with Playwright; a person runs the Level 2 test scripts in Claude, ChatGPT and Gemini | Download a video; read the test record | Not started |
 
 ## Open questions
 
@@ -190,7 +203,8 @@ Level 2 and beyond are planned only after level 1 is in use.
 
 ## Status
 
-**Plan, 30 November 2026, updated 23 December 2026.** The example was made as a Claude artifact and
+**Milestone 1 built, 23 December 2026, in a draft pull request:** built and reviewed by AI; not yet
+tried by a person. **Plan, 30 November 2026, updated 23 December 2026.** The example was made as a Claude artifact and
 is the featured explainer on the website's Tools page. Its figures were checked against sources by
 AI, not by a person. This plan and the starter guide were written by AI; neither has been run in a
 fresh chat or tried by a person.

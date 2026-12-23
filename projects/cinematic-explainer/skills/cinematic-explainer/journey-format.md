@@ -55,15 +55,18 @@ page. The worked example is
 
 | Rule | Checks |
 | --- | --- |
-| J1 | A title, a question, a known axis, at least 3 stops (10 to 40 reads best) |
+| J1 | A title, a question, a known axis, at least 3 stops (10 to 40 reads best), and the right shapes: `axis`, `sources` and each stop are objects |
 | J2 | Every stop id is a unique link-safe slug |
-| J3 | On a `log` or `linear` axis, every value is numeric (above zero for `log`) and the values run one way |
-| J4 | No number on screen without a fact on its stop |
-| J5 | Every fact names a known source and quotes it; the quote holds the fact's numbers; a file quote is found word for word |
-| J6 | Every calculation is redone; its inputs are quoted; its result matches |
-| J7 | Every `[check]` is listed, never silent |
+| J3 | On a `log` or `linear` axis, every value is numeric (above zero for `log`) and the values run one way. With a `yardstick`, a fact on each stop states its value, because the page computes ratios from it |
+| J4 | No figure on screen without a fact on its stop: name, measure, plain, comparison, narration and any text drawn in the picture. The title, question, closing, `invented` note and yardstick name hold no figures. A figure keeps its scale: "10 million" and "10%" are not "10" |
+| J5 | Every fact names a known source and quotes it; the quote holds the fact's figures; a file quote is found word for word |
+| J6 | Every calculation is redone. It uses at least one quoted figure; its other inputs are quoted on the stop or are units (60, 24, 7, 12, 365, 100, 1000); its result matches |
+| J7 | Every `[check]` is listed, never silent, and its figures are not counted as sourced |
 | J8 | Narration of 40 words or fewer |
-| J9 | Pictures are plain SVG drawing |
+| J9 | Pictures are plain SVG drawing (no script, style, event handler, link, `url()` or embed), `theme.accent` is a hex colour, and a source `url` starts with http or https |
 
-Limits: numbers written as words ("ten minutes") are not counted, and a `url` source is not opened by
-the checker: a person or an agent opens it and records the day.
+Limits: numbers written as words ("ten minutes") are not counted; a unit number used as a real count
+inside a calculation is not caught; and a `url` source is not opened by the checker: a person or an
+agent opens it, records the day, and is trusted for the quote.
+
+The same shape as JSON Schema: [`journey.schema.json`](journey.schema.json).

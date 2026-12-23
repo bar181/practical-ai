@@ -96,7 +96,7 @@ export const brand = {
     items: [
       { id: "research", title: "Research", text: "Deterministic AI: agents that read an instruction one way, leave a record, and keep what they learn.", link: { href: "/research", label: "See the research" } },
       { id: "architect", title: "Client work", text: "Agentic systems built with startups, from MVP to production, through my company, WiseGeo. Behind them are twenty-five years of software architecture.", link: { href: "/about", label: "See my background" } },
-      { id: "tools", title: "Teaching", text: "Business teams, Harvard's CS50 and senior engineers. Seventeen free tools put what I teach to work.", link: { href: "/tools", label: "Try the tools" } },
+      { id: "tools", title: "Teaching", text: "Business teams, Harvard's CS50 and senior engineers. Eighteen free tools put what I teach to work.", link: { href: "/tools", label: "Try the tools" } },
     ],
     // The three tool outputs shown on the teaching door.
     toolCards: ["meeting-notes-to-actions", "artifact-studio", "website-audit"],
@@ -122,7 +122,7 @@ export const brand = {
   faq: [
     { q: "Who is Bradley Ross?", a: "Bradley Ross is a senior agentic engineer and research lead. He leads research in deterministic AI, builds agentic systems with companies through WiseGeo, and teaches at every level, after twenty-five years architecting software from the first MVP to global production. He is a Harvard ALM graduate and was a Harvard CS50 Teaching Fellow for ten terms." },
     { q: "What does Bradley Ross research?", a: "Deterministic AI: agents that read an instruction one way, leave a record of what they did, and keep what they learn. He created AISP, a language for AI-to-AI instructions written in formal mathematics, ACL, plain and exact English for people and AI agents, and BAR Observatory, a flight recorder and memory for coding agents. His primary research is closed." },
-    { q: "What has he built that I can try?", a: "Practical AI: seventeen free, open-source tools that make the AI you already use do a job to a standard, from meeting notes to website audits. Each is a prompt you paste into Claude, ChatGPT or Gemini. AISP and BAR Observatory are open to view on GitHub." },
+    { q: "What has he built that I can try?", a: "Practical AI: eighteen free, open-source tools that make the AI you already use do a job to a standard, from meeting notes to website audits. Each is a prompt you paste into Claude, ChatGPT or Gemini. AISP and BAR Observatory are open to view on GitHub." },
     { q: "How can a company work with Bradley Ross?", a: "Research partners can discuss the closed research: connect on LinkedIn with a short note on your group and your interest. For agentic software, his company WiseGeo builds it with startups, from MVP to production." },
   ],
   earlyAccess: {

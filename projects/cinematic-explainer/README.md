@@ -6,10 +6,10 @@
 
 <p align="center"><sub><b>Are you an AI agent?</b> Start at <a href="AGENTS.md">AGENTS.md</a>.</sub></p>
 
-Cinematic Explainer is a way to turn a big idea, a process or your own notes into a short journey
-people play like a film and step through like a slideshow, in one web page. Every number on screen
-shows the words it came from, and a fixed rule checks that before you share it. You get the wow
-without the made-up facts.
+Cinematic Explainer is a tool that turns a big idea, a process or your own notes into a short journey people
+play like a film and step through like a slideshow, in one page. Every number on screen shows
+the words it came from, and a fixed rule checks each one against its quote. The wow, without
+invented facts.
 
 ## Three ways to use Cinematic Explainer
 
@@ -34,13 +34,13 @@ For: [who will watch it]
 play and step controls, a link for every stop, and a facts panel that quotes the source of every
 figure. [A run on an invented coffee shop's notes](quality-results/runs/level-1-run-1.md).
 
-<p align="center"><img src="_build/img/example.webp" width="100%" alt="The worked example, stop 6 of 12: Approval. A speech bubble with a large tick, the headline Their yes, first, and a card: if the job grows by more than 40 dollars, we stop and ask again; a standard service plus that margin is 125 dollars. Under it a ruler with twelve ticks, the player controls and a strip of all twelve stops."></p>
-<p align="center"><sub>The worked example: <a href="base/examples/harbour-lane-bikes/">a bike's day at an invented shop</a>, 12 stops, 31 figures, every one traced to a line of its handbook.</sub></p>
+<p align="center"><img src="_build/img/demo-notes-after.webp" width="100%" alt="After one message: a dark player on stop 3 of 11, Dial-in, made from ten lines of invented café notes. A drawn cup on a scale beside a stopwatch, the headline 18 g in, 36 g out, a card saying the shot weighs 2 times the dose and should run 27 to 32 seconds, a button for the 2 facts behind the stop, a ruler, the player controls and a strip of all 11 stops."></p>
+<p align="center"><sub>Ten lines of an invented café's notes, after one message: 11 stops, 55 figures, each quoted from the notes. Built by the engineer pipeline instead: <a href="base/examples/harbour-lane-bikes/">a bike's day at an invented shop</a>.</sub></p>
 
 ## What you get
 
 - **Better quality.** A journey people remember, not a wall of text. Pictures are drawn in code, so the page is one small file.
-- **Fewer mistakes.** A number with no source cannot hide: it is shown as "Not yet checked".
+- **Fewer mistakes.** A number with no quoted fact behind it is shown as "Not yet checked". The check reads quotes; you still judge the sources.
 - **Time saved.** One message for a first version; one line to change a stop. Not yet timed.
 
 ## Works best with

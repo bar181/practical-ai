@@ -42,7 +42,8 @@ headline figure, a comparison, a caption and a link of its own.
 
 3. **Back every number.** Every digit in a stop's name, measure, plain line, comparison or
    narration must appear in that stop's facts. Each fact quotes its source word for word:
-   - **The person's material** (`source: "notes"`): quote their exact words.
+   - **The person's material** (`source: "notes"`): quote their exact words, one passage per
+     quote. To use two passages, write two facts.
    - **A page you opened in this chat:** give its title and address in a `sources` list, and quote it.
    - **Anything else,** including a figure you remember but did not open: write `source: "[check]"`.
      It will show on screen as "Not yet checked". Never present a remembered figure as sourced.
@@ -63,10 +64,13 @@ headline figure, a comparison, a caption and a link of its own.
   and the calculation where there is one. Facts marked [check] carry a "Not yet checked" label.
 - A ruler under the frame with a tick per stop and a glowing marker that slides to the current stop.
 - Controls: back to the start, previous, Play or Pause, next, speed (1×, 1.5×, 2×). A strip of every
-  stop as buttons. Buttons at least 44 pixels high on a phone.
+  stop as buttons. Every button, the facts button included, at least 44 pixels high on a phone.
+- On a phone, keep the frame in view: when the title screen closes or a stop changes, move focus
+  with `focus({ preventScroll: true })` and never scroll the frame off screen.
 - The camera: the new picture arrives from a little larger and blurred, the old one shrinks and
   fades, in under a second. Each stop stays for its narration's reading time (about 2.6 words a
   second, plus 2.5 seconds, at least 5), with a thin progress line.
+- Links: a source link only if its address starts with http:// or https://.
 - Keys: Left and Right step, Space plays or pauses, F opens the facts. Each stop's link (#check-in)
   opens on it, and the address updates as the reader moves.
 - For everyone: with `prefers-reduced-motion`, no camera moves, no typing, no autoplay. A polite
@@ -81,15 +85,18 @@ that no such fact on its stop gives is not yet checked.
 
 ```js
 function checkStops(stops) {
-  const nums = t => (String(t || '').match(/\d[\d,]*(?:\.\d+)?/g) || []).map(n => n.replace(/,/g, '').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, ''));
+  const nums = t => [...String(t || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]).matchAll(/(\d[\d,]*(?:\.\d+)?)(?:\s*(%|per\s?cent|percent|thousand|million|billion|trillion|quadrillion|k\b))?|([¼½¾⅓⅔⅛⅜⅝⅞①-⑳])/gi)].map(m => { if (m[3]) return m[3]; let n = m[1].replace(/,/g, ''); if (n.includes('.')) n = n.replace(/0+$/, '').replace(/\.$/, '') || '0'; const sc = (m[2] || '').toLowerCase().replace(/\s+/g, ' '); return n + ({'%': '%', 'percent': '%', 'per cent': '%', 'k': ' thousand'}[sc] ?? (sc ? ' ' + sc : '')); });
   const near = (a, b) => Math.abs(a - b) <= Math.max(0.005 * Math.abs(a), 0.005);
   let figures = 0, backed = 0; const open = [];
   for (const s of stops) {
     const ok = new Set();
+    const onStop = new Set((s.facts || []).flatMap(f => nums(f.quote)));
     for (const f of s.facts || []) {
       if (!f.source || f.source === '[check]') continue;
       const quoted = new Set(nums(f.quote));
       const r = f.calc && /^[\d\s+\-*/().]+$/.test(f.calc) ? Function('return (' + f.calc + ')')() : null;
+      if (r !== null) for (const x of nums(f.calc))   // a calculation's inputs are quoted on the stop, or are units
+        if (!onStop.has(x) && !['60', '24', '7', '12', '365', '100', '1000'].includes(x)) open.push(s.name + ': ' + x + ' in ' + f.calc + ' is not quoted');
       for (const n of nums(f.says)) {
         if (quoted.has(n) || (r !== null && near(+n, r))) ok.add(n);   // in the quote, or the worked result
         else open.push(s.name + ': ' + n + ' is not in its quote');

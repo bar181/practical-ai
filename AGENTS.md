@@ -13,6 +13,7 @@ the missing piece.
 | --- | --- |
 | Make a page, a one-page report, a slide deck or a social post look designed: the layout, effects and motion | [`projects/artifact-studio/AGENTS.md`](projects/artifact-studio/AGENTS.md) |
 | Rewrite the words in the tone and story order a reader needs, not the look: a pitch, a one-pager's text, a deck's script, a story | [`projects/tone-studio/AGENTS.md`](projects/tone-studio/AGENTS.md) |
+| Turn notes, a process or a topic into a playable explainer page with every figure traced to a quoted source, or check a journey file (draft) | [`projects/cinematic-explainer/AGENTS.md`](projects/cinematic-explainer/AGENTS.md) |
 | Lay out the sections of a website or page, or get a social post size | [`projects/web-sections/AGENTS.md`](projects/web-sections/AGENTS.md) |
 | Publish a website (share a page, GitHub Pages, your own domain, Vercel, Cloudflare, Google Cloud, Supabase), change the Bradley Academy website, or build a site like it | [`projects/site-studio/AGENTS.md`](projects/site-studio/AGENTS.md) |
 | Check a website and score it: speed, search and AI search, security, links, the message; a contact form or analytics to add | [`projects/website-audit/AGENTS.md`](projects/website-audit/AGENTS.md) |

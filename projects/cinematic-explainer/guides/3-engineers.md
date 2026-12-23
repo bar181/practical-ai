@@ -4,7 +4,7 @@
 
 - **For:** agentic developers and coding agents.
 - **You need:** Python 3.9 or later (standard library only), and an agent that reads Agent Skills, or none.
-- **Tested:** the 20 tests pass, and the worked example checks and builds (23 December 2026, by AI). A fresh agent loaded the skill and checked one output against the contract; see [the evidence](../quality-results/README.md). Not yet used by a person.
+- **Tested:** 23 December 2026, by AI. The 34 tests pass and the worked example checks and builds. A fresh agent loaded the skill, built an explainer, checked the contract and tried to break the gate; the holes it and two reviewers found are closed, each with a test, except two documented limits. Written for Python 3.9 or later; run on 3.13. Not yet used by a person. [The evidence](../quality-results/README.md).
 
 ## What you get
 
@@ -12,10 +12,11 @@
 | --- | --- | --- |
 | Agent skill | [`SKILL.md`](../skills/cinematic-explainer/SKILL.md) | The procedure, portable to any agent that reads skills |
 | Journey format | [`journey-format.md`](../skills/cinematic-explainer/journey-format.md) | The data contract: stops, facts, quotes, calculations, rules J1 to J9 |
+| Journey schema | [`journey.schema.json`](../skills/cinematic-explainer/journey.schema.json) | JSON Schema for the shape; the checker covers what a schema cannot |
 | Journey checker | [`check_journey.py`](../skills/cinematic-explainer/scripts/check_journey.py) | A report or `--json`; exit 1 on any error. Use it as a gate |
 | Explainer builder | [`build_explainer.py`](../skills/cinematic-explainer/scripts/build_explainer.py) | Refuses a failing journey, then writes one self-contained page |
 | Stage | [`stage.html`](../skills/cinematic-explainer/assets/stage.html) | The player the builder fills; restyle it once for a brand |
-| Tests | [`test_journey.py`](../skills/cinematic-explainer/scripts/test_journey.py) | 20 tests: numbers, arithmetic, quotes, ids, axis order, unsafe pictures, the build |
+| Tests | [`test_journey.py`](../skills/cinematic-explainer/scripts/test_journey.py) | 34 tests: numbers, arithmetic, quotes, ids, axis order, yardstick values, unsafe pictures and colours, bad shapes, the build |
 
 ## Use it
 

@@ -86,7 +86,8 @@ If only the audience is missing, assume "a newcomer to the topic", say so, and s
 | File | What it is |
 | --- | --- |
 | [`journey-format.md`](journey-format.md) | The journey file, field by field, and the rules J1 to J9 |
+| [`journey.schema.json`](journey.schema.json) | The same shape as JSON Schema, for editors and validators |
 | [`scripts/check_journey.py`](scripts/check_journey.py) | The checker: the same verdict every time, as a report or `--json` |
 | [`scripts/build_explainer.py`](scripts/build_explainer.py) | The builder: checks, then writes one self-contained page |
-| [`scripts/test_journey.py`](scripts/test_journey.py) | 20 tests for both |
+| [`scripts/test_journey.py`](scripts/test_journey.py) | 34 tests for both |
 | [`assets/stage.html`](assets/stage.html) | The stage the builder fills: camera, card, ruler, controls, facts panel |

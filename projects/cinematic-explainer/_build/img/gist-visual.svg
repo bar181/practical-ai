@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+<title id="t">How Cinematic Explainer works</title>
+<desc id="d">An animated card, played once. Four steps join left to right. One: your notes, a process or a topic. Two: stops as data, each figure with the words it came from. Three: a fixed rule checks every figure, J1 to J9, and in the worked example 31 of 31 figures are traced. Four: one playable page, with the camera, the controls, a link per stop and a facts panel. Under it, a red figure with no source is stopped at the check, labelled not yet checked.</desc>
+<style>
+  .bg { fill: #111520 }
+  .card { fill: #1a2030; stroke: #2c3448; stroke-width: 2 }
+  .k { font: 700 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .12em; fill: #9aa6b8 }
+  .h { font: 700 26px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f3f5f9 }
+  .s { font: 500 17px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #c3ccd9 }
+  .m { font: 600 15px/1 ui-monospace, "SF Mono", Menlo, monospace; fill: #3fd0b6 }
+  .bad { font: 600 15px/1 ui-monospace, "SF Mono", Menlo, monospace; fill: #f3a64a }
+  .title { font: 800 36px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f3f5f9 }
+  .line { fill: none; stroke: url(#g); stroke-width: 4; stroke-linecap: round }
+  @media (prefers-reduced-motion: no-preference) {
+    .in { opacity: 0; animation: in .7s cubic-bezier(.22,1,.36,1) forwards }
+    .c1 { animation-delay: .2s } .c2 { animation-delay: .7s } .c3 { animation-delay: 1.2s } .c4 { animation-delay: 1.7s } .c5 { animation-delay: 2.6s }
+    .line { stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 1.8s ease-in-out .4s forwards }
+  }
+  @keyframes in { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+  @keyframes draw { to { stroke-dashoffset: 0 } }
+</style>
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="1050" y2="0"><stop offset="0" stop-color="#3fd0b6"/><stop offset="1" stop-color="#6aabf1"/></linearGradient></defs>
+<rect class="bg" width="1200" height="520" rx="28"/>
+<text class="title in c1" x="50" y="78">A big idea, played like a film, with a source behind every figure</text>
+<path class="line" d="M150 268 H1050"/>
+<g class="in c1"><rect class="card" x="40" y="120" width="255" height="250" rx="20"/>
+  <text class="k" x="64" y="156">1 · INPUT</text><text class="h" x="64" y="200">Your material</text>
+  <text class="s" x="64" y="240">Notes, a process,</text><text class="s" x="64" y="264">a handbook, or a topic</text><text class="s" x="64" y="288">and pages to open</text>
+  <text class="m" x="64" y="340">"Check-in takes 10</text><text class="m" x="64" y="360"> minutes."</text></g>
+<g class="in c2"><rect class="card" x="325" y="120" width="255" height="250" rx="20"/>
+  <text class="k" x="349" y="156">2 · DATA</text><text class="h" x="349" y="200">Stops as data</text>
+  <text class="s" x="349" y="240">Each stop: a picture,</text><text class="s" x="349" y="264">a figure, a caption,</text><text class="s" x="349" y="288">and its facts</text>
+  <text class="m" x="349" y="340">says: "10 minutes"</text><text class="m" x="349" y="360">quote: "...10 minutes."</text></g>
+<g class="in c3"><rect class="card" x="610" y="120" width="255" height="250" rx="20" stroke="#3fd0b6"/>
+  <text class="k" x="634" y="156">3 · CHECK</text><text class="h" x="634" y="200">A fixed rule</text>
+  <text class="s" x="634" y="240">Every figure in its</text><text class="s" x="634" y="264">quote; sums redone;</text><text class="s" x="634" y="288">rules J1 to J9</text>
+  <text class="m" x="634" y="340">31 of 31 traced</text><text class="m" x="634" y="360">PASS</text></g>
+<g class="in c4"><rect class="card" x="895" y="120" width="265" height="250" rx="20"/>
+  <text class="k" x="919" y="156">4 · PAGE</text><text class="h" x="919" y="200">One playable page</text>
+  <text class="s" x="919" y="240">Camera, controls,</text><text class="s" x="919" y="264">a link per stop,</text><text class="s" x="919" y="288">a facts panel</text>
+  <rect x="919" y="322" width="80" height="34" rx="9" fill="#3fd0b6"/><path d="M948 330 v18 l14 -9 z" fill="#06221d"/>
+  <text class="s" x="1012" y="345">Play</text></g>
+<g class="in c5"><rect x="325" y="400" width="540" height="76" rx="16" fill="#2a1d12" stroke="#f3a64a" stroke-width="2"/>
+  <text class="bad" x="349" y="432">"about $60 a repair": no quote behind it</text>
+  <text class="s" x="349" y="459">Stopped at the check, shown as "Not yet checked"</text></g>
+</svg>

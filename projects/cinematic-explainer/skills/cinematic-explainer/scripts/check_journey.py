@@ -9,15 +9,17 @@ This script gives the same verdict every time. It checks that:
   J3  on a log or linear axis, every stop has a value and the values run one way; with a
       yardstick, each value is stated by a fact, since the page computes ratios from it
   J4  every number a reader sees (name, measure, plain, comparison, narration, picture
-      text) appears in one of that stop's facts; the title, question and closing hold none
+      text) appears in one of that stop's facts; the title, question, closing, footer note
+      and yardstick name hold none
   J5  every fact names a known source, quotes it, and the quote holds the fact's
-      numbers; a quote from a local file must appear in that file word for word
-  J6  every calculation is redone here: its inputs must be quoted on the stop (or be a unit
-      such as 60 or 1000), and its result must match what the fact says
+      numbers with their scale (10 is not 10 million); a quote from a local file must
+      appear in that file word for word
+  J6  every calculation is redone here: it uses at least one quoted figure, its other inputs
+      are quoted on the stop or are units such as 60 or 1000, and its result matches
   J7  anything marked [check] is listed as open; a build refuses it unless --draft
   J8  narration is short enough to read while the stop is on screen (40 words)
   J9  pictures are plain SVG drawing: no script, style, event handler, link, url() or embed;
-      theme.accent is a hex colour;
+      theme.accent is a hex colour; a source url is http or https;
       digits drawn in a picture's <text> count as figures on screen (J4)
 
 Usage:
@@ -46,23 +48,38 @@ SCALES = {"log", "linear", "order"}
 MAX_NARRATION_WORDS = 40
 CHECK_MARK = "[check]"
 UNSAFE_PICTURE = re.compile(r"<\s*(script|style|foreignobject|iframe|object|embed|image|use|a)\b|\bon[a-z]+\s*=|javascript:|href\s*=|url\s*\(|@import", re.I)
-PICTURE_TEXT = re.compile(r"<\s*text\b[^>]*>(.*?)<\s*/\s*text\s*>", re.I | re.S)
+PICTURE_TEXT = re.compile(r"<\s*(?:text|title|desc|tspan)\b[^>]*>(.*?)<\s*/\s*(?:text|title|desc|tspan)\s*>", re.I | re.S)
 # Numbers a calculation may use without a quote: units of time, the clock and measure.
 # A limit: one of these used as a real count is not caught.
 UNIT_CONSTANTS = {"60", "24", "7", "12", "365", "100", "1000"}
 
 
+SCALE = {"%": "%", "percent": "%", "per cent": "%", "k": " thousand", "thousand": " thousand",
+         "million": " million", "billion": " billion", "trillion": " trillion", "quadrillion": " quadrillion"}
+FIGURE = re.compile(r"(\d[\d,]*(?:\.\d+)?)(?:\s*(%|per\s?cent|percent|thousand|million|billion|trillion|quadrillion|k\b))?"
+                    r"|([¼½¾⅓⅔⅛⅜⅝⅞①-⑳])", re.I)
+
+
 def numbers(text: str) -> list[str]:
-    """Every number a reader sees in text, as plain digits: '1,000' -> '1000', '10⁻³⁵' -> '10', '35'."""
+    """Every figure a reader sees, as plain digits with its scale: '1,000' -> '1000',
+    '10 million' -> '10 million', '45%' -> '45%', '10⁻³⁵' -> '10', '35', '½' -> '½'."""
     if not text:
         return []
     out = []
-    for raw in NUMBER.findall(str(text).translate(SUPERSCRIPT)):
+    for raw, scale, glyph in FIGURE.findall(str(text).translate(SUPERSCRIPT)):
+        if glyph:
+            out.append(glyph)
+            continue
         n = raw.replace(",", "")
         if "." in n:
             n = n.rstrip("0").rstrip(".") or "0"
-        out.append(n)
+        out.append(n + SCALE.get(re.sub(r"\s+", " ", scale.lower()), "") if scale else n)
     return out
+
+
+def value_of(token: str) -> float | None:
+    m = re.match(r"[\d.]+", token)
+    return float(m.group(0)) if m else None
 
 
 def normalise(text: str) -> str:
@@ -94,8 +111,11 @@ def calculate(expression: str) -> float:
 
 def matches(result: float, shown: str) -> bool:
     """True when result, rounded to the places shown, equals the number shown."""
-    places = len(shown.split(".")[1]) if "." in shown else 0
-    value = float(shown)
+    value = value_of(shown)
+    if value is None:
+        return False
+    digits = re.match(r"[\d.]+", shown).group(0)
+    places = len(digits.split(".")[1]) if "." in digits else 0
     if round(result, places) == value:
         return True
     return value != 0 and abs(result - value) / abs(value) <= 0.005
@@ -138,7 +158,7 @@ def check(journey: dict, base: Path | None = None) -> dict:
     elif not 10 <= len(stops) <= 40:
         warn("J1", None, f"{len(stops)} stops: 10 to 40 reads best")
 
-    for field in ("title", "question", "closing"):
+    for field in ("title", "question", "closing", "invented"):
         for n in numbers(journey.get(field, "")):
             err("J4", None, f"the journey's {field} shows {n}: put figures on a stop, where a fact backs them")
     for n in numbers(axis.get("label", "")):
@@ -147,6 +167,9 @@ def check(journey: dict, base: Path | None = None) -> dict:
     if accent is not None and not HEX.match(str(accent)):
         err("J9", None, "theme.accent must be a hex colour like #3fd0b6")
     yardstick = journey.get("yardstick")
+    if isinstance(yardstick, dict):
+        for n in numbers(yardstick.get("name", "")):
+            err("J4", None, f"yardstick.name shows {n}: the name carries no figures")
 
     sources = journey.get("sources") or {}
     if isinstance(sources, list):
@@ -157,8 +180,16 @@ def check(journey: dict, base: Path | None = None) -> dict:
         sources = {}
     source_text: dict[str, str] = {}
     for sid, src in sources.items():
+        if not isinstance(src, dict):
+            err("J5", None, f"source {sid} must be an object")
+            continue
         if not (src.get("url") or src.get("file")):
             err("J5", None, f"source {sid} needs a url or a file")
+        if src.get("url") and not re.match(r"^https?://", str(src["url"]), re.I):
+            err("J9", None, f"source {sid}: a url must start with http:// or https://")
+        for n in numbers(src.get("title", "")):
+            if not re.search(r"\b(19|20)\d\d\b", str(n)):
+                warn("J4", None, f"source {sid}'s title shows {n}: titles are shown on the page; make sure it is the source's own title")
         if src.get("file"):
             path = (base / src["file"]).resolve()
             if not path.is_file():
@@ -226,7 +257,7 @@ def check(journey: dict, base: Path | None = None) -> dict:
                 pending.update(numbers(says))
                 continue
             backed.update(numbers(says))
-            stated.extend(float(x) for x in numbers(says))
+            stated.extend(v for v in (value_of(x) for x in numbers(says)) if v is not None)
             if src_id not in sources:
                 err("J5", where, f"unknown source '{src_id}'")
                 continue
@@ -244,6 +275,8 @@ def check(journey: dict, base: Path | None = None) -> dict:
                     continue
                 inputs = set(numbers(fact["calc"]))
                 missing = sorted(inputs - stop_quoted - UNIT_CONSTANTS)
+                if not (inputs - UNIT_CONSTANTS):
+                    err("J6", where, "a calculation needs at least one quoted figure, not only units such as 60 or 1000")
                 if missing:
                     err("J6", where, f"calculation uses {', '.join(missing)}, which no quote on this stop holds")
                 shown = numbers(says)
@@ -269,7 +302,7 @@ def check(journey: dict, base: Path | None = None) -> dict:
                 err("J3", label, f"value {v:g} drives the yardstick ratio but no fact on this stop states it: add a fact, or a calc such as \"1.6 * 10 ** -35\"")
 
         shown_text = {field: str(stop.get(field, "")) for field in TEXT_FIELDS}
-        shown_text["picture text"] = " ".join(PICTURE_TEXT.findall(str(stop.get("picture", ""))))
+        shown_text["picture text"] = " ".join(re.sub(r"<[^>]+>", " ", t) for t in PICTURE_TEXT.findall(str(stop.get("picture", ""))))
         for field, text in shown_text.items():
             if CHECK_MARK in text:
                 open_checks.append({"stop": label, "says": f"{field}: {text}"})
@@ -320,18 +353,18 @@ def report(result: dict, name: str) -> str:
 
 
 def main(argv: list[str]) -> int:
-    args = [a for a in argv if not a.startswith("--")]
-    if len(args) != 1:
-        print(__doc__.split("Usage:")[1].strip())
-        return 2
-    path = Path(args[0])
+    import argparse
+    parser = argparse.ArgumentParser(description="Check a cinematic explainer's journey file. Exit 0: pass; 1: errors; 2: unreadable.")
+    parser.add_argument("journey", type=Path, help="the journey file, journey.json")
+    parser.add_argument("--json", action="store_true", help="print the verdict as JSON for a program")
+    args = parser.parse_args(argv)
     try:
-        journey = json.loads(path.read_text(encoding="utf-8"))
+        journey = json.loads(args.journey.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as e:
-        print(f"Cannot read {path}: {e}", file=sys.stderr)
+        print(f"Cannot read {args.journey}: {e}", file=sys.stderr)
         return 2
-    result = check(journey, path.parent)
-    print(json.dumps(result, indent=2) if "--json" in argv else report(result, path.name))
+    result = check(journey, args.journey.parent)
+    print(json.dumps(result, indent=2) if args.json else report(result, args.journey.name))
     return 0 if result["ok"] else 1
 
 

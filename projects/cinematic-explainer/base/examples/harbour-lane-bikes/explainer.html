@@ -157,16 +157,19 @@ const J = {"title":"A bike's day at Harbour Lane","question":"What happens to a 
   // Chips and the facts panel.
   const chips = $('chips');
   stops.forEach((s, k) => { const b = document.createElement('button'); b.textContent = (k + 1) + ' · ' + s.name; b.onclick = () => go(k); chips.appendChild(b); });
-  // The same rule as check_journey.py J4: a number on screen is backed when a quoted fact on its stop gives it.
-  const nums = t => (String(t || '').match(/\d[\d,]*(?:\.\d+)?/g) || []).map(x => x.replace(/,/g, '').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, ''));
+  // The rule of check_journey.py J4, for the tally: a figure on screen (with its scale) is backed when a
+  // quoted fact on its stop gives it. The checker adds the rest: quotes found in sources, arithmetic redone.
+  const nums = t => [...String(t || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]).matchAll(/(\d[\d,]*(?:\.\d+)?)(?:\s*(%|per\s?cent|percent|thousand|million|billion|trillion|quadrillion|k\b))?|([¼½¾⅓⅔⅛⅜⅝⅞①-⑳])/gi)].map(m => { if (m[3]) return m[3]; let n = m[1].replace(/,/g, ''); if (n.includes('.')) n = n.replace(/0+$/, '').replace(/\.$/, '') || '0'; const sc = (m[2] || '').toLowerCase().replace(/\s+/g, ' '); return n + ({'%': '%', 'percent': '%', 'per cent': '%', 'k': ' thousand'}[sc] ?? (sc ? ' ' + sc : '')); });
   const FIELDS = ['name', 'measure', 'plain', 'comparison', 'narration'];
-  const unbacked = stops.map(s => { const ok = new Set((s.facts || []).filter(f => !isOpen(f)).flatMap(f => nums(f.says))); return FIELDS.flatMap(fl => nums(s[fl])).filter(x => !ok.has(x)); });
-  const figures = stops.reduce((a, s) => a + FIELDS.flatMap(fl => nums(s[fl])).length, 0);
+  const picText = s => [...String(s.picture || '').matchAll(/<\s*(?:text|title|desc|tspan)\b[^>]*>([\s\S]*?)<\s*\/\s*(?:text|title|desc|tspan)\s*>/gi)].map(m => m[1].replace(/<[^>]+>/g, ' ')).join(' ');
+  const shown = s => FIELDS.flatMap(fl => nums(s[fl])).concat(nums(picText(s)));
+  const unbacked = stops.map(s => { const ok = new Set((s.facts || []).filter(f => !isOpen(f)).flatMap(f => nums(f.says))); return shown(s).filter(x => !ok.has(x)); });
+  const figures = stops.reduce((a, s) => a + shown(s).length, 0);
   const openFigs = unbacked.reduce((a, u) => a + u.length, 0);
   $('facts').innerHTML = '<h3>Every figure and where it comes from</h3>' + stops.map((s, k) => {
     const items = (s.facts || []).map(f => {
       const src = (J.sources || {})[f.source] || {};
-      const where = src.url ? `<a href="${esc(src.url)}" rel="noopener">${esc(src.title || src.url)}</a>` : esc(src.title || 'Not yet sourced');
+      const where = src.url && /^https?:\/\//i.test(src.url) ? `<a href="${esc(src.url)}" rel="noopener">${esc(src.title || src.url)}</a>` : esc(src.title || 'Not yet sourced');
       const calc = f.calc ? ` <span class="src">Worked out: ${esc(String(f.calc).replace(/\*/g, '×').replace(/\//g, '÷'))}.</span>` : '';
       return `<li>${esc(f.says)}${isOpen(f) ? '<span class="pill open">Not yet checked</span>' : ''}<br><span class="src">${f.quote ? `<q>${esc(f.quote)}</q> · ` : ''}${where}</span>${calc}</li>`;
     }).join('');

@@ -36,7 +36,7 @@
         "required": ["title"],
         "properties": {
           "title": { "type": "string" },
-          "url": { "type": "string", "format": "uri" },
+          "url": { "type": "string", "pattern": "^https?://" },
           "file": { "type": "string" },
           "opened": { "type": "string", "format": "date" }
         },

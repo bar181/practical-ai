@@ -4,12 +4,12 @@
 
 - **For:** business users, trainers and teachers, and their assistants.
 - **You need:** an assistant that keeps instructions and can show a web page: a Claude Project, a ChatGPT Project, a Gemini Gem. Your own material, or sources you trust.
-- **Tested in:** simulated in a fresh AI session on 23 December 2026. Not yet run on any live platform by a person.
+- **Tested in:** simulated in a fresh AI session on 23 December 2026: all six test scripts, in one conversation rather than six new chats, so memory across chats (T4) is not yet shown. Not yet run on any live platform, or by a person.
 
 ## Set it up once
 
 1. Paste [`ASSISTANT.md`](../base/ASSISTANT.md) into a Claude or ChatGPT Project, a Gemini Gem, Grok, or a personal assistant's standing instructions.
-2. If it takes files, add [`INSTANT.md`](../base/INSTANT.md) (the stage and the page's check) and the skill, [`SKILL.md`](../skills/cinematic-explainer/SKILL.md).
+2. If it takes files, add [`INSTANT.md`](../base/INSTANT.md) (the stage and the page's check), the skill, [`SKILL.md`](../skills/cinematic-explainer/SKILL.md), and [`journey-format.md`](../skills/cinematic-explainer/journey-format.md). If it takes none, SKILL.md holds the journey shape on its own.
 3. Tell it once: your organisation's name, your accent colour, who usually watches, and the sources you trust (your handbook, a policy, named websites).
 
 After that, this is enough:
@@ -27,12 +27,13 @@ Make an explainer of our returns process for new staff, from the handbook in thi
 | "Change step 4 to 15 minutes" | Changes that stop and its fact only, reruns the check, and says what changed |
 | "Make it match our brand" | Applies your saved colour and name, and nothing else |
 | "Give me the journey file" | Returns the stops as one JSON file, for an engineer's checker and builder |
+| "What would make this better?" | Names the three weakest stops (unchecked figures, long narration, a picture that does not read) and offers to fix them |
 
 ## Where it is tested
 
 | Platform | Written for | Tested |
 | --- | --- | --- |
-| Claude | Yes | not tested (simulated in an AI session) |
+| Claude | Yes | simulated: an AI session ran all six scripts outside a live Project |
 | ChatGPT | Yes | not tested |
 | Gemini | Yes | not tested |
 | Grok | Yes | not tested |

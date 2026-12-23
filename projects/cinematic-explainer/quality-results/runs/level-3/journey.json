@@ -1,0 +1,225 @@
+{
+  "title": "A returned book's way home at Elm Street Library",
+  "question": "What happens to a book between the return slot and its place on the shelf?",
+  "audience": "New volunteers at Elm Street Library, an invented community library",
+  "invented": "Elm Street Library and its returns procedure are invented for this test. No real library or person is described.",
+  "axis": {
+    "kind": "steps",
+    "scale": "order",
+    "label": "Step"
+  },
+  "theme": {
+    "accent": "#e0a43a"
+  },
+  "closing": "Ten steps, one promise: a returned book is back where the next reader can find it.",
+  "sources": {
+    "P": {
+      "title": "Elm Street Library returns procedure for volunteers (invented)",
+      "file": "procedures.md"
+    }
+  },
+  "stops": [
+    {
+      "id": "return-slot",
+      "name": "The return slot",
+      "measure": "3 times a day",
+      "plain": "Empty the slot at 9am, 1pm and 5pm.",
+      "comparison": "A full bin holds about 60 books: a morning, an afternoon and an evening run.",
+      "narration": "Every book's way home starts in the dark of the return slot. Three times a day a volunteer lifts out the bin, which can hold about 60 books.",
+      "facts": [
+        {
+          "says": "the slot is emptied 3 times a day, at 9am, 1pm and 5pm",
+          "source": "P",
+          "quote": "The return slot is emptied 3 times a day, at 9am, 1pm and 5pm."
+        },
+        {
+          "says": "the bin holds about 60 books",
+          "source": "P",
+          "quote": "The slot bin holds about 60 books when full."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='70' y='18' width='180' height='70' rx='6'/><path d='M125 52 h70'/><path d='M100 112 h120 l-12 52 h-96 z'/><path d='M160 88 v16'/></g><rect class='a' x='146' y='32' width='28' height='18' rx='2'/><path class='s' d='M112 132 h96 l-6 26 h-84 z'/>"
+    },
+    {
+      "id": "check-in",
+      "name": "Check in",
+      "measure": "5 seconds a book",
+      "plain": "Scan the barcode on the back cover to clear the book from the member's record.",
+      "comparison": "A full bin of 60 books takes about 5 minutes to scan.",
+      "narration": "Turn the book over and scan the barcode. Five seconds, and the screen shows who had it and clears it from their record.",
+      "facts": [
+        {
+          "says": "each scan takes about 5 seconds",
+          "source": "P",
+          "quote": "each scan takes about 5 seconds"
+        },
+        {
+          "says": "the bin holds about 60 books",
+          "source": "P",
+          "quote": "The slot bin holds about 60 books when full."
+        },
+        {
+          "says": "a full bin of 60 books takes about 5 minutes to scan",
+          "source": "P",
+          "quote": "each scan takes about 5 seconds",
+          "calc": "60 * 5 / 60"
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='60' y='40' width='100' height='120' rx='4'/><path d='M76 120 v24 M82 120 v24 M90 120 v24 M95 120 v24 M102 120 v24 M110 120 v24 M116 120 v24'/><path d='M230 40 h50 l-6 34 h-20 l-8 56 h-18 l8 -56 h-6 z'/></g><path class='a' d='M226 60 L124 126 L124 138 Z'/><rect class='s' x='70' y='112' width='56' height='40' rx='3'/>"
+    },
+    {
+      "id": "look-it-over",
+      "name": "Look it over",
+      "measure": "Kept for 30 days",
+      "plain": "Check for damage, loose pages and anything left inside.",
+      "comparison": "Bookmarks, receipts and photos go to the lost property tray for 30 days.",
+      "narration": "Fan the pages. Readers leave things behind: bookmarks, receipts, even photos. They wait in the lost property tray for 30 days.",
+      "facts": [
+        {
+          "says": "lost property is kept for 30 days",
+          "source": "P",
+          "quote": "Bookmarks, receipts and photos go in the lost property tray, which is kept for 30 days."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M40 60 q60 -20 110 0 v100 q-50 -20 -110 0 z'/><path d='M150 60 q60 -20 110 0 v100 q-50 -20 -110 0 z'/><path d='M58 84 h74 M58 100 h74 M168 84 h74 M168 100 h74'/><circle cx='214' cy='112' r='30'/><path d='M236 134 l30 30'/></g><rect class='a' x='96' y='30' width='16' height='60' rx='2'/><circle class='s' cx='214' cy='112' r='24'/>"
+    },
+    {
+      "id": "holds-first",
+      "name": "Holds first",
+      "measure": "7 days to collect",
+      "plain": "If the screen says the book is on hold, put it on the holds shelf with a slip.",
+      "comparison": "The member gets an email and has a week, 7 days, to collect it.",
+      "narration": "Someone may be waiting for this book. A hold jumps the queue: slip in, onto the holds shelf, and the member has 7 days to collect.",
+      "facts": [
+        {
+          "says": "the member is sent an email and has 7 days to collect it",
+          "source": "P",
+          "quote": "The member is sent an email and has 7 days to collect it."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M30 150 h170'/><rect x='50' y='70' width='24' height='80'/><rect x='78' y='80' width='20' height='70'/><rect x='102' y='60' width='26' height='90'/><rect x='132' y='76' width='22' height='74'/><rect x='214' y='60' width='84' height='56' rx='4'/><path d='M214 62 l42 30 l42 -30'/></g><rect class='a' x='108' y='40' width='14' height='30' rx='2'/><rect class='s' x='220' y='66' width='72' height='44' rx='3'/>"
+    },
+    {
+      "id": "repair-crate",
+      "name": "The repair crate",
+      "measure": "Up to 10 a week",
+      "plain": "Damaged books go in the blue repair crate.",
+      "comparison": "Our volunteer mender repairs up to 10 books a week, so tell the desk about bad damage.",
+      "narration": "A torn spine or loose pages? Into the blue repair crate. One volunteer mender fixes up to 10 books a week, so the crate should never overflow.",
+      "facts": [
+        {
+          "says": "the volunteer mender repairs up to 10 books a week",
+          "source": "P",
+          "quote": "Our volunteer mender repairs up to 10 books a week."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M70 90 h180 l-14 70 h-152 z'/><path d='M100 106 v40 M130 106 v40 M160 106 v40 M190 106 v40 M220 106 v40'/><rect x='120' y='30' width='60' height='70' rx='3' transform='rotate(-12 150 65)'/></g><rect class='s' x='72' y='92' width='176' height='12'/><path class='a' d='M188 30 l26 26 l-8 8 l-26 -26 z'/>"
+    },
+    {
+      "id": "sort-trolleys",
+      "name": "Sort onto the trolleys",
+      "measure": "120 books a trolley",
+      "plain": "One trolley each for adult fiction, adult non-fiction and children's books.",
+      "comparison": "Three trolleys, three corners of the library.",
+      "narration": "Now the books part ways. Adult fiction, adult non-fiction and children's books each get their own trolley, and each trolley holds 120 books.",
+      "facts": [
+        {
+          "says": "each trolley holds 120 books",
+          "source": "P",
+          "quote": "Each trolley holds 120 books."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='20' y='60' width='80' height='80'/><path d='M20 100 h80'/><circle cx='34' cy='154' r='8'/><circle cx='86' cy='154' r='8'/><rect x='120' y='60' width='80' height='80'/><path d='M120 100 h80'/><circle cx='134' cy='154' r='8'/><circle cx='186' cy='154' r='8'/><rect x='220' y='60' width='80' height='80'/><path d='M220 100 h80'/><circle cx='234' cy='154' r='8'/><circle cx='286' cy='154' r='8'/></g><rect class='a' x='28' y='72' width='64' height='22'/><rect class='s' x='128' y='72' width='64' height='22'/><rect class='s' x='228' y='108' width='64' height='26'/>"
+    },
+    {
+      "id": "in-order",
+      "name": "Put them in order",
+      "measure": "Surname, then Dewey",
+      "plain": "Fiction goes by the author's surname; non-fiction by the Dewey number on the spine label.",
+      "comparison": "Like a dictionary for stories, and a street address for facts.",
+      "narration": "Order is what lets the next reader find the book. Stories line up by the author's surname. Everything else follows the Dewey number on its spine label.",
+      "facts": [
+        {
+          "says": "fiction is ordered by the author's surname",
+          "source": "P",
+          "quote": "Fiction goes in order by the author's surname."
+        },
+        {
+          "says": "non-fiction is ordered by the Dewey number on the spine label",
+          "source": "P",
+          "quote": "Non-fiction goes in order by the Dewey number on the spine label."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M30 160 h260'/><rect x='50' y='70' width='26' height='90'/><rect x='80' y='60' width='26' height='100'/><rect x='110' y='80' width='26' height='80'/><rect x='140' y='66' width='26' height='94'/><rect x='170' y='74' width='26' height='86'/><path d='M220 120 l40 -40 m0 0 v24 m0 -24 h-24'/></g><rect class='a' x='54' y='140' width='18' height='12'/><rect class='a' x='84' y='140' width='18' height='12'/><rect class='s' x='114' y='140' width='18' height='12'/><rect class='s' x='144' y='140' width='18' height='12'/><rect class='s' x='174' y='140' width='18' height='12'/>"
+    },
+    {
+      "id": "shelve-it",
+      "name": "Shelve within the day",
+      "measure": "Within 24 hours",
+      "plain": "Every returned book should be back on the shelf within 24 hours of the slot.",
+      "comparison": "A trained volunteer shelves about 40 books an hour, so a full trolley of 120 takes about 3 hours.",
+      "narration": "The promise to readers: back on the shelf within 24 hours. At about 40 books an hour, one full trolley is an afternoon's work, about 3 hours.",
+      "facts": [
+        {
+          "says": "back on the shelf within 24 hours",
+          "source": "P",
+          "quote": "Every returned book should be back on the shelf within 24 hours of coming through the slot."
+        },
+        {
+          "says": "a trained volunteer shelves about 40 books an hour",
+          "source": "P",
+          "quote": "A trained volunteer shelves about 40 books an hour."
+        },
+        {
+          "says": "each trolley holds 120 books",
+          "source": "P",
+          "quote": "Each trolley holds 120 books."
+        },
+        {
+          "says": "a full trolley takes about 3 hours to shelve",
+          "source": "P",
+          "quote": "A trained volunteer shelves about 40 books an hour.",
+          "calc": "120 / 40"
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='30' y='30' width='170' height='130'/><path d='M30 95 h170'/><path d='M44 95 v-50 M60 95 v-50 M76 95 v-50 M92 95 v-50 M44 160 v-50 M60 160 v-50'/><circle cx='252' cy='90' r='42'/><path d='M252 90 v-26 M252 90 l18 12'/></g><rect class='a' x='108' y='45' width='14' height='50'/><path class='s' d='M252 90 L252 48 A42 42 0 0 1 294 90 Z'/>"
+    },
+    {
+      "id": "read-the-shelf",
+      "name": "Read the shelf",
+      "measure": "15 minutes a shift",
+      "plain": "At the end of each shift, check that one bay is in order.",
+      "comparison": "A bay has 6 shelves, so that is a few minutes a shelf.",
+      "narration": "Books drift. Readers pull them out and push them back in the wrong place. Spend 15 minutes at the end of your shift reading one bay of 6 shelves.",
+      "facts": [
+        {
+          "says": "spend 15 minutes at the end of each shift checking one bay",
+          "source": "P",
+          "quote": "Spend 15 minutes at the end of each shift checking one bay is in order."
+        },
+        {
+          "says": "a bay has 6 shelves",
+          "source": "P",
+          "quote": "A bay has 6 shelves."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='40' y='14' width='130' height='156'/><path d='M40 40 h130 M40 66 h130 M40 92 h130 M40 118 h130 M40 144 h130'/><path d='M206 90 q36 -36 72 0 q-36 36 -72 0 z'/><circle cx='242' cy='90' r='12'/></g><circle class='a' cx='242' cy='90' r='6'/><rect class='s' x='42' y='68' width='126' height='22'/>"
+    },
+    {
+      "id": "log-your-shift",
+      "name": "Log your shift",
+      "measure": "Hours and trolleys",
+      "plain": "Write your hours and the trolleys you emptied in the volunteer book at the front desk.",
+      "comparison": "It is how the library knows how many hands the returns need.",
+      "narration": "Last of all, sign the volunteer book at the front desk: your hours and the trolleys you emptied. That is how the next shift is planned.",
+      "facts": [
+        {
+          "says": "write your hours and the number of trolleys you emptied in the volunteer book",
+          "source": "P",
+          "quote": "Write your hours and the number of trolleys you emptied in the volunteer book at the front desk."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M40 50 q60 -18 120 0 v110 q-60 -18 -120 0 z'/><path d='M160 50 q60 -18 120 0 v110 q-60 -18 -120 0 z'/><path d='M60 80 h80 M60 100 h80 M60 120 h60 M180 80 h80 M180 100 h40'/><path d='M226 134 l50 -70 l10 8 l-50 70 l-14 6 z'/></g><path class='a' d='M226 134 l10 8 l-14 6 z'/><rect class='s' x='178' y='92' width='46' height='14'/>"
+    }
+  ]
+}

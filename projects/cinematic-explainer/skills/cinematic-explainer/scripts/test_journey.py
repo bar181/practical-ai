@@ -162,6 +162,42 @@ class Checker(unittest.TestCase):
             s["facts"].append({"says": f"{10 ** k:g}", "source": "H", "quote": "x", "calc": f"10 ** {k}"})
         self.assertNotIn("J3", rules(self.run_check(j)))
 
+    def test_scale_must_match(self):
+        self.assertEqual(numbers("10 million bikes, 45% of them"), ["10 million", "45%"])
+        for text in ("10 million bikes", "10% of bikes"):
+            j = copy.deepcopy(GOOD)
+            j["stops"][1]["plain"] = text  # the quote says 10 minutes
+            self.assertIn("J4", rules(self.run_check(j)), text)
+
+    def test_fractions_and_circled_digits_count(self):
+        j = copy.deepcopy(GOOD)
+        j["stops"][1]["plain"] = "About ¾ of customers wait; see ⑦."
+        self.assertIn("J4", rules(self.run_check(j)))
+
+    def test_calculation_of_units_only_fails(self):
+        j = copy.deepcopy(GOOD)
+        j["stops"][0]["facts"].append({"says": "7000 riders", "source": "H", "quote": "x", "calc": "7 * 1000"})
+        j["stops"][0]["plain"] = "Trusted by 7000 riders."
+        self.assertIn("J6", rules(self.run_check(j)))
+
+    def test_footer_and_yardstick_name_hold_no_figures(self):
+        j = copy.deepcopy(GOOD)
+        j["invented"] = "Trusted by 4000 riders."
+        self.assertIn("J4", rules(self.run_check(j)))
+        j = copy.deepcopy(GOOD)
+        j["yardstick"] = {"name": "A 2 metre door", "value": 2}
+        self.assertIn("J4", rules(self.run_check(j)))
+
+    def test_picture_title_text_counts(self):
+        j = copy.deepcopy(GOOD)
+        j["stops"][0]["picture"] += "<title>Rated 98 out of 100</title>"
+        self.assertIn("J4", rules(self.run_check(j)))
+
+    def test_source_url_must_be_http(self):
+        j = copy.deepcopy(GOOD)
+        j["sources"]["W"] = {"title": "x", "url": "javascript:alert(1)", "opened": "2026-12-23"}
+        self.assertIn("J9", rules(self.run_check(j)))
+
     def test_long_narration_warns(self):
         j = copy.deepcopy(GOOD)
         j["stops"][0]["narration"] = " ".join(["word"] * 45)
