@@ -1,0 +1,177 @@
+{
+  "about": "Cinematic Explainer's three ways in, by who is using it. The README, the guides and the website follow this file. The standard is projects/agentic-process/base/LEVELS.md.",
+  "name": "Cinematic Explainer",
+  "levels": {
+    "1": {
+      "title": "Instant cinematic explainer",
+      "headline": "Turn a topic or your notes into a film people can step through",
+      "line": "One message, one playable page, and every figure shows where it came from.",
+      "audience": "Everyone",
+      "use_case": "Make a playable explainer from a topic, or from notes or a process already in the chat",
+      "interface": "The chat you already have open, in an assistant that can make a web page: Claude artifacts, ChatGPT or Gemini canvas",
+      "configuration": "none",
+      "cta": "Make one now",
+      "how": "Send this in Claude, ChatGPT or Gemini, with your topic or your notes in place of the brackets.",
+      "prompt": "## Try it now",
+      "link": "base/INSTANT.md",
+      "guide": "guides/1-instant.md",
+      "demos": [],
+      "acceptance": [
+        "One message gives a playable page: title screen, a picture for every stop, a camera move, controls, keys and a link for every stop. No install, no account.",
+        "Every number on screen is backed by a fact on its stop that quotes its source, or is shown as \"Not yet checked\".",
+        "The page runs its own check at load and prints the tally: figures on screen, how many are backed, and what is open.",
+        "Reduced motion is respected: no camera, no typing, no autoplay.",
+        "Nothing is invented, sent or published."
+      ],
+      "evidence": {
+        "status": "not yet tested",
+        "text": "Not yet run.",
+        "function": "",
+        "quality": "",
+        "runs": []
+      }
+    },
+    "2": {
+      "title": "Explainers your assistant keeps",
+      "headline": "Give your assistant a studio for checked explainers",
+      "line": "Onboarding, training and product walkthroughs, made once and updated one stop at a time.",
+      "audience": "Business users, trainers and teachers, and their assistants: ChatGPT, Claude, Gemini, Grok, GrokBot, Muse",
+      "use_case": "Make and keep explainers of the organisation's own processes and topics, in its look, from sources it trusts",
+      "interface": "A Claude or ChatGPT Project, a Gemini Gem, Grok, or a personal assistant such as GrokBot or Muse",
+      "configuration": "once: base/ASSISTANT.md as standing instructions, INSTANT.md and the skill as files, and the organisation's name, accent colour, usual audience and trusted sources in memory",
+      "cta": "Explore the recurring jobs",
+      "link": "base/ASSISTANT.md",
+      "guide": "guides/2-business.md",
+      "commands": [
+        {
+          "say": "Make an explainer of our onboarding steps",
+          "do": "Chooses one journey, writes the stops as data with a quoted fact behind every number, and builds the page"
+        },
+        {
+          "say": "Check the facts on it",
+          "do": "Lists every figure with its quote and source, every open item, and every calculation redone; changes nothing"
+        },
+        {
+          "say": "Change step 4 to 15 minutes",
+          "do": "Changes that stop and its fact only, reruns the page's check, and says what changed"
+        },
+        {
+          "say": "Make it match our brand",
+          "do": "Applies the saved accent colour and name, and nothing else"
+        },
+        {
+          "say": "Give me the journey file",
+          "do": "Returns the stops as one JSON file for the Level 3 checker and builder"
+        }
+      ],
+      "platforms": [
+        {
+          "name": "Claude",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "ChatGPT",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "Gemini",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "Grok",
+          "kind": "chatbot",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "GrokBot",
+          "kind": "personal assistant",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        },
+        {
+          "name": "Muse",
+          "kind": "personal assistant",
+          "tested": "not tested",
+          "note": "Written for it; not yet run"
+        }
+      ],
+      "acceptance": [
+        "Set up once where the person already works; after that a one-line request is enough.",
+        "Covers the recurring jobs: a new explainer, a fact check, a one-stop change, the brand look and the journey file, each with a test script.",
+        "A change touches only the stop asked for, and the check is rerun.",
+        "Never sends, posts or publishes; open figures stay marked until the person supplies a source."
+      ],
+      "evidence": {
+        "status": "not yet tested",
+        "text": "Not yet run.",
+        "function": "",
+        "quality": "",
+        "runs": []
+      }
+    },
+    "3": {
+      "title": "Checked explainer pipeline",
+      "headline": "Build checked explainers into your agents",
+      "line": "A journey format, a checker that gives the same verdict every time, and a builder that writes one page.",
+      "audience": "Agentic developers and coding agents",
+      "use_case": "Generate explainers in an agent pipeline, with a gate that refuses any figure not traced to a quoted source",
+      "interface": "Claude Code, Codex or any agent that loads Agent Skills; Python 3.9 or later, standard library only",
+      "configuration": "as needed: the skill folder, or the two scripts and the stage on their own",
+      "cta": "Explore the pipeline",
+      "link": "skills/cinematic-explainer/",
+      "guide": "guides/3-engineers.md",
+      "capabilities": [
+        {
+          "name": "Agent skill",
+          "path": "skills/cinematic-explainer/SKILL.md",
+          "what": "The procedure, installable as a plugin or copied as a folder"
+        },
+        {
+          "name": "Journey format",
+          "path": "skills/cinematic-explainer/journey-format.md",
+          "what": "The data contract: stops, facts, quotes, calculations and the rules J1 to J9"
+        },
+        {
+          "name": "Journey checker",
+          "path": "skills/cinematic-explainer/scripts/check_journey.py",
+          "what": "Checks a journey file: unsourced numbers, quotes not found in a local source, wrong arithmetic, bad ids, axis order, unsafe pictures. A report or --json, exit code 1 on failure"
+        },
+        {
+          "name": "Explainer builder",
+          "path": "skills/cinematic-explainer/scripts/build_explainer.py",
+          "what": "Refuses a failing journey, then writes one self-contained page"
+        },
+        {
+          "name": "Stage",
+          "path": "skills/cinematic-explainer/assets/stage.html",
+          "what": "The player: camera, card, ruler, controls, keys, links, facts panel, reduced motion, screen-reader line"
+        },
+        {
+          "name": "Tests",
+          "path": "skills/cinematic-explainer/scripts/test_journey.py",
+          "what": "20 tests for the checker and the builder"
+        }
+      ],
+      "acceptance": [
+        "Installs as a plugin or a skill folder in an agent that reads Agent Skills.",
+        "The checker gives the same verdict every time, as a report or JSON, and exits 1 on any error.",
+        "The builder refuses a failing journey, and an open [check] unless --draft.",
+        "The built page is one file with no outside requests, and its tests pass."
+      ],
+      "evidence": {
+        "status": "not yet tested",
+        "text": "Not yet run.",
+        "function": "",
+        "quality": "",
+        "runs": []
+      }
+    }
+  }
+}

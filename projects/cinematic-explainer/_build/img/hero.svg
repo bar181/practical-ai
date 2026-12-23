@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+<title id="t">Cinematic Explainer</title>
+<desc id="d">An animated stage, played once. Three stops of a journey through an invented bike shop appear in turn: a booking on a phone, up to 12 a day; a bike at check-in, 10 minutes; and a speech bubble with a tick, their yes, first. A marker slides along a ruler of twelve ticks, and the tally reads 31 figures on screen, 31 backed by a quoted fact.</desc>
+<style>
+.bg{fill:#0b1220}.frame{fill:#070c16;stroke:#24324d;stroke-width:2}.card{fill:#111a2e;stroke:#24324d;stroke-width:2}
+.a{fill:#3fd0b6}.s{fill:#3fd0b647}
+.big{font:800 44px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#e8eef6}
+.kick{font:700 16px system-ui,sans-serif;letter-spacing:.1em;fill:#3fd0b6}
+.nm{font:750 40px system-ui,sans-serif;fill:#e8eef6}
+.line{font:500 20px system-ui,sans-serif;fill:#9fb0c6}
+.tally{font:600 20px system-ui,sans-serif;fill:#3fd0b6}
+.f{opacity:0}
+.f0{animation:f0 9s ease both}.f1{animation:f1 9s ease both}.f2{animation:f2 9s ease both}
+@keyframes f0{0%{opacity:0;transform:scale(1.04)}5%{opacity:1;transform:none}30%{opacity:1}36%{opacity:0}100%{opacity:0}}
+@keyframes f1{0%,33%{opacity:0}40%{opacity:1}63%{opacity:1}69%{opacity:0}100%{opacity:0}}
+@keyframes f2{0%,66%{opacity:0}73%,100%{opacity:1}}
+.mk{animation:mk 9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mk{0%,30%{transform:translateX(0)}40%,63%{transform:translateX(95px)}73%,100%{transform:translateX(473px)}}
+.t0{animation:t0 9s both}.t1{animation:t1 9s both}.t2{animation:t2 9s both}
+@keyframes t0{0%,33%{opacity:1}36%,100%{opacity:0}}
+@keyframes t1{0%,33%{opacity:0}36%,66%{opacity:1}69%,100%{opacity:0}}
+@keyframes t2{0%,66%{opacity:0}69%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.f,.f0,.f1,.t0,.t1{animation:none;opacity:0}.f2,.t2{animation:none;opacity:1}.mk{animation:none;transform:translateX(473px)}}
+</style>
+<rect class="bg" width="1200" height="520" rx="28"/>
+<rect class="frame" x="40" y="40" width="660" height="410" rx="16"/>
+<rect class="card" x="710" y="40" width="450" height="410" rx="16"/>
+<g class='f f0'><g transform='translate(70 70) scale(2.0)' color='#e8eef6'><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='128' y='22' width='64' height='124' rx='10'/><path d='M152.0 136 h16'/><path d='M140 46 h40 M140 60 h40 M140 74 h40 M140 88 h40 M140 102 h40 M153 46 v56 M167 46 v56'/></g><circle class='a' cx='174' cy='81' r='6'/><circle class='s' cx='236' cy='54' r='18'/><path class='a' d='M228 54 l6 6 l11 -12' fill='none' stroke-width='3'/></g><text class='big' x='90' y='430'>Up to 12 a day</text><text class='kick' x='730' y='120'>STEP 1 OF 12</text><text class='nm' x='730' y='170'>Booking</text></g><g class='f f1'><g transform='translate(70 70) scale(2.0)' color='#e8eef6'><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(-30 0) scale(1)'><circle cx='110' cy='120' r='28'/><circle cx='210' cy='120' r='28'/><path d='M110 120 L140 82 L196 82 L210 120 M140 82 L160 120 L196 82 M160 120 L110 120 M132 72 L150 72 M140 82 L136 72 M196 82 L190 64 L206 61'/></g><rect x='222' y='30' width='56' height='72' rx='6'/><path d='M234 48 h32 M234 60 h32 M234 72 h20'/></g><circle class='a' cx='150' cy='98' r='5'/><circle class='a' cx='180' cy='86' r='5'/></g><text class='big' x='90' y='430'>10 minutes</text><text class='kick' x='730' y='120'>STEP 2 OF 12</text><text class='nm' x='730' y='170'>Check-in</text></g><g class='f f2'><g transform='translate(70 70) scale(2.0)' color='#e8eef6'><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M100 40 h120 a12 12 0 0 1 12 12 v56 a12 12 0 0 1 -12 12 h-70 l-24 22 v-22 h-26 a12 12 0 0 1 -12 -12 v-56 a12 12 0 0 1 12 -12 z'/></g><path d='M134 80 l18 18 l36 -40' fill='none' stroke='#3fd0b6' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/></g><text class='big' x='90' y='430'>Their yes, first</text><text class='kick' x='730' y='120'>STEP 6 OF 12</text><text class='nm' x='730' y='170'>Approval</text></g>
+<text class="line" x="730" y="230">Every figure on screen shows</text>
+<text class="line" x="730" y="258">the words it came from.</text>
+<text class="line t0" x="730" y="320">“We take up to 12 bookings a day.”</text>
+<text class="line t1" x="730" y="320">“Check-in takes 10 minutes.”</text>
+<text class="line t2" x="730" y="320">$85 + $40 = $125: worked out, shown.</text>
+<text class="tally" x="730" y="410">31 figures on screen · 31 backed</text>
+<rect x="80" y="479" width="1040" height="2" fill="#24324d"/><rect x='79' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='174' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='268' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='363' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='457' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='552' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='646' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='741' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='835' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='930' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='1024' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='1119' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/>
+<rect class="mk" x="72" y="466" width="16" height="28" rx="8" fill="#3fd0b6"/>
+</svg>
