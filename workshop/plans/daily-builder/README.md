@@ -22,7 +22,15 @@ repository and the site, all in one pull request that Bradley reviews and merges
 On 23 December 2026 Bradley closed four of its drafts unmerged as too easy and not valuable. The
 prompt now sets a bar before anything is built: a plain chatbot, given the job in one sentence, must
 clearly fall short, and a program must check part of the result. A project may grow over up to five
-runs, and a draft nobody has reviewed is left alone. No run has used the new prompt yet.
+runs, and a draft nobody has reviewed is left alone.
+
+Later the same day it gained a steering issue, "Daily builder: steering and log", made on its first
+run from [`steering-issue.md`](steering-issue.md). The issue is its memory between runs (a ranked
+backlog and the lessons from every merged or closed draft) and Bradley's controls: "next", "never",
+"pause" and "resume", written as comments. Each run checks that `main` is healthy first, spends the
+days a draft waits for review testing the next candidates against a plain chatbot, posts one log
+comment, and messages Bradley only when there is something to review or decide. No run has used
+this prompt yet.
 
 ## Overview
 
