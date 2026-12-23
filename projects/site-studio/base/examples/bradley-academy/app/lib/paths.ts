@@ -6,7 +6,7 @@ const BASE = import.meta.env.BASE_URL; // always ends with "/"
 export const media = (src: string) => `${BASE}media/${src}`;
 
 /** Routes the React app renders. Everything else under "/" is a published page outside the app. */
-export const isAppRoute = (href: string) => href === "/" || ["/about", "/research", "/tools", "/privacy"].some((p) => href === p || href.startsWith(`${p}#`)) || href.startsWith("/tools/");
+export const isAppRoute = (href: string) => href === "/" || ["/about", "/research", "/tools", "/privacy", "/featured/cosmic-zoom"].some((p) => href === p || href.startsWith(`${p}#`)) || href.startsWith("/tools/");
 
 /** The address GitHub Pages serves a route at, with its closing slash: without it every link is a redirect. */
 export const routeHref = (href: string) => href.replace(/^([^#]*[^/#])(#.*)?$/, "$1/$2");

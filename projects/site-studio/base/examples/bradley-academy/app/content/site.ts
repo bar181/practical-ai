@@ -99,6 +99,51 @@ export const practical = {
   classroom: { text: "My open-source teaching work: the tools I build from what I teach.", link: "About Bradley" },
 };
 
+// The featured explainer: a band on the tools page, and its own page. Facts come from
+// the plan, workshop/plans/cinematic-explainer/README.md; the prompt is read from it by scripts/sync.mjs.
+export const featured = {
+  path: "/featured/cosmic-zoom",
+  explainer: "/featured/cosmic-zoom.html",
+  start: "",
+  plan: "https://github.com/bar181/practical-ai/tree/main/workshop/plans/cinematic-explainer",
+  kicker: "Featured: a cinematic explainer",
+  hook: "How small can anything be? Zoom from the Planck length to the edge of the observable universe.",
+  lead: "38 stops, a narrator you can hear, music made in your browser, and every picture drawn in code, in one page made with AI. Watch it, then build one about your own topic.",
+  play: "Start the journey",
+  build: "Build one like it",
+  fullScreen: "Open it full screen",
+  poster: "featured/poster.webp",
+  frameTitle: "Cosmic Zoom: from the Planck length to the observable universe",
+  title: "Cosmic Zoom: a cinematic explainer you can build",
+  description: "Zoom from the Planck length to the edge of the universe in 38 stops, in one page made with AI. Watch it, then copy one prompt to build your own.",
+  card: "featured/social.jpg",
+  watching: {
+    heading: "What you are watching",
+    points: [
+      { title: "One journey, 38 stops", text: "From 1.6 × 10⁻³⁵ m to about 93 billion light-years, every stop compared with you, at 1.7 m." },
+      { title: "Drawn and scored in code", text: "No image or sound files: the page draws all 38 pictures and plays its own music, in one 83 KB file." },
+      { title: "You set the pace", text: "Pause, step, jump to any stop or share a link to one. Narration and music start only when you ask. It works on a phone and with motion off." },
+    ],
+  },
+  how: {
+    heading: "Build one like it",
+    lead: "Paste this into Claude, ChatGPT or Gemini. Your chatbot shows you the example, then outlines the steps to build one about your topic.",
+    stepsHeading: "The eight steps",
+    steps: [
+      "Pick one journey, and the question that opens it.",
+      "Write the stops as data, with a source for every number.",
+      "Check the facts before anything is drawn.",
+      "Write the narration in story order.",
+      "Choose the pictures: drawn in code, your photos, or generated.",
+      "Build the stage: the picture, the facts and the controls.",
+      "Add the camera: smooth moves, and stills with motion off.",
+      "Check it on a phone, then share the link.",
+    ],
+    planLink: "The plan, with the workflow, picture options and skills",
+  },
+  status: { label: "Plan", text: "A plan for a new tool. The example is finished, and its figures were checked against sources by AI on 23 December 2026. The starter prompt has not yet been tried by a person." },
+};
+
 type Step = { step: string; title: string; text: string; link?: { href: string; label: string } };
 
 export const about = {
