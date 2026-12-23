@@ -29,7 +29,7 @@ narrator's voice and music added, and seven stops corrected after a check of eve
 | A camera | A smooth zoom on a log scale, with the old picture fading as the new one arrives | The jump between stops feels like travel, not a slide change |
 | Pictures drawn in code | Every picture is SVG drawn by the page itself, from a fixed seed | 38 pictures in one 83 KB file, the same every time, sharp at any size |
 | Instruments | The power of ten, the frame width, a scale bar and a ruler with a marker | The reader always knows where they are |
-| Sound, when asked | A narrator's voice from the reader's own device, and music the page makes itself | No sound files, and nothing plays until the reader taps |
+| Sound, on by default | A narrator's voice from the reader's own device, and music the page makes itself | No sound files, and nothing plays until the reader taps |
 | Control | Play and pause, previous and next, speed, a strip of stops, keys, and a link for each stop (#planck-length) | The reader sets the pace, and can share one exact moment |
 | For everyone | A phone layout, reduced motion respected, and a screen-reader line for each stop | It works on a phone, with motion off, and without sight |
 

@@ -122,7 +122,7 @@ export const featured = {
     points: [
       { title: "One journey, 38 stops", text: "From 1.6 × 10⁻³⁵ m to about 93 billion light-years, every stop compared with you, at 1.7 m." },
       { title: "Drawn and scored in code", text: "No image or sound files: the page draws all 38 pictures and plays its own music, in one 83 KB file." },
-      { title: "You set the pace", text: "Pause, step, jump to any stop or share a link to one. Narration and music start only when you ask. It works on a phone and with motion off." },
+      { title: "You set the pace", text: "Pause, step, jump to any stop or share a link to one. Narration and music are on, and start with your first tap. It works on a phone and with motion off." },
     ],
   },
   how: {
