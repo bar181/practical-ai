@@ -18,9 +18,14 @@ generated from scratch: every page on the site is a file already checked in.
 
 The home page and the tool pages are the React site in projects/site-studio/, which the workflow
 builds and copies over this folder.
+
+Last, every page here gets what a search engine and a link preview need: a canonical address, a
+description, an icon and a preview picture. The sample pages, about invented businesses, are marked noindex, so
+no search or AI answer takes them for real; their links still work. The rest go in /sitemap-examples.xml.
+The site's address is SITE_URL, as in site.config.ts.
 Run: python3 workshop/tools/build_site.py _site
 """
-import html, os, shutil, sys
+import html, os, re, shutil, sys
 
 if len(sys.argv) != 2:
     sys.exit(__doc__)
@@ -28,6 +33,28 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.abspath(sys.argv[1])
 STUDIO = os.path.join(ROOT, "projects", "artifact-studio")
 REPO = "https://github.com/bar181/practical-ai"
+SITE = os.environ.get("SITE_URL", "https://bar181.github.io/practical-ai").rstrip("/")
+
+# Sample pages about invented businesses, courses and people, or copies made to compare.
+SAMPLES = re.compile(r"""artifact-studio/(try-it-keynote|base/examples/(report|voice-(?!explainer|visionary)[a-z]+|before-after/.+|instant/.+-(before|after)))\.html
+    |tone-studio/base/examples/[a-z-]+/landing\.html
+    |web-sections/base/examples/(?!index)[a-z-]+\.html
+    |website-audit/base/report-template\.html""", re.X)
+# The same page at two addresses: the one to list.
+SAME_AS = {"reports/rare-find.html": "rare-find/how-it-was-made.html"}
+# Descriptions for pages that do not carry their own.
+ABOUT = {
+    "artifact-studio/showcase.html": "Artifact Studio's showcase: photo, scroll and cinematic effects, layouts, social picture sizes and seven voices, live on one page.",
+    "artifact-studio/components.html": "Artifact Studio's components: four pages, four decks, every part, the design ideas, the picker and the skill, live on one page.",
+    "artifact-studio/base/examples/photo-effects.html": "One picture shown three ways: a page an AI assistant made from one prompt, unedited, with the prompt to make your own.",
+    "artifact-studio/base/examples/voice-explainer.html": "How to use Artifact Studio, as a page an AI assistant made from one prompt, unedited, with the prompt to make your own.",
+    "rare-find/index.html": "Rare Find: the daily trivia game where the right answer nobody else thought of wins. Free, in your browser.",
+    "rare-find/how-it-was-made.html": "How to build a game like Rare Find with an AI agent.",
+    "reports/2026-11-15-artifact-studio-library.html": "How Artifact Studio became a library: what was built on 15 November 2026, how to use it, and what was not checked.",
+    "reports/2026-11-15-artifact-studio-library-deck.html": "How Artifact Studio became a library: the slide deck of the 15 November 2026 report.",
+    "website-audit/base/examples/bradley-academy-report.html": "A worked Website audit report: this site, checked and scored on 22 November 2026, with the fixes in order.",
+    "web-sections/base/template/post-previews.html": "Web Sections: preview frames that show a social post as it will look before you publish it.",
+}
 
 
 def copy(src, dst):
@@ -130,6 +157,45 @@ page("artifact-studio/index.html", "Artifact Studio: every example",
       ("Made by an AI from one prompt, unedited", [("try-it-keynote.html", "The page the try-it prompt made", "a scrolling keynote")] + sorted(examples)),
       ("One client lesson, made by the author from one source", lesson),
       ("Make your own", [(f"{REPO}/tree/main/projects/artifact-studio#try-it-now", "Copy the try-it prompt into your chatbot", "")])])
+
+def finish(rel):
+    """Add the canonical address, description and preview to one page. Returns its address if it should be listed."""
+    path = os.path.join(OUT, rel)
+    text = open(path, encoding="utf-8").read()
+    head = text[:text.lower().find("</head>")]
+    listed = SAME_AS.get(rel, rel)
+    address = f"{SITE}/" + re.sub(r"(^|/)index[.]html$", r"\1", listed)
+    own = re.search(r'<meta name="description" content="([^"]*)"', head)
+    about = own.group(1) if own else html.escape(ABOUT.get(listed, ""))
+    hidden = bool(SAMPLES.fullmatch(rel)) or 'name="robots"' in head
+    if not about and not hidden:
+        sys.exit(f"{rel}: add a description to the page, or to ABOUT in build_site.py")
+    name = html.escape(html.unescape(re.search(r"<title>(.*?)</title>", head, re.S).group(1)).strip())
+    project = rel.split("/")[0] if not rel.startswith("reports/") else os.path.basename(rel)[:-5]
+    card = f"{project}/card.webp" if os.path.exists(os.path.join(ROOT, "projects", project, "_build", "img", "card.webp")) else "shared/bradley-ross-avatar.webp"
+    tags = []
+    if hidden:
+        if 'name="robots"' not in head: tags.append('<meta name="robots" content="noindex, follow">')
+    else:
+        tags.append(f'<link rel="canonical" href="{address}">')
+    if 'rel="icon"' not in head: tags.append(f'<link rel="icon" href="{SITE}/favicon.svg" type="image/svg+xml">')
+    if about and not own: tags.append(f'<meta name="description" content="{about}">')
+    if 'property="og:' not in head:
+        tags += ['<meta property="og:type" content="website">', '<meta property="og:site_name" content="Bradley Academy">',
+                 f'<meta property="og:title" content="{name}">', f'<meta property="og:url" content="{address}">',
+                 f'<meta property="og:image" content="{SITE}/media/{card}">', '<meta name="twitter:card" content="summary">']
+        if about: tags.append(f'<meta property="og:description" content="{about}">')
+    at = text.index("</title>") + len("</title>")
+    open(path, "w", encoding="utf-8").write(text[:at] + "\n" + "\n".join(tags) + text[at:])
+    return None if hidden or rel in SAME_AS else address
+
+
+pages = sorted(os.path.relpath(os.path.join(d, f), OUT) for d, _, fs in os.walk(OUT) for f in fs if f.endswith(".html"))
+listed = [a for a in map(finish, pages) if a]
+open(os.path.join(OUT, "sitemap-examples.xml"), "w", encoding="utf-8").write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{html.escape(a)}</loc></url>\n" for a in listed) + "</urlset>\n")
+print(f"search: {len(listed)} pages listed, {len(pages) - len(listed)} samples and copies left out")
 
 count = sum(len(fs) for _, _, fs in os.walk(OUT))
 print(f"site: {count} files -> {OUT}")

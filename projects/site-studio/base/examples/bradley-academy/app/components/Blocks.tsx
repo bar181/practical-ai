@@ -1,9 +1,11 @@
 import type { Block, Picture } from "../content/types";
+import { pictureInfo } from "../lib/pictures";
 import { media, pageHref } from "../lib/paths";
 import { SmartLink } from "./SmartLink";
 
 function Pic({ p }: { p: Picture }) {
-  const img = <img src={media(p.src)} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />;
+  const size = pictureInfo(p.src);
+  const img = <img src={media(p.src)} alt={p.alt} width={p.width ?? size.width} height={p.height ?? size.height} loading="lazy" decoding="async" />;
   // A picture of a live page opens that page: the picture and its caption are one tap target.
   if (p.href) {
     return (

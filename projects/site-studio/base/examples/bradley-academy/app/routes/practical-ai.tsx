@@ -53,7 +53,7 @@ export default function PracticalAI() {
               const t = bySlug(slug);
               return (
                 <li key={slug} data-cine-item>
-                  <Link to={`/tools/${t.slug}`} viewTransition>
+                  <Link to={`/tools/${t.slug}/`} viewTransition>
                     <img src={cardPicture(slug)} alt="" width={640} height={480} decoding="async" />
                     <span>{t.name}</span>
                   </Link>
@@ -79,7 +79,7 @@ export default function PracticalAI() {
                   const t = bySlug(slug);
                   return (
                     <li key={slug} data-cine-item>
-                      <Link to={`/tools/${t.slug}`} viewTransition>
+                      <Link to={`/tools/${t.slug}/`} viewTransition>
                         {/* The picture is a glimpse of what the tool makes; the words beside it name it. */}
                         <img src={cardPicture(slug)} alt="" width={640} height={480} loading="lazy" decoding="async" />
                         <span className="tool-card-name"><Glyph slug={t.slug} className="glyph glyph-sm" /><strong>{t.name}</strong></span>
@@ -119,7 +119,7 @@ export default function PracticalAI() {
           <ul className="gets">
             {home.idea.points.map((p) => <li key={p.title} data-cine-item><h3>{p.title}</h3><p>{p.text}</p></li>)}
           </ul>
-          <p className="idea-credit" data-cine-item>{practical.classroom.text} <Link to="/about" viewTransition>{practical.classroom.link}</Link></p>
+          <p className="idea-credit" data-cine-item>{practical.classroom.text} <Link to="/about/" viewTransition>{practical.classroom.link}</Link></p>
         </div>
       </section>
 

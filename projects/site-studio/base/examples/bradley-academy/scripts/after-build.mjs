@@ -1,9 +1,10 @@
-// Runs after the build: a 404 page for GitHub Pages, a sitemap and robots.txt.
+// Runs after the build: a 404 page for GitHub Pages, a sitemap, robots.txt and the files for AI agents.
 import { copyFileSync, cpSync, existsSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { toolSlugs } from "../app/content/slugs.ts";
-import { siteBase, siteUrl } from "../site.config.ts";
+import { aiCrawlers, contentSignals, siteBase, siteUrl } from "../site.config.ts";
+import { writeAgentFiles } from "./agent-files.mjs";
 
 const client = join(dirname(fileURLToPath(import.meta.url)), "..", "build", "client");
 // With a base path such as "/practical-ai/", React Router writes the pre-rendered pages into a folder of
@@ -27,5 +28,17 @@ writeFileSync(
     .map((p) => `  <url><loc>${siteUrl}${p}</loc></url>`)
     .join("\n")}\n</urlset>\n`,
 );
-writeFileSync(join(client, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
-console.log(`after-build: 404.html, sitemap.xml with ${paths.length} pages, robots.txt`);
+const repo = join(client, "..", "..", "..", "..", "..", "..", "..");
+// In the repository, workshop/tools/build_site.py adds the published pages and their own sitemap.
+const inRepo = existsSync(join(repo, "workshop", "tools", "build_site.py"));
+// A crawler obeys only the group that names it, so both groups carry the whole policy.
+const policy = `Content-Signal: ${Object.entries(contentSignals).map(([k, v]) => `${k}=${v}`).join(", ")}\nAllow: /\n`;
+writeFileSync(join(client, "robots.txt"), `# Every crawler may read this site.
+User-agent: *
+${policy}
+# AI crawlers and assistants are welcome: search, answers and training.
+${aiCrawlers.map((bot) => `User-agent: ${bot}\n`).join("")}${policy}
+Sitemap: ${siteUrl}/sitemap.xml
+${inRepo ? `Sitemap: ${siteUrl}/sitemap-examples.xml\n` : ""}`);
+const agent = writeAgentFiles({ client, repo, paths });
+console.log(`after-build: 404.html, sitemap.xml with ${paths.length} pages, robots.txt, ${agent.pages} pages as Markdown, ${agent.skills} skills, .well-known`);
