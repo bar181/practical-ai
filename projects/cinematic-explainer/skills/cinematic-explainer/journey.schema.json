@@ -2,45 +2,139 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/bar181/practical-ai/tree/main/projects/cinematic-explainer/skills/cinematic-explainer/journey.schema.json",
   "title": "Cinematic Explainer journey",
-  "description": "The shape of a journey file. The rules a shape cannot express (every number backed by a quoted fact, quotes found in local sources, arithmetic redone) are checked by scripts/check_journey.py.",
+  "description": "The shape of a journey file. The rules a shape cannot express (every number backed by a quoted fact, quotes found in local sources, arithmetic redone, moments that have what they move, quiz answers traced to their stop) are checked by scripts/check_journey.py.",
   "type": "object",
-  "required": ["title", "question", "axis", "sources", "stops"],
+  "required": [
+    "title",
+    "question",
+    "axis",
+    "sources",
+    "stops"
+  ],
   "properties": {
-    "title": { "type": "string", "minLength": 1 },
-    "question": { "type": "string", "minLength": 1 },
-    "audience": { "type": "string" },
-    "invented": { "type": "string" },
-    "closing": { "type": "string" },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audience": {
+      "type": "string"
+    },
+    "invented": {
+      "type": "string"
+    },
+    "closing": {
+      "type": "string"
+    },
     "axis": {
       "type": "object",
-      "required": ["kind"],
+      "required": [
+        "kind"
+      ],
       "properties": {
-        "kind": { "enum": ["size", "time", "steps", "layers", "other"] },
-        "scale": { "enum": ["log", "linear", "order"], "default": "order" },
-        "label": { "type": "string" }
+        "kind": {
+          "enum": [
+            "size",
+            "time",
+            "steps",
+            "layers",
+            "other"
+          ]
+        },
+        "scale": {
+          "enum": [
+            "log",
+            "linear",
+            "order"
+          ],
+          "default": "order"
+        },
+        "label": {
+          "type": "string"
+        },
+        "scene": {
+          "enum": [
+            "path",
+            "timeline",
+            "stack",
+            "ruler"
+          ],
+          "description": "The scene under the frame. Leave out to choose by kind: steps a path, time a timeline, layers a stack, size and other a ruler."
+        }
       }
     },
     "yardstick": {
       "type": "object",
-      "required": ["name", "value"],
-      "properties": { "name": { "type": "string" }, "value": { "type": "number", "exclusiveMinimum": 0 } }
+      "required": [
+        "name",
+        "value"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
     },
     "theme": {
       "type": "object",
-      "properties": { "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$" } }
+      "properties": {
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$"
+        }
+      }
     },
     "sources": {
       "type": "object",
       "additionalProperties": {
         "type": "object",
-        "required": ["title"],
+        "required": [
+          "title"
+        ],
         "properties": {
-          "title": { "type": "string" },
-          "url": { "type": "string", "pattern": "^https?://" },
-          "file": { "type": "string" },
-          "opened": { "type": "string", "format": "date" }
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "file": {
+            "type": "string"
+          },
+          "opened": {
+            "type": "string",
+            "format": "date"
+          },
+          "said": {
+            "type": "string",
+            "description": "Who said it and when, for words the person gave in conversation: trusted, not checked against a document"
+          }
         },
-        "anyOf": [{ "required": ["url"] }, { "required": ["file"] }]
+        "anyOf": [
+          {
+            "required": [
+              "url"
+            ]
+          },
+          {
+            "required": [
+              "file"
+            ]
+          },
+          {
+            "required": [
+              "said"
+            ]
+          }
+        ]
       }
     },
     "stops": {
@@ -48,28 +142,132 @@
       "minItems": 3,
       "items": {
         "type": "object",
-        "required": ["id", "name", "narration", "facts"],
+        "required": [
+          "id",
+          "name",
+          "narration",
+          "facts"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-          "name": { "type": "string" },
-          "value": { "type": "number" },
-          "measure": { "type": "string" },
-          "plain": { "type": "string" },
-          "comparison": { "type": "string" },
-          "narration": { "type": "string" },
-          "picture": { "type": "string" },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "measure": {
+            "type": "string"
+          },
+          "plain": {
+            "type": "string"
+          },
+          "comparison": {
+            "type": "string"
+          },
+          "narration": {
+            "type": "string"
+          },
+          "picture": {
+            "type": "string"
+          },
           "facts": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["says", "source"],
+              "required": [
+                "says",
+                "source"
+              ],
               "properties": {
-                "says": { "type": "string" },
-                "source": { "type": "string" },
-                "quote": { "type": "string" },
-                "calc": { "type": "string", "pattern": "^[0-9\\s+\\-*/().]+$" }
+                "says": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "calc": {
+                  "type": "string",
+                  "pattern": "^[0-9\\s+\\-*/().]+$"
+                }
               }
             }
+          },
+          "tip": {
+            "type": "string",
+            "description": "One practical line the viewer can use: words to say, a thing to do."
+          },
+          "moment": {
+            "description": "What moves inside the picture: draw, reveal (parts r1 to r6), count (the headline figure), fill (a part f).",
+            "oneOf": [
+              {
+                "enum": [
+                  "draw",
+                  "reveal",
+                  "count",
+                  "fill"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "draw",
+                    "reveal",
+                    "count",
+                    "fill"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "tip_label": {
+      "type": "string",
+      "description": "The label before each stop's tip, such as \"Say it at the counter\". Default \"Try it\"."
+    },
+    "quiz": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "stop",
+          "ask",
+          "choices",
+          "answer"
+        ],
+        "properties": {
+          "stop": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "ask": {
+            "type": "string",
+            "minLength": 1
+          },
+          "choices": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "answer": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
           }
         }
       }

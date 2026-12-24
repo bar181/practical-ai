@@ -17,8 +17,8 @@ button{font:inherit;color:inherit}
 header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header h1{font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-weight:650;margin:0;color:var(--mute)}
 header .where{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
-.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:stretch}
-.frame{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:radial-gradient(60% 70% at 50% 45%,color-mix(in srgb,var(--accent) 10%,#0a1222),#060a13 75%),repeating-linear-gradient(0deg,transparent 0 39px,#ffffff08 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,#ffffff08 39px 40px);border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:start}
+.frame{position:relative;width:100%;min-width:0;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:radial-gradient(60% 70% at 50% 45%,color-mix(in srgb,var(--accent) 10%,#0a1222),#060a13 75%),repeating-linear-gradient(0deg,transparent 0 39px,#ffffff08 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,#ffffff08 39px 40px);border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
 .frame .layer{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink)}
 .frame svg{width:88%;height:88%}
 .frame .a{fill:var(--accent)}
@@ -35,7 +35,7 @@ header .where{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut
 @keyframes enterB{from{opacity:0;transform:scale(.8);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes leaveB{to{opacity:0;transform:scale(1.22);filter:blur(4px)}}
 @keyframes drift{to{transform:scale(1.05)}}
-.card{background:color-mix(in srgb,var(--bg2) 82%,transparent);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:10px;min-height:100%}
+.card{background:color-mix(in srgb,var(--bg2) 82%,transparent);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .kicker{font-size:13px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;font-weight:650}
 .card h2{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.15}
 .plain{margin:0;color:var(--ink)}
@@ -79,8 +79,56 @@ footer{color:var(--mute);font-size:13px;display:flex;gap:14px;flex-wrap:wrap;jus
 .intro button{min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:#0e172a;cursor:pointer;font-weight:650}
 .intro button.primary{background:var(--accent);border-color:var(--accent);color:#06221d}
 .closing{color:var(--ink);font-weight:650}
-@media (max-width:820px){.stage{grid-template-columns:1fr}.factbtn{min-height:44px}.frame{aspect-ratio:4/3}.caption{min-height:0}.controls .speed{margin-left:0}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tip{margin:0;font-size:15px;background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:10px;padding:8px 12px}
+.tip b{color:var(--accent);font-weight:700;margin-right:4px}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffffff14 50%,transparent 65%);transform:translateX(-120%)}
+.frame.sweep::after{animation:sweep 1.1s ease-out}
+@keyframes sweep{to{transform:translateX(120%)}}
+.m-draw .dr{stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw 1.5s cubic-bezier(.4,.1,.2,1) .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.m-fill .f{clip-path:inset(100% 0 0 0);animation:fill 2.6s cubic-bezier(.3,.1,.3,1) .4s forwards}
+@keyframes fill{to{clip-path:inset(0 0 0 0)}}
+.map{margin:0 4px}
+.map svg{display:block;width:100%;height:auto;overflow:visible}
+.map .route{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round}
+.map .done{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 1;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
+.map .st{fill:#0e172a;stroke:var(--mute);stroke-width:2;cursor:pointer;transition:fill .4s,stroke .4s}
+.map .st.past{fill:color-mix(in srgb,var(--accent) 55%,#0e172a);stroke:var(--accent)}
+.map .st.now{fill:var(--accent);stroke:#fff;stroke-width:3}
+.map .ring{fill:none;stroke:var(--accent);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.4)}}
+.map .lbl{fill:var(--ink);font:600 15px system-ui,sans-serif}
+.map .sub{fill:var(--mute);font:13px system-ui,sans-serif}
+.map .tl{stroke:var(--line);stroke-width:3}
+.map .tk{stroke:var(--mute);stroke-width:2;opacity:.6}
+.map .span{fill:var(--accent);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.map .mk{fill:var(--accent);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.map .slab{fill:#0e172a;stroke:var(--line);stroke-width:1.5;transition:transform .7s cubic-bezier(.2,.7,.2,1),fill .4s;cursor:pointer}
+.map .slab.past{fill:color-mix(in srgb,var(--accent) 22%,#0e172a)}
+.map .slab.now{fill:var(--accent);stroke:#fff}
+.ruler .mag{position:absolute;top:-14px;transform:translateX(-50%);transition:left .9s cubic-bezier(.2,.7,.2,1);font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+.controls .quizbtn{border-color:var(--accent)}
+.controls .quizbtn.ready{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent);animation:glow 1.6s ease-in-out 3}
+@keyframes glow{50%{box-shadow:0 0 22px 4px color-mix(in srgb,var(--accent) 60%,transparent)}}
+.quiz{border:1px solid var(--accent);border-radius:var(--r);background:#0a1120;padding:6px 22px 20px}
+.quiz[hidden]{display:none}
+.quiz h3{font-size:18px;margin:14px 0 2px}
+.quiz .qn{color:var(--mute);font-size:14px;margin:0 0 10px}
+.quiz .qa{font-size:20px;font-weight:650;margin:0 0 12px}
+.quiz .qc{display:grid;gap:8px;max-width:620px}
+.quiz .qc button,.quiz .qnav button{text-align:left;background:#0e172a;border:1px solid var(--line);border-radius:10px;min-height:48px;padding:8px 14px;cursor:pointer;font-size:16px}
+.quiz .qc button:hover:not(:disabled){border-color:var(--accent)}
+.quiz .qc button.right{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,#0e172a)}
+.quiz .qc button.wrong{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,#0e172a)}
+.quiz .qc button:disabled{cursor:default;color:var(--ink)}
+.quiz .qf{min-height:1.5em;margin:12px 0 0}
+.quiz .qf q{color:var(--ink)}
+.quiz .qf .src{color:var(--mute);font-size:14px}
+.quiz .qnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quiz .qnav button.primary{background:var(--accent);color:#06221d;border-color:var(--accent);font-weight:700}
+.quiz .score{font-size:24px;font-weight:750;margin:8px 0}
+@media (max-width:820px){.controls{position:sticky;bottom:0;z-index:3;padding:8px 0;background:linear-gradient(180deg,transparent,var(--bg2) 30%)}.stage{grid-template-columns:1fr}.factbtn{min-height:44px}.frame{aspect-ratio:4/3}.caption{min-height:0}.controls .speed{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.frame::after{display:none}}
 </style>
 </head>
 <body>
@@ -101,21 +149,25 @@ footer{color:var(--mute);font-size:13px;display:flex;gap:14px;flex-wrap:wrap;jus
       <h2 id="stopname"></h2>
       <p class="plain" id="plain"></p>
       <p class="compare" id="compare"></p>
+      <p class="tip" id="tip" hidden><b id="tipLabel"></b><span id="tipText"></span></p>
       <p class="caption" id="caption" aria-hidden="true"></p>
       <button class="factbtn" id="factbtn" aria-controls="facts"></button>
     </section>
   </main>
-  <div class="ruler" id="ruler" aria-hidden="true"><div class="track"></div><div class="marker" id="marker"></div><div class="ends"><span id="end0"></span><span id="end1"></span></div></div>
+  <div class="map" id="map" aria-hidden="true" hidden></div>
+  <div class="ruler" id="ruler" aria-hidden="true"><div class="track"></div><div class="marker" id="marker"></div><div class="ends"><span id="end0"></span><span id="end1"></span></div><span class="mag" id="mag"></span></div>
   <nav class="controls" aria-label="Player">
     <button id="restart" aria-label="Back to the start">⏮</button>
     <button id="prev" aria-label="Previous stop">◀</button>
     <button id="play" class="play" aria-pressed="false">▶ Play</button>
     <button id="next" aria-label="Next stop">▶</button>
     <button id="speed" class="speed" aria-label="Playback speed">1×</button>
+    <button id="quizbtn" class="quizbtn" aria-controls="quiz" aria-expanded="false" hidden>✓ Check yourself</button>
   </nav>
   <nav class="chips" id="chips" aria-label="All stops"></nav>
+  <section class="quiz" id="quiz" hidden aria-label="Check yourself"></section>
   <section class="facts" id="facts" hidden aria-label="Every figure and its source"></section>
-  <footer><span id="tally"></span><span id="note"></span><span>Keys: ← → to step, Space to play or pause, F for the facts.</span></footer>
+  <footer><span id="tally"></span><span id="note"></span><span id="keys">Keys: ← → to step, Space to play or pause, F for the facts.</span></footer>
   <p class="sr" aria-live="polite" id="live"></p>
 </div>
 <div class="intro" id="intro"><div class="box">
@@ -123,7 +175,7 @@ footer{color:var(--mute);font-size:13px;display:flex;gap:14px;flex-wrap:wrap;jus
   <div class="go"><button class="primary" id="introPlay">▶ Play the journey</button><button id="introStep">Step through it</button></div>
 </div></div>
 <script>
-const J = {"title":"A bike's day at Harbour Lane","question":"What happens to a customer's bike between the booking and the thank-you?","audience":"New staff at Harbour Lane Bikes, an invented bike shop","invented":"Harbour Lane Bikes and its handbook are invented for this example. No real shop or person is described.","axis":{"kind":"steps","scale":"order","label":"Step"},"theme":{"accent":"#3fd0b6"},"closing":"Twelve steps, one promise: the customer always knows where their bike is.","sources":{"H":{"title":"Harbour Lane Bikes service handbook (invented)","file":"handbook.md"}},"stops":[{"id":"booking","name":"Booking","measure":"Up to 12 a day","plain":"A text reminder goes out 24 hours before drop-off.","comparison":"Twelve bikes is a full day for the workshop.","narration":"It starts before the bike arrives. The customer books, and 24 hours before drop-off a reminder lands on their phone.","facts":[{"says":"up to 12 bookings a day","source":"H","quote":"We take up to 12 bookings a day."},{"says":"a text reminder 24 hours before drop-off","source":"H","quote":"Every booking gets a text reminder 24 hours before drop-off."}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='128' y='22' width='64' height='124' rx='10'/><path d='M152.0 136 h16'/><path d='M140 46 h40 M140 60 h40 M140 74 h40 M140 88 h40 M140 102 h40 M153 46 v56 M167 46 v56'/><\/g><circle class='a' cx='174' cy='81' r='6'/><circle class='s' cx='236' cy='54' r='18'/><path class='a' d='M228 54 l6 6 l11 -12' fill='none' stroke-width='3'/>"},{"id":"check-in","name":"Check-in","measure":"10 minutes","plain":"Walk round the bike with the customer and note every scratch.","comparison":"About as long as it takes to drink a coffee.","narration":"Ten minutes, side by side with the customer. Every scratch goes on the ticket, and the bike is photographed from both sides.","facts":[{"says":"check-in takes 10 minutes","source":"H","quote":"Check-in takes 10 minutes."},{"says":"photographed from both sides","source":"H","quote":"photograph the bike from both sides"}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(-30 0) scale(1)'><circle cx='110' cy='120' r='28'/><circle cx='210' cy='120' r='28'/><path d='M110 120 L140 82 L196 82 L210 120 M140 82 L160 120 L196 82 M160 120 L110 120 M132 72 L150 72 M140 82 L136 72 M196 82 L190 64 L206 61'/><\/g><rect x='222' y='30' width='56' height='72' rx='6'/><path d='M234 48 h32 M234 60 h32 M234 72 h20'/><\/g><circle class='a' cx='150' cy='98' r='5'/><circle class='a' cx='180' cy='86' r='5'/>"},{"id":"the-tag","name":"The tag","measure":"One number, everywhere","plain":"The tag number goes on the ticket, the photos and the invoice.","comparison":"Like a luggage tag at an airport: it follows the bike everywhere.","narration":"The bike gets a name: a numbered tag on the handlebar. From here on, the ticket, the photos and the invoice all carry it.","facts":[{"says":"a numbered tag on the handlebar","source":"H","quote":"Every bike gets a numbered tag on the handlebar."},{"says":"on the ticket, the photos and the invoice","source":"H","quote":"The tag number goes on the ticket, the photos and the invoice."}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M70 60 C110 40 210 40 250 60 M160 46 v100 M130 150 h60'/><path d='M200 50 L214 92'/><\/g><g transform='rotate(-14 214 112)'><rect class='a' x='196' y='92' width='38' height='52' rx='6'/><circle cx='215' cy='102' r='4' fill='#0b1220'/><path d='M204 118 h22 M204 128 h16' stroke='#0b1220' stroke-width='3' stroke-linecap='round'/><\/g>"},{"id":"inspection","name":"Inspection","measure":"Within 2 hours","plain":"A mechanic works through the 21-point checklist.","comparison":"Every bike gets the same 21 questions, in the same order.","narration":"Within 2 hours a mechanic looks the bike over, point by point, against the 21-point checklist.","facts":[{"says":"within 2 hours of check-in, using the 21-point checklist","source":"H","quote":"A mechanic inspects the bike within 2 hours of check-in, using the 21-point checklist."}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='110' y='18' width='100' height='140' rx='8'/><path d='M140 12 h40 v14 h-40 z'/><path d='M150 50 h44 M150 76 h44 M150 102 h44 M150 128 h30'/><\/g><path d='M124 50 l5 5 l9 -10 M124 76 l5 5 l9 -10 M124 102 l5 5 l9 -10' fill='none' stroke='var(--accent)' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='131' cy='128' r='6' fill='none' stroke='currentColor' stroke-width='3'/>"},{"id":"the-quote","name":"The quote","measure":"$85 for a standard service","plain":"A written quote goes by text before any work starts.","comparison":"The customer knows the price before a single bolt is turned.","narration":"Nothing is a surprise. The customer gets a written quote by text before any work starts.","facts":[{"says":"a standard service is $85","source":"H","quote":"A standard service is $85."},{"says":"a written quote by text before any work starts","source":"H","quote":"The customer gets a written quote by text before any work starts."}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='128' y='22' width='64' height='124' rx='10'/><path d='M152.0 136 h16'/><\/g><rect class='s' x='138' y='40' width='46' height='30' rx='8'/><rect class='a' x='146' y='80' width='40' height='40' rx='8'/><text x='166' y='108' text-anchor='middle' font-size='24' font-weight='700' fill='#0b1220' font-family='system-ui,sans-serif'>$<\/text>"},{"id":"approval","name":"Approval","measure":"Their yes, first","plain":"If the job grows by more than $40, we stop and ask again.","comparison":"A standard service plus that margin is $125: past that, we ask.","narration":"No work starts without the customer's yes. If the job grows by more than $40, the tools go down and we ask again.","facts":[{"says":"adds more than $40, we stop and ask again","source":"H","quote":"it adds more than $40, we stop and ask again"},{"says":"a standard service is $85","source":"H","quote":"A standard service is $85."},{"says":"$125","source":"H","quote":"it adds more than $40, we stop and ask again","calc":"85 + 40"}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M100 40 h120 a12 12 0 0 1 12 12 v56 a12 12 0 0 1 -12 12 h-70 l-24 22 v-22 h-26 a12 12 0 0 1 -12 -12 v-56 a12 12 0 0 1 12 -12 z'/><\/g><path d='M134 80 l18 18 l36 -40' fill='none' stroke='var(--accent)' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/>"},{"id":"parts","name":"Parts","measure":"30 parts on the shelf","plain":"Anything else is ordered, usually 2 working days.","comparison":"The shelf covers the jobs we see most; the rest waits for the van.","narration":"The 30 parts we use most are already on the shelf. Anything else comes from the supplier, usually in 2 working days.","facts":[{"says":"the 30 most-used parts in stock","source":"H","quote":"We keep the 30 most-used parts in stock."},{"says":"usually 2 working days","source":"H","quote":"which usually takes 2 working days"}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M70 40 h180 M70 90 h180 M70 140 h180 M70 30 v120 M250 30 v120'/><rect x='84' y='58' width='34' height='32'/><rect x='126' y='66' width='26' height='24'/><rect x='196' y='60' width='40' height='30'/><rect x='92' y='110' width='40' height='30'/><rect x='186' y='114' width='28' height='26'/><\/g><rect class='a' x='160' y='56' width='30' height='34' rx='3'/><rect class='s' x='140' y='108' width='38' height='32' rx='3'/>"},{"id":"the-repair","name":"The repair","measure":"45 minutes on the stand","plain":"Every bolt is torqued to the figure printed on the part.","comparison":"Twelve bookings at 45 minutes each is 9 hours of stand time a day.","narration":"A standard service takes 45 minutes on the stand. No guessing: every bolt gets the torque printed on the part.","facts":[{"says":"a standard service takes 45 minutes on the stand","source":"H","quote":"A standard service takes 45 minutes on the stand."},{"says":"up to 12 bookings a day","source":"H","quote":"We take up to 12 bookings a day."},{"says":"9 hours of stand time","source":"H","quote":"A standard service takes 45 minutes on the stand.","calc":"12 * 45 / 60"}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(0 -22) scale(1)'><circle cx='110' cy='120' r='28'/><circle cx='210' cy='120' r='28'/><path d='M110 120 L140 82 L196 82 L210 120 M140 82 L160 120 L196 82 M160 120 L110 120 M132 72 L150 72 M140 82 L136 72 M196 82 L190 64 L206 61'/><\/g><path d='M160 98 L160 160 M130 160 h60 M160 118 L150 100'/><\/g><g transform='rotate(35 250 60)'><rect class='a' x='244' y='30' width='12' height='60' rx='4'/><circle cx='250' cy='30' r='12' fill='none' stroke='var(--accent)' stroke-width='5'/><\/g>"},{"id":"test-ride","name":"Test ride","measure":"At least 5 minutes","plain":"Round the block, before it is marked ready.","comparison":"Long enough to hear a click that the stand would hide.","narration":"Before anyone calls it ready, a mechanic rides it round the block for at least 5 minutes.","facts":[{"says":"a test ride of at least 5 minutes, round the block","source":"H","quote":"a test ride of at least 5 minutes, round the block"}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M20 160 C90 120 150 170 300 120' stroke-dasharray='2 10'/><g transform='translate(40 -4) scale(0.7)'><circle cx='110' cy='120' r='28'/><circle cx='210' cy='120' r='28'/><path d='M110 120 L140 82 L196 82 L210 120 M140 82 L160 120 L196 82 M160 120 L110 120 M132 72 L150 72 M140 82 L136 72 M196 82 L190 64 L206 61'/><\/g><path d='M60 88 h-30 M66 100 h-40 M60 112 h-24'/><\/g><circle class='a' cx='270' cy='40' r='14'/>"},{"id":"ready","name":"Ready","measure":"In by 10 am, ready by 5 pm","plain":"Same day, unless a part is on order. The customer gets a text.","comparison":"One working day, door to door.","narration":"Checked in by 10 in the morning, ready by 5 the same day, and a text tells the customer so.","facts":[{"says":"checked in by 10 am, ready by 5 pm the same day","source":"H","quote":"Bikes checked in by 10 am are ready by 5 pm the same day"},{"says":"we text the customer when it is ready","source":"H","quote":"We text the customer when it is ready."}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(-40 0) scale(1)'><circle cx='110' cy='120' r='28'/><circle cx='210' cy='120' r='28'/><path d='M110 120 L140 82 L196 82 L210 120 M140 82 L160 120 L196 82 M160 120 L110 120 M132 72 L150 72 M140 82 L136 72 M196 82 L190 64 L206 61'/><\/g><circle cx='250' cy='60' r='34'/><path d='M250 60 v-20 M250 60 l14 8'/><\/g><circle class='a' cx='226' cy='120' r='18'/><path d='M218 120 l6 6 l11 -12' fill='none' stroke='#0b1220' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/>"},{"id":"collection","name":"Collection","measure":"Held free for 14 days","plain":"Walk the customer through every change on the invoice.","comparison":"Two weeks of grace for a busy customer.","narration":"The customer comes back. We hold the bike free for 14 days, and at the counter we walk them through every change on the invoice.","facts":[{"says":"we hold a finished bike for 14 days free","source":"H","quote":"We hold a finished bike for 14 days free."},{"says":"walk the customer through every change on the invoice","source":"H","quote":"walk the customer through every change on the invoice"}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='60' y='24' width='92' height='128' rx='6'/><path d='M76 50 h60 M76 70 h60 M76 90 h40 M76 120 h60'/><g transform='translate(70 0) scale(0.72)'><circle cx='110' cy='120' r='28'/><circle cx='210' cy='120' r='28'/><path d='M110 120 L140 82 L196 82 L210 120 M140 82 L160 120 L196 82 M160 120 L110 120 M132 72 L150 72 M140 82 L136 72 M196 82 L190 64 L206 61'/><\/g><\/g><rect class='a' x='108' y='112' width='30' height='14' rx='3'/>"},{"id":"follow-up","name":"Follow-up","measure":"Three days later","plain":"A text asks how the bike is riding.","comparison":"Our work is covered for 30 days.","narration":"Three days later, one more text: how is it riding? Any fault caused by our work is fixed free within 30 days.","facts":[{"says":"any fault caused by our work is fixed free within 30 days","source":"H","quote":"Any fault caused by our work is fixed free within 30 days."},{"says":"three days after collection, we text to ask how the bike is riding","source":"H","quote":"Three days after collection, we text to ask how the bike is riding."}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='128' y='22' width='64' height='124' rx='10'/><path d='M152.0 136 h16'/><\/g><rect class='s' x='138' y='42' width='44' height='26' rx='8'/><path class='a' d='M160 128 c-22 -14 -28 -24 -28 -34 a12 12 0 0 1 28 -6 a12 12 0 0 1 28 6 c0 10 -6 20 -28 34 z'/>"}]};
+const J = {"title":"A bike's day at Harbour Lane","question":"What happens to a customer's bike between the booking and the thank-you?","audience":"New staff at Harbour Lane Bikes, an invented bike shop","invented":"Harbour Lane Bikes and its handbook are invented for this example. No real shop or person is described.","axis":{"kind":"steps","scale":"order","label":"Step"},"theme":{"accent":"#3fd0b6"},"closing":"Twelve steps, one promise: the customer always knows where their bike is.","sources":{"H":{"title":"Harbour Lane Bikes service handbook (invented)","file":"handbook.md"}},"stops":[{"id":"booking","name":"Booking","measure":"Up to 12 a day","plain":"A text reminder goes out 24 hours before drop-off.","comparison":"Twelve bikes is a full day for the workshop.","narration":"It starts before the bike arrives. The customer books, and 24 hours before drop-off a reminder lands on their phone.","facts":[{"says":"up to 12 bookings a day","source":"H","quote":"We take up to 12 bookings a day."},{"says":"a text reminder 24 hours before drop-off","source":"H","quote":"Every booking gets a text reminder 24 hours before drop-off."}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='128' y='22' width='64' height='124' rx='10'/><path d='M152.0 136 h16'/><path d='M140 46 h40 M140 60 h40 M140 74 h40 M140 88 h40 M140 102 h40 M153 46 v56 M167 46 v56'/><\/g><circle class='a' cx='174' cy='81' r='6'/><circle class='s' cx='236' cy='54' r='18'/><path class='a' d='M228 54 l6 6 l11 -12' fill='none' stroke-width='3'/>","tip":"“We’ll text you a reminder 24 hours before you drop it off.”","moment":"draw"},{"id":"check-in","name":"Check-in","measure":"10 minutes","plain":"Walk round the bike with the customer and note every scratch.","comparison":"About as long as it takes to drink a coffee.","narration":"Ten minutes, side by side with the customer. Every scratch goes on the ticket, and the bike is photographed from both sides.","facts":[{"says":"check-in takes 10 minutes","source":"H","quote":"Check-in takes 10 minutes."},{"says":"photographed from both sides","source":"H","quote":"photograph the bike from both sides"}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><g class='r1' transform='translate(-30 0) scale(1)'><circle cx='110' cy='120' r='28'/><circle cx='210' cy='120' r='28'/><path d='M110 120 L140 82 L196 82 L210 120 M140 82 L160 120 L196 82 M160 120 L110 120 M132 72 L150 72 M140 82 L136 72 M196 82 L190 64 L206 61'/><\/g><rect class='r2' x='222' y='30' width='56' height='72' rx='6'/><path class='r2' d='M234 48 h32 M234 60 h32 M234 72 h20'/><\/g><circle class='a r3' cx='150' cy='98' r='5'/><circle class='a r3' cx='180' cy='86' r='5'/>","tip":"“Let’s walk round it together, so we both know how it came in.”","moment":"reveal"},{"id":"the-tag","name":"The tag","measure":"One number, everywhere","plain":"The tag number goes on the ticket, the photos and the invoice.","comparison":"Like a luggage tag at an airport: it follows the bike everywhere.","narration":"The bike gets a name: a numbered tag on the handlebar. From here on, the ticket, the photos and the invoice all carry it.","facts":[{"says":"a numbered tag on the handlebar","source":"H","quote":"Every bike gets a numbered tag on the handlebar."},{"says":"on the ticket, the photos and the invoice","source":"H","quote":"The tag number goes on the ticket, the photos and the invoice."}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M70 60 C110 40 210 40 250 60 M160 46 v100 M130 150 h60'/><path d='M200 50 L214 92'/><\/g><g transform='rotate(-14 214 112)'><rect class='a' x='196' y='92' width='38' height='52' rx='6'/><circle cx='215' cy='102' r='4' fill='#0b1220'/><path d='M204 118 h22 M204 128 h16' stroke='#0b1220' stroke-width='3' stroke-linecap='round'/><\/g>","tip":"“This number is your bike’s name while it’s with us.”","moment":"draw"},{"id":"inspection","name":"Inspection","measure":"Within 2 hours","plain":"A mechanic works through the 21-point checklist.","comparison":"Every bike gets the same 21 questions, in the same order.","narration":"Within 2 hours a mechanic looks the bike over, point by point, against the 21-point checklist.","facts":[{"says":"within 2 hours of check-in, using the 21-point checklist","source":"H","quote":"A mechanic inspects the bike within 2 hours of check-in, using the 21-point checklist."}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='110' y='18' width='100' height='140' rx='8'/><path d='M140 12 h40 v14 h-40 z'/><path d='M150 50 h44 M150 76 h44 M150 102 h44 M150 128 h30'/><\/g><g fill='none' stroke='var(--accent)' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><path class='r1' d='M124 50 l5 5 l9 -10'/><path class='r2' d='M124 76 l5 5 l9 -10'/><path class='r3' d='M124 102 l5 5 l9 -10'/><\/g><circle class='r4' cx='131' cy='128' r='6' fill='none' stroke='currentColor' stroke-width='3'/>","tip":"“A mechanic will look it over within 2 hours.”","moment":"reveal"},{"id":"the-quote","name":"The quote","measure":"$85 for a standard service","plain":"A written quote goes by text before any work starts.","comparison":"The customer knows the price before a single bolt is turned.","narration":"Nothing is a surprise. The customer gets a written quote by text before any work starts.","facts":[{"says":"a standard service is $85","source":"H","quote":"A standard service is $85."},{"says":"a written quote by text before any work starts","source":"H","quote":"The customer gets a written quote by text before any work starts."}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='128' y='22' width='64' height='124' rx='10'/><path d='M152.0 136 h16'/><\/g><rect class='s' x='138' y='40' width='46' height='30' rx='8'/><rect class='a f' x='146' y='80' width='40' height='40' rx='8'/><text x='166' y='108' text-anchor='middle' font-size='24' font-weight='700' fill='#0b1220' font-family='system-ui,sans-serif'>$<\/text>","tip":"“You’ll get the price by text before we touch it.”","moment":["count","fill"]},{"id":"approval","name":"Approval","measure":"Their yes, first","plain":"If the job grows by more than $40, we stop and ask again.","comparison":"A standard service plus that margin is $125: past that, we ask.","narration":"No work starts without the customer's yes. If the job grows by more than $40, the tools go down and we ask again.","facts":[{"says":"adds more than $40, we stop and ask again","source":"H","quote":"it adds more than $40, we stop and ask again"},{"says":"a standard service is $85","source":"H","quote":"A standard service is $85."},{"says":"$125","source":"H","quote":"it adds more than $40, we stop and ask again","calc":"85 + 40"}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M100 40 h120 a12 12 0 0 1 12 12 v56 a12 12 0 0 1 -12 12 h-70 l-24 22 v-22 h-26 a12 12 0 0 1 -12 -12 v-56 a12 12 0 0 1 12 -12 z'/><\/g><path d='M134 80 l18 18 l36 -40' fill='none' stroke='var(--accent)' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/>","tip":"“If it grows by more than $40, we stop and ask you first.”","moment":"draw"},{"id":"parts","name":"Parts","measure":"30 parts on the shelf","plain":"Anything else is ordered, usually 2 working days.","comparison":"The shelf covers the jobs we see most; the rest waits for the van.","narration":"The 30 parts we use most are already on the shelf. Anything else comes from the supplier, usually in 2 working days.","facts":[{"says":"the 30 most-used parts in stock","source":"H","quote":"We keep the 30 most-used parts in stock."},{"says":"usually 2 working days","source":"H","quote":"which usually takes 2 working days"}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M70 40 h180 M70 90 h180 M70 140 h180 M70 30 v120 M250 30 v120'/><rect x='84' y='58' width='34' height='32'/><rect x='126' y='66' width='26' height='24'/><rect x='196' y='60' width='40' height='30'/><rect x='92' y='110' width='40' height='30'/><rect x='186' y='114' width='28' height='26'/><\/g><rect class='a r1' x='160' y='56' width='30' height='34' rx='3'/><rect class='s r2' x='140' y='108' width='38' height='32' rx='3'/>","tip":"“If we need to order a part, it usually takes 2 working days.”","moment":["reveal","count"]},{"id":"the-repair","name":"The repair","measure":"45 minutes on the stand","plain":"Every bolt is torqued to the figure printed on the part.","comparison":"Twelve bookings at 45 minutes each is 9 hours of stand time a day.","narration":"A standard service takes 45 minutes on the stand. No guessing: every bolt gets the torque printed on the part.","facts":[{"says":"a standard service takes 45 minutes on the stand","source":"H","quote":"A standard service takes 45 minutes on the stand."},{"says":"up to 12 bookings a day","source":"H","quote":"We take up to 12 bookings a day."},{"says":"9 hours of stand time","source":"H","quote":"A standard service takes 45 minutes on the stand.","calc":"12 * 45 / 60"}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(0 -22) scale(1)'><circle cx='110' cy='120' r='28'/><circle cx='210' cy='120' r='28'/><path d='M110 120 L140 82 L196 82 L210 120 M140 82 L160 120 L196 82 M160 120 L110 120 M132 72 L150 72 M140 82 L136 72 M196 82 L190 64 L206 61'/><\/g><path d='M160 98 L160 160 M130 160 h60 M160 118 L150 100'/><\/g><g transform='rotate(35 250 60)'><rect class='a' x='244' y='30' width='12' height='60' rx='4'/><circle cx='250' cy='30' r='12' fill='none' stroke='var(--accent)' stroke-width='5'/><\/g>","tip":"“Every bolt goes back to the figure printed on the part.”","moment":["draw","count"]},{"id":"test-ride","name":"Test ride","measure":"At least 5 minutes","plain":"Round the block, before it is marked ready.","comparison":"Long enough to hear a click that the stand would hide.","narration":"Before anyone calls it ready, a mechanic rides it round the block for at least 5 minutes.","facts":[{"says":"a test ride of at least 5 minutes, round the block","source":"H","quote":"a test ride of at least 5 minutes, round the block"}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M20 160 C90 120 150 170 300 120' stroke-dasharray='2 10'/><g transform='translate(40 -4) scale(0.7)'><circle cx='110' cy='120' r='28'/><circle cx='210' cy='120' r='28'/><path d='M110 120 L140 82 L196 82 L210 120 M140 82 L160 120 L196 82 M160 120 L110 120 M132 72 L150 72 M140 82 L136 72 M196 82 L190 64 L206 61'/><\/g><path d='M60 88 h-30 M66 100 h-40 M60 112 h-24'/><\/g><circle class='a' cx='270' cy='40' r='14'/>","tip":"“We ride it round the block before we call it ready.”","moment":"draw"},{"id":"ready","name":"Ready","measure":"In by 10 am, ready by 5 pm","plain":"Same day, unless a part is on order. The customer gets a text.","comparison":"One working day, door to door.","narration":"Checked in by 10 in the morning, ready by 5 the same day, and a text tells the customer so.","facts":[{"says":"checked in by 10 am, ready by 5 pm the same day","source":"H","quote":"Bikes checked in by 10 am are ready by 5 pm the same day"},{"says":"we text the customer when it is ready","source":"H","quote":"We text the customer when it is ready."}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(-40 0) scale(1)'><circle cx='110' cy='120' r='28'/><circle cx='210' cy='120' r='28'/><path d='M110 120 L140 82 L196 82 L210 120 M140 82 L160 120 L196 82 M160 120 L110 120 M132 72 L150 72 M140 82 L136 72 M196 82 L190 64 L206 61'/><\/g><circle cx='250' cy='60' r='34'/><path d='M250 60 v-20 M250 60 l14 8'/><\/g><circle class='a' cx='226' cy='120' r='18'/><path d='M218 120 l6 6 l11 -12' fill='none' stroke='#0b1220' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/>","tip":"“In by 10, ready by 5, and we’ll text you.”","moment":"draw"},{"id":"collection","name":"Collection","measure":"Held free for 14 days","plain":"Walk the customer through every change on the invoice.","comparison":"Two weeks of grace for a busy customer.","narration":"The customer comes back. We hold the bike free for 14 days, and at the counter we walk them through every change on the invoice.","facts":[{"says":"we hold a finished bike for 14 days free","source":"H","quote":"We hold a finished bike for 14 days free."},{"says":"walk the customer through every change on the invoice","source":"H","quote":"walk the customer through every change on the invoice"}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='60' y='24' width='92' height='128' rx='6'/><path class='r1' d='M76 50 h60'/><path class='r2' d='M76 70 h60'/><path class='r3' d='M76 90 h40'/><path class='r4' d='M76 120 h60'/><g transform='translate(70 0) scale(0.72)'><circle cx='110' cy='120' r='28'/><circle cx='210' cy='120' r='28'/><path d='M110 120 L140 82 L196 82 L210 120 M140 82 L160 120 L196 82 M160 120 L110 120 M132 72 L150 72 M140 82 L136 72 M196 82 L190 64 L206 61'/><\/g><\/g><rect class='a r4' x='108' y='112' width='30' height='14' rx='3'/>","tip":"“Let me walk you through what we changed.”","moment":["reveal","count"]},{"id":"follow-up","name":"Follow-up","measure":"Three days later","plain":"A text asks how the bike is riding.","comparison":"Our work is covered for 30 days.","narration":"Three days later, one more text: how is it riding? Any fault caused by our work is fixed free within 30 days.","facts":[{"says":"any fault caused by our work is fixed free within 30 days","source":"H","quote":"Any fault caused by our work is fixed free within 30 days."},{"says":"three days after collection, we text to ask how the bike is riding","source":"H","quote":"Three days after collection, we text to ask how the bike is riding."}],"picture":"<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='128' y='22' width='64' height='124' rx='10'/><path d='M152.0 136 h16'/><\/g><rect class='s' x='138' y='42' width='44' height='26' rx='8'/><path class='a f' d='M160 128 c-22 -14 -28 -24 -28 -34 a12 12 0 0 1 28 -6 a12 12 0 0 1 28 6 c0 10 -6 20 -28 34 z'/>","tip":"“If anything we did isn’t right within 30 days, we fix it free.”","moment":"fill"}],"tip_label":"Say it at the counter","quiz":[{"stop":"check-in","ask":"How long does check-in take?","choices":["10 minutes","5 minutes","45 minutes"],"answer":0},{"stop":"the-tag","ask":"Where does the tag number go?","choices":["Only on the ticket","On the ticket, the photos and the invoice","On the frame, by the pedals"],"answer":1},{"stop":"approval","ask":"The job grows during the repair. Past what extra amount do we stop and ask again?","choices":["$20","$60","$40"],"answer":2},{"stop":"the-repair","ask":"How long does a standard service take on the stand?","choices":["45 minutes","10 minutes","2 hours"],"answer":0},{"stop":"collection","ask":"How long do we hold a finished bike free?","choices":["30 days","14 days","3 days"],"answer":1},{"stop":"follow-up","ask":"How long is our work covered after collection?","choices":["14 days","90 days","30 days"],"answer":2}]};
 (() => {
   const $ = id => document.getElementById(id);
   const stops = J.stops, n = stops.length;
@@ -145,6 +197,56 @@ const J = {"title":"A bike's day at Harbour Lane","question":"What happens to a 
   stops.forEach((s, k) => { const t = document.createElement('div'); t.className = 'tick'; t.style.left = pos(k) + '%'; ruler.appendChild(t); });
   $('end0').textContent = stops[0].name; $('end1').textContent = stops[n - 1].name;
 
+  // The scene under the frame, chosen by the kind of journey: a path for steps, a timeline for
+  // time, a stack for layers, a ruler for size and anything else. Drawn from the data, not by hand.
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const kind = (J.axis && J.axis.kind) || 'other';
+  const sceneName = (J.axis && J.axis.scene) || ({steps: 'path', time: 'timeline', layers: 'stack'}[kind] || 'ruler');
+  let scene = null;
+  if (sceneName !== 'ruler') {
+    const map = $('map'); map.hidden = false; ruler.hidden = true;
+    // Drawn at the width it is shown, so its labels stay readable on a phone.
+    const W = Math.round(Math.max(320, Math.min(1000, map.getBoundingClientRect().width || 1000)));
+    const clampX = (x, w) => Math.max(w, Math.min(W - w, x));
+    if (sceneName === 'path') {
+      const svg = el('svg', {viewBox: `0 0 ${W} 96`}, map);
+      const pts = stops.map((s, k) => [24 + (n === 1 ? (W - 48) / 2 : k * (W - 48) / (n - 1)), 40 + 16 * Math.sin(k * 1.3)]);
+      let d = 'M' + pts[0].join(' ');
+      for (let k = 1; k < n; k++) { const p0 = pts[Math.max(0, k - 2)], p1 = pts[k - 1], p2 = pts[k], p3 = pts[Math.min(n - 1, k + 1)];
+        d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`; }
+      el('path', {d, class: 'route'}, svg);
+      const done = el('path', {d, class: 'done', pathLength: 1, 'stroke-dashoffset': 1}, svg);
+      const ring = el('circle', {r: 11, class: 'ring'}, svg);
+      const dots = pts.map((p, k) => { const c = el('circle', {cx: p[0], cy: p[1], r: 8, class: 'st'}, svg); c.onclick = () => go(k); return c; });
+      const lbl = el('text', {class: 'lbl', y: 88, 'text-anchor': 'middle'}, svg);
+      scene = k => { done.setAttribute('stroke-dashoffset', n === 1 ? 0 : 1 - k / (n - 1)); dots.forEach((c, m) => c.setAttribute('class', 'st' + (m < k ? ' past' : m === k ? ' now' : '')));
+        ring.setAttribute('cx', pts[k][0]); ring.setAttribute('cy', pts[k][1]); lbl.textContent = stops[k].name; lbl.setAttribute('x', clampX(pts[k][0], 80)); };
+    } else if (sceneName === 'timeline') {
+      const svg = el('svg', {viewBox: `0 0 ${W} 84`}, map), x = k => 24 + pos(k) * (W - 48) / 100;
+      el('line', {x1: 24, x2: W - 24, y1: 50, y2: 50, class: 'tl'}, svg);
+      const span = el('rect', {x: 24, y: 47, height: 6, width: 0, rx: 3, class: 'span'}, svg);
+      stops.forEach((s, k) => { const t = el('line', {x1: x(k), x2: x(k), y1: 40, y2: 60, class: 'tk'}, svg); t.style.cursor = 'pointer'; t.onclick = () => go(k); });
+      const mk = el('path', {d: 'M0 -11 L9 0 L0 11 L-9 0 Z', class: 'mk'}, svg);
+      const lbl = el('text', {class: 'lbl', y: 28, 'text-anchor': 'middle'}, svg);
+      el('text', {class: 'sub', x: 24, y: 80}, svg).textContent = stops[0].name;
+      el('text', {class: 'sub', x: W - 24, y: 80, 'text-anchor': 'end'}, svg).textContent = stops[n - 1].name;
+      scene = k => { span.setAttribute('width', Math.max(0, x(k) - 24)); mk.style.transform = `translate(${x(k)}px,50px)`; lbl.textContent = stops[k].name; lbl.setAttribute('x', clampX(x(k), 90)); };
+    } else {
+      const gap = Math.max(7, Math.min(20, 200 / n)), h = Math.ceil(24 + n * gap + 10);
+      const svg = el('svg', {viewBox: `0 0 ${W} ${h}`}, map);
+      const sw = Math.min(340, W * 0.45), x0 = Math.max(12, W / 2 - sw - 20);
+      const slabs = stops.map((s, k) => { const y = 12 + k * gap, t = gap * 0.78;
+        const g = el('polygon', {points: `${x0 + 30},${y} ${x0 + sw + 30},${y} ${x0 + sw},${y + t} ${x0},${y + t}`, class: 'slab'}, svg); g.onclick = () => go(k); return g; });
+      const lbl = el('text', {class: 'lbl', x: x0 + sw + 92}, svg);
+      scene = k => { slabs.forEach((g, m) => { g.setAttribute('class', 'slab' + (m < k ? ' past' : m === k ? ' now' : '')); g.style.transform = m === k ? 'translateX(46px)' : ''; });
+        lbl.setAttribute('y', 12 + k * gap + gap * 0.78 / 2 + 5); lbl.textContent = stops[k].name;
+        // Keep the name on screen on a narrow phone: shorten it with an ellipsis to fit.
+        const room = W - (x0 + sw + 92) - 4; let t = stops[k].name;
+        while (lbl.getComputedTextLength && lbl.getComputedTextLength() > room && t.length > 4) { t = t.slice(0, -1); lbl.textContent = t.trimEnd() + '…'; } };
+    }
+  }
+
   // A comparison with the reader, computed here from the values, never typed by hand.
   function yard(s) {
     const y = J.yardstick; if (!y || typeof s.value !== 'number') return '';
@@ -160,7 +262,7 @@ const J = {"title":"A bike's day at Harbour Lane","question":"What happens to a 
   // The rule of check_journey.py J4, for the tally: a figure on screen (with its scale) is backed when a
   // quoted fact on its stop gives it. The checker adds the rest: quotes found in sources, arithmetic redone.
   const nums = t => [...String(t || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]).matchAll(/(\d[\d,]*(?:\.\d+)?)(?:\s*(%|per\s?cent|percent|thousand|million|billion|trillion|quadrillion|k\b))?|([¼½¾⅓⅔⅛⅜⅝⅞①-⑳])/gi)].map(m => { if (m[3]) return m[3]; let n = m[1].replace(/,/g, ''); if (n.includes('.')) n = n.replace(/0+$/, '').replace(/\.$/, '') || '0'; const sc = (m[2] || '').toLowerCase().replace(/\s+/g, ' '); return n + ({'%': '%', 'percent': '%', 'per cent': '%', 'k': ' thousand'}[sc] ?? (sc ? ' ' + sc : '')); });
-  const FIELDS = ['name', 'measure', 'plain', 'comparison', 'narration'];
+  const FIELDS = ['name', 'measure', 'plain', 'comparison', 'narration', 'tip'];
   const picText = s => [...String(s.picture || '').matchAll(/<\s*(?:text|title|desc|tspan)\b[^>]*>([\s\S]*?)<\s*\/\s*(?:text|title|desc|tspan)\s*>/gi)].map(m => m[1].replace(/<[^>]+>/g, ' ')).join(' ');
   const shown = s => FIELDS.flatMap(fl => nums(s[fl])).concat(nums(picText(s)));
   const unbacked = stops.map(s => { const ok = new Set((s.facts || []).filter(f => !isOpen(f)).flatMap(f => nums(f.says))); return shown(s).filter(x => !ok.has(x)); });
@@ -169,13 +271,65 @@ const J = {"title":"A bike's day at Harbour Lane","question":"What happens to a 
   $('facts').innerHTML = '<h3>Every figure and where it comes from</h3>' + stops.map((s, k) => {
     const items = (s.facts || []).map(f => {
       const src = (J.sources || {})[f.source] || {};
-      const where = src.url && /^https?:\/\//i.test(src.url) ? `<a href="${esc(src.url)}" rel="noopener">${esc(src.title || src.url)}</a>` : esc(src.title || 'Not yet sourced');
+      const where = (src.url && /^https?:\/\//i.test(src.url) ? `<a href="${esc(src.url)}" rel="noopener">${esc(src.title || src.url)}</a>` : esc(src.title || 'Not yet sourced')) + (src.said ? ` (${esc(src.said)})` : '');
       const calc = f.calc ? ` <span class="src">Worked out: ${esc(String(f.calc).replace(/\*/g, '×').replace(/\//g, '÷'))}.</span>` : '';
       return `<li>${esc(f.says)}${isOpen(f) ? '<span class="pill open">Not yet checked</span>' : ''}<br><span class="src">${f.quote ? `<q>${esc(f.quote)}</q> · ` : ''}${where}</span>${calc}</li>`;
     }).join('');
     return `<div id="f-${esc(s.id)}"><h3>${k + 1}. ${esc(s.name)}</h3><ol>${items || '<li>No figures on this stop.</li>'}</ol></div>`;
   }).join('');
-  $('tally').textContent = `${n} stops · ${figures} figures on screen, ${figures - openFigs} backed by a quoted fact` + (openFigs ? ` · ${openFigs} not yet checked` : '');
+  $('tally').textContent = `${n} stops · ${figures} figures on screen, ${figures - openFigs} backed by a quoted fact` + (openFigs ? ` · ${openFigs} not yet checked` : '') + (Array.isArray(J.quiz) && J.quiz.length ? ` · ${J.quiz.length} quiz questions, each answer traced` : '');
+
+  // The headline counts up to its figure, then shows exactly what the journey says.
+  let countRaf = 0;
+  function countUp(node, text, on) {
+    cancelAnimationFrame(countRaf);
+    const m = on && /(\d[\d,]*(?:\.\d+)?)/.exec(text);
+    if (!m) { node.textContent = text; return; }
+    const target = parseFloat(m[1].replace(/,/g, '')), places = (m[1].split('.')[1] || '').length, commas = m[1].includes(',');
+    const t0 = performance.now(), ms = 1300;
+    const fmt = v => { const x = v.toFixed(places); return commas ? Number(x).toLocaleString('en', {minimumFractionDigits: places, maximumFractionDigits: places}) : x; };
+    const step = now => { const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+      node.textContent = p < 1 ? text.slice(0, m.index) + fmt(target * e) + text.slice(m.index + m[1].length) : text;
+      if (p < 1) countRaf = requestAnimationFrame(step); };
+    countRaf = requestAnimationFrame(step);
+  }
+
+  // Check yourself: questions from the journey's quiz. check_journey.py J11 has traced every right
+  // answer to its stop's facts; the page shows the quote behind it after each answer.
+  const quiz = Array.isArray(J.quiz) ? J.quiz.filter(q => stops.some(s => s.id === q.stop) && Array.isArray(q.choices)) : [];
+  const norm = t => String(t || '').toLowerCase().replace(/["'`’‘“”]/g, '').replace(/\s+/g, ' ').trim();
+  function backing(q) {
+    const s = stops.find(x => x.id === q.stop), ans = q.choices[q.answer], figs = nums(ans);
+    return (s.facts || []).find(f => !isOpen(f) && (figs.length ? figs.some(x => nums(f.says).includes(x)) : norm(f.quote).includes(norm(ans).replace(/\.$/, '')))) || null;
+  }
+  let qi = 0, score = 0;
+  function quizShow() {
+    const box = $('quiz');
+    if (qi >= quiz.length) {
+      box.innerHTML = `<h3>Check yourself</h3><p class="score">${score} of ${quiz.length}</p><p class="qn">Every right answer comes from a quoted fact on its stop.</p><div class="qnav"><button class="primary" id="qagain">↺ Try again</button><button id="qback">Back to the journey</button></div>`;
+      $('qagain').onclick = () => { qi = 0; score = 0; quizShow(); }; $('qback').onclick = () => quizToggle(false);
+      $('qagain').focus({preventScroll: true}); return;
+    }
+    const q = quiz[qi];
+    box.innerHTML = `<h3>Check yourself</h3><p class="qn">Question ${qi + 1} of ${quiz.length}</p><p class="qa" id="qask">${esc(q.ask)}</p><div class="qc" role="group" aria-labelledby="qask">${q.choices.map((c, m) => `<button data-m="${m}">${esc(c)}</button>`).join('')}</div><p class="qf" id="qf" aria-live="polite"></p><div class="qnav" id="qnav"></div>`;
+    box.querySelectorAll('.qc button').forEach(b => b.onclick = () => {
+      const m = +b.dataset.m, right = m === q.answer; if (right) score++;
+      box.querySelectorAll('.qc button').forEach(x => { x.disabled = true; if (+x.dataset.m === q.answer) x.classList.add('right'); });
+      if (!right) b.classList.add('wrong');
+      const f = backing(q), src = f ? ((J.sources || {})[f.source] || {}) : {};
+      $('qf').innerHTML = (right ? '<b>Right.</b> ' : `<b>Not quite.</b> It is ${esc(q.choices[q.answer])}. `) + (f ? `<span class="src"><q>${esc(f.quote)}</q> · ${esc(src.title || '')}</span>` : '');
+      const stopIndex = stops.findIndex(s => s.id === q.stop);
+      $('qnav').innerHTML = `<button class="primary" id="qnext">${qi + 1 < quiz.length ? 'Next question' : 'See your score'}</button><button id="qgo">Go to ${esc(stops[stopIndex].name)}</button>`;
+      $('qnext').onclick = () => { qi++; quizShow(); }; $('qgo').onclick = () => { go(stopIndex); $('frame').scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'}); };
+      $('qnext').focus({preventScroll: true});
+    });
+    box.querySelector('.qc button').focus({preventScroll: true});
+  }
+  function quizToggle(v) {
+    const box = $('quiz'); box.hidden = !v; $('quizbtn').setAttribute('aria-expanded', v);
+    if (v) { $('intro').hidden = true; setPlaying(false); quizShow(); box.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'}); } else $('quizbtn').focus({preventScroll: true});
+  }
+  if (quiz.length) { $('quizbtn').hidden = false; $('quizbtn').textContent = `✓ Check yourself (${quiz.length})`; $('quizbtn').onclick = () => quizToggle($('quiz').hidden); $('keys').textContent += ' Q for the quiz.'; }
 
   function paint(k, dir) {
     const s = stops[k], frame = $('frame');
@@ -184,19 +338,32 @@ const J = {"title":"A bike's day at Harbour Lane","question":"What happens to a 
     layer.className = 'layer';
     layer.innerHTML = `<svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">${s.picture || ''}</svg>`;
     if (!reduce && dir) layer.classList.add(dir > 0 ? 'enter-f' : 'enter-b', 'drift');
+    // Moments: the picture draws itself, shows its parts in order, or fills; the headline counts.
+    // With reduced motion none of them run, and the picture and figure appear as they end.
+    const moments = reduce ? [] : [].concat(s.moment || []);
+    if (moments.includes('fill')) layer.classList.add('m-fill');
+    if (moments.includes('draw')) { layer.classList.add('m-draw'); layer.querySelectorAll('path,line,polyline,polygon,circle,rect,ellipse').forEach(e => { if (!e.hasAttribute('stroke-dasharray') && !(moments.includes('fill') && e.closest('.f'))) { e.setAttribute('pathLength', '1'); e.classList.add('dr'); } }); }
+    if (moments.includes('reveal')) for (let r = 1; r <= 6; r++) layer.querySelectorAll('.r' + r).forEach(e => { e.style.opacity = 0; e.style.transition = 'opacity .6s ease-out'; setTimeout(() => { e.style.opacity = ''; }, 500 + 700 * (r - 1)); });
     frame.insertBefore(layer, $('ghost'));
+    if (!reduce && dir !== undefined) { frame.classList.remove('sweep'); void frame.offsetWidth; frame.classList.add('sweep'); }
     if (old) { if (!reduce && dir) { old.classList.add(dir > 0 ? 'leave-f' : 'leave-b'); setTimeout(() => old.remove(), 900); } else old.remove(); }
-    $('big').textContent = s.measure || ''; $('num').textContent = (k + 1) + ' / ' + n; $('ghost').textContent = String(k + 1).padStart(2, '0');
+    countUp($('big'), s.measure || '', moments.includes('count')); $('num').textContent = (k + 1) + ' / ' + n; $('ghost').textContent = String(k + 1).padStart(2, '0');
     $('kicker').textContent = ((J.axis && J.axis.label) || 'Stop') + ' ' + (k + 1) + ' of ' + n;
     $('stopname').textContent = s.name;
     $('plain').textContent = s.plain || '';
     const cmp = [s.comparison, yard(s)].filter(Boolean).join(' · ');
     $('compare').textContent = cmp; $('compare').hidden = !cmp;
+    $('tipLabel').textContent = J.tip_label || 'Try it'; $('tipText').textContent = s.tip || ''; $('tip').hidden = !s.tip;
     const fs = s.facts || [], op = unbacked[k].length;
     $('factbtn').innerHTML = `${fs.length} fact${fs.length === 1 ? '' : 's'} behind this stop` + (op ? `<span class="pill open">${op} figure${op === 1 ? '' : 's'} not yet checked</span>` : (fs.length ? '<span class="pill ok">quoted</span>' : ''));
     $('where').textContent = (k + 1) + ' of ' + n;
     $('marker').style.left = pos(k) + '%';
-    [...chips.children].forEach((c, m) => { if (m === k) { c.setAttribute('aria-current', 'step'); c.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth'}); } else c.removeAttribute('aria-current'); });
+    if (scene) scene(k);
+    // On a log axis with a yardstick, the power of ten, worked out from the stop's stated value.
+    $('mag').textContent = J.yardstick && scale === 'log' && s.value > 0 ? 'about 10' + String(Math.round(Math.log10(s.value))).replace(/[-0-9]/g, c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]) : '';
+    $('mag').style.left = pos(k) + '%';
+    if (k === n - 1 && quiz.length) $('quizbtn').classList.add('ready');
+    [...chips.children].forEach((c, m) => { if (m === k) { c.setAttribute('aria-current', 'step'); chips.scrollTo({left: c.offsetLeft - chips.offsetLeft - (chips.clientWidth - c.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth'}); } else c.removeAttribute('aria-current'); });
     const text = s.narration + (k === n - 1 && J.closing ? ' ' + J.closing : '');
     $('live').textContent = s.name + '. ' + (s.measure ? s.measure + '. ' : '') + text;
     clearInterval(typing);
@@ -234,6 +401,7 @@ const J = {"title":"A bike's day at Harbour Lane","question":"What happens to a 
     else if (e.key === ' ') { $('intro').hidden ? setPlaying(!playing) : closeIntro(true); e.preventDefault(); }
     else if (e.key === 'Home') go(0); else if (e.key === 'End') go(n - 1);
     else if (e.key === 'f' || e.key === 'F') $('factbtn').click();
+    else if ((e.key === 'q' || e.key === 'Q') && quiz.length) quizToggle($('quiz').hidden);
     else if (e.key === 'Escape') $('intro').hidden = true;
   });
   addEventListener('hashchange', () => { const k = stops.findIndex(s => '#' + s.id === location.hash); if (k >= 0 && k !== i) go(k); });

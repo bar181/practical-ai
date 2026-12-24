@@ -30,18 +30,20 @@ Every run returns, in this order:
 
 1. **The page:** one HTML file, no outside requests, with a title screen, a picture per stop, the
    controls, keys, a link per stop (`#id`), a facts panel, reduced motion respected and an
-   `aria-live` line.
+   `aria-live` line. A moment in each picture where it helps, the scene for the kind of journey, and
+   a "Check yourself" quiz when there is one.
 2. **The journey file**, `journey.json`, in [the journey format](skills/cinematic-explainer/journey-format.md),
    when the person will edit or rebuild it.
 3. **The verdict:** stops, figures on screen, figures traced to a quoted source, open `[check]`
    items by stop. From `check_journey.py --json` when code can run:
 
 ```json
-{ "ok": true, "stops": 12, "figures": 31, "sourced": 31, "open_checks": 0, "errors": [], "warnings": [] }
+{ "ok": true, "stops": 12, "figures": 38, "sourced": 38, "open_checks": 0, "quiz": 6, "errors": [], "warnings": [] }
 ```
 
 A program checks a run by: `ok` is true; `figures == sourced` or every gap is in `open_checks`; the
-page contains each stop id, `prefers-reduced-motion` and `aria-live`, and no `<script src`.
+page contains each stop id, `prefers-reduced-motion` and `aria-live`, and no `<script src`; with a
+quiz, `quiz` counts its questions, each traced by J11.
 
 ## Rules that never bend
 

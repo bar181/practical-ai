@@ -1,4 +1,4 @@
-<p align="center"><img src="_build/img/hero.svg" width="100%" alt="Cinematic Explainer: a dark stage plays three stops of a journey. A booking on a phone, a bike at check-in, then a speech bubble with a tick for the customer's yes. Each stop shows its headline figure, a ruler marker slides along twelve ticks, and a tally counts up to 31 of 31 figures traced to a quoted source."></p>
+<p align="center"><img src="_build/img/hero.svg" width="100%" alt="Cinematic Explainer, played once, from an invented bike shop's journey. A bike draws itself line by line at check-in, 10 minutes, with a line to say at the counter. A price bubble fills as the headline counts up to $85 for a standard service. A winding path of twelve stations lights up to the current stop. Then a Check yourself card: how long does check-in take? 10 minutes is marked right, with the quote from the handbook under it. The tally reads 38 figures on screen, 38 backed by a quoted fact, 6 quiz questions, each answer traced."></p>
 
 <h1 align="center">Cinematic Explainer</h1>
 
@@ -28,19 +28,20 @@ Make a cinematic explainer with this guide:
 https://raw.githubusercontent.com/bar181/practical-ai/main/projects/cinematic-explainer/base/INSTANT.md
 About: [your topic, or "the notes above"]
 For: [who will watch it]
+If you cannot open the link, say so and ask me to paste the guide.
 ```
 
-**You get** a page with a title screen, a picture for every stop, a camera that moves between them,
-play and step controls, a link for every stop, and a facts panel that quotes the source of every
-figure. [A run on an invented coffee shop's notes](quality-results/runs/level-1-run-1.md).
+**You get** a playable page: a moving picture for every stop, a path or timeline that shows where
+you are, a link for every stop, a facts panel that quotes the source of every figure, and a quiz
+that shows the quote behind each answer. [A run on an invented clinic's notes](quality-results/runs/level-1-run-2.md).
 
-<p align="center"><img src="_build/img/demo-notes-after.webp" width="100%" alt="After one message: a dark player on stop 3 of 11, Dial-in, made from ten lines of invented café notes. A drawn cup on a scale beside a stopwatch, the headline 18 g in, 36 g out, a card saying the shot weighs 2 times the dose and should run 27 to 32 seconds, a button for the 2 facts behind the stop, a ruler, the player controls and a strip of all 11 stops."></p>
-<p align="center"><sub>Ten lines of an invented café's notes, after one message: 11 stops, 55 figures, each quoted from the notes. Built by the engineer pipeline instead: <a href="base/examples/harbour-lane-bikes/">a bike's day at an invented shop</a>.</sub></p>
+<p align="center"><img src="_build/img/demo-notes-after.webp" width="100%" alt="After one message: a dark player on step 7 of 10, Day 30: run the morning, made from ten lines of an invented dental clinic's notes for a new hire. A drawn sunrise beside an opening door, the headline 7:45, a tip to aim for the desk at 7:45, not the door at 8:00, a button for the 3 facts behind the stop, a timeline filled to Day 30, the controls with Check yourself (6), and the tally: 71 figures on screen, 71 backed by a quoted fact, 6 quiz questions, nothing open."></p>
+<p align="center"><sub>Ten lines of an invented clinic's notes, after one message: 10 stops on a timeline, 71 figures, each quoted from the notes, and a 6-question quiz. Built by the engineer pipeline instead: <a href="base/examples/harbour-lane-bikes/">a bike's day at an invented shop</a>.</sub></p>
 
 ## What you get
 
-- **Better quality.** A journey people remember, not a wall of text. Pictures are drawn in code, so the page is one small file.
-- **Fewer mistakes.** A number with no quoted fact behind it is shown as "Not yet checked". The check reads quotes; you still judge the sources.
+- **Better quality.** A journey people remember: moving pictures, a line to use on the job, a quiz. One small file.
+- **Fewer mistakes.** A number with no quoted fact behind it shows as "Not yet checked"; a quiz answer must come from its stop's facts. You still judge the sources.
 - **Time saved.** One message for a first version; one line to change a stop. Not yet timed.
 
 ## Works best with
@@ -72,11 +73,11 @@ Install the skill as a plugin or copy [`skills/cinematic-explainer/`](skills/cin
 
 ### What makes it different from asking a chatbot for an explainer?
 
-A chatbot asked in one sentence makes a striking page, but with no source for its figures and nothing that checks them. Here every figure is traced to quoted words, and a fixed rule checks that before you share.
+A chatbot asked in one sentence makes a striking page, but with no source for its figures and nothing that checks them. Here every figure, and every quiz answer, is traced to quoted words, and a fixed rule checks that before you share. In a blind comparison an AI reviewer preferred this page, but only slightly: the plain page was still judged more striking.
 
 ### Which AI tools does it work in?
 
-Written for Claude, ChatGPT and Gemini. Run so far only in fresh Claude sessions, by AI, on 23 December 2026.
+Written for Claude, ChatGPT and Gemini. Run so far only in fresh Claude sessions, by AI, on 23 and 24 December 2026.
 
 ### What does it cost?
 
@@ -88,10 +89,10 @@ Only to the chatbot you already use. Nothing is hosted, and the page makes no ou
 
 ### What does it not do?
 
-It does not judge whether a source is reliable, read numbers written as words, or open web pages on its own: a person or an agent opens each source. It never publishes.
+It does not judge whether a source is reliable, read numbers written as words, or open web pages on its own: a person or an agent opens each source. Its quiz rules match figures and words, not meaning, so read the quiz once. It never publishes.
 
 ## Status
 
-Draft, built and reviewed by AI on 23 December 2026; not yet tried by a person. Level 1 ran in fresh AI sessions; Level 2 was simulated; Level 3's tests pass. All example content is invented. [What was checked, and what was not](quality-results/README.md).
+Draft, built and reviewed by AI on 23 and 24 December 2026 (milestone 2 of 5: moving pictures, scenes and the quiz); not yet tried by a person. Level 1 ran in fresh AI sessions; Level 2 was simulated; Level 3's tests pass. All example content is invented. [What was checked, and what was not](quality-results/README.md).
 
 Made by **Bradley Ross**. Part of [Practical AI](https://github.com/bar181/practical-ai). Free under [Apache 2.0](LICENSE).

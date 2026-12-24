@@ -37,16 +37,21 @@ If only the audience is missing, assume "a newcomer to the topic", say so, and s
      "axis": { "kind": "steps", "scale": "order", "label": "Step" },
      "theme": { "accent": "#3fd0b6" },
      "sources": { "H": { "title": "Service handbook", "file": "handbook.md" },
-                  "N": { "title": "Page title", "url": "https://...", "opened": "2026-12-23" } },
+                  "N": { "title": "Page title", "url": "https://...", "opened": "2026-12-23" },
+                  "S": { "title": "The owner, in chat", "said": "the owner, 24 December 2026" } },
      "stops": [ { "id": "check-in", "name": "Check-in", "measure": "10 minutes",
                   "plain": "...", "comparison": "...", "narration": "40 words at most",
+                  "tip": "optional: words to say", "moment": "draw",
                   "facts": [ { "says": "check-in takes 10 minutes", "source": "H",
                                "quote": "Check-in takes 10 minutes." },
                              { "says": "9 hours", "source": "H", "quote": "...", "calc": "12 * 45 / 60" } ],
-                  "picture": "<g fill='none' stroke='currentColor' stroke-width='3'>...</g>" } ] }
+                  "picture": "<g fill='none' stroke='currentColor' stroke-width='3'>...</g>" } ],
+     "quiz": [ { "stop": "check-in", "ask": "How long does check-in take?",
+                 "choices": ["5 minutes", "10 minutes", "20 minutes"], "answer": 1 } ] }
    ```
 
-   `axis` and `sources` are objects; every source has a `file` or a `url`. Copy a number into
+   `axis` and `sources` are objects; every source has a `file`, a `url`, or `said` (who said it and
+   the day, for words the person gave in the chat: trusted, and the checker says so). Copy a number into
    `says` exactly as the quote writes it: if the source says "three days", the screen says
    "three days", not "3 days".
 3. **Back every number.** Every digit on screen appears in a fact on the same stop. Each fact quotes
@@ -54,24 +59,37 @@ If only the audience is missing, assume "a newcomer to the topic", say so, and s
    and the day), or `[check]` when you could not open one. Never present a remembered figure as
    sourced. Put arithmetic in `calc`; the checker redoes it.
 4. **Check the journey before drawing.** If you can run code:
-   `python3 scripts/check_journey.py journey.json`. Fix every error (J1 to J9). Show the person the
+   `python3 scripts/check_journey.py journey.json`. Fix every error (J1 to J11). Show the person the
    list of stops and the open `[check]` items, and ask them to confirm or supply the source.
    If you cannot run code, apply the same rules by reading, and say the check was by reading.
-5. **Draw one picture per stop:** SVG shapes in a 320 by 180 box, line art in `currentColor`, one or
-   two accent shapes with class `a` or `s`. Recognisable at a glance; no images, no scripts.
-6. **Build the page.** If you can run code:
+5. **Draw one picture per stop, and give it a moment:** SVG shapes in a 320 by 180 box, line art
+   in `currentColor`, one or two accent shapes with class `a` or `s`. Recognisable at a glance; no
+   images, no scripts. Then choose what moves when the stop arrives (`moment`): `draw` for a route,
+   a curve or an outline; `reveal` to show parts in order (classes `r1`, `r2` and on, such as the
+   layers of a cut-open object); `count` when the headline figure is the point; `fill` for a level
+   that rises (class `f`: a glass, a tank, a bar). Most stops need one; a list combines them.
+   The scene under the frame comes from `axis.kind`: a path for steps, a timeline for time, a stack
+   for layers, a ruler for size. Set `axis.scene` only to choose another.
+6. **Make it usable on the job.** Where the viewer will act on a stop, add a `tip`: the words to
+   say or the thing to do, with `tip_label` naming it once ("Say it at the counter"). Then add a
+   quiz of 3 to 10 questions: run `python3 scripts/draft_quiz.py journey.json` for a draft from
+   the stops' own facts, reword the asks, and add a question or two in words ("Where does the tag
+   number go?"). The checker (J11) refuses a right answer the stop does not back and a wrong
+   answer the stop's facts support.
+7. **Build the page.** If you can run code:
    `python3 scripts/build_explainer.py journey.json -o explainer.html` (add `--draft` only when the
    person accepts open checks; the page then says DRAFT). Otherwise build the stage that
    [`base/INSTANT.md`](../../base/INSTANT.md) describes, with its in-page check.
-7. **Look at it.** At desktop and phone width, with the keyboard, and with reduced motion. Every stop
-   reads, the camera moves, nothing overflows.
+8. **Look at it.** At desktop and phone width, with the keyboard, and with reduced motion. Every stop
+   reads, the camera moves, each moment plays and ends complete, the quiz shows its quote after
+   each answer, nothing overflows.
 
 ## The output
 
 1. The page, as one HTML file.
 2. The journey file (`journey.json`), when the person will edit or rebuild it.
 3. A short note: the journey and why; the check's verdict (stops, figures on screen, figures traced
-   to a quoted source, open items by stop); which sources were opened; what to check before sharing.
+   to a quoted source, open items by stop, quiz questions traced); which sources were opened; what to check before sharing.
 
 ## Rules
 
@@ -85,9 +103,10 @@ If only the audience is missing, assume "a newcomer to the topic", say so, and s
 
 | File | What it is |
 | --- | --- |
-| [`journey-format.md`](journey-format.md) | The journey file, field by field, and the rules J1 to J9 |
+| [`journey-format.md`](journey-format.md) | The journey file, field by field, and the rules J1 to J11 |
 | [`journey.schema.json`](journey.schema.json) | The same shape as JSON Schema, for editors and validators |
 | [`scripts/check_journey.py`](scripts/check_journey.py) | The checker: the same verdict every time, as a report or `--json` |
 | [`scripts/build_explainer.py`](scripts/build_explainer.py) | The builder: checks, then writes one self-contained page |
-| [`scripts/test_journey.py`](scripts/test_journey.py) | 34 tests for both |
-| [`assets/stage.html`](assets/stage.html) | The stage the builder fills: camera, card, ruler, controls, facts panel |
+| [`scripts/draft_quiz.py`](scripts/draft_quiz.py) | Drafts a quiz from the stops' own facts; keeps only questions that pass J11 |
+| [`scripts/test_journey.py`](scripts/test_journey.py) | 67 tests for all three |
+| [`assets/stage.html`](assets/stage.html) | The stage the builder fills: camera, moments, card, the scene for each kind of journey, controls, quiz, facts panel |

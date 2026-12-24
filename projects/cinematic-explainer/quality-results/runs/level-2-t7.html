@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A bike's day at Harbour Lane · Harbour Lane Bikes</title>
+<style>
+:root{--accent:#3fd0b6;--bg:#070b10;--ink:#e6eef3;--dim:#8d9caa;--panel:#0e151e;--line:#1e2a37}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body.locked{overflow:hidden}
+button{font:inherit;color:inherit;background:#15202b;border:1px solid #2a3a4a;border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.frame:focus{outline:none}
+button.primary{background:var(--accent);color:#03201b;border-color:transparent;font-weight:650}
+a{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+/* title screen */
+.title{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:radial-gradient(90% 70% at 50% 35%,#10232a 0%,#070b10 70%)}
+.title[hidden]{display:none}
+.title-in{max-width:760px;text-align:center}
+.t-brand{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;margin:0}
+.title h1{font-size:clamp(2rem,6.4vw,4.2rem);line-height:1.04;margin:.25em 0 .3em;letter-spacing:-.02em}
+.t-q{font-size:clamp(1.05rem,2.4vw,1.35rem);color:#c3d1db;margin:0 auto 1.4em;max-width:36em}
+.t-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.t-btns button{min-height:52px;padding:0 24px;font-size:1.05rem}
+.t-meta,.t-inv{color:var(--dim);font-size:.9rem;margin:1.2em 0 0}
+/* page */
+.top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:14px 20px 0;max-width:1260px;margin:0 auto}
+.top-brand{color:var(--accent);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem}
+.top-title{color:var(--dim);font-size:.92rem}
+.wrap{max-width:1260px;margin:0 auto;padding:12px 20px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(290px,1fr);gap:20px;align-items:start}
+.frame{position:relative;aspect-ratio:16/9;background:radial-gradient(120% 95% at 50% 38%,#13222e 0%,#070b10 72%);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:#dbe6ee}
+.layers{position:absolute;inset:5% 6% 25% 6%}
+.pic{position:absolute;inset:0;will-change:transform,opacity,filter}
+.pic svg{width:100%;height:100%;display:block;overflow:visible}
+.frame .a{fill:var(--accent)}
+.frame .s{fill:var(--accent);fill-opacity:.26}
+.num{position:absolute;top:12px;left:16px;font-size:.82rem;color:var(--dim);letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.headline{position:absolute;left:4%;right:4%;bottom:6%;text-align:center;font-size:clamp(1.5rem,4.4vw,3.1rem);line-height:1.1;font-weight:760;letter-spacing:-.01em;color:#fff;text-shadow:0 0 28px rgba(63,208,182,.35);font-variant-numeric:tabular-nums}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff12}
+.prog i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.nyc{display:inline-block;background:#3a2a07;color:#ffd27a;border:1px solid #6b4e12;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:650;margin:.2em 0}
+.nyc[hidden]{display:none}
+.frame-nyc{position:absolute;top:10px;right:12px;margin:0}
+.scene{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:104px}
+.scene svg{display:block}
+.scene .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.7s ease-out infinite}
+@keyframes pulse{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.step{margin:0;color:var(--accent);font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;font-weight:650}
+.card h2{margin:.15em 0 .25em;font-size:1.65rem;line-height:1.2}
+.plain{font-size:1.07rem;margin:.35em 0}
+.cmp{color:#b6c6d2;margin:.45em 0}
+.tip{position:relative;margin:.8em 0;padding:10px 14px;border-left:3px solid var(--accent);border-radius:8px;overflow:hidden}
+.tip::before{content:"";position:absolute;inset:0;background:var(--accent);opacity:.1;pointer-events:none}
+.tip[hidden]{display:none}
+.tip-l{display:block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.tip p{margin:.2em 0 0}
+.narr{color:#d4dfe8;min-height:4.6em;margin:.7em 0}
+.facts-btn{width:100%;margin-top:6px}
+.controls{max-width:1260px;margin:0 auto;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.controls .grow{flex:1}
+#b-play{min-width:96px}
+.quizb.glow{box-shadow:0 0 0 2px var(--accent),0 0 22px rgba(63,208,182,.6);animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 2px var(--accent),0 0 6px rgba(63,208,182,.2)}}
+.strip{position:relative;max-width:1260px;margin:10px auto 0;padding:4px 20px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.strip button{flex:0 0 auto;white-space:nowrap;font-size:.88rem}
+.strip button[aria-current="step"]{background:var(--accent);color:#03201b;border-color:transparent;font-weight:650}
+.strip button.nyc-s{border-color:#6b4e12}
+.strip button.nyc-s::after{content:" · Not yet checked";color:#ffd27a;font-size:.78rem}
+.strip button.nyc-s[aria-current="step"]::after{color:#3a2a07}
+footer{max-width:1260px;margin:6px auto 40px;padding:0 20px;color:var(--dim);font-size:.88rem}
+footer .tally{color:var(--ink);font-weight:600}
+footer ul{margin:.2em 0 .6em;padding-left:1.2em}
+/* dialogs */
+dialog{background:#0c131b;color:var(--ink);border:1px solid #2a3a4a;border-radius:16px;width:min(760px,94vw);max-height:86vh;padding:0}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(0,0,0,.66)}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line)}
+.dhead h2{font-size:1.1rem;margin:0}
+.dbody{position:relative;padding:12px 18px 22px;overflow:auto}
+.fsec{padding:8px 0 10px;border-bottom:1px solid var(--line)}
+.fsec.here h3{color:var(--accent)}
+.fsec h3{margin:.3em 0;font-size:1rem}
+.flist{list-style:none;margin:0;padding:0}
+.flist li{margin:.5em 0 .9em}
+.fsays{margin:0;font-weight:600}
+.fcalc{margin:.2em 0;font-variant-numeric:tabular-nums;color:#cfe}
+.fsrc{margin:.1em 0;color:var(--dim);font-size:.86rem}
+.fopen{color:#ffd27a;font-size:.86rem;margin:.2em 0}
+blockquote{margin:.35em 0;padding:.35em .8em;border-left:3px solid var(--accent);background:#ffffff07;color:#cfdbe4}
+.qn{color:var(--dim);font-size:.86rem;margin:.2em 0}
+.qask{font-size:1.25rem;margin:.3em 0 .7em}
+.qchoices{display:grid;gap:8px}
+.choice{text-align:left;padding:10px 14px}
+.choice.right{border-color:var(--accent);background:#0e2e29}
+.choice.wrong{border-color:#e36d6d;background:#301515}
+.choice:disabled{cursor:default;opacity:1}
+.qres{font-weight:700;margin:.8em 0 .2em}
+.qrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:.8em}
+.qscore{font-size:1.4rem;font-weight:700}
+@media (max-width:760px){
+  .wrap{grid-template-columns:1fr;padding:8px 12px;gap:12px}
+  .frame{aspect-ratio:4/3}
+  .layers{inset:9% 3% 27% 3%}
+  .top,.controls,footer{padding-left:12px;padding-right:12px}
+  .strip{padding:4px 12px 12px}
+  .card{padding:16px}
+  .card h2{font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="locked">
+<div class="title" id="title" role="dialog" aria-modal="true" aria-labelledby="t-h">
+  <div class="title-in">
+    <p class="t-brand" id="t-brand"></p>
+    <h1 id="t-h"></h1>
+    <p class="t-q" id="t-q"></p>
+    <div class="t-btns">
+      <button type="button" class="primary" id="t-play">Play the journey</button>
+      <button type="button" id="t-step">Step through it</button>
+    </div>
+    <p class="t-meta" id="t-meta"></p>
+    <p class="t-inv" id="t-inv"></p>
+  </div>
+</div>
+<div id="app">
+<header class="top"><span class="top-brand" id="top-brand"></span><span class="top-title" id="top-title"></span></header>
+<main class="wrap">
+  <section class="left">
+    <div class="frame" id="frame" tabindex="-1" role="img" aria-label="">
+      <div class="layers" id="layers"></div>
+      <div class="num" id="num" aria-hidden="true"></div>
+      <div class="headline" id="headline" aria-hidden="true"></div>
+      <p class="nyc frame-nyc" id="frame-nyc" hidden>Not yet checked</p>
+      <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+    </div>
+    <div class="scene" id="scene"></div>
+  </section>
+  <aside class="card" id="card">
+    <p class="step" id="step"></p>
+    <h2 id="name"></h2>
+    <p class="nyc" id="card-nyc" hidden>Not yet checked</p>
+    <p class="plain" id="plain"></p>
+    <p class="cmp" id="cmp"></p>
+    <div class="tip" id="tip" hidden><span class="tip-l" id="tip-l"></span><p id="tip-t"></p></div>
+    <p class="narr" id="narr" aria-hidden="true"></p>
+    <p class="sr" id="narr-sr"></p>
+    <button type="button" class="facts-btn" id="facts-btn" aria-haspopup="dialog"></button>
+  </aside>
+</main>
+<nav class="controls" aria-label="Controls">
+  <button type="button" id="b-start" aria-label="Back to the start" title="Back to the start">⏮</button>
+  <button type="button" id="b-prev" aria-label="Previous stop" title="Previous (Left arrow)">◀</button>
+  <button type="button" id="b-play" class="primary" aria-pressed="false" title="Play or pause (Space)">Play</button>
+  <button type="button" id="b-next" aria-label="Next stop" title="Next (Right arrow)">▶</button>
+  <button type="button" id="b-speed" aria-label="Speed 1×" title="Speed">1×</button>
+  <span class="grow"></span>
+  <button type="button" id="b-quiz" class="quizb" aria-haspopup="dialog" title="Check yourself (Q)"></button>
+</nav>
+<nav class="strip" id="strip" aria-label="Every stop"></nav>
+<footer id="foot"></footer>
+</div>
+<div class="sr" id="live" aria-live="polite"></div>
+<dialog id="facts" aria-labelledby="facts-h">
+  <div class="dhead"><h2 id="facts-h">The facts behind every stop</h2><button type="button" id="facts-close">Close</button></div>
+  <div class="dbody" id="facts-body"></div>
+</dialog>
+<dialog id="quizd" aria-labelledby="quiz-h">
+  <div class="dhead"><h2 id="quiz-h">Check yourself</h2><button type="button" id="quiz-close">Close</button></div>
+  <div class="dbody" id="quiz-body"></div>
+</dialog>
+<script>
+// ===== The journey: one record per stop. Every number on screen is backed by a fact that quotes the handbook. =====
+const J = {
+  title: "A bike's day at Harbour Lane",
+  question: "What happens to a customer's bike between the booking and the follow-up text?",
+  brand: "Harbour Lane Bikes",
+  audience: "New staff",
+  invented: "Invented example: Harbour Lane Bikes is not a real shop, and nothing here is advice about real bikes.",
+  axis: { kind: "steps", scale: "order", label: "Step", scene: "path" },
+  theme: { accent: "#3fd0b6" },
+  tip_label: "On the job",
+  sources: { H: { title: "Harbour Lane Bikes service handbook", file: "handbook.md" } }
+};
+const G = "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>";
+const stops = [
+  { id: "booking", name: "Booking", measure: "Up to 12 a day",
+    plain: "Customers book online or by phone.",
+    comparison: "Every booking gets a text reminder 24 hours before drop-off.",
+    narration: "Notice the cap: the day holds a fixed number of bikes, and each slot is booked before the doors open. Then every booking gets its reminder text.",
+    tip: "“We'll text you a reminder 24 hours before drop-off.”",
+    moment: ["reveal", "count"],
+    facts: [
+      { says: "customers book online or by phone", source: "H", quote: "Customers book online or by phone." },
+      { says: "up to 12 bookings a day", source: "H", quote: "We take up to 12 bookings a day." },
+      { says: "a text reminder 24 hours before drop-off", source: "H", quote: "Every booking gets a text reminder 24 hours before drop-off." } ],
+    picture: G + "<rect x='34' y='30' width='176' height='130' rx='10'/><line x1='34' y1='54' x2='210' y2='54'/><line x1='70' y1='20' x2='70' y2='38'/><line x1='174' y1='20' x2='174' y2='38'/><rect x='236' y='52' width='52' height='96' rx='9'/><line x1='254' y1='138' x2='270' y2='138'/></g>"
+      + "<g class='r1'><rect class='s' x='46' y='64' width='34' height='24' rx='4'/><rect class='s' x='86' y='64' width='34' height='24' rx='4'/><rect class='s' x='126' y='64' width='34' height='24' rx='4'/><rect class='s' x='166' y='64' width='34' height='24' rx='4'/></g>"
+      + "<g class='r2'><rect class='s' x='46' y='96' width='34' height='24' rx='4'/><rect class='s' x='86' y='96' width='34' height='24' rx='4'/><rect class='s' x='126' y='96' width='34' height='24' rx='4'/><rect class='s' x='166' y='96' width='34' height='24' rx='4'/></g>"
+      + "<g class='r3'><rect class='s' x='46' y='128' width='34' height='24' rx='4'/><rect class='s' x='86' y='128' width='34' height='24' rx='4'/><rect class='s' x='126' y='128' width='34' height='24' rx='4'/><rect class='s' x='166' y='128' width='34' height='24' rx='4'/></g>"
+      + "<g class='r4'><path class='a' d='M226 18 h62 a8 8 0 0 1 8 8 v12 a8 8 0 0 1 -8 8 h-40 l-10 9 v-9 h-12 a8 8 0 0 1 -8 -8 v-12 a8 8 0 0 1 8 -8 z'/></g>" },
+
+  { id: "check-in", name: "Check-in", measure: "15 minutes",
+    plain: "Walk round the bike with the customer and note every scratch on the ticket.",
+    comparison: "Short beside the 45 minutes a standard service spends on the stand.",
+    narration: "Side by side with the customer: every scratch goes on the ticket, then the bike is photographed from both sides.",
+    tip: "“It takes 15 minutes. Let's walk round your bike together.”",
+    moment: ["draw", "reveal", "count"],
+    facts: [
+      { says: "check-in takes 15 minutes", source: "H", quote: "Check-in takes 15 minutes." },
+      { says: "walk round with the customer, note every scratch, photograph both sides", source: "H", quote: "Walk round the bike with the customer, note every scratch on the ticket, and photograph the bike from both sides." },
+      { says: "a standard service takes 45 minutes on the stand", source: "H", quote: "A standard service takes 45 minutes on the stand." } ],
+    picture: G + "<path d='M100 118 L130 84 L172 84 L184 118 M130 84 L144 118 L100 118 M144 118 L172 84 M124 76 L138 76 M172 84 L168 70 L182 70'/><circle cx='100' cy='118' r='28'/><circle cx='184' cy='118' r='28'/></g>"
+      + "<g class='r1'><circle class='a' cx='58' cy='60' r='8'/><circle class='s' cx='78' cy='56' r='8'/><path d='M58 70 v20 M78 66 v24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round'/></g>"
+      + "<g class='r2'><ellipse cx='142' cy='106' rx='100' ry='62' fill='none' stroke='currentColor' stroke-width='2' opacity='.55'/></g>"
+      + "<g class='r3'><polygon class='a' points='146,90 160,97 158,100 144,93'/><polygon class='a' points='112,100 124,94 126,97 114,103'/><polygon class='a' points='174,96 184,106 181,108 171,98'/></g>"
+      + "<g class='r4' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='262' y='18' width='46' height='64' rx='4'/><line x1='270' y1='32' x2='300' y2='32'/><rect class='a' x='270' y='44' width='9' height='5' rx='1' stroke='none'/><rect class='a' x='270' y='56' width='9' height='5' rx='1' stroke='none'/><rect class='a' x='270' y='68' width='9' height='5' rx='1' stroke='none'/><line x1='284' y1='47' x2='300' y2='47'/><line x1='284' y1='59' x2='300' y2='59'/><line x1='284' y1='71' x2='300' y2='71'/></g>"
+      + "<g class='r5' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='12' y='128' width='30' height='20' rx='4'/><circle cx='27' cy='138' r='5'/><line x1='48' y1='130' x2='60' y2='122'/><line x1='48' y1='138' x2='62' y2='138'/><line x1='48' y1='146' x2='60' y2='154'/></g>"
+      + "<g class='r6' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='278' y='128' width='30' height='20' rx='4'/><circle cx='293' cy='138' r='5'/><line x1='272' y1='130' x2='260' y2='122'/><line x1='272' y1='138' x2='258' y2='138'/><line x1='272' y1='146' x2='260' y2='154'/></g>" },
+
+  { id: "the-tag", name: "The tag", measure: "One number, everywhere",
+    plain: "Every bike gets a numbered tag on the handlebar.",
+    comparison: "The tag number goes on the ticket, the photos and the invoice.",
+    narration: "Follow the number. One tag ties the bike to its ticket, its photos and its invoice.",
+    tip: "Tag the handlebar, then copy the number onto the ticket.",
+    moment: "reveal",
+    facts: [
+      { says: "a numbered tag on the handlebar", source: "H", quote: "Every bike gets a numbered tag on the handlebar." },
+      { says: "the tag number goes on the ticket, the photos and the invoice", source: "H", quote: "The tag number goes on the ticket, the photos and the invoice." } ],
+    picture: G + "<path d='M28 56 C46 36 76 40 96 48 L224 48 C244 40 274 36 292 56'/><line x1='160' y1='48' x2='160' y2='78'/></g>"
+      + "<g class='r1'><line x1='104' y1='48' x2='104' y2='62' stroke='currentColor' stroke-width='2'/><rect class='a' x='86' y='62' width='36' height='28' rx='5'/><text x='104' y='83' text-anchor='middle' font-size='18' font-weight='700' fill='#04201b'>#</text></g>"
+      + "<g class='r2' fill='none' stroke='currentColor' stroke-width='3' stroke-linejoin='round'><rect x='22' y='116' width='76' height='50' rx='5'/><line x1='32' y1='132' x2='74' y2='132'/><line x1='32' y1='146' x2='64' y2='146'/><rect class='s' x='80' y='122' width='12' height='10' rx='2' stroke='none'/></g>"
+      + "<g class='r3' fill='none' stroke='currentColor' stroke-width='3' stroke-linejoin='round'><rect x='122' y='116' width='76' height='50' rx='5'/><path d='M130 158 L150 136 L164 150 L174 140 L190 158'/><circle cx='180' cy='128' r='5'/><rect class='s' x='180' y='150' width='12' height='10' rx='2' stroke='none'/></g>"
+      + "<g class='r4' fill='none' stroke='currentColor' stroke-width='3' stroke-linejoin='round'><rect x='222' y='116' width='76' height='50' rx='5'/><line x1='232' y1='130' x2='286' y2='130'/><line x1='232' y1='142' x2='286' y2='142'/><line x1='232' y1='154' x2='262' y2='154'/><rect class='s' x='278' y='150' width='12' height='10' rx='2' stroke='none'/></g>" },
+
+  { id: "inspection", name: "Inspection", measure: "21-point checklist",
+    plain: "A mechanic inspects the bike within 2 hours of check-in.",
+    comparison: "That is 21 points, checked inside 2 hours of check-in.",
+    narration: "The checklist goes point by point. Watch each line get its tick.",
+    moment: ["reveal", "count"],
+    facts: [
+      { says: "within 2 hours of check-in, using the 21-point checklist", source: "H", quote: "A mechanic inspects the bike within 2 hours of check-in, using the 21-point checklist." } ],
+    picture: G + "<rect x='96' y='18' width='128' height='156' rx='10'/><rect x='134' y='10' width='52' height='18' rx='5'/></g>"
+      + "<g class='r1' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect class='s' x='108' y='38' width='16' height='16' rx='3' stroke='none'/><path d='M111 46 l4 5 l8 -10'/><line x1='134' y1='46' x2='206' y2='46'/></g>"
+      + "<g class='r2' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect class='s' x='108' y='60' width='16' height='16' rx='3' stroke='none'/><path d='M111 68 l4 5 l8 -10'/><line x1='134' y1='68' x2='192' y2='68'/></g>"
+      + "<g class='r3' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect class='s' x='108' y='82' width='16' height='16' rx='3' stroke='none'/><path d='M111 90 l4 5 l8 -10'/><line x1='134' y1='90' x2='178' y2='90'/></g>"
+      + "<g class='r4' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect class='s' x='108' y='104' width='16' height='16' rx='3' stroke='none'/><path d='M111 112 l4 5 l8 -10'/><line x1='134' y1='112' x2='206' y2='112'/></g>"
+      + "<g class='r5' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect class='s' x='108' y='126' width='16' height='16' rx='3' stroke='none'/><path d='M111 134 l4 5 l8 -10'/><line x1='134' y1='134' x2='192' y2='134'/></g>"
+      + "<g class='r6' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect class='s' x='108' y='148' width='16' height='16' rx='3' stroke='none'/><path d='M111 156 l4 5 l8 -10'/><line x1='134' y1='156' x2='178' y2='156'/></g>" },
+
+  { id: "the-quote", name: "The quote", measure: "$85 for a standard service",
+    plain: "The customer gets a written quote by text before any work starts.",
+    comparison: "Any other work is quoted the same way: in writing, by text, first.",
+    narration: "The price is on the customer's phone, in writing, before anyone picks up a tool.",
+    tip: "“You'll get a written quote by text before we start.”",
+    moment: ["draw", "count"],
+    facts: [
+      { says: "a standard service is $85", source: "H", quote: "A standard service is $85." },
+      { says: "a written quote by text before any work starts", source: "H", quote: "The customer gets a written quote by text before any work starts." } ],
+    picture: G + "<rect x='118' y='12' width='84' height='156' rx='14'/><line x1='150' y1='24' x2='170' y2='24'/><path d='M132 50 h56 a6 6 0 0 1 6 6 v58 a6 6 0 0 1 -6 6 h-38 l-10 10 v-10 h-8 a6 6 0 0 1 -6 -6 v-58 a6 6 0 0 1 6 -6 z'/><line x1='140' y1='138' x2='180' y2='138'/><line x1='140' y1='150' x2='168' y2='150'/></g>"
+      + "<text class='a' x='160' y='102' text-anchor='middle' font-size='46' font-weight='800'>$</text>" },
+
+  { id: "repair-cost", name: "Most repairs", measure: "About $60",
+    plain: "Most repairs cost about $60.",
+    comparison: "The handbook does not give this figure yet.",
+    narration: "This figure came in a message, not from the handbook. Check it before anyone repeats it to a customer.",
+    moment: "count",
+    facts: [
+      { says: "most repairs cost about $60", source: "[check]", quote: "[check]" } ],
+    picture: "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M96 52 L176 52 L232 92 L176 132 L96 132 Z'/><circle cx='120' cy='92' r='9'/><path d='M60 92 C70 70 90 70 111 88'/></g><text class='a' x='186' y='108' text-anchor='middle' font-size='44' font-weight='800'>?</text>" },
+
+  { id: "approval", name: "Approval", measure: "More than $40? Ask again",
+    plain: "No work starts without the customer's yes.",
+    comparison: "On a standard service, that means asking again before the bill passes $125.",
+    narration: "Two promises. Nothing starts without a yes, and extra work found mid-repair has a ceiling before you must ask again.",
+    tip: "“We found more work. It adds more than $40, so we need your yes before we go on.”",
+    moment: "fill",
+    facts: [
+      { says: "no work starts without the customer's yes", source: "H", quote: "No work starts without the customer's yes." },
+      { says: "more than $40, we stop and ask again", source: "H", quote: "If we find more work during the repair and it adds more than $40, we stop and ask again." },
+      { says: "a standard service is $85", source: "H", quote: "A standard service is $85." },
+      { says: "$125", source: "H", quote: "A standard service is $85.", calc: "85 + 40" } ],
+    picture: G + "<rect x='118' y='22' width='64' height='146' rx='10'/><line x1='100' y1='58' x2='200' y2='58'/><path d='M44 118 l14 14 l26 -30'/></g>"
+      + "<rect class='f s' x='122' y='60' width='56' height='104' rx='7'/><rect class='f a' x='122' y='120' width='56' height='44' rx='7'/>"
+      + "<path class='a' d='M222 40 h20 l14 14 v20 l-14 14 h-20 l-14 -14 v-20 z'/><line x1='226' y1='64' x2='238' y2='64' stroke='#04201b' stroke-width='5' stroke-linecap='round'/>" },
+
+  { id: "parts", name: "Parts", measure: "30 parts in stock",
+    plain: "We keep the 30 most-used parts in stock.",
+    comparison: "Anything else comes from the supplier, usually in 2 working days.",
+    narration: "Check the shelf first. When a part has to be ordered, the bike waits for the supplier.",
+    tip: "“That part is on order. It usually takes 2 working days.”",
+    moment: "reveal",
+    facts: [
+      { says: "the 30 most-used parts in stock", source: "H", quote: "We keep the 30 most-used parts in stock." },
+      { says: "ordered from the supplier, usually 2 working days", source: "H", quote: "Anything else is ordered from the supplier, which usually takes 2 working days." } ],
+    picture: G + "<rect x='22' y='16' width='176' height='150' rx='6'/><line x1='22' y1='66' x2='198' y2='66'/><line x1='22' y1='116' x2='198' y2='116'/></g>"
+      + "<g class='r1' fill='none' stroke='currentColor' stroke-width='3'><circle cx='50' cy='46' r='14'/><circle cx='50' cy='46' r='5'/><rect x='80' y='32' width='30' height='30' rx='3'/><circle cx='150' cy='46' r='14'/><path d='M174 60 v-26 h14 v26'/></g>"
+      + "<g class='r2' fill='none' stroke='currentColor' stroke-width='3'><path d='M36 110 q10 -24 20 0 q10 -24 20 0'/><rect x='96' y='82' width='30' height='30' rx='3'/><circle cx='162' cy='96' r='14'/><circle cx='162' cy='96' r='5'/></g>"
+      + "<g class='r3' fill='none' stroke='currentColor' stroke-width='3'><rect x='40' y='130' width='30' height='32' rx='3'/><rect x='84' y='130' width='30' height='32' rx='3'/><path d='M136 160 l14 -26 l14 26 z'/><rect class='s' x='170' y='130' width='20' height='32' rx='3' stroke='none'/></g>"
+      + "<g class='r4' fill='none' stroke='currentColor' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'><path d='M216 140 v-40 h50 v40 M266 112 h18 l12 14 v14 h-30'/><circle cx='232' cy='146' r='8'/><circle cx='280' cy='146' r='8'/><rect class='a' x='226' y='58' width='22' height='22' rx='4' stroke='none'/><rect class='a' x='256' y='58' width='22' height='22' rx='4' stroke='none'/></g>" },
+
+  { id: "the-repair", name: "The repair", measure: "45 minutes",
+    plain: "A standard service takes 45 minutes on the stand.",
+    comparison: "A full day of 12 standard services would be 9 hours on the stand.",
+    narration: "The work itself. One rule holds on the stand: every bolt is torqued to the figure printed on the part.",
+    tip: "Read the torque figure printed on the part before you tighten the bolt.",
+    moment: ["fill", "count"],
+    facts: [
+      { says: "a standard service takes 45 minutes on the stand", source: "H", quote: "A standard service takes 45 minutes on the stand." },
+      { says: "up to 12 bookings a day", source: "H", quote: "We take up to 12 bookings a day." },
+      { says: "9 hours on the stand", source: "H", quote: "A standard service takes 45 minutes on the stand.", calc: "12 * 45 / 60" },
+      { says: "torque every bolt to the figure printed on the part", source: "H", quote: "Torque every bolt to the figure printed on the part." } ],
+    picture: G + "<rect x='60' y='14' width='200' height='16' rx='8'/><circle cx='104' cy='106' r='34'/><circle cx='216' cy='106' r='34'/><path d='M104 106 L142 66 L196 66 L216 106 M142 66 L160 106 L104 106 M160 106 L196 66 M134 56 L152 56 M196 66 L190 50 L206 50'/><path d='M160 106 L160 146 M136 172 L160 146 L184 172'/></g>"
+      + "<rect class='f a' x='62' y='16' width='148' height='12' rx='6'/><circle class='a' cx='160' cy='106' r='6'/>" },
+
+  { id: "test-ride", name: "Test ride", measure: "At least 5 minutes",
+    plain: "Every bike gets a test ride round the block before it is marked ready.",
+    comparison: "No bike is marked ready without one.",
+    narration: "The last check happens on the road, not on the stand. Follow the loop round the block.",
+    tip: "Ride it round the block before you mark it ready.",
+    moment: "draw",
+    facts: [
+      { says: "a test ride of at least 5 minutes, round the block, before it is marked ready", source: "H", quote: "Every bike gets a test ride of at least 5 minutes, round the block, before it is marked ready." } ],
+    picture: G + "<rect x='116' y='54' width='88' height='72' rx='4'/><line x1='140' y1='54' x2='140' y2='126'/><line x1='170' y1='54' x2='170' y2='126'/><path d='M84 46 Q84 26 104 26 H216 Q236 26 236 46 V134 Q236 154 216 154 H104 Q84 154 84 134 Z'/><path d='M84 90 V70'/><line x1='256' y1='150' x2='256' y2='112'/><path d='M256 112 h22 l-6 8 l6 8 h-22'/></g>"
+      + "<circle class='a' cx='84' cy='92' r='9'/>" },
+
+  { id: "ready", name: "Ready", measure: "By 5 pm",
+    plain: "Bikes checked in by 10 am are ready by 5 pm the same day.",
+    comparison: "The one exception: a part on order.",
+    narration: "Same day is the promise. The text to the customer is how they know it was kept.",
+    tip: "Text the customer as soon as the bike is ready.",
+    moment: ["draw", "reveal"],
+    facts: [
+      { says: "checked in by 10 am, ready by 5 pm the same day, unless a part is on order", source: "H", quote: "Bikes checked in by 10 am are ready by 5 pm the same day, unless a part is on order." },
+      { says: "we text the customer when it is ready", source: "H", quote: "We text the customer when it is ready." } ],
+    picture: "<g class='r1' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round'><circle cx='96' cy='92' r='58'/><line x1='96' y1='40' x2='96' y2='48'/><line x1='148' y1='92' x2='140' y2='92'/><line x1='96' y1='144' x2='96' y2='136'/><line x1='44' y1='92' x2='52' y2='92'/><line x1='96' y1='92' x2='96' y2='52'/><line x1='96' y1='92' x2='114' y2='124'/></g>"
+      + "<g class='r2' fill='none' stroke='currentColor' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'><path d='M186 48 h96 a10 10 0 0 1 10 10 v48 a10 10 0 0 1 -10 10 h-70 l-16 14 v-14 h-10 a10 10 0 0 1 -10 -10 v-48 a10 10 0 0 1 10 -10 z'/><circle class='a' cx='234' cy='82' r='20' stroke='none'/><path d='M224 82 l7 8 l14 -16' stroke='#04201b' stroke-width='4'/></g>" },
+
+  { id: "collection", name: "Collection", measure: "14 days free",
+    plain: "We hold a finished bike for 14 days free.",
+    comparison: "At collection, walk the customer through every change on the invoice.",
+    narration: "The handover is part of the job. Every change on the invoice gets explained, line by line.",
+    tip: "“Let me walk you through every change on the invoice.”",
+    moment: ["fill", "count"],
+    facts: [
+      { says: "we hold a finished bike for 14 days free", source: "H", quote: "We hold a finished bike for 14 days free." },
+      { says: "walk the customer through every change on the invoice", source: "H", quote: "At collection, walk the customer through every change on the invoice." } ],
+    picture: "<rect class='f s' x='24' y='52' width='196' height='92' rx='6'/>" + G + "<rect x='24' y='30' width='196' height='114' rx='8'/><line x1='24' y1='52' x2='220' y2='52'/>"
+      + "<rect x='32' y='62' width='20' height='30' rx='3'/><rect x='58.5' y='62' width='20' height='30' rx='3'/><rect x='85' y='62' width='20' height='30' rx='3'/><rect x='111.5' y='62' width='20' height='30' rx='3'/><rect x='138' y='62' width='20' height='30' rx='3'/><rect x='164.5' y='62' width='20' height='30' rx='3'/><rect x='191' y='62' width='20' height='30' rx='3'/>"
+      + "<rect x='32' y='104' width='20' height='30' rx='3'/><rect x='58.5' y='104' width='20' height='30' rx='3'/><rect x='85' y='104' width='20' height='30' rx='3'/><rect x='111.5' y='104' width='20' height='30' rx='3'/><rect x='138' y='104' width='20' height='30' rx='3'/><rect x='164.5' y='104' width='20' height='30' rx='3'/><rect x='191' y='104' width='20' height='30' rx='3'/>"
+      + "<rect x='240' y='30' width='60' height='114' rx='6'/><line x1='250' y1='52' x2='290' y2='52'/><line x1='250' y1='68' x2='290' y2='68'/><line x1='250' y1='84' x2='280' y2='84'/><line x1='250' y1='100' x2='290' y2='100'/></g><rect class='a' x='250' y='118' width='40' height='14' rx='4'/>" },
+
+  { id: "follow-up", name: "Follow-up", measure: "Three days later",
+    plain: "We text to ask how the bike is riding.",
+    comparison: "Any fault caused by our work is fixed free within 30 days.",
+    narration: "The job ends with a question, not the invoice. Ask how it rides, and stand behind the work.",
+    tip: "“How is the bike riding?”",
+    moment: "draw",
+    facts: [
+      { says: "three days after collection, we text to ask how the bike is riding", source: "H", quote: "Three days after collection, we text to ask how the bike is riding." },
+      { says: "any fault caused by our work is fixed free within 30 days", source: "H", quote: "Any fault caused by our work is fixed free within 30 days." } ],
+    picture: G + "<rect x='56' y='14' width='84' height='156' rx='14'/><line x1='88' y1='26' x2='108' y2='26'/><path d='M150 40 h110 a10 10 0 0 1 10 10 v40 a10 10 0 0 1 -10 10 h-84 l-16 14 v-14 h-10 a10 10 0 0 1 -10 -10 v-40 a10 10 0 0 1 10 -10 z'/><path d='M206 120 l34 12 v18 c0 14 -16 22 -34 28 c-18 -6 -34 -14 -34 -28 v-18 z'/><path d='M192 150 l10 10 l18 -20'/></g>"
+      + "<text class='a' x='210' y='84' text-anchor='middle' font-size='34' font-weight='800'>?</text><circle class='a' cx='98' cy='92' r='14'/>" }
+];
+const quiz = [
+  { stop: "check-in", ask: "How long does check-in take?", choices: ["7.5 minutes", "15 minutes", "30 minutes"], answer: 1 },
+  { stop: "inspection", ask: "How many points are on the inspection checklist?", choices: ["42 points", "10 points", "21 points"], answer: 2 },
+  { stop: "approval", ask: "Extra work turns up during a repair. Above what amount do you stop and ask the customer again?", choices: ["$40", "$20", "$80"], answer: 0 },
+  { stop: "the-tag", ask: "Where does the numbered tag go?", choices: ["On the saddle", "On the handlebar", "On the frame"], answer: 1 },
+  { stop: "collection", ask: "How long do we hold a finished bike for free?", choices: ["7 days", "28 days", "14 days"], answer: 2 }
+];
+
+// ===== The page's own check (from INSTANT.md, unchanged). Runs once at load; its tally is in the footer. =====
+function checkStops(stops, quiz = []) {
+  const nums = t => [...String(t || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]).matchAll(/(\d[\d,]*(?:\.\d+)?)(?:\s*(%|per\s?cent|percent|thousand|million|billion|trillion|quadrillion|k\b))?|([¼½¾⅓⅔⅛⅜⅝⅞①-⑳])/gi)].map(m => { if (m[3]) return m[3]; let n = m[1].replace(/,/g, ''); if (n.includes('.')) n = n.replace(/0+$/, '').replace(/\.$/, '') || '0'; const sc = (m[2] || '').toLowerCase().replace(/\s+/g, ' '); return n + ({'%': '%', 'percent': '%', 'per cent': '%', 'k': ' thousand'}[sc] ?? (sc ? ' ' + sc : '')); });
+  const near = (a, b) => Math.abs(a - b) <= Math.max(0.005 * Math.abs(a), 0.005);
+  let figures = 0, backed = 0; const open = [];
+  for (const s of stops) {
+    const ok = new Set();
+    const onStop = new Set((s.facts || []).flatMap(f => nums(f.quote)));
+    for (const f of s.facts || []) {
+      if (!f.source || f.source === '[check]') continue;
+      const quoted = new Set(nums(f.quote));
+      const r = f.calc && /^[\d\s+\-*/().]+$/.test(f.calc) ? Function('return (' + f.calc + ')')() : null;
+      if (r !== null) for (const x of nums(f.calc))   // a calculation's inputs are quoted on the stop, or are units
+        if (!onStop.has(x) && !['60', '24', '7', '12', '365', '100', '1000'].includes(x)) open.push(s.name + ': ' + x + ' in ' + f.calc + ' is not quoted');
+      for (const n of nums(f.says)) {
+        if (quoted.has(n) || (r !== null && near(+n, r))) ok.add(n);   // in the quote, or the worked result
+        else open.push(s.name + ': ' + n + ' is not in its quote');
+      }
+    }
+    for (const field of ['name', 'measure', 'plain', 'comparison', 'narration', 'tip'])
+      for (const n of nums(s[field])) { figures++; if (ok.has(n)) backed++; else open.push(s.name + ': ' + n); }
+    s.backed = ok;
+  }
+  const low = t => String(t || '').toLowerCase().replace(/\s+/g, ' ').replace(/\.$/, '').trim();
+  for (const q of quiz) {     // a choice is true when the stop backs it: its figures, or its words in a quote
+    const s = stops.find(x => x.id === q.stop);
+    if (!s) { open.push('Quiz: no stop ' + q.stop); continue; }
+    const holds = c => nums(c).length ? nums(c).every(n => s.backed.has(n))
+      : (s.facts || []).some(f => f.source && f.source !== '[check]' && low(f.quote).includes(low(c)));
+    q.choices.forEach((c, k) => { if (holds(c) !== (k === q.answer))
+      open.push('Quiz on ' + s.name + ': "' + c + '" ' + (k === q.answer ? 'is not backed by the stop' : 'is true, but marked wrong')); });
+  }
+  return { figures, backed, open };  // footer: "31 figures on screen, 31 backed by a quoted fact · 5 quiz questions"
+}
+
+// ===== The stage =====
+(() => {
+  const $ = s => document.querySelector(s);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  let rm = mq.matches; if (mq.addEventListener) mq.addEventListener('change', e => { rm = e.matches; });
+  const n = stops.length, last = n - 1;
+  const accent = (J.theme && J.theme.accent) || '#3fd0b6';
+  document.documentElement.style.setProperty('--accent', accent);
+  const brand = J.brand || '';
+  const label = (J.axis && J.axis.label) || 'Stop';
+  const tally = checkStops(stops, quiz);
+  const unsourced = f => !f.source || f.source === '[check]';
+  stops.forEach(s => { s.open = tally.open.filter(o => o.startsWith(s.name + ': ')); s.unchecked = s.open.length > 0 || (s.facts || []).some(unsourced); });
+  const src = k => (J.sources || {})[k];
+  const isUrl = u => /^https?:\/\//i.test(u || '');
+  const calcOf = f => f.calc && /^[\d\s+\-*/().]+$/.test(f.calc) ? Function('return (' + f.calc + ')')() : null;
+  const fmt = x => Number.isInteger(x) ? String(x) : String(+x.toFixed(4));
+  const low = t => String(t || '').toLowerCase().replace(/\s+/g, ' ').replace(/\.$/, '').trim();
+  const words = t => String(t || '').trim().split(/\s+/).filter(Boolean).length;
+  let cur = -1, playing = false, speed = 1, raf = 0, t0 = 0, dur = 0, typeTok = 0, countTok = 0;
+  function dwell(s, sp = speed) { return Math.max(5, words(s.narration) / 2.6 + 2.5) * 1000 / sp; }
+
+  // Title screen, header and footer
+  document.title = J.title + (brand ? ' · ' + brand : '');
+  $('#t-brand').textContent = brand; $('#t-h').textContent = J.title; $('#t-q').textContent = J.question;
+  $('#t-meta').textContent = n + ' stops · press Play, or step with the arrow keys';
+  $('#t-inv').textContent = J.invented || '';
+  $('#top-brand').textContent = brand; $('#top-title').textContent = J.title;
+  $('#tip-l').textContent = J.tip_label || 'Try it';
+  const foot = $('#foot');
+  foot.appendChild(el('p', 'tally', tally.figures + ' figures on screen, ' + tally.backed + ' backed by a quoted fact · ' + quiz.length + ' quiz questions'));
+  if (tally.open.length) {
+    foot.appendChild(el('p', null, tally.open.length + ' still open, shown as "Not yet checked":'));
+    const ul = el('ul'); tally.open.forEach(o => ul.appendChild(el('li', null, o))); foot.appendChild(ul);
+  } else foot.appendChild(el('p', null, 'No open figures: every number on screen is backed by a quoted fact on its stop.'));
+  const st = Object.values(J.sources || {}).map(S => S.title + (S.file ? ' (' + S.file + ')' : ''));
+  if (st.length) foot.appendChild(el('p', null, 'Checked against: ' + st.join('; ') + '.'));
+  if (J.invented) foot.appendChild(el('p', null, J.invented));
+  foot.appendChild(el('p', null, (brand ? 'Made for ' + brand + '. ' : '') + 'Pictures drawn in code. Keys: Left and Right step, Space plays or pauses, F opens the facts, Q opens the quiz.'));
+
+  // Strip of stops
+  const strip = $('#strip');
+  const stripBtns = stops.map((s, i) => { const b = el('button', s.unchecked ? 'nyc-s' : '', (i + 1) + '. ' + s.name); b.type = 'button'; b.addEventListener('click', () => go(i)); strip.appendChild(b); return b; });
+
+  // Facts panel
+  const fd = $('#facts'), fbody = $('#facts-body');
+  stops.forEach((s, i) => {
+    const sec = el('section', 'fsec'); sec.id = 'facts-' + s.id;
+    sec.appendChild(el('h3', null, (i + 1) + '. ' + s.name));
+    if (s.unchecked) sec.appendChild(el('span', 'nyc', 'Not yet checked'));
+    const ul = el('ul', 'flist');
+    (s.facts || []).forEach(f => {
+      const li = el('li'); li.appendChild(el('p', 'fsays', f.says));
+      if (unsourced(f)) li.appendChild(el('span', 'nyc', 'Not yet checked'));
+      if (f.quote && f.quote !== '[check]') li.appendChild(el('blockquote', null, '“' + f.quote + '”'));
+      const r = calcOf(f); if (r !== null) li.appendChild(el('p', 'fcalc', 'Calculation: ' + f.calc + ' = ' + fmt(r)));
+      const cite = el('p', 'fsrc');
+      if (unsourced(f)) cite.textContent = 'Source: none yet. Until one is supplied, this stays "Not yet checked".';
+      else { const S = src(f.source); const t = S ? S.title : f.source; cite.append('Source: ');
+        if (S && isUrl(S.url)) { const a = el('a', null, t); a.href = S.url; a.rel = 'noopener'; cite.appendChild(a); } else cite.append(t + (S && S.file ? ' (' + S.file + ')' : '')); }
+      li.appendChild(cite); ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    s.open.forEach(o => sec.appendChild(el('p', 'fopen', 'Open: ' + o)));
+    fbody.appendChild(sec);
+  });
+  function openFacts() {
+    if (fd.open) return; stopPlay(); fd.showModal();
+    fbody.querySelectorAll('.fsec').forEach(x => x.classList.toggle('here', x.id === 'facts-' + stops[Math.max(cur, 0)].id));
+    const t = $('#facts-' + stops[Math.max(cur, 0)].id); fbody.scrollTo({ top: t.offsetTop - 6 });
+  }
+  $('#facts-close').addEventListener('click', () => fd.close());
+
+  // Quiz
+  const qd = $('#quizd'), qb = $('#quiz-body'); let qi = 0, score = 0;
+  $('#b-quiz').textContent = 'Check yourself (' + quiz.length + ')'; $('#b-quiz').hidden = !quiz.length;
+  function backing(q, s) {
+    const c = q.choices[q.answer], fs = (s.facts || []).filter(f => !unsourced(f));
+    const ds = (c.match(/\d[\d,]*(?:\.\d+)?/g) || []).map(d => d.replace(/,/g, ''));
+    const has = (t, d) => new RegExp('(^|[^\\d.])' + d.replace('.', '\\.') + '(?![\\d])').test(String(t || '').replace(/,/g, ''));
+    if (ds.length) return fs.find(f => ds.every(d => has(f.quote, d))) || fs.find(f => { const r = calcOf(f); return r !== null && ds.some(d => +d === r); }) || fs[0];
+    return fs.find(f => low(f.quote).includes(low(c))) || fs[0];
+  }
+  function qRender() {
+    qb.textContent = '';
+    if (qi >= quiz.length) {
+      qb.appendChild(el('p', 'qscore', 'You scored ' + score + ' of ' + quiz.length + '.'));
+      const row = el('div', 'qrow'); const again = el('button', 'primary', 'Try again'); again.type = 'button';
+      again.addEventListener('click', () => { qi = 0; score = 0; qRender(); }); row.appendChild(again); qb.appendChild(row); again.focus(); return;
+    }
+    const q = quiz[qi], s = stops.find(x => x.id === q.stop);
+    qb.appendChild(el('p', 'qn', 'Question ' + (qi + 1) + ' of ' + quiz.length + (s ? ' · ' + s.name : '')));
+    qb.appendChild(el('h3', 'qask', q.ask));
+    const box = el('div', 'qchoices'); const fb = el('div', 'qfb'); fb.setAttribute('aria-live', 'polite');
+    const btns = q.choices.map((c, k) => { const b = el('button', 'choice', c); b.type = 'button'; b.addEventListener('click', () => pick(k)); box.appendChild(b); return b; });
+    qb.append(box, fb);
+    function pick(k) {
+      btns.forEach((b, j) => { b.disabled = true; if (j === q.answer) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); });
+      if (k === q.answer) score++;
+      fb.appendChild(el('p', 'qres', k === q.answer ? 'Right.' : 'Not quite. It is ' + q.choices[q.answer] + '.'));
+      const f = s && backing(q, s);
+      if (f) { fb.appendChild(el('blockquote', null, '“' + f.quote + '”')); const S = src(f.source); fb.appendChild(el('p', 'fsrc', 'Source: ' + (S ? S.title + (S.file ? ' (' + S.file + ')' : '') : f.source))); }
+      const row = el('div', 'qrow');
+      const nx = el('button', 'primary', qi + 1 < quiz.length ? 'Next question' : 'See your score'); nx.type = 'button';
+      nx.addEventListener('click', () => { qi++; qRender(); });
+      const gs = el('button', null, 'Go to this stop'); gs.type = 'button';
+      gs.addEventListener('click', () => { qd.close(); if (s) go(stops.indexOf(s)); });
+      row.append(nx, gs); fb.appendChild(row); nx.focus();
+    }
+    btns[0].focus();
+  }
+  function openQuiz() { if (!quiz.length || qd.open) return; stopPlay(); if (fd.open) fd.close(); qi = 0; score = 0; qd.showModal(); qRender(); }
+  $('#quiz-close').addEventListener('click', () => qd.close());
+
+  // Scene: a winding path, one station per stop, drawn at the width it is shown
+  const scene = $('#scene');
+  function drawScene() {
+    if (cur < 0) return;
+    const w = Math.max(240, Math.round(scene.clientWidth)), narrow = w < 520, h = narrow ? 104 : 124;
+    const pad = narrow ? 16 : 28, top = 20, bot = h - 40, mid = (top + bot) / 2, amp = (bot - top) / 2;
+    const P = stops.map((s, i) => [pad + (w - 2 * pad) * (n > 1 ? i / (n - 1) : 0.5), mid + amp * Math.sin(i * 1.15)]);
+    const f = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+    const segs = P.map((c, i) => { if (!i) return 'M' + f(c); const a = P[i - 2] || P[i - 1], b = P[i - 1], d = P[i + 1] || c;
+      return 'C' + f([b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6]) + ' ' + f([c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6]) + ' ' + f(c); });
+    const s = stops[cur];
+    let g = '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" role="group" aria-label="' + esc('The path: ' + label.toLowerCase() + ' ' + (cur + 1) + ' of ' + n + ', ' + s.name) + '">';
+    g += '<path d="' + segs.join(' ') + '" fill="none" stroke="#263545" stroke-width="6" stroke-linecap="round"/>';
+    if (cur > 0) g += '<path d="' + segs.slice(0, cur + 1).join(' ') + '" fill="none" style="stroke:var(--accent)" stroke-width="4" stroke-linecap="round"/>';
+    const hit = Math.max(10, Math.min(20, (w - 2 * pad) / Math.max(1, n - 1) / 2));
+    P.forEach((p, i) => {
+      const on = i <= cur, here = i === cur;
+      if (here) g += '<circle class="pulse" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="9" style="fill:none;stroke:var(--accent);stroke-width:2"/>';
+      g += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (here ? 8 : 5.5) + '" style="fill:' + (on ? 'var(--accent)' : '#0e151e') + ';stroke:' + (on ? 'var(--accent)' : '#4b5f72') + ';stroke-width:2"/>';
+      g += '<circle data-i="' + i + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + hit.toFixed(1) + '" fill="transparent" style="cursor:pointer"><title>' + esc((i + 1) + '. ' + stops[i].name) + '</title></circle>';
+    });
+    const [x, y] = P[cur], anchor = x < w * 0.2 ? 'start' : x > w * 0.8 ? 'end' : 'middle';
+    const lx = anchor === 'start' ? x - 6 : anchor === 'end' ? x + 6 : x, ly = y < mid ? y + 27 : y - 15;
+    g += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '" font-size="13" font-weight="650" fill="#e6eef3" stroke="#0e151e" stroke-width="5" stroke-linejoin="round" paint-order="stroke">' + esc(s.name) + '</text>';
+    scene.innerHTML = g + '</svg>';
+  }
+  scene.addEventListener('click', e => { const t = e.target.closest('[data-i]'); if (t) go(+t.getAttribute('data-i')); });
+  if (window.ResizeObserver) new ResizeObserver(() => drawScene()).observe(scene); else addEventListener('resize', drawScene);
+
+  // The moments inside each picture
+  function moments(svg, ms) {
+    if (rm || !ms.length) return;
+    const base = 300, gap = 700, rv = ms.includes('reveal');
+    const part = node => { for (let e = node; e && e !== svg; e = e.parentNode) { const m = ((e.getAttribute && e.getAttribute('class')) || '').match(/(?:^|\s)r([1-6])(?:\s|$)/); if (m) return +m[1]; } return 0; };
+    if (rv) for (let k = 1; k <= 6; k++) svg.querySelectorAll('.r' + k).forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 550, delay: base + (k - 1) * gap, fill: 'backwards', easing: 'ease-out' }));
+    if (ms.includes('draw')) svg.querySelectorAll('path,line,polyline,polygon,circle,ellipse,rect,text').forEach(e => {
+      const cs = getComputedStyle(e), k = rv ? part(e) : 0, d = base + (k ? (k - 1) * gap : 0);
+      if (e.tagName !== 'text' && cs.stroke && cs.stroke !== 'none' && parseFloat(cs.strokeWidth) > 0) {
+        e.setAttribute('pathLength', '1'); e.style.strokeDasharray = '1 1';
+        e.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1200, delay: d, fill: 'backwards', easing: 'ease-in-out' })
+          .onfinish = () => { e.style.strokeDasharray = ''; e.removeAttribute('pathLength'); };
+      } else if (!k) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: d + 900, fill: 'backwards' });
+    });
+    if (ms.includes('fill')) svg.querySelectorAll('.f').forEach(e => e.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)' }], { duration: 1700, delay: base + 200, fill: 'backwards', easing: 'cubic-bezier(.4,0,.2,1)' }));
+  }
+  function headline(s, doCount) {
+    const h = $('#headline'), tok = ++countTok, m = s.measure || '', mm = m.match(/\d[\d,]*(?:\.\d+)?/);
+    if (!doCount || rm || !mm) { h.textContent = m; return; }
+    const target = parseFloat(mm[0].replace(/,/g, '')), dec = (mm[0].split('.')[1] || '').length;
+    const pre = m.slice(0, mm.index), post = m.slice(mm.index + mm[0].length), start = performance.now() + 250;
+    h.textContent = pre + (0).toFixed(dec) + post;
+    const step = now => { if (tok !== countTok) return; const p = Math.max(0, Math.min(1, (now - start) / 1300)), e = 1 - Math.pow(1 - p, 3);
+      if (p < 1) { h.textContent = pre + (target * e).toFixed(dec) + post; requestAnimationFrame(step); } else h.textContent = m; };
+    requestAnimationFrame(step);
+  }
+  function type(node, text) {
+    const tok = ++typeTok; if (rm) { node.textContent = text; return; }
+    node.textContent = ''; const start = performance.now(), cps = 40 * speed;
+    const step = now => { if (tok !== typeTok) return; const k = Math.min(text.length, Math.floor((now - start) / 1000 * cps)); node.textContent = text.slice(0, k); if (k < text.length) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  // The camera: the new picture arrives from a little larger and blurred; the old one shrinks and fades
+  function picture(s) {
+    const layers = $('#layers');
+    while (layers.children.length > 1) layers.firstElementChild.remove();
+    const old = layers.firstElementChild, L = el('div', 'pic');
+    L.innerHTML = '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">' + (s.picture || '') + '</svg>';
+    layers.appendChild(L);
+    if (!rm && old) {
+      old.animate([{ opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }, { opacity: 0, transform: 'scale(.86)', filter: 'blur(6px)' }], { duration: 600, easing: 'ease-in', fill: 'forwards' }).onfinish = () => old.remove();
+      L.animate([{ opacity: 0, transform: 'scale(1.16)', filter: 'blur(12px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }], { duration: 850, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    } else if (old) old.remove();
+    const ms = [].concat(s.moment || []);
+    moments(L.querySelector('svg'), ms);
+    headline(s, ms.includes('count'));
+  }
+
+  function card(s, i) {
+    $('#step').textContent = label + ' ' + (i + 1) + ' of ' + n;
+    $('#name').textContent = s.name;
+    $('#card-nyc').hidden = !s.unchecked; $('#frame-nyc').hidden = !s.unchecked;
+    $('#plain').textContent = s.plain || '';
+    $('#cmp').textContent = s.comparison || ''; $('#cmp').hidden = !s.comparison;
+    $('#tip').hidden = !s.tip; $('#tip-t').textContent = s.tip || '';
+    const k = (s.facts || []).length; $('#facts-btn').textContent = k + (k === 1 ? ' fact' : ' facts') + ' behind this stop';
+    $('#num').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+    $('#frame').setAttribute('aria-label', 'Picture: ' + s.name);
+    type($('#narr'), s.narration || ''); $('#narr-sr').textContent = s.narration || '';
+    $('#live').textContent = s.name + '. ' + (s.measure || '') + '. ' + (s.narration || '') + (s.unchecked ? ' Not yet checked.' : '');
+  }
+
+  function go(i) {
+    i = Math.max(0, Math.min(last, i)); cur = i; const s = stops[i];
+    picture(s); card(s, i); drawScene();
+    stripBtns.forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    const b = stripBtns[i]; strip.scrollTo({ left: Math.max(0, b.offsetLeft - strip.clientWidth / 2 + b.offsetWidth / 2), behavior: rm ? 'auto' : 'smooth' });
+    if (location.hash !== '#' + s.id) history.replaceState(null, '', '#' + s.id);
+    $('#b-quiz').classList.toggle('glow', i === last && quiz.length > 0);
+    const ae = document.activeElement;
+    if (!ae || ae === document.body || !ae.closest('.controls, .strip, dialog')) $('#frame').focus({ preventScroll: true });
+    if (playing) schedule();
+  }
+
+  // Playing: each stop stays for its narration's reading time, with a thin progress line
+  function schedule() {
+    cancelAnimationFrame(raf); const bar = $('#prog');
+    if (!playing) { bar.style.transform = 'scaleX(0)'; return; }
+    dur = dwell(stops[cur]); t0 = performance.now();
+    const tick = now => { const p = Math.min(1, (now - t0) / dur); bar.style.transform = 'scaleX(' + p + ')';
+      if (p >= 1) { if (cur < last) go(cur + 1); else stopPlay(); } else raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+  }
+  function setPlayBtn() { const b = $('#b-play'); b.textContent = playing ? 'Pause' : 'Play'; b.setAttribute('aria-pressed', String(playing)); }
+  function startPlay() { playing = true; setPlayBtn(); if (cur === last) go(0); else schedule(); }
+  function stopPlay() { playing = false; setPlayBtn(); schedule(); }
+  const toggle = () => (playing ? stopPlay() : startPlay());
+  const speeds = [1, 1.5, 2];
+  $('#b-speed').addEventListener('click', () => {
+    const p = playing ? Math.min(1, (performance.now() - t0) / dur) : 0;
+    speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
+    $('#b-speed').textContent = speed + '×'; $('#b-speed').setAttribute('aria-label', 'Speed ' + speed + '×');
+    if (playing) { dur = dwell(stops[cur]); t0 = performance.now() - p * dur; }
+  });
+  $('#b-start').addEventListener('click', () => go(0));
+  $('#b-prev').addEventListener('click', () => go(cur - 1));
+  $('#b-next').addEventListener('click', () => go(cur + 1));
+  $('#b-play').addEventListener('click', toggle);
+  $('#b-quiz').addEventListener('click', openQuiz);
+  $('#facts-btn').addEventListener('click', openFacts);
+
+  // Title screen
+  const T = $('#title'), app = $('#app');
+  function closeTitle(play) { T.hidden = true; app.inert = false; document.body.classList.remove('locked'); go(cur < 0 ? 0 : cur); $('#frame').focus({ preventScroll: true }); if (play) startPlay(); }
+  $('#t-play').addEventListener('click', () => closeTitle(true));
+  $('#t-step').addEventListener('click', () => closeTitle(false));
+
+  // Keys
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || !T.hidden || document.querySelector('dialog[open]')) return;
+    const k = e.key;
+    if (k === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    else if (k === ' ' || k === 'Spacebar') { e.preventDefault(); toggle(); }
+    else if (k === 'f' || k === 'F') { e.preventDefault(); openFacts(); }
+    else if (k === 'q' || k === 'Q') { e.preventDefault(); openQuiz(); }
+  });
+
+  // Links: each stop's #id opens on it
+  const fromHash = () => stops.findIndex(s => '#' + s.id === decodeURIComponent(location.hash));
+  addEventListener('hashchange', () => { const k = fromHash(); if (k >= 0 && k !== cur) { if (!T.hidden) { cur = k; closeTitle(false); } else go(k); } });
+  const h0 = fromHash();
+  if (h0 >= 0) { cur = h0; closeTitle(false); }
+  else { app.inert = true; $('#t-play').focus({ preventScroll: true }); }
+  window.__explainer = { tally, stops, quiz, go: i => go(i), get cur() { return cur; } };
+})();
+</script>
+</body>
+</html>

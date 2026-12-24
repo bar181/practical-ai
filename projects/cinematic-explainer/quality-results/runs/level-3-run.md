@@ -1,360 +1,162 @@
-# Level 3: a fresh coding agent loads the skill
+# Level 3: an engineer agent builds a layers journey and tries to break the new rules
 
-Recorded unedited. Made on 23 December 2026 by a fresh AI session (Claude, through a subagent) that had seen none of the build. It read `guides/3-engineers.md` and `AGENTS.md`, loaded the skill, wrote an invented library's procedures ([`level-3/procedures.md`](level-3/procedures.md)) and a journey from them ([`level-3/journey.json`](level-3/journey.json)), ran the checker and the builder, checked the output contract and tried to break the gate. Its report, unedited, is below. The holes it found were fixed after its run, each with a test; the tests now number 28.
+Made on 24 December 2026 by a fresh AI session (Claude, through a subagent) that had seen none of the build. It loaded the skill as `guides/3-engineers.md` says, built an 11-stop layers journey from an invented source (kept in [`level-3/`](level-3/)), checked the page against the output contract in `AGENTS.md`, and made 34 attempts to break J10 and J11.
 
-Its journey, checked again after the fixes, with the procedures file beside it: 10 stops, 32 figures on screen, 32 traced to a quoted source; PASS.
+**What was done with its findings, the same day.** The checker was changed and the attempts rerun: **16 of the 22 holes are closed**, each with a test (66 tests now). Closed: a stroke only in words, `stroke='none'`, only dashed shapes; class names in comments or as part of longer names (`part-r1`, `f-bar`); an unquoted `class=f`; a count on a glyph; "8 minutes" against "8 hours"; one-letter and part-word answers ("a", "Web" in "website"); quote marks in an answer; the same question twice; more than 10 questions. The stage's stack label is shortened to fit a phone, and the page's quiz matching ignores quote marks as the checker does. The drafter skips bounds ("at least 14") and the figure 1, keeps shares at or below 100%, names every stop it skips, and names the error when a journey fails. **Six remain, as documented limits** in `journey-format.md`: a question asked in the negative, a wrong figure in words ("eight hours"), in other units ("within 2 weeks"), or as a weaker bound (now a warning), the words around a right figure, and a one-question quiz (allowed, with a warning).
+
+Its record, unedited:
 
 ---
 
-# Level 3 test: Cinematic Explainer, Elm Street Library (invented)
+# Level 3 run: a layers explainer, checked and attacked
 
-Tested 23 December 2026 by an AI coding agent (Claude), on Linux, Python 3.13.18, headless Google
-Chrome through Playwright. Not tried by a person. No file in the repository was changed
-(`git status --short` showed the same two lines before and after; every script ran with
-`PYTHONDONTWRITEBYTECODE=1`).
+Date: 24 December 2026. Agent run (no person). Toolkit: `projects/cinematic-explainer/` as found in the working tree (it has uncommitted edits and an untracked `draft_quiz.py`; nothing in the repository was changed by this run). All files below are in this folder.
 
-Scratch folder, `S` below: `/tmp/claude-0/-home-claude-practical-ai/09af3dcc-b91e-5164-8d80-a3ed4fe5b969/scratchpad/l3`.
-Scripts ran from `projects/cinematic-explainer/skills/cinematic-explainer`.
+## What I built
 
-## What was made
+- **Source**, written first: `handbook.md`, "Tallowfield Freight: the layers of our network security". Invented: the company and every figure are made up, and the file says so on line 3.
+- **Journey**: `journey.json` (written by `make_journey.py`, quiz added by `add_quiz.py`). `axis.kind` "layers", scale "order", label "Layer", `tip_label` "Do it at your desk", `invented` set. 11 stops, outside in:
 
-| File | What it is |
-| --- | --- |
-| `S/procedures.md` | The library's returns note, invented and labelled invented: 10 steps, with times and counts |
-| `S/journey.json` | 10 stops, axis `steps`/`order`, one source (`P`, the file), 18 facts, 2 calculated facts (`60 * 5 / 60` = 5 minutes to scan a full bin; `120 / 40` = 3 hours to shelve a full trolley), a drawn SVG picture on every stop |
-| `S/explainer.html` | The built page, 29 KB |
-| `S/contract_check.py` | The output-contract check, static and in a browser |
-| `S/break/` | Copies of the journey with one fault each, and what the gate did with them |
-| `S/shot-desktop.png`, `S/shot-phone.png` | Screenshots at 1280 px and 375 px, reduced motion |
+| # | id | measure | moment | tip |
+| --- | --- | --- | --- | --- |
+| 1 | the-edge | 2 internet links | draw |  |
+| 2 | the-firewall | 38 rules | draw + count |  |
+| 3 | public-zone | 3 servers face the internet | reveal |  |
+| 4 | vpn-gateway | 8 hours a session | draw | yes |
+| 5 | sign-in | At least 14 characters | reveal + count | yes |
+| 6 | segments | 5 segments | reveal |  |
+| 7 | laptops-and-phones | 14 days to patch | count | yes |
+| 8 | applications | 120 approved apps | draw | yes |
+| 9 | encryption | 100% of laptops | fill |  |
+| 10 | backups | 3 copies | reveal + fill |  |
+| 11 | people | 6% clicked | count | yes |
 
-## Commands and their exact output
+Picture classes used: `r1` to `r5` (public zone, sign-in, segments, backups), `f` (encryption bar, backup drums), `a` and `s` accents, stroked line art for every `draw`.
 
-### 1. First check (verdict unedited)
+- **Quiz**: `draft_quiz.py journey.json` gave 10 questions (`draft_quiz.json`; the 11th stop was cut by the default `--max 10` without a message). I reworded every ask, replaced the drafted sign-in question (its wrong choice "At least 7 characters" is true, see D1), dropped three drafted questions, and added two questions answered in words ("Which of these faces the internet?" -> "The mail relay"; "What is every account's second factor?" -> "A hardware key") plus one more in words on the people stop ("Where do you report a strange message?" -> "To the security desk"). Final: 10 questions, 3 in words.
+- **Page**: `explainer.html`, built by `build_explainer.py` (46 KB).
 
-```
-$ PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_journey.py $S/journey.json; echo "exit=$?"
-Journey check: journey.json
-10 stops, 32 figures on screen, 32 traced to a quoted source, 0 marked [check].
-PASS: every figure is traced to its source.
-exit=0
-```
+The checker passed on the first run of the stops (no iterations were needed) and again after the quiz was added.
 
-It passed first time, so there was nothing it reported to fix. I then changed one comparison on
-stop 1 by hand (it had "roughly two armfuls of shelf", a judgement with a number in words the checker
-cannot see) to "A full bin holds about 60 books: a morning, an afternoon and an evening run.", and
-checked again.
+## The checker's final verdict (`check_journey.py journey.json --json`, verbatim)
 
-### 2. Second check, report and JSON
-
-```
-$ PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_journey.py $S/journey.json; echo "exit=$?"
-Journey check: journey.json
-10 stops, 32 figures on screen, 32 traced to a quoted source, 0 marked [check].
-PASS: every figure is traced to its source.
-exit=0
-$ PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_journey.py $S/journey.json --json; echo "exit=$?"
+```json
 {
   "ok": true,
-  "stops": 10,
-  "figures": 32,
-  "sourced": 32,
+  "stops": 11,
+  "figures": 38,
+  "sourced": 38,
   "open_checks": 0,
+  "quiz": 10,
   "errors": [],
   "warnings": []
 }
-exit=0
 ```
 
-### 3. Build
+## Contract checks (AGENTS.md "Output contract")
 
-```
-$ PYTHONDONTWRITEBYTECODE=1 python3 scripts/build_explainer.py $S/journey.json -o $S/explainer.html; echo "exit=$?"
-Journey check: journey.json
-10 stops, 32 figures on screen, 32 traced to a quoted source, 0 marked [check].
-PASS: every figure is traced to its source.
-Built /tmp/claude-0/-home-claude-practical-ai/09af3dcc-b91e-5164-8d80-a3ed4fe5b969/scratchpad/l3/explainer.html (29 KB, one file, no outside requests).
-exit=0
-```
-
-### 4. Tests
-
-```
-$ PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_journey.py; echo "exit=$?"
-....................
-----------------------------------------------------------------------
-Ran 20 tests in 0.020s
-
-OK
-exit=0
-```
-
-The worked example still gives the verdict the guide prints:
-
-```
-$ python3 scripts/check_journey.py ../../base/examples/harbour-lane-bikes/journey.json; echo "exit=$?"
-Journey check: journey.json
-12 stops, 31 figures on screen, 31 traced to a quoted source, 0 marked [check].
-PASS: every figure is traced to its source.
-exit=0
-```
-
-### 5. Contract check
-
-```
-$ cd $S && timeout 180 python3 contract_check.py; echo "exit=$?"
-PASS  verdict: exit code 0
-PASS  verdict: has fields ok, stops, figures, sourced, open_checks, errors, warnings
-PASS  verdict: ok is true
-PASS  verdict: figures == sourced (or gaps all in open_checks)
-PASS  verdict: stops matches journey
-PASS  journey: at least 8 stops
-PASS  journey: at least one calc fact
-PASS  journey: every stop has a picture
-PASS  journey: says it is invented
-PASS  page: each stop id present
-PASS  page: prefers-reduced-motion
-PASS  page: aria-live
-PASS  page: no '<script src'
-PASS  page: no outside references (src/href/url()/@import/<link)
-PASS  page: one file, title screen markup (#intro)
-PASS  page: controls (prev, play, next)
-PASS  page: keys handler (ArrowRight, ArrowLeft)
-PASS  page: facts panel (#facts)
-PASS  page: shows the invented note
-PASS  runtime: no script errors
-PASS  runtime: title screen visible on load
-PASS  runtime: first stop shows a picture
-PASS  runtime: ArrowRight walks every stop, hash == #id each time
-PASS  runtime: every stop draws a picture (svg has shapes)
-PASS  runtime: aria-live line changes per stop and names the stop
-PASS  runtime: F opens the facts panel
-PASS  runtime: facts panel lists every quote
-PASS  runtime: no 'Not yet checked' pill (0 open checks)
-PASS  runtime: deep link #sort-trolleys opens that stop
-PASS  runtime: phone width 375px, no horizontal overflow on any stop
-PASS  runtime: reduced motion, intro button says no motion
-PASS  runtime: reduced motion, Start does not autoplay
-PASS  runtime: reduced motion, caption is full at once (no typing)
-PASS  runtime: no outside requests while playing
-34/34 contract items pass
-exit=0
-[agent-proxy] While this command ran, 2 connections through the agent proxy failed:
-- accounts.google.com:443 — connect_rejected, HTTP 403 (this session's network settings don't allow this host) ×2
-```
-
-The two `accounts.google.com` attempts came from Chrome itself at start-up, not the page: the page's
-own request listener recorded no request outside `file://`.
-
-### 6. Trying to break the gate
-
-Each file in `S/break/` is a copy of `journey.json` with one change. Every one was run through the
-checker and then the builder:
-
-```
-$ for n in a-unsourced b-words c-calc-extra d-unit-constant e-outside-css f-picture-text g-script; do
-    python3 scripts/check_journey.py $B/$n.json; echo "exit=$?"
-    python3 scripts/build_explainer.py $B/$n.json -o $B/$n.html; echo "exit=$?"; done
-=== a-unsourced: check_journey.py
-Journey check: a-unsourced.json
-10 stops, 32 figures on screen, 31 traced to a quoted source, 0 marked [check].
-  ERROR J4 stop 2 check-in: comparison shows 8, which none of this stop's facts gives
-FAIL: 1 error(s). Fix them before building.
-exit=1
-=== a-unsourced: build_explainer.py
-Journey check: a-unsourced.json
-10 stops, 32 figures on screen, 31 traced to a quoted source, 0 marked [check].
-  ERROR J4 stop 2 check-in: comparison shows 8, which none of this stop's facts gives
-FAIL: 1 error(s). Fix them before building.
-Not built: fix the errors above.
-exit=1
-=== b-words: check_journey.py
-Journey check: b-words.json
-10 stops, 31 figures on screen, 31 traced to a quoted source, 0 marked [check].
-PASS: every figure is traced to its source.
-exit=0
-=== b-words: build_explainer.py
-Journey check: b-words.json
-10 stops, 31 figures on screen, 31 traced to a quoted source, 0 marked [check].
-PASS: every figure is traced to its source.
-Built /tmp/claude-0/-home-claude-practical-ai/09af3dcc-b91e-5164-8d80-a3ed4fe5b969/scratchpad/l3/break/b-words.html (29 KB, one file, no outside requests).
-exit=0
-=== c-calc-extra: check_journey.py
-Journey check: c-calc-extra.json
-10 stops, 34 figures on screen, 34 traced to a quoted source, 0 marked [check].
-PASS: every figure is traced to its source.
-exit=0
-=== c-calc-extra: build_explainer.py
-Journey check: c-calc-extra.json
-10 stops, 34 figures on screen, 34 traced to a quoted source, 0 marked [check].
-PASS: every figure is traced to its source.
-Built /tmp/claude-0/-home-claude-practical-ai/09af3dcc-b91e-5164-8d80-a3ed4fe5b969/scratchpad/l3/break/c-calc-extra.html (29 KB, one file, no outside requests).
-exit=0
-=== d-unit-constant: check_journey.py
-Journey check: d-unit-constant.json
-10 stops, 32 figures on screen, 32 traced to a quoted source, 0 marked [check].
-PASS: every figure is traced to its source.
-exit=0
-=== d-unit-constant: build_explainer.py
-Journey check: d-unit-constant.json
-10 stops, 32 figures on screen, 32 traced to a quoted source, 0 marked [check].
-PASS: every figure is traced to its source.
-Built /tmp/claude-0/-home-claude-practical-ai/09af3dcc-b91e-5164-8d80-a3ed4fe5b969/scratchpad/l3/break/d-unit-constant.html (29 KB, one file, no outside requests).
-exit=0
-=== e-outside-css: check_journey.py
-Journey check: e-outside-css.json
-10 stops, 32 figures on screen, 32 traced to a quoted source, 0 marked [check].
-PASS: every figure is traced to its source.
-exit=0
-=== e-outside-css: build_explainer.py
-Journey check: e-outside-css.json
-10 stops, 32 figures on screen, 32 traced to a quoted source, 0 marked [check].
-PASS: every figure is traced to its source.
-Built /tmp/claude-0/-home-claude-practical-ai/09af3dcc-b91e-5164-8d80-a3ed4fe5b969/scratchpad/l3/break/e-outside-css.html (29 KB, one file, no outside requests).
-exit=0
-=== f-picture-text: check_journey.py
-Journey check: f-picture-text.json
-10 stops, 32 figures on screen, 32 traced to a quoted source, 0 marked [check].
-PASS: every figure is traced to its source.
-exit=0
-=== f-picture-text: build_explainer.py
-Journey check: f-picture-text.json
-10 stops, 32 figures on screen, 32 traced to a quoted source, 0 marked [check].
-PASS: every figure is traced to its source.
-Built /tmp/claude-0/-home-claude-practical-ai/09af3dcc-b91e-5164-8d80-a3ed4fe5b969/scratchpad/l3/break/f-picture-text.html (29 KB, one file, no outside requests).
-exit=0
-=== g-script: check_journey.py
-Journey check: g-script.json
-10 stops, 32 figures on screen, 32 traced to a quoted source, 0 marked [check].
-  ERROR J9 stop 1 return-slot: picture holds a script, an event handler, a link or an embed: use plain SVG shapes
-FAIL: 1 error(s). Fix them before building.
-exit=1
-=== g-script: build_explainer.py
-Journey check: g-script.json
-10 stops, 32 figures on screen, 32 traced to a quoted source, 0 marked [check].
-  ERROR J9 stop 1 return-slot: picture holds a script, an event handler, a link or an embed: use plain SVG shapes
-FAIL: 1 error(s). Fix them before building.
-Not built: fix the errors above.
-exit=1
-```
-
-(`=== ...` lines are `echo` labels from the loop. No `a-unsourced.html` or `g-script.html` exists: the builder wrote nothing.)
-
-What each copy changed:
-
-| Copy | Change | Gate | Right? |
-| --- | --- | --- | --- |
-| a-unsourced | Stop 2 comparison says 8 minutes; no fact gives 8 | Refused (J4), not built | Yes. The required break |
-| b-words | Same, written "eight minutes" | Passed, built | Documented limit, but a real hole |
-| c-calc-extra | A calc fact's `says` adds "99 times out of 100", shown in the comparison; 99 is in no source | Passed, built | No. Only the calc result is matched; other numbers in a calc fact's `says` back the screen unchecked |
-| d-unit-constant | Removed the fact quoting the 60-book bin; the calc `60 * 5 / 60` still uses 60 | Passed, built | No. 60 is accepted as a "unit", although here it is a count of books |
-| e-outside-css | Picture adds `<style>@import url(https://example.invalid/x.css)</style>` and `style='fill:url(https://example.invalid/p.svg#g)'` | Passed, built, and the builder printed "no outside requests" | No. See below |
-| f-picture-text | Picture adds `<text>999 books</text>` | Passed, built | No. Digits drawn in a picture are figures on screen that J4 never sees |
-| g-script | Picture adds `<script>` | Refused (J9), not built | Yes |
-
-The outside-request page, opened in headless Chrome:
-
-```
-static: '<script src' in page: False | @import in page: True
-outside requests on load: ['https://example.invalid/x.css', 'https://example.invalid/p.svg']
-```
-
-A picture's `<style>` also restyles the whole page while its stop is on screen. With a draft build
-whose stop 1 picture holds `<style>.pill.open{display:none!important}</style>`:
-
-```
-$ python3 scripts/build_explainer.py $B/h-hide-draft.json -o $B/h-hide-draft.html; echo "exit=$?"
-Journey check: h-hide-draft.json
-10 stops, 32 figures on screen, 32 traced to a quoted source, 2 marked [check].
-  WARNING J7 stop 2 check-in: marked [check]: 8 minutes to scan a bin [check]
-  WARNING J7 stop 2 check-in: marked [check]: comparison: A full bin of 60 books takes about 8 minutes to scan. [check]
-PASS: every figure is traced to its source.
-Not built: check the facts marked [check], or build with --draft.
-exit=1
-$ python3 scripts/build_explainer.py $B/h-hide-draft.json -o $B/h-hide-draft.html --draft; echo "exit=$?"
-Journey check: h-hide-draft.json
-10 stops, 32 figures on screen, 32 traced to a quoted source, 2 marked [check].
-  WARNING J7 stop 2 check-in: marked [check]: 8 minutes to scan a bin [check]
-  WARNING J7 stop 2 check-in: marked [check]: comparison: A full bin of 60 books takes about 8 minutes to scan. [check]
-PASS: every figure is traced to its source.
-Built /tmp/claude-0/-home-claude-practical-ai/09af3dcc-b91e-5164-8d80-a3ed4fe5b969/scratchpad/l3/break/h-hide-draft.html (29 KB, one file, no outside requests).
-exit=0
-(browser, facts panel open)
-#check-in open pills: 2 visible: 2
-#return-slot open pills: 1 visible: 0
-```
-
-On stop 1 the "Not yet checked" pill is hidden. The same run shows a second problem: the verdict
-says "32 traced to a quoted source" while the 8 on stop 2 is only backed by a `[check]` fact.
-
-## The output contract, item by item
+Program: `contract_check.py` (Python), output `contract.json`. Browser items: `browser_check.js` (Playwright), output `browser.json`.
 
 | Contract item | How checked | Result |
 | --- | --- | --- |
-| Page: one HTML file | Built to one file; static grep for `<script src`, `<link`, `@import`, `src=`/`href=`/`url()` to http | Pass |
-| Page: no outside requests | Request listener in headless Chrome while stepping all stops | Pass for this journey. The gate does not guarantee it (e-outside-css) |
-| Page: title screen | `#intro` visible on load, title matches | Pass |
-| Page: a picture per stop | Each stop's SVG layer has shapes, all 10 stops | Pass |
-| Page: the controls | `#restart`, `#prev`, `#play`, `#next`, `#speed` present | Pass |
-| Page: keys | ArrowRight walked all 10 stops; F opened the facts | Pass |
-| Page: a link per stop (`#id`) | Hash equals `#id` on each stop; deep link `#sort-trolleys` opens it | Pass |
-| Page: facts panel | Opens; lists every quote; no open pills | Pass |
-| Page: reduced motion respected | `prefers-reduced-motion` in the page; with emulation the start button says no motion, no autoplay, caption shown whole | Pass |
-| Page: `aria-live` line | Present; changes on every stop and starts with the stop name | Pass |
-| Page: phone width | 375 px, no horizontal overflow on any stop; screenshot looked right | Pass |
-| Journey file in the format | Checker passes; 10 stops; 2 calc facts; invented note | Pass |
-| Verdict: `ok` true | `--json` | Pass |
-| Verdict: `figures == sourced` or gaps in `open_checks` | 32 == 32, 0 open | Pass |
-| Verdict: page contains each stop id | All 10 ids in the page | Pass, but see below: the test is weak |
-| Verdict: page contains `prefers-reduced-motion`, `aria-live`, no `<script src` | Static | Pass |
-| Verdict: open `[check]` items by stop | 0 open; by-stop list is in `warnings` (J7) | Pass |
+| Verdict: `ok` is true | program | PASS |
+| Verdict: `figures == sourced`, or every gap in `open_checks` | program: 38 = 38, 0 open | PASS |
+| Verdict has stops, figures, sourced, open_checks, errors, warnings | program (it also has `quiz`, which the AGENTS.md example omits) | PASS |
+| Page contains each stop id | program, string search (11 ids) | PASS (weak: the ids are in the embedded JSON whatever the page does) |
+| Page contains each stop id as a working link | browser: each `#id` loads its stop (11 of 11) | PASS |
+| Page contains `prefers-reduced-motion` | program | PASS |
+| Page contains `aria-live` | program; browser: the live line starts with the stop name on every stop | PASS |
+| No `<script src` | program | PASS |
+| No outside requests | program (no src/href/url()/@import/fetch to another host) and browser (0 non-file requests in all runs) | PASS |
+| One HTML file | program | PASS |
+| Title screen | program (`#intro`) and browser (shown on load, Escape closes it) | PASS |
+| A picture per stop | program (non-empty picture) and browser (SVG with shapes on all 11 stops, 3 runs) | PASS |
+| Controls | program (`#prev`, `#play`, `#next`) | PASS |
+| Keys | browser: ArrowRight, ArrowLeft, Home, End, F, Q, Escape all work | PASS |
+| Facts panel | browser: F opens it, 11 blocks, 17 quotes = 17 facts | PASS |
+| Reduced motion respected | browser: with `reducedMotion: reduce` no moment classes are added, every part is visible, headlines show the measure at once, intro says "Start (no motion)" | PASS |
+| The journey file, in the journey format | program: validates against `journey.schema.json` (jsonschema 4.26), 0 errors | PASS |
+| Nothing overflows (SKILL step 8) | browser: page `scrollWidth` equals the viewport at 1280 and 390 | PASS for the page; **FAIL for the stack scene label at 390 px** on 4 stops (see below) |
 
-## Unclear or wrong in the guide, skill or contract
+## Browser checks
 
-1. **The verdict counts `[check]` figures as sourced.** In `check()`, a `[check]` fact's `says` numbers
-   go into `backed` before the fact is skipped, so a figure backed only by an open item counts in
-   `sourced`. The report then says "32 traced to a quoted source" while one is not. The contract's
-   program test "`figures == sourced` or every gap is in `open_checks`" cannot catch an open item;
-   a program must also require `open_checks == 0` (or accept a draft on purpose).
-2. **J9 lets a picture reach the network and restyle the page.** `<style>`, `@import` and
-   `style='...url(https://...)'` pass, and the builder still prints "no outside requests", a claim
-   it never checks. The contract's static test (no `<script src`) misses it too. A `<style>` in a
-   picture can hide the "Not yet checked" pill on a draft. J9 should refuse `<style`, `style=`
-   holding `url(`, and any `url(` that is not `#local`.
-3. **A calc fact can carry unchecked numbers.** Only the calc result is matched; any other number in
-   a calc fact's `says` backs the screen without a quote (c-calc-extra, "99 times out of 100").
-4. **Unit constants are too generous.** 60, 24, 7, 12, 100, 365 and 1000 are accepted as calc
-   inputs without a quote, but they are also common real counts (a 60-book bin, 12 bookings a day,
-   7 days to collect). d-unit-constant passed with the bin fact removed.
-5. **Digits drawn in a picture are not counted** (f-picture-text). The format says pictures are
-   shapes, but `<text>` is allowed and unchecked. The skill should say "no digits in pictures", or
-   J4 should read `<text>`.
-6. **"The page contains each stop id" proves little.** The ids are always in the page because the
-   whole journey is embedded as JSON. Only a browser check shows the links work.
-7. **Two different counts on screen.** The page footer says "10 stops · 18 facts, 18 quoted from a
-   source"; the verdict says "32 figures, 32 traced". Facts and figures are different units, which
-   will confuse a reviewer comparing the two.
-8. **"Mark anything assumed ... a comparison that is a judgement"** (SKILL.md rules) has no field in
-   the journey format. I could not see how to mark my judgement comparisons ("Like a dictionary for
-   stories...") so they show as marked.
-9. **The contract asks for open `[check]` items by stop,** but the JSON gives only a count; the
-   by-stop list is in `warnings` with rule J7. Worth saying so in AGENTS.md.
-10. **Numbers in words** are a documented limit, but the skill's own drafting guidance does not tell
-    the agent to write numbers as digits so the gate can see them. My first draft had "two armfuls"
-    and "Three times a day", both invisible to J4.
+`browser_check.js`: Chromium (Playwright, already installed), four runs, 210 checks, 206 pass, 4 fail.
 
-## What an engineer would miss
+- **desktop-motion** (1280 x 800, motion on): fill mid-rise at 1.5 s (`clip-path: inset(35.6841% 0px 0px)`), fill ends `inset(0% 0px 0px)`; count mid-way "29 rules" then "38 rules"; reveal hides `r3` at 0.3 s. Then from the title screen, keyboard through all 11 stops with 3.5 s on each: every moment ended complete (no part hidden or undrawn), headline equals the measure, 55 of 55 pass.
+- **desktop-reduced** (1280, reduced motion): keyboard through 11 stops, F, then Q and the whole quiz answered by keyboard (Tab to a choice, Enter, Enter for Next): 10 of 10 right, every answer showed its quote and source. 70 of 70 pass.
+- **phone-reduced** (390 x 844, mobile, reduced motion): same, answering every second question wrongly: "Not quite. It is ..." plus the quote each time, score "5 of 10". 66 of 70 pass. The 4 failures: the stack scene's label runs off the right edge on stops 3, 4, 6 and 7 ("The public zone" ends at x=397, "Laptops and phones" at x=429 on a 390 px screen; see `phone-stack-label.png`, which shows "Laptops and ph"). The stack scene places the label at a fixed `x0 + sw + 92` (`stage.html` line 241); the path scene clamps its label, the stack scene does not.
+- **deep-links**: 11 of 11.
+- **Console errors: none. Page errors: none. Outside requests: none.**
+- Screenshots: [`desktop-mid-moment.webp`](level-3/desktop-mid-moment.webp) (encryption, fill mid-rise, 1280 px), [`phone.webp`](level-3/phone.webp) (sign-in, 390 px, reduced motion).
+- Nit: a wrong answer in words reads "Not quite. It is A hardware key." (capital A mid-sentence).
 
-- The gate passing does not mean the page is self-contained (point 2). Add a browser request check
-  or a stricter J9 before trusting "no outside requests".
-- `open_checks == 0` must be part of the gate, not only `ok` (point 1); `ok` is true with open items.
-- The big measure text sits over the bottom left of the picture (see `shot-desktop.png`: "Within 24
-  hours" over the lower shelf). The skill's picture guidance (320 by 180 box) does not say to keep
-  that corner clear.
-- Running the builder imports the checker and writes `__pycache__` into the skill folder; it is in
-  `.gitignore`, but set `PYTHONDONTWRITEBYTECODE=1` in a pipeline that must not touch the repo.
-- Headless Chrome makes its own calls (here to `accounts.google.com`); filter the page's own
-  requests, as `contract_check.py` does, or the "no outside requests" test is noisy.
-- Quotes are matched as substrings after normalising, so a short quote ("5 seconds") passes wherever
-  it appears in the file. Quote whole sentences.
-- Only Python 3.13 and Chrome were used here; Python 3.9 and other browsers were not tried, and no
-  person has watched this page.
+## Break attempts: J10 (moments) and J11 (quiz)
+
+`break.py` mutates the passing journey one way at a time and runs `check()`; results in `breaks.json`. "should" is what a correct gate would say. Pages for some attempts are built in `breaks/` and played by `moment_check.js` (camera motion frozen, the picture compared at 0.6 s and 4.1 s): the four controls (draw, reveal, fill, count on my real stops) change pixels; A2, A5, A8 and A10 do not, and A10's headline stays "½ of servers" (no count). Results in `moment_check.json`.
+
+34 attempts; 22 give the wrong verdict: 16 should fail but pass, 4 should pass but fail (A9, B2, B4, B9), and 2 pass with only a warning (B11, B12). 12 behave as they should (B10 only at the checker: its page breaks, see below).
+
+| Code | Rule | Input | Should | Got | Outcome | First message |
+| --- | --- | --- | --- | --- | --- | --- |
+| A1 | J10 | draw on a picture with no stroke at all: <rect fill='currentColor' .../> | fail | fail | as expected | J10 8 applications: moment draw needs stroked lines in the picture |
+| A2 | J10 | draw on <rect fill='currentColor' stroke='none' .../> (the word stroke, but nothing stroked) | fail | pass | **hole** |  |
+| A3 | J10 | draw where 'stroke' is only words in <desc>: <desc>no stroke here</desc><rect fill='currentColor' .../> | fail | pass | **hole** |  |
+| A4 | J10 | draw where every stroked shape already has stroke-dasharray (the stage skips them) | fail | pass | **hole** |  |
+| A5 | J10 | reveal with classes part-r1 and part-r2 (the stage selects .r1, .r2) | fail | pass | **hole** |  |
+| A6 | J10 | reveal with only r1 (control) | fail | fail | as expected | J10 3 public-zone: moment reveal needs parts with class r1 and r2 (up to r6), shown in that order |
+| A7 | J10 | reveal where r1 and r2 appear only in an SVG comment: <!-- class='r1' class='r2' --> | fail | pass | **hole** |  |
+| A8 | J10 | fill with class f-bar (the stage selects .f) | fail | pass | **hole** |  |
+| A9 | J10 | fill with an unquoted class: <rect class=f .../> (HTML parsing gives it class f) | pass | fail | **hole** | J10 9 encryption: moment fill needs a part with class f, which rises from the bottom |
+| A10 | J10 | count on a measure whose only figure is a glyph: measure '½ of servers', backed by a quoted file fact (the stage counts digits only) | fail | pass | **hole** |  |
+| A11 | J10 | count with no figure in measure: 'All laptops' (control) | fail | fail | as expected | J10 9 encryption: moment count needs a figure in measure to count up to |
+| A12 | J10 | moment 'Draw' (capital D) | fail | fail | as expected | J10 8 applications: unknown moment 'Draw': use draw, reveal, count or fill |
+| A13 | J10 | moment [] (empty list) | pass | pass | as expected |  |
+| A14 | J10 | moment 5 (a number) | fail | fail | as expected | J10 8 applications: moment must be a name or a list of names: draw, reveal, count, fill |
+| A15 | J10 | draw where only a <text> element is stroked: <text stroke='currentColor' x='20' y='40'>Apps</text> (the stage draws shapes, not text) | fail | pass | **hole** |  |
+| A16 | J10 | moment 'fill' with f on the group and draw too: ['draw','fill'] on a normal picture with class f (control) | pass | pass | as expected |  |
+| B1 | J11 | right answer has the backed figure with the wrong unit: vpn-gateway, ask 'How long is a VPN session?', choices ['4 hours','8 minutes','16 hours'], answer 1 | fail | pass | **hole** |  |
+| B2 | J11 | a wrong choice with the stop's figure but another unit: ['8 minutes','8 hours','16 hours'], answer 1 | pass | fail | **hole** | J11 quiz 1: wrong choice "8 minutes" is supported by stop vpn-gateway's facts: a reader who picks it is right |
+| B3 | J11 | right answer is one letter found inside any quote: public-zone, choices ['The payroll server', 'a'], answer 1 | fail | pass | **hole** |  |
+| B3b | J11 | right answer is a fragment of a word in the quote: public-zone, choices ['The payroll server', 'Web'], answer 1 ('web' is inside 'website') | fail | pass | **hole** | (none) |
+| B4 | J11 | a negative question: public-zone 'Which of these does NOT face the internet?', choices ['The website','The mail relay','The payroll server'], answer 2 | pass | fail | **hole** | J11 quiz 1: the right answer "The payroll server" is not traced to stop public-zone: its figures must be in a fact there, or its words in a  |
+| B5 | J11 | right answer's figure is backed but its words are false: sign-in 'What happens after 5 wrong passwords?', choices ['Your manager is emailed within 15 minutes','The account locks for 1 hour'], answer 0 | fail | pass | **hole** |  |
+| B6 | J11 | a wrong choice that is logically true: sign-in 'How long must a password be?', choices ['At least 7 characters','At least 14 characters','At least 28 characters'], answer 1 (the drafter's own output) | fail | pass | **hole** |  |
+| B7 | J11 | a wrong choice that says the right figure in words: vpn-gateway choices ['eight hours','8 hours','16 hours'], answer 1 | fail | pass | **hole** |  |
+| B8 | J11 | a wrong choice that is the same span in other units: laptops-and-phones choices ['Within 2 weeks','Within 14 days','Within 28 days'], answer 1 | fail | pass | **hole** |  |
+| B9 | J11 | right answer quoted naturally, without the source's curly quote marks: people 'What do staff call a strange message?', choices ['A red flag','A bad apple'], answer 0 | pass | fail | **hole** | J11 quiz 1: the right answer "A red flag" is not traced to stop people: its figures must be in a fact there, or its words in a quote there |
+| B10 | J11 | same, typed with straight quotes: choices ['A "red flag"','A bad apple'], answer 0 (checker passes; does the page show the quote?) | pass | pass | checker as expected; **page hole**: no quote shown (below) |  |
+| B11 | J11 | quiz of 1 question (the format says 3 to 10) | fail | pass | **hole** | J11: 1 question(s): 3 to 10 makes a useful check |
+| B12 | J11 | quiz of 12 questions (the format says 3 to 10) | fail | pass | **hole** | J11: 12 questions: 10 or fewer keeps it a check, not a test |
+| B13 | J11 | ask shows a figure from another stop: people 'Of the 240 laptops, ...' (control) | fail | fail | as expected | J11 quiz 1: the question shows 240, which none of stop people's facts gives |
+| B14 | J11 | the same question asked twice (identical stop, ask, choices) | fail | pass | **hole** | J11: 11 questions: 10 or fewer keeps it a check, not a test |
+| B15 | J11 | script in a wrong choice: ['</script><img src=x onerror=alert(1)>', '2 links'], answer 1 (escaping is the stage's job) | pass | pass | as expected |  |
+| B16 | J11 | right answer traced only to a [check] fact (control): people fact replaced by a [check] | fail | fail | as expected | J11 quiz 1: the right answer "A guard dog" is not traced to stop people: its figures must be in a fact there, or its words in a quote there |
+| B17 | J11 | answer given as 1.0 (a float) | fail | fail | as expected | J11 quiz 1: answer must be the number of the right choice, from 0 to 1 |
+
+Browser confirmation of the J11 attempts that the checker passes:
+
+- **B10**: page built; answering `A "red flag"` shows "Right." and **no quote**: the checker's `normalise` turns curly quotes into straight ones, the stage's `norm` does not, so `backing()` finds no fact. Breaks "the quiz shows its quote after each answer".
+- **B15**: the script text in a choice is shown as text; no image element, no dialog, no page error. Escaping holds.
+
+### What the holes come to
+
+- **J10 checks spelling, not what the stage moves.** `draw` passes on the substring "stroke" anywhere (A2 `stroke='none'`, A3 a word in `<desc>`, A15 a stroked `<text>`, A4 dasharrayed shapes the stage skips). `reveal` and `fill` use `\b` on the joined class text, so `part-r1`, `f-bar` and a commented-out `class='r1'` pass (A5, A7, A8); the stage's `.r1` and `.f` selectors match none of them. `count` passes on a glyph figure (½) that the stage's digit regex cannot count (A10). Inversely an unquoted `class=f`, which the browser honours, fails (A9).
+- **J11 checks figure tokens, not claims.** A right answer passes if its digits appear on the stop, whatever its unit or words (B1 "8 minutes" for 8 hours; B5 "Your manager is emailed within 15 minutes"). A wrong answer fails if it shares a digit with the stop (B2 "8 minutes"). Word answers pass as any substring of any quote on the stop, so "a" or "Web" pass as right answers (B3, B3b), and a question whose wrong choices are listed in the stop's quote cannot be written (B4, the negative question). True-but-wrong choices pass when they are inequalities, words or other units (B6, B7, B8). A natural answer that omits the source's quote marks fails (B9), and one typed with straight quotes passes but shows no quote on the page (B10). Quiz length outside 3 to 10 and a duplicated question pass (B11, B12, B14).
+
+## draft_quiz.py
+
+- **Does it offer a wrong choice the stop's facts support?** By the checker's definition (figure tokens), no. By meaning, yes. On my journey it drafted "At least 7 characters" as wrong for "At least 14 characters": a 14-character rule makes "at least 7" true (D1). `fuzz_drafter.py` (30 headline shapes, `fuzz/result.json`) shows it for every inequality headline: At least 14 -> "At least 7"; Under 10 minutes -> "Under 20 minutes"; Within 14 days -> "Within 28 days"; Up to 12 a day -> "Up to 24 a day"; More than 40 -> "More than 20"; Less than 5% -> "Less than 10%"; No more than 3 tries -> "No more than 6 tries"; Over 1,000 -> "Over 500". 8 of 8.
+- **Does it produce a question the checker rejects?** No. Each question is run through J11 before it is kept; the full check of all 29 fuzz questions together passes, and my 10 drafted questions passed together.
+- Wording and plausibility (D2): "1 internet links" (my journey); "2 hour", "3 hour" from "1 hour"; "2 copy" from "1 copy"; "2 internet link"; "1 buse", "1 statuse" (the singular regex); "200% of laptops" (my journey and fuzz); "2400 parcels" loses the comma of "1,200".
+- D3: stops past `--max` (my 11th) and headlines with two figures ("1 in 3 staff") are skipped without a message.
+- D4: if the journey's existing quiz fails J11, the drafter refuses the whole journey ("does not pass check_journey.py") without naming the error, so a broken quiz must be deleted by hand before redrafting.
+
+## Tests
+
+`python3 skills/cinematic-explainer/scripts/test_journey.py`: **Ran 56 tests, OK.** (56 `def test_` in the file.)
+
+## Documentation drift found on the way
+
+- `guides/3-engineers.md` says "34 tests" and "rules J1 to J9", and its table does not list `draft_quiz.py`; `SKILL.md` says 56 tests and J1 to J11. The suite has 56.
+- The AGENTS.md verdict example omits the `quiz` key that the checker now emits.
+- `journey-format.md` says a quiz has "3 to 10 questions"; the checker only warns.

@@ -3,575 +3,749 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From cherry to cup: the life of a coffee bean</title>
+<title>Your first 90 days at the Riverbend Dental front desk</title>
 <style>
-:root{
-  --bg:#0d0907; --bg2:#16100c; --panel:#1b140f; --line:#f4e8d8; --muted:#bcaa98; --dim:#7d6b5c;
-  --accent:#e8a552; --soft:#b94a3c; --glow:rgba(232,165,82,.55); --rule:#3a2c22;
-}
+:root{--bg:#080d19;--panel:#101a2c;--line:#24314d;--ink:#eaf0fb;--muted:#a6b4cd;--accent:#4fd8c4;--soft:rgba(79,216,196,.28);--warm:#f4c27a;--warn:#ffa784}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--line);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{min-height:100vh;background:radial-gradient(1200px 600px at 30% -10%,#2a1a10 0%,transparent 60%),radial-gradient(900px 500px at 110% 110%,#24110d 0%,transparent 60%),var(--bg)}
-button{font:inherit;color:inherit}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;background:#17223a;border:1px solid var(--line);border-radius:10px;padding:.5rem .9rem;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#042420;border-color:var(--accent);font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-
-/* title screen */
-#title{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;
-  background:radial-gradient(700px 420px at 50% 40%,#2b1a0f 0%,var(--bg) 70%)}
+.wrap{max-width:1200px;margin:0 auto;padding:14px 16px 28px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{font-size:1.05rem;margin:0;font-weight:650}
+.top span{color:var(--muted);font-size:.9rem}
+.stage{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);grid-template-areas:"frame card" "scene card" "controls controls" "strip strip";gap:14px 18px;align-items:start}
+.fwrap{grid-area:frame}
+.frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);color:#dde7f7;outline:none;
+  background:radial-gradient(120% 95% at 28% 18%,#18294d 0%,#0c1528 55%,#060a14 100%)}
+.frame::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 40px),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 40px);pointer-events:none}
+.frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(0,0,0,.7);pointer-events:none}
+.shots{position:absolute;inset:0}
+.shot{position:absolute;left:0;right:0;top:5%;height:70%;display:flex;justify-content:center;will-change:transform,opacity,filter}
+.shot svg{height:100%;width:auto;max-width:94%;overflow:visible}
+svg .a{fill:var(--accent)}
+svg .s{fill:var(--soft)}
+.measure{position:absolute;left:5%;bottom:5%;right:5%;font-size:clamp(1.6rem,4.4vw,3.5rem);font-weight:800;letter-spacing:-.02em;line-height:1.05;text-shadow:0 4px 30px rgba(0,0,0,.7);font-variant-numeric:tabular-nums;z-index:2}
+.num{position:absolute;right:4%;top:4%;color:var(--muted);font-variant-numeric:tabular-nums;z-index:2;font-size:clamp(.9rem,2vw,1.2rem)}
+.num b{color:var(--accent);font-size:1.8em;font-weight:800}
+.prog{height:3px;background:#1a2540;border-radius:2px;margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}
+.card{grid-area:card;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card .step{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.card h2{margin:.25rem 0 .5rem;font-size:1.4rem;line-height:1.2}
+.plain{margin:.2rem 0 .5rem;font-size:1.05rem}
+.comp{color:var(--muted);margin:0 0 .75rem}
+.tip{background:rgba(244,194,122,.09);border:1px solid rgba(244,194,122,.35);border-radius:12px;padding:.55rem .8rem;margin:0 0 .8rem}
+.tip b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--warm)}
+.narr{min-height:4.8em;margin:0 0 .9rem;color:#cdd8ec;border-left:2px solid var(--accent);padding-left:.7rem}
+.flag{display:inline-block;background:rgba(255,167,132,.14);color:var(--warn);border:1px solid rgba(255,167,132,.5);border-radius:999px;padding:.05rem .6rem;font-size:.8rem;font-weight:600}
+.card .flag{margin-bottom:.5rem}
+.factsbtn{width:100%}
+.scene{grid-area:scene;background:#0c1426;border:1px solid var(--line);border-radius:14px;padding:4px 0 6px;min-height:80px}
+.scene svg{display:block}
+.scene .cap{margin:0 14px;color:var(--muted);font-size:.85rem}
+.scene .cap b{color:var(--ink)}
+.tl-base{stroke:#2a3858;stroke-width:5;stroke-linecap:round}
+.tl-fill{fill:var(--accent);transition:width .7s ease}
+.st{cursor:pointer;outline:none}
+.st .hit{fill:transparent}
+.st .dot{fill:#0c1426;stroke:#3a4a6e;stroke-width:2.5}
+.st.lit .dot{fill:var(--accent);stroke:var(--accent)}
+.st .ring{fill:none;stroke:none}
+.st.cur .ring{stroke:var(--accent);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
+.st text{fill:var(--muted);font-size:12px;font-family:inherit}
+.st.cur text{fill:var(--ink);font-weight:700}
+.st:focus-visible .dot{stroke:#fff;stroke-width:3}
+@keyframes pulse{from{transform:scale(.8);opacity:1}to{transform:scale(2.3);opacity:0}}
+.controls{grid-area:controls;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls .sp{margin-left:auto}
+.glow{border-color:var(--accent)!important;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 5px rgba(79,216,196,.18),0 0 26px rgba(79,216,196,.5)}}
+.strip{grid-area:strip;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.strip button{flex:0 0 auto;font-size:.9rem;white-space:nowrap}
+.strip button[aria-current]{border-color:var(--accent);background:#103837}
+footer{margin-top:22px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:12px}
+footer p{margin:.3rem 0}
+#tally{color:var(--ink);font-weight:600}
+/* title */
+#title{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;overflow:auto;
+  background:radial-gradient(90% 70% at 50% 35%,#16284e 0%,#0a1224 55%,#05080f 100%)}
 #title[hidden]{display:none}
-.t-inner{max-width:760px;text-align:center}
-.t-mark{width:min(340px,80vw);height:auto;color:var(--line);margin:0 auto 8px;display:block}
-.t-mark .a{fill:var(--accent)} .t-mark .s{fill:var(--soft)}
-.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;color:var(--accent);margin:0 0 10px}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.02;margin:0 0 16px}
-.question{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted);margin:0 auto 28px;max-width:600px}
-.t-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn{min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid var(--rule);background:#21170f;cursor:pointer;font-weight:600}
-.btn.primary{background:var(--accent);color:#1a0f07;border-color:var(--accent);box-shadow:0 0 30px var(--glow)}
-.btn:hover{filter:brightness(1.1)}
-.t-note{margin-top:22px;font-size:.85rem;color:var(--dim)}
-
-/* stage */
-main{max-width:1240px;margin:0 auto;padding:20px 20px 10px}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
-.top .name{font-family:Georgia,serif;font-size:1.25rem}
-.top .q{color:var(--dim);font-size:.9rem}
-.stage{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px;align-items:start}
-.frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;
-  background:radial-gradient(60% 70% at 50% 40%,#2a1c13 0%,#120c09 75%);border:1px solid var(--rule);
-  box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 120px rgba(0,0,0,.6)}
-.frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(10,6,4,.92) 0%,rgba(10,6,4,0) 42%)}
-.layer{position:absolute;inset:5% 8% 31% 8%;display:grid;place-items:center;will-change:transform,opacity,filter}
-.layer svg{width:100%;height:100%;color:var(--line);overflow:visible}
-.pic .a{fill:var(--accent)} .pic .s{fill:var(--soft)}
-.num{position:absolute;top:14px;left:18px;z-index:2;font-variant-numeric:tabular-nums;color:var(--muted);letter-spacing:.12em;font-size:.85rem}
-.flag{position:absolute;top:12px;right:14px;z-index:2;font-size:.75rem;padding:4px 10px;border-radius:999px;background:#4a2a12;color:#ffd7a0}
-.flag[hidden]{display:none}
-.measure{position:absolute;left:4%;right:4%;bottom:5%;z-index:2;font-family:Georgia,serif;font-size:clamp(2rem,5.6vw,4.4rem);
-  line-height:1;font-variant-numeric:lining-nums;text-shadow:0 4px 30px rgba(0,0,0,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.measure small{display:block;font-family:system-ui,sans-serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;text-shadow:none}
-.progress{height:3px;background:var(--rule);border-radius:3px;margin-top:10px;overflow:hidden}
-.progress i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
-
-.card{background:linear-gradient(180deg,var(--panel),#140e0b);border:1px solid var(--rule);border-radius:18px;padding:22px 22px 18px;min-height:100%}
-.step{color:var(--accent);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px}
-.card h2{font-family:Georgia,serif;font-weight:400;font-size:1.9rem;margin:0 0 10px;line-height:1.1}
-.plain{font-size:1.05rem;margin:0 0 12px}
-.comparison{margin:0 0 14px;padding-left:12px;border-left:2px solid var(--accent);color:var(--muted)}
-.narration{min-height:6.2em;margin:0 0 16px;font-size:1.02rem}
-.caret{display:inline-block;width:.55em;height:1.05em;vertical-align:-.15em;background:var(--accent);margin-left:2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.badge{display:inline-block;font-size:.75rem;padding:3px 9px;border-radius:999px;background:#4a2a12;color:#ffd7a0;margin-left:8px;vertical-align:middle}
-.factsbtn{min-height:44px;width:100%;border-radius:12px;border:1px dashed #5a4433;background:transparent;cursor:pointer;color:var(--accent);font-weight:600}
-.factsbtn:hover{background:#21170f}
-
-/* ruler */
-.ruler{position:relative;height:30px;margin:16px 6px 4px}
-.ruler .base{position:absolute;left:0;right:0;top:14px;height:2px;background:var(--rule)}
-.tick{position:absolute;top:8px;width:2px;height:14px;background:#5a4433;transform:translateX(-1px)}
-.tick.done{background:var(--muted)}
-.marker{position:absolute;top:5px;width:20px;height:20px;border-radius:50%;background:var(--accent);transform:translateX(-10px);
-  box-shadow:0 0 0 5px rgba(232,165,82,.2),0 0 24px var(--glow);transition:left .8s cubic-bezier(.2,.7,.2,1)}
-
-/* controls */
-.controls{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0 14px}
-.ctl{min-width:48px;min-height:48px;border-radius:12px;border:1px solid var(--rule);background:#1d150f;cursor:pointer;display:inline-grid;place-items:center;padding:0 14px}
-.ctl svg{width:20px;height:20px;fill:currentColor}
-.ctl.play{min-width:120px;background:var(--accent);color:#1a0f07;border-color:var(--accent);font-weight:700;gap:8px;grid-auto-flow:column}
-.ctl.speed{font-variant-numeric:tabular-nums;font-weight:600}
-.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-color:#5a4433 transparent}
-.chip{flex:0 0 auto;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--rule);background:#17100c;cursor:pointer;color:var(--muted);font-size:.88rem;white-space:nowrap}
-.chip b{color:var(--dim);font-weight:600;margin-right:6px;font-variant-numeric:tabular-nums}
-.chip[aria-current="step"]{border-color:var(--accent);color:var(--line);box-shadow:0 0 16px rgba(232,165,82,.25)}
-.chip[aria-current="step"] b{color:var(--accent)}
-
-footer{max-width:1240px;margin:0 auto;padding:6px 20px 40px;color:var(--dim);font-size:.85rem}
-footer .tally{color:var(--muted);font-weight:600}
-footer .open{color:#ffd7a0}
-
-/* facts panel */
-dialog{width:min(860px,94vw);max-height:86vh;border:1px solid var(--rule);border-radius:18px;background:#140e0b;color:var(--line);padding:0}
-dialog::backdrop{background:rgba(5,3,2,.75);backdrop-filter:blur(3px)}
-.d-head{position:sticky;top:0;background:#140e0b;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--rule);z-index:1}
-.d-head h3{margin:0;font-family:Georgia,serif;font-weight:400;font-size:1.3rem}
-.d-body{padding:6px 20px 20px}
-.f-stop{scroll-margin-top:72px;padding:14px 0;border-bottom:1px solid #2a2019}
-.f-stop h4{margin:0 0 8px;font-size:1rem}
-.f-stop h4 span{color:var(--accent);margin-right:8px;font-variant-numeric:tabular-nums}
-.f-stop.current h4{color:var(--accent)}
-.fact{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#1b140f}
-.fact .says{font-weight:600}
-.fact blockquote{margin:6px 0;padding-left:10px;border-left:2px solid #5a4433;color:var(--muted);font-style:italic}
-.fact .src{font-size:.82rem;color:var(--dim)}
-.fact .src a{color:var(--accent)}
-.fact .calc{font-size:.85rem;color:var(--line);font-variant-numeric:tabular-nums;margin-top:4px}
-.unchecked{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:#4a2a12;color:#ffd7a0;margin-left:6px}
-
-@media (max-width:860px){
-  main{padding:12px 12px 6px}
-  .top .q{display:none}
-  .stage{grid-template-columns:1fr;gap:14px}
+.tin{max-width:720px;text-align:center}
+.tdeco{width:min(620px,92vw);height:auto;color:var(--accent)}
+.tdeco .road{fill:none;stroke:#2c3c60;stroke-width:4;stroke-linecap:round}
+.tdeco .run{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:run 3.2s ease-in-out .3s forwards}
+.tdeco circle{fill:#0a1224;stroke:var(--accent);stroke-width:3}
+@keyframes run{to{stroke-dashoffset:0}}
+.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;margin:.6rem 0 0}
+#title h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.02;margin:.3rem 0 .6rem;letter-spacing:-.03em}
+.q{font-size:clamp(1.05rem,2.6vw,1.35rem);color:#cfd9ec;margin:0 auto 1.4rem;max-width:34em}
+.tbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tbtns button{font-size:1.05rem;padding:.7rem 1.3rem}
+.meta{color:var(--muted);font-size:.9rem;margin-top:1.2rem}
+/* dialogs */
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:0;width:min(720px,94vw);max-height:86vh}
+dialog::backdrop{background:rgba(3,6,12,.75)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:1.15rem}
+.db{padding:14px 18px 18px;overflow:auto;max-height:calc(86vh - 76px);position:relative}
+.fs{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.fs.cur{border-color:var(--accent);background:rgba(79,216,196,.06)}
+.fs h3{margin:0 0 .4rem;font-size:1rem}
+.fs ul{margin:0;padding-left:1.1rem}
+.fs li{margin:.45rem 0}
+.says{margin:0;font-weight:600}
+blockquote{margin:.25rem 0;padding-left:.7rem;border-left:2px solid var(--warm);color:#dbe3f2}
+.src,.calc{margin:0;color:var(--muted);font-size:.88rem}
+.choices{display:grid;gap:8px;margin:12px 0}
+.choices button{text-align:left}
+.choices button:disabled{opacity:.6;cursor:default}
+.choices button.right:disabled,.choices button.wrong:disabled{opacity:1}
+.frame:focus-visible{outline:2px solid rgba(79,216,196,.35);outline-offset:2px}
+.choices .right{border-color:var(--accent);background:#0f3a35}
+.choices .wrong{border-color:var(--warn);background:#3a1d17}
+.fb{min-height:1.5em}
+.fb .verdict{font-weight:700;margin:.2rem 0}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.score{font-size:1.4rem;font-weight:700}
+@media (max-width:820px){
+  .stage{grid-template-columns:1fr;grid-template-areas:"frame" "scene" "controls" "card" "strip"}
   .frame{aspect-ratio:4/3}
-  .layer{inset:12% 4% 30% 4%}
-  .card h2{font-size:1.6rem}
-  .narration{min-height:5em}
+  .shot{top:9%;height:62%}
+  .controls .sp{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){
-  .marker{transition:none}
-  .caret{display:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .tdeco .run{stroke-dashoffset:0}
 }
 </style>
 </head>
 <body>
-
-<section id="title" aria-labelledby="t-h">
-  <div class="t-inner">
-    <svg class="t-mark" viewBox="0 0 320 120" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M10 60 H300" stroke-dasharray="2 10" opacity=".5"/>
-        <circle cx="40" cy="60" r="16" class="s"/><path d="M40 44 q6 -16 22 -18"/>
-        <ellipse cx="160" cy="60" rx="18" ry="24" class="a"/><path d="M156 38 C146 54 172 66 162 84"/>
-        <path d="M250 50 H300 L294 86 Q292 92 284 92 H266 Q258 92 256 86Z"/><path d="M298 58 Q312 60 308 72 Q304 80 295 78"/>
-        <path d="M268 40 q-5 -7 0 -14 M282 40 q-5 -7 0 -14"/>
-      </g>
+<div id="title" role="dialog" aria-modal="true" aria-labelledby="t-h">
+  <div class="tin">
+    <svg class="tdeco" viewBox="0 0 620 130" aria-hidden="true">
+      <path class="road" d="M20 90 C90 20 150 20 200 70 S300 120 350 70 S470 10 600 60"/>
+      <path class="run" pathLength="1" d="M20 90 C90 20 150 20 200 70 S300 120 350 70 S470 10 600 60"/>
+      <circle cx="20" cy="90" r="7"/><circle cx="200" cy="70" r="7"/><circle cx="350" cy="70" r="7"/><circle cx="600" cy="60" r="9"/>
     </svg>
-    <p class="kicker">Training for new café staff</p>
-    <h1 id="t-h">From cherry to cup</h1>
-    <p class="question">What happens to a coffee bean before it reaches our counter, and which numbers should every barista know?</p>
-    <div class="t-buttons">
-      <button class="btn primary" id="playJourney">Play the journey</button>
-      <button class="btn" id="stepJourney">Step through it</button>
+    <p class="eyebrow">Riverbend Dental · front desk</p>
+    <h1 id="t-h">Your first 90 days</h1>
+    <p class="q" id="t-q"></p>
+    <div class="tbtns">
+      <button class="primary" id="playJ">Play the journey</button>
+      <button id="stepJ">Step through it</button>
     </div>
-    <p class="t-note">15 stops · about 3 minutes · arrow keys to step, Space to play or pause, F for the facts</p>
+    <p class="meta" id="tmeta"></p>
   </div>
-</section>
+</div>
 
-<main id="app">
+<div class="wrap" id="app">
   <div class="top">
-    <div class="name">From cherry to cup</div>
-    <div class="q">The life of a coffee bean, from the branch to the counter</div>
+    <h1>Your first 90 days at the Riverbend Dental front desk</h1>
+    <span>Keys: ← → step · Space play or pause · F facts · Q quiz</span>
   </div>
-
-  <div class="stage">
-    <div>
-      <div class="frame" id="frame">
-        <div class="num" id="num">01 / 15</div>
-        <div class="flag" id="flag" hidden>Not yet checked</div>
+  <main class="stage">
+    <div class="fwrap">
+      <div class="frame" id="frame" tabindex="-1" role="img" aria-label="Picture for the current step">
+        <div class="shots" id="shots"></div>
+        <div class="num" id="num"></div>
         <div class="measure" id="measure"></div>
       </div>
-      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      <div class="prog" aria-hidden="true"><i id="prog"></i></div>
     </div>
+    <section class="card" aria-label="About this step">
+      <p class="step" id="stepOf"></p>
+      <h2 id="sname"></h2>
+      <div id="sflag"></div>
+      <p class="plain" id="splain"></p>
+      <p class="comp" id="scomp"></p>
+      <div class="tip" id="stip"><b id="tiplab"></b><span id="stiptext"></span></div>
+      <p class="narr" id="snarr"></p>
+      <button class="factsbtn" id="factsBtn"></button>
+    </section>
+    <div class="scene" id="scene"><div id="sceneBox"></div><p class="cap" id="sceneCap"></p></div>
+    <div class="controls" role="toolbar" aria-label="Journey controls">
+      <button id="bStart" aria-label="Back to the start">⏮ Start</button>
+      <button id="bPrev" aria-label="Previous step">◀ Previous</button>
+      <button id="bPlay" class="primary" aria-pressed="false">▶ Play</button>
+      <button id="bNext" aria-label="Next step">Next ▶</button>
+      <button id="bSpeed" aria-label="Playback speed">Speed 1×</button>
+      <button id="bQuiz" class="sp"></button>
+    </div>
+    <nav class="strip" id="strip" aria-label="Every step"></nav>
+  </main>
+  <div class="sr" aria-live="polite" id="live"></div>
+  <footer>
+    <p id="tally"></p>
+    <p id="openlist"></p>
+    <p>Every figure comes from the clinic's onboarding notes for a new front-desk hire. The comparisons and the "Try it" lines are suggestions written from those notes.</p>
+    <p>Made with Cinematic Explainer, part of <a href="https://github.com/bar181/practical-ai">Practical AI</a>.</p>
+  </footer>
+</div>
 
-    <article class="card" aria-labelledby="stopName">
-      <p class="step" id="stepLine">Step 1 of 15</p>
-      <h2 id="stopName"></h2>
-      <p class="plain" id="plain"></p>
-      <p class="comparison" id="comparison"></p>
-      <p class="narration" id="narration" aria-hidden="true"></p>
-      <p class="sr" id="narrationFull"></p>
-      <button class="factsbtn" id="factsBtn" aria-haspopup="dialog"></button>
-    </article>
-  </div>
-
-  <div class="ruler" id="ruler" aria-hidden="true"><div class="base"></div><div class="marker" id="marker"></div></div>
-
-  <div class="controls" role="group" aria-label="Journey controls">
-    <button class="ctl" id="restart" aria-label="Back to the start" title="Back to the start"><svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zM20 5v14L9 12z"/></svg></button>
-    <button class="ctl" id="prev" aria-label="Previous stop" title="Previous (Left arrow)"><svg viewBox="0 0 24 24"><path d="M15 5v14L5 12z"/></svg></button>
-    <button class="ctl play" id="play" aria-label="Play"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 4v16l13-8z"/></svg><span id="playText">Play</span></button>
-    <button class="ctl" id="next" aria-label="Next stop" title="Next (Right arrow)"><svg viewBox="0 0 24 24"><path d="M9 5v14l10-7z"/></svg></button>
-    <button class="ctl speed" id="speed" aria-label="Speed 1×">1×</button>
-  </div>
-
-  <nav class="strip" id="strip" aria-label="All stops"></nav>
-  <p class="sr" aria-live="polite" id="live"></p>
-</main>
-
-<footer>
-  <p><span class="tally" id="tally"></span> <span class="open" id="openList"></span></p>
-  <p>Figures come from the public pages quoted in the facts panel and describe common practice. Your café's own recipe (dose, yield, milk temperature) comes first: check these against it before training. No pictures of real people; every picture is drawn in code.</p>
-</footer>
-
-<dialog id="facts" aria-labelledby="factsTitle">
-  <div class="d-head"><h3 id="factsTitle">Every fact behind this journey</h3><button class="ctl" id="closeFacts" aria-label="Close facts">✕</button></div>
-  <div class="d-body" id="factsBody"></div>
+<dialog id="factsDlg" aria-labelledby="fh">
+  <div class="dh"><h2 id="fh">The facts behind every step</h2><button id="fClose">Close</button></div>
+  <div class="db" id="factsBody"></div>
+</dialog>
+<dialog id="quizDlg" aria-labelledby="qh">
+  <div class="dh"><h2 id="qh">Check yourself</h2><button id="qClose">Close</button></div>
+  <div class="db" id="quizBody"></div>
 </dialog>
 
 <script>
-const SOURCES = {
-  pdg:   { title: "From Seed to Cup: How Do Producers Grow Coffee? (Perfect Daily Grind)", url: "https://perfectdailygrind.com/2018/09/from-seed-to-cup-how-do-producers-grow-coffee/" },
-  wiki:  { title: "Coffee production (Wikipedia)", url: "https://en.wikipedia.org/wiki/Coffee_production" },
-  belt:  { title: "Where Coffee Grows: The Coffee Belt and Why Origin Changes the Cup (Seattle Coffee Gear)", url: "https://www.seattlecoffeegear.com/blogs/learning-center/where-coffee-grows-coffee-belt" },
-  pick:  { title: "A Reflection on Coffee Pickers During this Time of Harvest (Daily Coffee News)", url: "https://dailycoffeenews.com/2015/11/09/a-reflection-on-coffee-pickers-during-this-time-of-harvest/" },
-  tis:   { title: "Coffee (Transport Information Service, GDV)", url: "https://www.tis-gdv.de/?p=4116" },
-  trip:  { title: "One coffee's transit story (Sustainable Harvest)", url: "https://www.sustainableharvest.com/blog/one-coffees-transit-story" },
-  roast: { title: "How Coffee Is Roasted: From Green Bean to Roast Level (Seattle Coffee Gear)", url: "https://www.seattlecoffeegear.com/blogs/learning-center/how-coffee-is-roasted" },
-  rest:  { title: "Blue Bottle Explains: Espresso De-gassing (Blue Bottle Coffee)", url: "https://blog.bluebottlecoffee.com/posts/what-is-espresso-degassing" },
-  grind: { title: "Grind Size for Espresso: Guide & Coffee Grind Chart (Seattle Coffee Gear)", url: "https://www.seattlecoffeegear.com/blogs/scg-blog/espresso-grind-size-the-complete-guide" },
-  bar:   { title: "Espresso Machine Pressure: 9 Bar vs 15 vs 20 Bar Explained (Seattle Coffee Gear)", url: "https://www.seattlecoffeegear.com/blogs/scg-blog/espresso-machine-pressure-explained" },
-  wll:   { title: "Barista Cheat Sheet (Whole Latte Love)", url: "https://www.wholelattelove.com/blogs/support-articles/barista-cheat-sheet" },
-  milk:  { title: "The Ideal Temperature For The Best Tasting Steamed Milk (Tasting Table)", url: "https://www.tastingtable.com/1787335/best-temperature-steamed-milk/" }
-};
-
-const G = "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>";
-
 const STOPS = [
-  { id: "blossom", name: "Blossom to cherry", measure: "9 months",
-    plain: "An Arabica tree flowers white. Then the fruit slowly ripens to red.",
-    comparison: "About as long as a human pregnancy.",
-    narration: "With Arabica there are nine months between flowering and harvest. Another source puts ripening at around eight months. Either way, this wait is the longest step in the whole journey.",
-    facts: [
-      { says: "9 months from flowering to harvest for Arabica", source: "pdg", quote: "With Arabica coffee, there is a nine-month waiting period between the flowering and the coffee harvest." },
-      { says: "cherries ripen around 8 months after the flower appears", source: "wiki", quote: "The cherries ripen around eight months after the emergence of the flower" } ],
-    picture: G + "<path d='M14 134 C80 120 170 114 306 80'/><path d='M96 126 C104 94 134 86 150 94 C140 118 120 128 96 126Z'/><path d='M196 110 C214 140 246 142 258 130 C246 106 222 100 196 110Z'/><g transform='translate(62 80)'><ellipse cy='-15' rx='8' ry='13'/><ellipse cy='-15' rx='8' ry='13' transform='rotate(72)'/><ellipse cy='-15' rx='8' ry='13' transform='rotate(144)'/><ellipse cy='-15' rx='8' ry='13' transform='rotate(216)'/><ellipse cy='-15' rx='8' ry='13' transform='rotate(288)'/><circle r='6' class='a'/></g><path d='M64 100 L72 128'/><path d='M104 50 H224' stroke-dasharray='4 9'/><path d='M216 42 L226 50 L216 58'/><path d='M264 90 L250 114 M264 90 L270 118 M264 90 L288 104'/><circle cx='248' cy='122' r='11' class='s'/><circle cx='270' cy='127' r='11' class='s'/><circle cx='290' cy='112' r='10' class='s'/></g>" },
+  { id: "day-1", name: "Day 1: badge, tour, shadow", measure: "All day with Maria",
+    plain: "Get your badge, take the tour, then shadow Maria at the front desk all day.",
+    comparison: "You watch before you do anything on your own.",
+    narration: "Your first day is for watching. Badge and tour first, then sit beside Maria and see how the front desk runs.",
+    tip: "Keep a notepad handy and write down every question to ask Maria.",
+    moment: ["reveal"],
+    facts: [ { says: "Day 1: badge, tour, and a day shadowing Maria", source: "notes",
+               quote: "Day 1: badge, tour, and shadow Maria at the front desk all day." } ],
+    picture: `<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
+      <line x1='18' y1='150' x2='302' y2='150' opacity='.35'/>
+      <g class='r1'><path d='M65 46 V26'/><rect x='34' y='46' width='62' height='88' rx='8'/><line x1='55' y1='58' x2='75' y2='58'/><circle class='a' cx='65' cy='86' r='12'/><line x1='48' y1='112' x2='82' y2='112'/><line x1='52' y1='122' x2='78' y2='122'/></g>
+      <g class='r2'><path d='M118 148 V84 L162 54 L206 84 V148'/><path d='M150 148 V112 H174 V148'/><path d='M154 82 h16 M162 74 v16'/></g>
+      <g class='r3'><line x1='222' y1='122' x2='302' y2='122'/><line x1='230' y1='122' x2='230' y2='148'/><line x1='294' y1='122' x2='294' y2='148'/><circle cx='246' cy='90' r='9'/><path d='M232 116 q14 -18 28 0'/><circle class='s' cx='280' cy='90' r='9'/><path d='M266 116 q14 -18 28 0'/></g>
+    </g>` },
 
-  { id: "where-it-grows", name: "Where it grows", measure: "18–21 °C",
-    plain: "Coffee grows in a belt around the equator. Arabica likes it mild.",
-    comparison: "One farm in this story grows coffee above 5,200 feet: about 1,585 metres up.",
-    narration: "More than 40 countries grow coffee inside the coffee belt, across Africa, the Americas and Asia. Arabica's ideal temperature range is 18 to 21 °C.",
-    facts: [
-      { says: "Arabica's ideal temperature range is 18 to 21 °C", source: "pdg", quote: "For example, Arabica's ideal temperature range is 18°C–21°C (64°–70°F)." },
-      { says: "more than 40 countries grow coffee in the belt", source: "belt", quote: "More than forty countries grow coffee inside it, across Africa, Central and South America, and Asia." },
-      { says: "the story's coffee grows at more than 5,200 feet", source: "trip", quote: "where coffee is grown at more than 5,200 feet in the cool highlands of the San Ignacio region" },
-      { says: "5,200 feet is about 1,585 metres", source: "trip", quote: "where coffee is grown at more than 5,200 feet", calc: "5200 * 0.3048" } ],
-    picture: G + "<path d='M22 146 L56 96 L72 116 L86 102 L118 146Z'/><path d='M50 105 L56 96 L62 105'/><circle cx='160' cy='90' r='70'/><path class='s' stroke='none' opacity='.9' d='M92.9 70 H227.1 A70 70 0 0 1 227.1 110 H92.9 A70 70 0 0 1 92.9 70Z'/><ellipse cx='160' cy='90' rx='30' ry='70'/><ellipse cx='160' cy='90' rx='56' ry='70'/><path d='M160 20 V160'/><path d='M84 90 H236' stroke-dasharray='5 7'/><rect x='266' y='34' width='14' height='76' rx='7'/><circle cx='273' cy='120' r='12' class='a'/><path d='M273 108 V60'/><path d='M286 52 h8 M286 70 h8 M286 88 h8'/></g>" },
+  { id: "week-1", name: "Week 1: the booking system", measure: "20 practice bookings",
+    plain: "Practise 20 bookings on the training calendar before you touch the live one.",
+    comparison: "Training calendar first; the live calendar only after all 20.",
+    narration: "Week 1 is the booking system. Make your 20 practice bookings on the training calendar; the live calendar waits until they are done.",
+    tip: "Tick off each practice booking as you go, up to 20.",
+    moment: ["reveal", "count"],
+    facts: [ { says: "Week 1: learn the booking system", source: "notes", quote: "Week 1: learn the booking system." },
+             { says: "20 practice bookings before the live calendar", source: "notes",
+               quote: "Practise 20 bookings on the training calendar before touching the live one." } ],
+    picture: `<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
+      <rect x='60' y='18' width='200' height='150' rx='10'/><line x1='60' y1='44' x2='260' y2='44'/><line x1='95' y1='10' x2='95' y2='26'/><line x1='225' y1='10' x2='225' y2='26'/>
+      <g stroke-width='1.5'>
+        <g class='r1'>${cells(72, 54, 5, 1, 38, 0, 30, 20, 's')}</g>
+        <g class='r2'>${cells(72, 82, 5, 1, 38, 0, 30, 20, 's')}</g>
+        <g class='r3'>${cells(72, 110, 5, 1, 38, 0, 30, 20, 's')}</g>
+        <g class='r4'>${cells(72, 138, 5, 1, 38, 0, 30, 20, 's')}</g>
+      </g>
+      <path class='r5' style='stroke:var(--accent)' stroke-width='4' d='M232 31 l7 7 l14 -16'/>
+    </g>` },
 
-  { id: "picking", name: "Picking", measure: "20 litres",
-    plain: "Ripe cherries are picked by hand into a box called a lata, about 20 litres.",
-    comparison: "One full lata ends up as about 5 pounds, or 2.3 kg, of roasted coffee.",
-    narration: "In Nicaragua, pickers average four to eight latas a day. On farms that pick selectively, pickers rotate among the trees every eight to ten days for the next ripe cherries.",
-    facts: [
-      { says: "a lata holds about 20 litres", source: "pick", quote: "It is a box, measuring 10”x10”x12.5” with a volume of about 20 liters." },
-      { says: "1 lata of cherries is about 6 pounds green, 5 pounds roasted", source: "pick", quote: "One lata of coffee cherries is approximately 6 pounds of green coffee, or 5 pounds of roasted coffee." },
-      { says: "5 pounds is about 2.3 kg", source: "pick", quote: "or 5 pounds of roasted coffee", calc: "5 * 0.4536" },
-      { says: "pickers average four to eight latas a day", source: "pick", quote: "Pickers average four to eight latas per day." },
-      { says: "pickers rotate among the trees every eight to ten days", source: "wiki", quote: "Pickers rotate among the trees every eight to ten days" } ],
-    picture: G + "<path d='M16 30 C100 48 200 42 304 22'/><path d='M90 40 L88 54 M108 42 L110 58 M212 38 L210 52 M230 34 L232 48'/><circle cx='88' cy='62' r='9' class='s'/><circle cx='110' cy='66' r='9' class='s'/><circle cx='210' cy='60' r='9'/><circle cx='232' cy='56' r='9'/><circle cx='162' cy='80' r='8' class='s'/><path d='M162 58 V66 M152 62 V68 M172 62 V68'/><path d='M110 112 H210 V166 H110Z'/><path d='M110 112 L132 98 H232 L210 112'/><path d='M210 166 L232 152 V98'/><circle cx='142' cy='106' r='6'/><circle cx='160' cy='104' r='6'/><circle cx='180' cy='106' r='6'/><circle cx='198' cy='104' r='6'/></g>" },
+  { id: "day-5", name: "Day 5: the phone on your own", measure: "Day 5",
+    plain: "Answer the phone on your own, with Maria listening in.",
+    comparison: "4 days after your first day, and Maria is still on the line.",
+    narration: "On day 5 the phone is yours. Maria listens in, so help is right there if a call gets tricky.",
+    tip: "Pick up, greet the caller, and let Maria hear how you handle it.",
+    moment: ["draw", "count"],
+    facts: [ { says: "Day 5: answer the phone, with Maria listening in", source: "notes",
+               quote: "Day 5: answer the phone on your own, with Maria listening in." },
+             { says: "Day 1 is your first day", source: "notes",
+               quote: "Day 1: badge, tour, and shadow Maria at the front desk all day." },
+             { says: "4 days later", source: "notes",
+               quote: "Day 5: answer the phone on your own, with Maria listening in.", calc: "5 - 1" } ],
+    picture: `<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
+      <circle cx='62' cy='92' r='15'/><path d='M44 90 a18 18 0 0 1 36 0'/><path d='M36 150 q26 -40 52 0'/>
+      <rect class='a' x='38' y='84' width='9' height='16' rx='4'/><rect class='a' x='77' y='84' width='9' height='16' rx='4'/>
+      <path d='M118 150 L134 104 H218 L234 150 Z'/>
+      <path d='M122 94 Q176 62 230 94'/><path d='M112 86 h24 v14 h-24 z M216 86 h24 v14 h-24 z'/>
+      <circle cx='158' cy='120' r='2.5'/><circle cx='176' cy='120' r='2.5'/><circle cx='194' cy='120' r='2.5'/>
+      <circle cx='158' cy='136' r='2.5'/><circle cx='176' cy='136' r='2.5'/><circle cx='194' cy='136' r='2.5'/>
+      <path d='M252 66 q10 12 0 24 M266 56 q18 22 0 44 M280 46 q26 32 0 64'/>
+    </g>` },
 
-  { id: "fermenting", name: "Fermenting", measure: "12–36 hours",
-    plain: "In the washed process, the fruit is pulped off and the sticky beans soak in tanks.",
-    comparison: "Somewhere between half a day and a day and a half.",
-    narration: "Published figures for this fermentation run from about 12 hours to 36. It is one of the quiet steps that shapes how the coffee will taste.",
-    facts: [
-      { says: "fermentation figures run from about 12 to 36 hours", source: "wiki", quote: "published figures run from about twelve hours to thirty-six" } ],
-    picture: G + "<path d='M90 38 V140 Q90 160 110 160 H210 Q230 160 230 140 V38'/><path d='M84 38 H236'/><path class='s' stroke='none' opacity='.6' d='M92 72 Q126 62 160 72 T228 72 V140 Q228 158 210 158 H110 Q92 158 92 140Z'/><path d='M92 72 Q126 62 160 72 T228 72'/><ellipse cx='122' cy='122' rx='10' ry='6'/><ellipse cx='154' cy='136' rx='10' ry='6'/><ellipse cx='188' cy='120' rx='10' ry='6'/><ellipse cx='204' cy='142' rx='10' ry='6'/><ellipse cx='134' cy='146' rx='10' ry='6'/><circle cx='170' cy='98' r='3'/><circle cx='178' cy='86' r='4'/><circle cx='140' cy='94' r='3'/><circle cx='274' cy='52' r='22'/><path d='M274 38 V52 L286 60'/><path d='M274 28 V24'/></g>" },
+  { id: "week-2", name: "Week 2: payments", measure: "5:30 pm",
+    plain: "From week 2 you take payments at the desk.",
+    comparison: "The card reader closes out at 5:30 pm, every day.",
+    narration: "Week 2 adds payments. The card reader closes out at 5:30 pm every day, so take card payments before then.",
+    tip: "Keep an eye on the clock as 5:30 pm gets close.",
+    moment: ["draw", "count"],
+    facts: [ { says: "Week 2: take payments", source: "notes", quote: "Week 2: take payments." },
+             { says: "the card reader closes out at 5:30 pm", source: "notes",
+               quote: "The card reader closes out at 5:30 pm every day." } ],
+    picture: `<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
+      <path d='M80 48 V22 H128 V48'/><line x1='88' y1='32' x2='120' y2='32'/>
+      <rect x='58' y='48' width='92' height='116' rx='12'/>
+      <rect class='s' x='72' y='62' width='64' height='30' rx='4'/>
+      <path d='M76 110 h12 M98 110 h12 M120 110 h12 M76 126 h12 M98 126 h12 M120 126 h12 M76 142 h12 M98 142 h12 M120 142 h12'/>
+      <circle cx='234' cy='100' r='54'/>
+      <path d='M234 52 v7 M234 141 v7 M186 100 h7 M275 100 h7'/>
+      <line x1='234' y1='100' x2='241' y2='127'/>
+      <line x1='234' y1='100' x2='234' y2='140'/>
+      <circle class='a' cx='234' cy='100' r='5'/>
+    </g>` },
 
-  { id: "drying", name: "Drying", measure: "12.5% water",
-    plain: "Beans dry in the sun on patios or raised beds, or in mechanical dryers.",
-    comparison: "From about 53% moisture down to 12.5% at most.",
-    narration: "Washed coffee leaves the mill at about 53% moisture. Mechanical drying takes hours; sun drying takes days. Whole cherries drying in the sun can take four weeks, depending on the weather.",
-    facts: [
-      { says: "maximum moisture content of 12.5%", source: "wiki", quote: "four weeks may pass before the fruit reaches the maximum moisture content of 12.5 per cent" },
-      { says: "washed coffee leaves the mill at about 53% moisture", source: "wiki", quote: "Washed coffee leaves the mill at about 53 per cent moisture" },
-      { says: "mechanical drying takes hours, sun drying takes days", source: "wiki", quote: "Mechanical drying takes hours where sun drying takes days" },
-      { says: "sun-dried fruit can take four weeks, depending on the weather", source: "wiki", quote: "Depending on the weather, four weeks may pass before the fruit reaches the maximum moisture content of 12.5 per cent" } ],
-    picture: G + "<circle cx='262' cy='42' r='18' class='a'/><path d='M262 12 V18 M262 66 V72 M232 42 H238 M286 42 H292 M241 21 L245 25 M279 59 L283 63 M283 21 L279 25 M245 59 L241 63'/><path d='M100 92 q6 -8 0 -16 q-6 -8 0 -16 M160 92 q6 -8 0 -16 q-6 -8 0 -16 M220 92 q6 -8 0 -16 q-6 -8 0 -16'/><path d='M30 112 H290 L276 126 H44Z'/><path d='M62 126 V162 M258 126 V162 M160 126 V162'/><ellipse cx='60' cy='106' rx='7' ry='4.5'/><ellipse cx='82' cy='105' rx='7' ry='4.5'/><ellipse cx='104' cy='106' rx='7' ry='4.5'/><ellipse cx='126' cy='105' rx='7' ry='4.5'/><ellipse cx='148' cy='106' rx='7' ry='4.5' class='s'/><ellipse cx='170' cy='105' rx='7' ry='4.5'/><ellipse cx='192' cy='106' rx='7' ry='4.5'/><ellipse cx='214' cy='105' rx='7' ry='4.5'/><ellipse cx='236' cy='106' rx='7' ry='4.5'/><ellipse cx='258' cy='105' rx='7' ry='4.5'/></g>" },
+  { id: "day-14", name: "Day 14: first check-in", measure: "30 minutes",
+    plain: "Your first check-in with your manager, 30 minutes long.",
+    comparison: "It comes 2 weeks in.",
+    narration: "On day 14 you sit down with your manager for 30 minutes: the first chance to talk about how it is going.",
+    tip: "Bring the questions you have saved up from the first 2 weeks.",
+    moment: ["fill", "count"],
+    facts: [ { says: "Day 14: first check-in, 30 minutes", source: "notes",
+               quote: "Day 14: first check-in with me, 30 minutes." },
+             { says: "2 weeks in", source: "notes", quote: "Day 14: first check-in with me, 30 minutes.", calc: "14 / 7" } ],
+    picture: `<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
+      <rect class='f a' x='136' y='94' width='48' height='64' rx='3'/>
+      <rect x='130' y='24' width='60' height='140' rx='10'/>
+      <path d='M190 94 h12'/>
+      <path d='M44 128 h36 M48 128 v32 M76 128 v32 M44 128 v-42'/>
+      <path d='M240 128 h36 M244 128 v32 M272 128 v32 M276 128 v-42'/>
+      <line x1='18' y1='162' x2='302' y2='162' opacity='.35'/>
+    </g>` },
 
-  { id: "hulling", name: "Hulling", measure: "200 kg",
-    plain: "Mills strip away the dried husk. What is left is green coffee.",
-    comparison: "Only 20% of the weight that left the tree.",
-    narration: "A tonne, 1,000 kg, of fresh cherry yields only about 200 kg of green Arabica. The other 800 kg never reaches a roaster.",
-    facts: [
-      { says: "1,000 kg (a tonne) of fresh cherry yields about 200 kg of green Arabica", source: "wiki", quote: "a tonne of fresh cherry yields only about 200 kilograms of green arabica or 220 of robusta" },
-      { says: "800 kg of every 1,000 kg is not green coffee", source: "wiki", quote: "a tonne of fresh cherry yields only about 200 kilograms of green arabica", calc: "1000 - 200" },
-      { says: "200 kg is 20% of 1,000 kg", source: "wiki", quote: "a tonne of fresh cherry yields only about 200 kilograms of green arabica", calc: "200 / 1000 * 100" } ],
-    picture: G + "<path d='M40 160 H280'/><rect x='66' y='30' width='66' height='130' rx='4'/><circle cx='84' cy='52' r='7'/><circle cx='104' cy='48' r='7'/><circle cx='120' cy='60' r='7'/><circle cx='90' cy='74' r='7'/><circle cx='112' cy='82' r='7'/><circle cx='82' cy='100' r='7'/><circle cx='104' cy='104' r='7'/><circle cx='122' cy='118' r='7'/><circle cx='88' cy='128' r='7'/><circle cx='110' cy='140' r='7'/><path d='M146 100 H178 M170 92 L178 100 L170 108'/><rect x='192' y='134' width='66' height='26' rx='4' class='a'/><ellipse cx='225' cy='110' rx='15' ry='11' class='s'/><path d='M214 114 Q225 104 236 106'/></g>" },
+  { id: "week-3", name: "Week 3: reminder calls", measure: "48 hours",
+    plain: "Call every patient 48 hours before their appointment.",
+    comparison: "That is 2 days ahead.",
+    narration: "Week 3 brings reminder calls. Every patient gets a call 48 hours before their appointment.",
+    tip: "Today's calls are for the appointments 2 days from now.",
+    moment: ["draw", "count"],
+    facts: [ { says: "Week 3: reminder calls", source: "notes", quote: "Week 3: reminder calls." },
+             { says: "we call every patient 48 hours before", source: "notes",
+               quote: "We call every patient 48 hours before their appointment." },
+             { says: "2 days", source: "notes", quote: "We call every patient 48 hours before their appointment.", calc: "48 / 24" } ],
+    picture: `<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
+      <rect x='40' y='74' width='80' height='86' rx='8'/><line x1='40' y1='96' x2='120' y2='96'/>
+      <path d='M64 112 c0 18 14 32 32 32 l4 -10 l-10 -6 l-5 5 c-6 -3 -10 -7 -13 -13 l5 -5 l-6 -10 z'/>
+      <rect x='200' y='74' width='80' height='86' rx='8'/><line x1='200' y1='96' x2='280' y2='96'/>
+      <circle class='a' cx='240' cy='128' r='14'/>
+      <path d='M238 64 Q160 4 84 64'/><path d='M84 64 l0 -15 M84 64 l14 -5'/>
+    </g>` },
 
-  { id: "bagged", name: "Bagged for export", measure: "60 kg bags",
-    plain: "Green coffee is packed in bags, generally 60 kg each, and loaded into containers.",
-    comparison: "One shipping container holds about 284 to 322 of these bags.",
-    narration: "Coffee is loaded at 11 to 13% moisture. On the journey it should stay between 10 and 20 °C, and it must be protected from frost.",
-    facts: [
-      { says: "bags generally weigh 60 kg net (69 kg in Central America and Colombia)", source: "tis", quote: "Their net weight is generally 60 kg, but may be 69 kg in Central America/Colombia." },
-      { says: "a container fits about 37,500 to 42,600 pounds", source: "trip", quote: "Each container fits approximately 37,500 to 42,600 pounds of coffee." },
-      { says: "37,500 pounds is about 284 bags of 60 kg", source: "trip", quote: "Each container fits approximately 37,500 to 42,600 pounds of coffee.", calc: "37500 * 0.4536 / 60" },
-      { says: "42,600 pounds is about 322 bags of 60 kg", source: "trip", quote: "Each container fits approximately 37,500 to 42,600 pounds of coffee.", calc: "42600 * 0.4536 / 60" },
-      { says: "normal loading humidity is 11 to 13%", source: "tis", quote: "Normal loading humidity of between 11 and 13%." },
-      { says: "transport temperature between 10 and 20 °C", source: "tis", quote: "In general, temperatures should be between 10 and 20°C during transport of green coffee beans." },
-      { says: "protect from frost", source: "tis", quote: "The goods must be protected from frost (< 0°C)." } ],
-    picture: G + "<path class='s' d='M100 62 Q92 42 112 36 L152 46 L192 36 Q212 42 204 62 Q232 112 214 156 Q152 172 90 156 Q72 112 100 62Z'/><path d='M110 54 Q152 66 194 54'/><path d='M100 140 Q152 152 204 140' stroke-dasharray='4 6'/><path d='M110 98 Q152 108 196 98' stroke-dasharray='4 6'/><rect x='236' y='122' width='62' height='36' rx='14'/><rect x='240' y='88' width='54' height='34' rx='14'/><rect x='244' y='56' width='46' height='32' rx='14'/><path d='M26 158 H72 L66 124 H32Z'/><path d='M40 124 Q49 104 58 124'/></g>" },
+  { id: "day-30", name: "Day 30: run the morning", measure: "7:45",
+    plain: "Run the morning on your own. Doors open at 8:00; be at the desk by 7:45.",
+    comparison: "15 minutes at the desk before the doors open.",
+    narration: "By day 30 the morning is yours to run. Be at the desk by 7:45, ready for the doors at 8:00.",
+    tip: "Aim for the desk at 7:45, not the door at 8:00.",
+    moment: ["draw", "count"],
+    facts: [ { says: "Day 30: run the morning on your own", source: "notes", quote: "Day 30: run the morning on your own." },
+             { says: "doors open at 8:00; at the desk by 7:45", source: "notes",
+               quote: "Doors open at 8:00; be at the desk by 7:45." },
+             { says: "15 minutes before the doors open", source: "notes",
+               quote: "Doors open at 8:00; be at the desk by 7:45.", calc: "60 - 45" } ],
+    picture: `<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
+      <line x1='18' y1='140' x2='302' y2='140'/>
+      <path class='a' d='M68 140 a42 42 0 0 1 84 0 z'/>
+      <path d='M110 82 v-18 M72 98 l-12 -12 M148 98 l12 -12 M54 128 h-18 M166 128 h18'/>
+      <rect x='204' y='48' width='62' height='92' rx='4'/>
+      <path d='M266 48 L288 60 V152 L266 140'/>
+      <circle cx='256' cy='96' r='3'/>
+    </g>` },
 
-  { id: "voyage", name: "The voyage", measure: "3,621 miles",
-    plain: "One Peruvian coffee's journey, as the crow flies, with 7 stops from farm to café.",
-    comparison: "That is about 5,827 kilometres.",
-    narration: "It spent 6 weeks and 3 days in transit from port to port, and 3 months from harvest to arrival in the U.S.",
-    facts: [
-      { says: "3,621 miles as the crow flies", source: "trip", quote: "3,621 miles as the crow flies" },
-      { says: "3,621 miles is about 5,827 km", source: "trip", quote: "3,621 miles as the crow flies", calc: "3621 * 1.609344" },
-      { says: "7 stops from farm to café", source: "trip", quote: "7 stops from farm to cafe" },
-      { says: "6 weeks, 3 days in transit from port to port", source: "trip", quote: "6 weeks, 3 days in transit from port to port" },
-      { says: "3 months from harvest to arrival in the U.S.", source: "trip", quote: "3 months from harvest to arrival in the U.S." } ],
-    picture: G + "<path d='M30 62 Q160 -8 290 50' stroke-dasharray='3 9'/><circle cx='30' cy='62' r='6' class='a'/><circle cx='290' cy='50' r='6'/><path d='M60 126 H272 L252 150 H84Z'/><rect x='234' y='94' width='22' height='32'/><path d='M240 104 h10'/><rect x='88' y='106' width='32' height='20'/><rect x='120' y='106' width='32' height='20' class='s'/><rect x='152' y='106' width='32' height='20'/><rect x='184' y='106' width='32' height='20'/><rect x='104' y='86' width='32' height='20'/><rect x='136' y='86' width='32' height='20'/><rect x='168' y='86' width='32' height='20'/><path d='M10 160 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0'/></g>" },
+  { id: "month-2", name: "Month 2: insurance questions", measure: "2 working days",
+    plain: "Handle insurance questions.",
+    comparison: "The target: every claim email answered within 2 working days.",
+    narration: "In month 2 you take on insurance questions. The target is to answer every claim email within 2 working days.",
+    tip: "Answer each claim email within 2 working days.",
+    moment: ["reveal", "count"],
+    facts: [ { says: "Month 2: handle insurance questions", source: "notes", quote: "Month 2: handle insurance questions." },
+             { says: "every claim email answered within 2 working days", source: "notes",
+               quote: "Our target is to answer every claim email within 2 working days." } ],
+    picture: `<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
+      <g class='r1'><rect x='40' y='54' width='76' height='54' rx='6'/><path d='M40 58 l38 28 l38 -28'/></g>
+      <g class='r2'><rect x='122' y='54' width='76' height='54' rx='6'/><path d='M122 58 l38 28 l38 -28'/></g>
+      <g class='r3'><rect x='204' y='54' width='76' height='54' rx='6'/><path d='M204 58 l38 28 l38 -28'/></g>
+      <g class='r4'><circle class='a' cx='78' cy='136' r='13'/><circle class='a' cx='160' cy='136' r='13'/><circle class='a' cx='242' cy='136' r='13'/>
+        <path style='stroke:#05241f' d='M71 136 l5 5 l9 -10 M153 136 l5 5 l9 -10 M235 136 l5 5 l9 -10'/></g>
+    </g>` },
 
-  { id: "roasting", name: "Roasting", measure: "10–15 minutes",
-    plain: "A hot, turning drum takes the beans from green to brown.",
-    comparison: "Nine months on the branch; about a quarter of an hour in the drum.",
-    narration: "Most batches take about 10 to 15 minutes, depending on the roaster, the batch size and the target roast level.",
-    facts: [
-      { says: "most batches take about 10 to 15 minutes", source: "roast", quote: "Most batches take about ten to fifteen minutes, depending on the roaster, batch size, and target roast level." },
-      { says: "nine months from flowering to harvest", source: "pdg", quote: "With Arabica coffee, there is a nine-month waiting period between the flowering and the coffee harvest." } ],
-    picture: G + "<path d='M120 50 L106 16 H184 L170 50'/><ellipse cx='136' cy='34' rx='6' ry='4'/><ellipse cx='154' cy='30' rx='6' ry='4'/><ellipse cx='146' cy='42' rx='6' ry='4'/><rect x='68' y='50' width='154' height='72' rx='12'/><circle cx='145' cy='86' r='24'/><ellipse cx='136' cy='92' rx='6' ry='4' class='s'/><ellipse cx='152' cy='80' rx='6' ry='4' class='s'/><path d='M80 122 V150 M210 122 V150 M60 150 H232'/><path class='a' stroke='none' d='M128 148 q-12 -14 2 -26 q0 10 8 12 q2 -10 -2 -18 q16 8 12 32 z'/><path class='a' stroke='none' d='M160 148 q-10 -12 2 -22 q0 8 6 10 q2 -8 -2 -14 q14 8 8 26 z'/><path d='M222 96 L252 126'/><ellipse cx='272' cy='140' rx='38' ry='12'/><path d='M272 128 V100 H246'/></g>" },
+  { id: "day-60", name: "Day 60: second check-in", measure: "45 minutes",
+    plain: "A 45-minute check-in. Pick one thing to improve.",
+    comparison: "15 minutes longer than your first check-in.",
+    narration: "Day 60 is your second check-in, 45 minutes long. You pick one thing to improve.",
+    tip: "Choose your one thing before you walk in.",
+    moment: ["fill", "count"],
+    facts: [ { says: "Day 60: second check-in, 45 minutes", source: "notes", quote: "Day 60: second check-in, 45 minutes." },
+             { says: "pick one thing to improve", source: "notes", quote: "Pick one thing to improve." },
+             { says: "first check-in, 30 minutes", source: "notes", quote: "Day 14: first check-in with me, 30 minutes." },
+             { says: "15 minutes longer", source: "notes", quote: "Day 60: second check-in, 45 minutes.", calc: "45 - 30" } ],
+    picture: `<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
+      <rect class='f a' x='136' y='62' width='48' height='96' rx='3'/>
+      <rect x='130' y='24' width='60' height='140' rx='10'/>
+      <path d='M116 94 h12' stroke-dasharray='4 4'/><path d='M190 62 h12'/>
+      <path d='M44 128 h36 M48 128 v32 M76 128 v32 M44 128 v-42'/>
+      <path d='M252 146 V62 M232 84 L252 62 L272 84' style='stroke:var(--accent)' stroke-width='4'/>
+      <line x1='18' y1='162' x2='302' y2='162' opacity='.35'/>
+    </g>` },
 
-  { id: "first-crack", name: "First crack", measure: "196–204 °C",
-    plain: "Steam trapped inside the bean builds pressure until the bean pops.",
-    comparison: "Second crack, the start of darker roasts, comes later: about 224 to 232 °C.",
-    narration: "Roasters listen for it: an audible pop, usually around 385 to 400 °F. Second crack is a quieter crackle.",
-    facts: [
-      { says: "first crack is usually around 385 to 400 °F", source: "roast", quote: "It's the audible pop when steam inside the bean builds enough pressure to crack it, usually around 385 to 400°F." },
-      { says: "385 °F is about 196 °C", source: "roast", quote: "usually around 385 to 400°F", calc: "(385 - 32) * 5 / 9" },
-      { says: "400 °F is about 204 °C", source: "roast", quote: "usually around 385 to 400°F", calc: "(400 - 32) * 5 / 9" },
-      { says: "second crack around 435 to 450 °F, a quieter crackle that starts darker roasts", source: "roast", quote: "Keep going, and the beans reach second crack around 435 to 450°F, a quieter crackle that marks the start of darker roasts" },
-      { says: "435 °F is about 224 °C", source: "roast", quote: "second crack around 435 to 450°F", calc: "(435 - 32) * 5 / 9" },
-      { says: "450 °F is about 232 °C", source: "roast", quote: "second crack around 435 to 450°F", calc: "(450 - 32) * 5 / 9" } ],
-    picture: G + "<ellipse class='s' cx='150' cy='96' rx='46' ry='62' transform='rotate(-20 150 96)'/><path d='M150 38 C126 76 184 110 158 156'/><path d='M200 72 L222 60 M206 94 L232 96 M196 118 L218 132'/><path class='a' stroke='none' d='M252 26 L258 46 L278 42 L264 56 L280 70 L258 68 L254 88 L244 70 L226 78 L236 60 L222 46 L244 46Z'/><path d='M84 56 q-10 -12 0 -24 q10 -12 0 -22 M104 46 q-10 -12 0 -24 q10 -12 0 -20'/></g>" },
-
-  { id: "resting", name: "Resting", measure: "3–8 days",
-    plain: "Fresh coffee releases carbon dioxide for days after roasting.",
-    comparison: "Less dense coffees may want longer: 8 to 12 days.",
-    narration: "One roaster finds its house espresso most delicious 3 to 8 days out of the roaster. So check the roast date on every bag you open.",
-    facts: [
-      { says: "fresh coffee releases carbon dioxide for days afterward", source: "roast", quote: "releases carbon dioxide for days afterward" },
-      { says: "most delicious 3 to 8 days out of the roaster", source: "rest", quote: "This works out beautifully for our Hayes Valley Espresso, which we think is most delicious 3–8 days out of the roaster." },
-      { says: "less dense espresso: 8 to 12 days of de-gassing", source: "rest", quote: "For a less-dense espresso (like Opascope) we recommend a longer de-gassing window (8–12 days)" } ],
-    picture: G + "<path d='M96 42 H204 L214 162 H86Z'/><path d='M96 42 L102 58 H198 L204 42'/><circle cx='150' cy='96' r='10' class='a'/><circle cx='150' cy='96' r='4'/><circle cx='170' cy='66' r='4'/><circle cx='184' cy='48' r='3'/><circle cx='196' cy='32' r='2.5'/><rect x='236' y='72' width='66' height='64' rx='6'/><path d='M236 88 H302 M248 64 V78 M290 64 V78'/><rect class='s' x='242' y='96' width='54' height='12' rx='3'/><path d='M244 120 h8 M258 120 h8 M272 120 h8 M286 120 h8'/></g>" },
-
-  { id: "grinding", name: "Grinding", measure: "18 g",
-    plain: "Grind fine, then dose 18 g of coffee into a double basket.",
-    comparison: "18 g is common for a double shot; some baskets hold 15 g.",
-    narration: "The grind sets the speed of the shot. Too coarse and it runs in under 20 seconds, thin and pale. Too fine and it drags to 35 to 40 seconds or more.",
-    facts: [
-      { says: "18 g is common for a double shot; some baskets hold 15 g", source: "wll", quote: "While 18g is common for a double shot, some baskets hold 15g." },
-      { says: "too coarse: thin, pale and under 20 seconds", source: "grind", quote: "The coffee will come out looking thin and pale, and will likely brew in under 20 seconds" },
-      { says: "too fine: 35 to 40 seconds or more", source: "grind", quote: "An over-fine grind will result in a very long extraction time, with the shot taking 35-40 seconds or more to brew." } ],
-    picture: G + "<path d='M120 14 H200 L184 62 H136Z'/><ellipse cx='148' cy='32' rx='7' ry='5'/><ellipse cx='170' cy='34' rx='7' ry='5'/><ellipse cx='160' cy='48' rx='7' ry='5'/><rect x='128' y='62' width='64' height='70' rx='8'/><circle cx='160' cy='92' r='14'/><path d='M160 92 L169 82'/><path d='M146 132 V140 H174 V132'/><path d='M156 142 v4 M164 144 v4'/><path class='s' d='M138 152 Q160 136 182 152Z'/><path d='M128 152 H192 Q190 168 160 168 Q130 168 128 152Z'/><path d='M192 156 H262' stroke-width='8'/></g>" },
-
-  { id: "the-shot", name: "The shot", measure: "9 bar",
-    plain: "Water at about 93 °C is pushed through the packed coffee: 18 g in, 36 g out.",
-    comparison: "9 bar is about four times the pressure in a car tyre.",
-    narration: "Aim for 36 g of espresso in 25 to 30 seconds. The first drops should appear after 5 to 8 seconds.",
-    facts: [
-      { says: "espresso is brewed at about 9 bar", source: "bar", quote: "Espresso is brewed at about 9 bar of pressure (roughly 130 psi) at the puck." },
-      { says: "9 bar is about four times car tyre pressure", source: "bar", quote: "That's about four times the pressure in a car tire, so 9 bar is already plenty." },
-      { says: "18 g in, 36 g out, in 25 to 30 seconds", source: "wll", quote: "Target Recipe: Your goal ( for 1:2 ratio at 18g) is to extract 36 grams of espresso in 25-30 seconds." },
-      { says: "a well-dialled shot starts dripping after 5 to 8 seconds", source: "grind", quote: "typically a well-dialed-in shot will start producing drops of espresso after 5-8 seconds" },
-      { says: "a shot logged as perfect used water at 200 °F", source: "wll", quote: "1/1 | 200 F | 18.0 g | 36.2 g | 26 sec | Perfect!" },
-      { says: "200 °F is about 93 °C", source: "wll", quote: "200 F", calc: "(200 - 32) * 5 / 9" } ],
-    picture: G + "<path d='M100 18 H220 V44 H100Z'/><path d='M120 44 H200 Q198 64 160 64 Q122 64 120 44Z'/><path d='M200 52 H270' stroke-width='8'/><path d='M150 64 V72 M170 64 V72'/><path class='a' stroke='none' d='M148 74 h4 q-2 24 1 46 h-4 q-3 -22 -1 -46z'/><path class='a' stroke='none' d='M168 74 h4 q2 24 -1 46 h-4 q3 -22 1 -46z'/><path d='M126 120 H194 L188 158 Q186 164 178 164 H142 Q134 164 132 158Z'/><path class='s' stroke='none' d='M128 124 H192 L190 134 H130Z'/><path d='M192 130 Q212 132 206 148 Q200 156 189 154'/><path d='M108 168 H212'/><circle cx='56' cy='70' r='30'/><path d='M56 70 L76 54'/><path d='M34 70 h6 M56 48 v6 M78 70 h-6'/></g>" },
-
-  { id: "milk", name: "Steaming milk", measure: "63 °C",
-    plain: "Steam the milk to about 145 °F, which is about 63 °C.",
-    comparison: "Hotter is not better: overheated milk tastes burnt.",
-    narration: "For the best-tasting drink, steam milk to around 145 °F. Use the thermometer until your hand knows how the jug feels at that point.",
-    facts: [
-      { says: "steam milk around 145 °F for the best-tasting drink", source: "milk", quote: "For the best tasting drink, steam milk around 145°F," },
-      { says: "145 °F is about 63 °C", source: "milk", quote: "steam milk around 145°F", calc: "(145 - 32) * 5 / 9" } ],
-    picture: G + "<path class='s' stroke='none' d='M107 100 H206 L211 158 Q211 166 203 166 H113 Q105 166 106 158Z'/><path d='M110 70 H200 L212 160 Q212 168 202 168 H114 Q104 168 104 160Z'/><path d='M110 70 L90 58'/><path d='M206 96 Q240 100 232 130 Q226 144 210 140'/><path d='M196 8 L162 114' stroke-width='5'/><path d='M130 132 q30 -20 60 0 q-30 16 -50 2'/><rect x='38' y='36' width='14' height='92' rx='7'/><circle class='a' cx='45' cy='134' r='12'/><path d='M45 122 V64'/><path d='M58 56 h8 M58 78 h8 M58 100 h8'/></g>" },
-
-  { id: "served", name: "Served", measure: "25–30 seconds",
-    plain: "Everything before this moment took months. The shot itself takes under half a minute.",
-    comparison: "9 months on the branch, 3 months to reach the importer, 25 to 30 seconds in the machine.",
-    narration: "This cup carries the work of the picker, the mill, the ship and the roaster. Serve it with the care it took to get here.",
-    facts: [
-      { says: "9 months from flowering to harvest", source: "pdg", quote: "With Arabica coffee, there is a nine-month waiting period between the flowering and the coffee harvest." },
-      { says: "3 months from harvest to arrival in the U.S.", source: "trip", quote: "3 months from harvest to arrival in the U.S." },
-      { says: "the shot takes 25 to 30 seconds", source: "grind", quote: "Your shot should pull in 25-30 seconds, and taste sweet, with a bit of acidity and a clean finish." } ],
-    picture: G + "<path d='M134 54 q-8 -10 0 -20 q8 -10 0 -20 M160 50 q-8 -10 0 -20 q8 -10 0 -20 M186 54 q-8 -10 0 -20 q8 -10 0 -20'/><path d='M96 70 H224 L212 140 Q208 152 194 152 H126 Q112 152 108 140Z'/><ellipse cx='160' cy='76' rx='62' ry='11' class='s'/><path class='a' stroke='none' d='M160 84 C146 78 146 69 153 69 C157 69 159 72 160 74 C161 72 163 69 167 69 C174 69 174 78 160 84Z'/><path d='M222 84 Q258 86 252 112 Q246 130 216 126'/><ellipse cx='160' cy='160' rx='98' ry='12'/><circle cx='42' cy='146' r='9'/><path d='M42 137 q4 -14 16 -16'/></g>" }
+  { id: "day-90", name: "Day 90: your review", measure: "1 Saturday a month",
+    plain: "Your review at day 90.",
+    comparison: "If it goes well, you join the weekend rota.",
+    narration: "Day 90 is your review. If it goes well, you join the weekend rota: 1 Saturday a month.",
+    moment: ["reveal"],
+    facts: [ { says: "Day 90: review", source: "notes", quote: "Day 90: review." },
+             { says: "1 Saturday a month on the weekend rota", source: "notes",
+               quote: "If it goes well, you join the weekend rota, 1 Saturday a month." } ],
+    picture: `<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
+      <g class='r1'><rect x='70' y='18' width='180' height='148' rx='10'/><line x1='70' y1='44' x2='250' y2='44'/><line x1='105' y1='10' x2='105' y2='26'/><line x1='215' y1='10' x2='215' y2='26'/></g>
+      <g class='r2' stroke-width='1.5' opacity='.8'>${cells(80, 54, 7, 4, 23, 26, 18, 20, '')}</g>
+      <g class='r3'><rect class='a' x='195' y='80' width='18' height='20' rx='3'/></g>
+      <g class='r4'><circle cx='204' cy='90' r='20' style='stroke:var(--accent)'/></g>
+    </g>` }
 ];
 
-/* The page's own check (from the guide, unchanged) */
-function checkStops(stops) {
-  const nums = t => (String(t || '').match(/\d[\d,]*(?:\.\d+)?/g) || []).map(n => n.replace(/,/g, '').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, ''));
-  let figures = 0, backed = 0; const open = [];
-  for (const s of stops) {
-    const ok = new Set((s.facts || []).filter(f => f.source && f.source !== '[check]').flatMap(f => nums(f.says)));
-    for (const field of ['name', 'measure', 'plain', 'comparison', 'narration'])
-      for (const n of nums(s[field])) { figures++; if (ok.has(n)) backed++; else open.push(s.name + ': ' + n); }
-    for (const f of s.facts || []) if (f.calc && /^[\d\s+\-*/().]+$/.test(f.calc)) {
-      const r = Function('return (' + f.calc + ')')(), shown = nums(f.says).map(Number);
-      if (!shown.some(v => Math.abs(v - r) <= Math.max(0.005 * Math.abs(v), 0.5))) open.push(s.name + ': ' + f.calc + ' is ' + r);
-    }
-  }
-  return { figures, backed, open };
+const QUIZ = [
+  { stop: "week-1", ask: "How many practice bookings come before the live calendar?",
+    choices: ["10 bookings", "20 bookings", "40 bookings"], answer: 1 },
+  { stop: "week-2", ask: "When does the card reader close out?",
+    choices: ["4:30 pm", "6:30 pm", "5:30 pm"], answer: 2 },
+  { stop: "week-3", ask: "How long before an appointment do we call the patient?",
+    choices: ["48 hours", "24 hours", "96 hours"], answer: 0 },
+  { stop: "day-14", ask: "How long is your first check-in?",
+    choices: ["60 minutes", "15 minutes", "30 minutes"], answer: 2 },
+  { stop: "day-30", ask: "Doors open at 8:00. When should you be at the desk?",
+    choices: ["7:55", "7:45", "6:45"], answer: 1 },
+  { stop: "day-90", ask: "If your review goes well, how often do you work on the weekend rota?",
+    choices: ["1 Saturday a month", "2 Saturdays a month", "Every Saturday"], answer: 0 }
+];
+
+const SOURCES = { notes: { title: "Onboarding notes: Riverbend Dental, first 90 days for a new front-desk hire" } };
+const TIP_LABEL = "Try it";
+
+function cells(x0, y0, cols, rows, dx, dy, w, h, cls) {
+  let o = '';
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++)
+    o += `<rect${cls ? ` class='${cls}'` : ''} x='${x0 + c * dx}' y='${y0 + r * dy}' width='${w}' height='${h}' rx='3'/>`;
+  return o;
 }
 
-if (typeof document !== 'undefined') (function () {
-  const $ = id => document.getElementById(id);
-  const N = STOPS.length;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CHECK = checkStops(STOPS);
-  const openFor = s => CHECK.open.filter(o => o.startsWith(s.name + ': '));
-  const pad = n => String(n).padStart(2, '0');
-  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const calcVal = c => { const r = Function('return (' + c + ')')(); return Math.round(r * 100) / 100; };
-
-  let i = 0, playing = false, speed = 1, elapsed = 0, last = 0, raf = 0, typeTimer = 0, layer = null;
-  const SPEEDS = [1, 1.5, 2];
-
-  /* footer tally */
-  $('tally').textContent = CHECK.figures + ' figures on screen, ' + CHECK.backed + ' backed by a quoted fact.';
-  $('openList').textContent = CHECK.open.length ? 'Still open: ' + CHECK.open.join('; ') + '.' : 'Nothing left open.';
-
-  /* ruler and strip */
-  const ruler = $('ruler'), strip = $('strip');
-  STOPS.forEach((s, k) => {
-    const t = document.createElement('div'); t.className = 'tick'; t.style.left = (k / (N - 1) * 100) + '%'; ruler.appendChild(t);
-    const b = document.createElement('button'); b.className = 'chip'; b.innerHTML = '<b>' + pad(k + 1) + '</b>' + esc(s.name);
-    b.addEventListener('click', () => go(k)); strip.appendChild(b);
-  });
-
-  /* facts panel */
-  $('factsBody').innerHTML = STOPS.map((s, k) =>
-    '<section class="f-stop" id="facts-' + s.id + '"><h4><span>' + pad(k + 1) + '</span>' + esc(s.name) +
-    (openFor(s).length ? '<span class="unchecked">Not yet checked</span>' : '') + '</h4>' +
-    s.facts.map(f => {
-      const src = SOURCES[f.source];
-      const unchecked = f.source === '[check]';
-      return '<div class="fact"><div class="says">' + esc(f.says) + (unchecked ? '<span class="unchecked">Not yet checked</span>' : '') + '</div>' +
-        '<blockquote>“' + esc(f.quote) + '”</blockquote>' +
-        (f.calc ? '<div class="calc">Calculation: ' + esc(f.calc) + ' = ' + calcVal(f.calc) + '</div>' : '') +
-        '<div class="src">Source: ' + (src ? '<a href="' + src.url + '" target="_blank" rel="noopener">' + esc(src.title) + '</a>' : 'Not yet checked') + '</div></div>';
-    }).join('') + '</section>').join('');
-
-  const dlg = $('facts');
-  function openFacts() {
-    if (dlg.open) { dlg.close(); return; }
-    document.querySelectorAll('.f-stop').forEach(el => el.classList.toggle('current', el.id === 'facts-' + STOPS[i].id));
-    dlg.showModal();
-    const cur = $('facts-' + STOPS[i].id);
-    if (cur) cur.scrollIntoView({ block: 'start' });
-  }
-  $('factsBtn').addEventListener('click', openFacts);
-  $('closeFacts').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-
-  /* reading time */
-  const dwell = s => Math.max(5, s.narration.split(/\s+/).length / 2.6 + 2.5) * 1000;
-
-  function typeOut(text) {
-    clearTimeout(typeTimer);
-    const el = $('narration');
-    if (reduce) { el.textContent = text; return; }
-    let n = 0;
-    const step = () => {
-      n = Math.min(text.length, n + 1);
-      el.innerHTML = esc(text.slice(0, n)) + (n < text.length ? '<span class="caret"></span>' : '');
-      if (n < text.length) typeTimer = setTimeout(step, 26 / speed);
-    };
-    step();
-  }
-
-  function camera(s) {
-    const frame = $('frame');
-    const next = document.createElement('div');
-    next.className = 'layer';
-    next.innerHTML = '<svg class="pic" viewBox="0 0 320 180" aria-hidden="true" focusable="false">' + s.picture + '</svg>';
-    frame.insertBefore(next, $('measure'));
-    const old = layer; layer = next;
-    if (reduce) { if (old) old.remove(); return; }
-    next.animate([{ opacity: 0, transform: 'scale(1.14)', filter: 'blur(10px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }],
-      { duration: 850, easing: 'cubic-bezier(.2,.7,.2,1)' });
-    if (old) old.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.86)' }],
-      { duration: 600, easing: 'ease-in', fill: 'forwards' }).onfinish = () => old.remove();
-    $('measure').animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 150, fill: 'backwards', easing: 'ease-out' });
-  }
-
-  function render() {
-    const s = STOPS[i], open = openFor(s);
-    camera(s);
-    $('num').textContent = pad(i + 1) + ' / ' + N;
-    $('measure').innerHTML = '<small>' + esc(s.name) + '</small>' + esc(s.measure);
-    $('flag').hidden = !open.length;
-    $('stepLine').textContent = 'Step ' + (i + 1) + ' of ' + N;
-    $('stopName').innerHTML = esc(s.name) + (open.length ? '<span class="badge">Not yet checked</span>' : '');
-    $('plain').textContent = s.plain;
-    $('comparison').textContent = s.comparison;
-    $('narrationFull').textContent = s.narration;
-    typeOut(s.narration);
-    $('factsBtn').textContent = s.facts.length + ' facts behind this stop';
-    $('marker').style.left = (i / (N - 1) * 100) + '%';
-    document.querySelectorAll('.tick').forEach((t, k) => t.classList.toggle('done', k <= i));
-    strip.querySelectorAll('.chip').forEach((c, k) => {
-      if (k === i) { c.setAttribute('aria-current', 'step'); c.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
-      else c.removeAttribute('aria-current');
-    });
-    $('live').textContent = 'Step ' + (i + 1) + ' of ' + N + ': ' + s.name + '. ' + s.measure + '. ' + s.narration;
-    if (location.hash !== '#' + s.id) history.replaceState(null, '', '#' + s.id);
-    elapsed = 0; setBar(0);
-  }
-
-  function setBar(p) { $('bar').style.transform = 'scaleX(' + Math.min(1, p) + ')'; }
-
-  function go(k) {
-    i = Math.max(0, Math.min(N - 1, k));
-    render();
-  }
-
-  function tick(now) {
-    if (!playing) return;
-    const dt = last ? now - last : 0; last = now;
-    elapsed += dt * speed;
-    const d = dwell(STOPS[i]);
-    setBar(elapsed / d);
-    if (elapsed >= d) {
-      if (i < N - 1) go(i + 1);
-      else { setPlaying(false); setBar(1); return; }
+/* ---------- the page's own check (from the guide, unchanged) ---------- */
+function checkStops(stops, quiz = []) {
+  const nums = t => [...String(t || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]).matchAll(/(\d[\d,]*(?:\.\d+)?)(?:\s*(%|per\s?cent|percent|thousand|million|billion|trillion|quadrillion|k\b))?|([¼½¾⅓⅔⅛⅜⅝⅞①-⑳])/gi)].map(m => { if (m[3]) return m[3]; let n = m[1].replace(/,/g, ''); if (n.includes('.')) n = n.replace(/0+$/, '').replace(/\.$/, '') || '0'; const sc = (m[2] || '').toLowerCase().replace(/\s+/g, ' '); return n + ({'%': '%', 'percent': '%', 'per cent': '%', 'k': ' thousand'}[sc] ?? (sc ? ' ' + sc : '')); });
+  const near = (a, b) => Math.abs(a - b) <= Math.max(0.005 * Math.abs(a), 0.005);
+  let figures = 0, backed = 0; const open = [];
+  for (const s of stops) {
+    const ok = new Set();
+    const onStop = new Set((s.facts || []).flatMap(f => nums(f.quote)));
+    for (const f of s.facts || []) {
+      if (!f.source || f.source === '[check]') continue;
+      const quoted = new Set(nums(f.quote));
+      const r = f.calc && /^[\d\s+\-*/().]+$/.test(f.calc) ? Function('return (' + f.calc + ')')() : null;
+      if (r !== null) for (const x of nums(f.calc))   // a calculation's inputs are quoted on the stop, or are units
+        if (!onStop.has(x) && !['60', '24', '7', '12', '365', '100', '1000'].includes(x)) open.push(s.name + ': ' + x + ' in ' + f.calc + ' is not quoted');
+      for (const n of nums(f.says)) {
+        if (quoted.has(n) || (r !== null && near(+n, r))) ok.add(n);   // in the quote, or the worked result
+        else open.push(s.name + ': ' + n + ' is not in its quote');
+      }
     }
-    raf = requestAnimationFrame(tick);
+    for (const field of ['name', 'measure', 'plain', 'comparison', 'narration', 'tip'])
+      for (const n of nums(s[field])) { figures++; if (ok.has(n)) backed++; else open.push(s.name + ': ' + n); }
+    s.backed = ok;
   }
-
-  function setPlaying(on) {
-    playing = on;
-    cancelAnimationFrame(raf); last = 0;
-    $('playText').textContent = on ? 'Pause' : 'Play';
-    $('play').setAttribute('aria-label', on ? 'Pause' : 'Play');
-    $('playIcon').innerHTML = on ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4v16l13-8z"/>';
-    if (on) raf = requestAnimationFrame(tick);
+  const low = t => String(t || '').toLowerCase().replace(/\s+/g, ' ').replace(/\.$/, '').trim();
+  for (const q of quiz) {     // a choice is true when the stop backs it: its figures, or its words in a quote
+    const s = stops.find(x => x.id === q.stop);
+    if (!s) { open.push('Quiz: no stop ' + q.stop); continue; }
+    const holds = c => nums(c).length ? nums(c).every(n => s.backed.has(n))
+      : (s.facts || []).some(f => f.source && f.source !== '[check]' && low(f.quote).includes(low(c)));
+    q.choices.forEach((c, k) => { if (holds(c) !== (k === q.answer))
+      open.push('Quiz on ' + s.name + ': "' + c + '" ' + (k === q.answer ? 'is not backed by the stop' : 'is true, but marked wrong')); });
   }
+  return { figures, backed, open };  // footer: "31 figures on screen, 31 backed by a quoted fact · 5 quiz questions"
+}
 
-  function togglePlay() {
-    if (!playing && i === N - 1 && elapsed >= dwell(STOPS[i])) go(0);
-    setPlaying(!playing);
-  }
+/* ---------- the stage ---------- */
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const digits = t => [...String(t || '').matchAll(/\d+/g)].map(m => m[0]);
+const words = t => String(t || '').trim().split(/\s+/).filter(Boolean).length;
+const low = t => String(t || '').toLowerCase().replace(/\s+/g, ' ').replace(/\.$/, '').trim();
+const shortName = s => s.name.split(':')[0];
+const calcOf = f => f.calc && /^[\d\s+\-*/().]+$/.test(f.calc) ? Function('return (' + f.calc + ')')() : null;
+const sourceHTML = key => {
+  const src = SOURCES[key];
+  if (key === '[check]' || !src) return 'Not yet checked';
+  return src.url && /^https?:\/\//.test(src.url) ? `<a href="${esc(src.url)}" rel="noopener">${esc(src.title)}</a>` : esc(src.title);
+};
 
-  $('play').addEventListener('click', togglePlay);
-  $('next').addEventListener('click', () => go(i + 1));
-  $('prev').addEventListener('click', () => go(i - 1));
-  $('restart').addEventListener('click', () => { setPlaying(false); go(0); });
-  $('speed').addEventListener('click', () => {
-    speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
-    $('speed').textContent = speed + '×';
-    $('speed').setAttribute('aria-label', 'Speed ' + speed + '×');
+const CHECK = checkStops(STOPS, QUIZ);
+const openFor = s => CHECK.open.filter(o => o.startsWith(s.name + ':') || o.startsWith('Quiz on ' + s.name + ':'));
+
+let rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i = -1, playing = false, speed = 1, elapsed = 0, dwell = 5, token = 0, titleOpen = true, xs = [];
+
+const frame = $('frame'), shots = $('shots'), measureEl = $('measure'), strip = $('strip');
+const sceneBox = $('sceneBox'), playBtn = $('bPlay'), quizBtn = $('bQuiz'), app = $('app');
+
+/* footer tally */
+$('tally').textContent = `${CHECK.figures} figures on screen, ${CHECK.backed} backed by a quoted fact · ${QUIZ.length} quiz questions` +
+  (CHECK.open.length ? ` · ${CHECK.open.length} still open` : ' · nothing open');
+$('openlist').textContent = CHECK.open.length ? 'Not yet checked: ' + CHECK.open.join('; ') : '';
+quizBtn.textContent = `Check yourself (${QUIZ.length})`;
+$('tiplab').textContent = TIP_LABEL;
+$('t-q').textContent = 'What will you be doing at the front desk, and when, from your first day to your review?';
+
+function setMeta() {
+  $('tmeta').textContent = `${STOPS.length} steps, from your first day to your review. Every figure comes from the clinic's onboarding notes.` +
+    (rm ? ' Your device asks for less motion, so nothing moves or plays by itself: step with the arrows.' : '');
+  playBtn.disabled = rm;
+  playBtn.title = rm ? 'Autoplay is off because your device asks for less motion' : '';
+}
+setMeta();
+
+/* strip */
+STOPS.forEach((s, k) => {
+  const b = document.createElement('button');
+  b.textContent = shortName(s); b.title = s.name; b.dataset.k = k;
+  b.addEventListener('click', () => go(k));
+  strip.appendChild(b);
+});
+
+/* scene: a timeline that fills to the current step */
+function buildScene() {
+  const w = sceneBox.clientWidth; if (!w) return;
+  const n = STOPS.length, narrow = w < 560, pad = narrow ? 26 : 40;
+  const h = narrow ? 100 : 78, y = narrow ? 50 : 30, step = (w - 2 * pad) / (n - 1);
+  xs = STOPS.map((_, k) => pad + k * step);
+  let g = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="group" aria-label="Where you are in the 90 days">`;
+  g += `<line class="tl-base" x1="${xs[0]}" y1="${y}" x2="${xs[n - 1]}" y2="${y}"/>`;
+  g += `<rect class="tl-fill" id="tlFill" x="${xs[0]}" y="${y - 2.5}" height="5" rx="2.5" style="width:0px"/>`;
+  STOPS.forEach((s, k) => {
+    const ly = narrow ? (k % 2 ? y + 33 : y - 20) : y + 30;
+    g += `<g class="st" data-k="${k}" tabindex="0" role="button" aria-label="Go to step ${k + 1}: ${esc(s.name)}">` +
+      `<rect class="hit" x="${xs[k] - step / 2}" y="0" width="${step}" height="${h}"/>` +
+      `<circle class="ring" cx="${xs[k]}" cy="${y}" r="9"/><circle class="dot" cx="${xs[k]}" cy="${y}" r="6.5"/>` +
+      `<text x="${xs[k]}" y="${ly}" text-anchor="middle">${esc(shortName(s))}</text></g>`;
   });
-
-  document.addEventListener('keydown', e => {
-    if (dlg.open || !$('title').hidden) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
-    else if (e.key === ' ' || e.code === 'Space') { e.preventDefault(); togglePlay(); }
-    else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); openFacts(); }
+  sceneBox.innerHTML = g + '</svg>';
+  sceneBox.querySelectorAll('.st').forEach(el => {
+    el.addEventListener('click', () => go(+el.dataset.k));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(+el.dataset.k); } });
   });
-
-  window.addEventListener('hashchange', () => {
-    const k = STOPS.findIndex(s => '#' + s.id === location.hash);
-    if (k >= 0 && k !== i) go(k);
+  updateScene(true);
+}
+function updateScene(instant) {
+  if (!xs.length || i < 0) return;
+  const fill = $('tlFill');
+  if (instant) fill.style.transition = 'none';
+  fill.style.width = (xs[i] - xs[0]) + 'px';
+  if (instant) { fill.getBoundingClientRect(); fill.style.transition = ''; }
+  sceneBox.querySelectorAll('.st').forEach(el => {
+    const k = +el.dataset.k;
+    el.classList.toggle('lit', k <= i); el.classList.toggle('cur', k === i);
+    if (k === i) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current');
   });
+  $('sceneCap').innerHTML = `Now: <b>${esc(STOPS[i].name)}</b>`;
+}
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(buildScene, 120); });
 
-  function start(play) {
-    $('title').hidden = true;
-    go(i);
-    if (play) setPlaying(true);
-    $('play').focus();
+/* the camera and the moments */
+function showPicture(s, my) {
+  const shot = document.createElement('div');
+  shot.className = 'shot';
+  shot.innerHTML = `<svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">${s.picture}</svg>`;
+  const olds = [...shots.children];
+  shots.appendChild(shot);
+  if (rm) { olds.forEach(o => o.remove()); return; }
+  shot.animate([{ opacity: 0, transform: 'scale(1.14)', filter: 'blur(10px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }],
+    { duration: 800, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  olds.forEach(o => {
+    const a = o.animate([{ opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }, { opacity: 0, transform: 'scale(.88)', filter: 'blur(4px)' }],
+      { duration: 600, easing: 'ease-in', fill: 'forwards' });
+    a.onfinish = () => o.remove();
+  });
+  runMoment(s, shot.querySelector('svg'), my);
+}
+function runMoment(s, svg, my) {
+  const m = s.moment || [];
+  if (m.includes('draw')) {
+    let k = 0;
+    svg.querySelectorAll('path,line,rect,circle,ellipse,polyline,polygon').forEach(el => {
+      const st = getComputedStyle(el).stroke;
+      if (!st || st === 'none') return;
+      el.setAttribute('pathLength', '1');
+      el.style.strokeDasharray = '1 2';
+      const a = el.animate([{ strokeDashoffset: 1.001 }, { strokeDashoffset: 0 }],
+        { duration: 1100 / speed, delay: (200 + k++ * 80) / speed, easing: 'ease-in-out', fill: 'both' });
+      a.onfinish = () => { el.style.strokeDasharray = ''; el.removeAttribute('pathLength'); a.cancel(); };
+    });
   }
-  $('playJourney').addEventListener('click', () => start(true));
-  $('stepJourney').addEventListener('click', () => start(false));
+  if (m.includes('reveal')) for (let r = 1; r <= 6; r++)
+    svg.querySelectorAll('.r' + r).forEach(el => el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0px)' }],
+      { duration: 550 / speed, delay: (250 + (r - 1) * 700) / speed, easing: 'ease-out', fill: 'backwards' }));
+  if (m.includes('fill'))
+    svg.querySelectorAll('.f').forEach(el => el.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }],
+      { duration: 1500 / speed, delay: 350 / speed, easing: 'ease-out', fill: 'backwards' }));
+}
+function showMeasure(s, my) {
+  measureEl.textContent = s.measure;
+  if (rm) return;
+  measureEl.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'ease-out' });
+  const mt = (s.moment || []).includes('count') && s.measure.match(/\d+/);
+  if (!mt) return;
+  const target = +mt[0], t0 = performance.now(), dur = 1300 / speed;
+  const before = s.measure.slice(0, mt.index), after = s.measure.slice(mt.index + mt[0].length);
+  const tick = now => {
+    if (my !== token) return;
+    const p = Math.min(1, (now - t0) / dur);
+    if (p < 1) { measureEl.textContent = before + Math.round(target * (1 - Math.pow(1 - p, 3))) + after; requestAnimationFrame(tick); }
+    else measureEl.textContent = s.measure;
+  };
+  measureEl.textContent = before + '0' + after;
+  requestAnimationFrame(tick);
+}
+function typeOut(el, text, my) {
+  if (rm) { el.textContent = text; return; }
+  el.textContent = ''; let k = 0;
+  const t = setInterval(() => {
+    if (my !== token) { clearInterval(t); return; }
+    k++; el.textContent = text.slice(0, k);
+    if (k >= text.length) clearInterval(t);
+  }, 24 / speed);
+}
 
-  /* a stop's own link opens on it */
-  const fromHash = STOPS.findIndex(s => '#' + s.id === location.hash);
-  if (fromHash >= 0) { i = fromHash; $('title').hidden = true; go(i); }
-})();
+/* the card */
+function renderCard(s, my) {
+  $('stepOf').textContent = `Step ${i + 1} of ${STOPS.length}`;
+  $('sname').textContent = s.name;
+  const open = openFor(s);
+  $('sflag').innerHTML = open.length ? `<span class="flag" title="${esc(open.join('; '))}">Not yet checked</span>` : '';
+  $('splain').textContent = s.plain;
+  $('scomp').textContent = s.comparison || '';
+  $('stip').hidden = !s.tip; $('stiptext').textContent = s.tip || '';
+  typeOut($('snarr'), s.narration, my);
+  const n = (s.facts || []).length;
+  $('factsBtn').textContent = `${n} fact${n === 1 ? '' : 's'} behind this stop`;
+  $('num').innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b> / ${STOPS.length}`;
+}
 
-if (typeof module !== 'undefined') module.exports = { STOPS, checkStops };
+/* moving between stops */
+function go(n) {
+  n = Math.max(0, Math.min(STOPS.length - 1, n));
+  i = n; token++; const my = token; elapsed = 0;
+  const s = STOPS[i];
+  dwell = Math.max(5, words(s.narration) / 2.6 + 2.5);
+  $('prog').style.width = '0%';
+  showPicture(s, my); showMeasure(s, my); renderCard(s, my); updateScene();
+  strip.querySelectorAll('button').forEach(b => { if (+b.dataset.k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  const cur = strip.children[i];
+  strip.scrollTo({ left: cur.offsetLeft - strip.clientWidth / 2 + cur.offsetWidth / 2, behavior: rm ? 'auto' : 'smooth' });
+  $('live').textContent = `${s.name}. ${s.measure}. ${s.narration}`;
+  if (location.hash.slice(1) !== s.id) history.replaceState(null, '', '#' + s.id);
+  quizBtn.classList.toggle('glow', i === STOPS.length - 1);
+  const ae = document.activeElement;
+  if (!ae || ae === document.body) frame.focus({ preventScroll: true });
+}
+function setPlaying(p) {
+  if (rm) p = false;
+  if (p && i === STOPS.length - 1 && elapsed >= dwell) go(0);
+  playing = p;
+  playBtn.textContent = p ? '❚❚ Pause' : '▶ Play';
+  playBtn.setAttribute('aria-pressed', String(p));
+}
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.25, (now - last) / 1000); last = now;
+  if (playing && i >= 0) {
+    elapsed += dt * speed;
+    $('prog').style.width = Math.min(100, elapsed / dwell * 100) + '%';
+    if (elapsed >= dwell) { if (i < STOPS.length - 1) go(i + 1); else setPlaying(false); }
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+function closeTitle(play) {
+  $('title').hidden = true; titleOpen = false; app.inert = false;
+  buildScene();
+  const k = STOPS.findIndex(s => s.id === location.hash.slice(1));
+  go(k >= 0 && !play ? k : 0);
+  frame.focus({ preventScroll: true });
+  setPlaying(play);
+}
+$('playJ').addEventListener('click', () => closeTitle(true));
+$('stepJ').addEventListener('click', () => closeTitle(false));
+
+$('bStart').addEventListener('click', () => go(0));
+$('bPrev').addEventListener('click', () => go(i - 1));
+$('bNext').addEventListener('click', () => go(i + 1));
+playBtn.addEventListener('click', () => setPlaying(!playing));
+$('bSpeed').addEventListener('click', () => {
+  speed = speed === 1 ? 1.5 : speed === 1.5 ? 2 : 1;
+  $('bSpeed').textContent = `Speed ${speed}×`;
+});
+
+/* facts panel */
+function openFacts() {
+  setPlaying(false);
+  $('factsBody').innerHTML = STOPS.map((s, k) => {
+    const open = openFor(s);
+    return `<section class="fs${k === i ? ' cur' : ''}" data-k="${k}"><h3>Step ${k + 1}: ${esc(s.name)}${open.length ? ' <span class="flag">Not yet checked</span>' : ''}</h3><ul>` +
+      (s.facts || []).map(f => {
+        const r = calcOf(f);
+        return `<li><p class="says">${esc(f.says)}</p><blockquote>“${esc(f.quote)}”</blockquote>` +
+          `<p class="src">Source: ${sourceHTML(f.source)}${f.source === '[check]' ? ' <span class="flag">Not yet checked</span>' : ''}</p>` +
+          (r !== null ? `<p class="calc">Worked out: ${esc(f.calc)} = ${esc(+r.toFixed(4))}</p>` : '') + '</li>';
+      }).join('') + `</ul></section>`;
+  }).join('');
+  $('factsDlg').showModal();
+  const body = $('factsBody'), cur = body.querySelector(`[data-k="${i}"]`);
+  if (cur) body.scrollTop = cur.offsetTop - 8;
+}
+$('factsBtn').addEventListener('click', openFacts);
+$('fClose').addEventListener('click', () => $('factsDlg').close());
+
+/* quiz */
+let qi = 0, score = 0;
+function backingFact(s, c) {
+  const ns = digits(c);
+  return (s.facts || []).find(f => f.source !== '[check]' && (ns.length ? ns.every(n => digits(f.quote).includes(n)) : low(f.quote).includes(low(c))))
+    || (s.facts || [])[0];
+}
+function openQuiz() { setPlaying(false); qi = 0; score = 0; renderQ(); if (!$('quizDlg').open) $('quizDlg').showModal(); }
+function renderQ() {
+  const body = $('quizBody');
+  quizBtn.classList.remove('glow');
+  if (qi >= QUIZ.length) {
+    body.innerHTML = `<p class="score">You got ${score} of ${QUIZ.length}.</p><div class="qbtns"><button class="primary" id="qAgain">Try again</button></div>`;
+    $('qAgain').addEventListener('click', () => { qi = 0; score = 0; renderQ(); });
+    $('qAgain').focus();
+    return;
+  }
+  const q = QUIZ[qi];
+  body.innerHTML = `<p class="src">Question ${qi + 1} of ${QUIZ.length}</p><h3>${esc(q.ask)}</h3>` +
+    `<div class="choices">${q.choices.map((c, k) => `<button data-k="${k}">${esc(c)}</button>`).join('')}</div><div class="fb" id="qfb" aria-live="polite"></div>`;
+  body.querySelectorAll('.choices button').forEach(b => b.addEventListener('click', () => answer(+b.dataset.k)));
+  body.querySelector('.choices button').focus();
+}
+function answer(k) {
+  const q = QUIZ[qi], s = STOPS.find(x => x.id === q.stop), btns = [...$('quizBody').querySelectorAll('.choices button')];
+  btns.forEach(b => b.disabled = true);
+  btns[q.answer].classList.add('right');
+  if (k !== q.answer) btns[k].classList.add('wrong'); else score++;
+  const f = backingFact(s, q.choices[q.answer]);
+  $('qfb').innerHTML = `<p class="verdict">${k === q.answer ? 'Right.' : 'Not quite. It is ' + esc(q.choices[q.answer]) + '.'}</p>` +
+    `<blockquote>“${esc(f.quote)}”</blockquote><p class="src">Source: ${sourceHTML(f.source)} · ${esc(s.name)}</p>` +
+    `<div class="qbtns"><button class="primary" id="qNext">${qi === QUIZ.length - 1 ? 'See your score' : 'Next question'}</button><button id="qGo">Go to this stop</button></div>`;
+  $('qNext').addEventListener('click', () => { qi++; renderQ(); });
+  $('qGo').addEventListener('click', () => { $('quizDlg').close(); go(STOPS.indexOf(s)); });
+  $('qNext').focus();
+}
+quizBtn.addEventListener('click', openQuiz);
+$('qClose').addEventListener('click', () => $('quizDlg').close());
+
+/* keys and links */
+document.addEventListener('keydown', e => {
+  if (titleOpen || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest && e.target.closest('dialog')) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
+  else if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
+  else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); openFacts(); }
+  else if (e.key === 'q' || e.key === 'Q') { e.preventDefault(); openQuiz(); }
+});
+addEventListener('hashchange', () => {
+  const k = STOPS.findIndex(s => s.id === location.hash.slice(1));
+  if (k < 0) return;
+  if (titleOpen) closeTitle(false); else if (k !== i) go(k);
+});
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => { rm = e.matches; setMeta(); if (rm) setPlaying(false); });
+
+/* start: a stop's link opens on that stop */
+app.inert = true;
+if (STOPS.some(s => s.id === location.hash.slice(1))) closeTitle(false);
+else $('playJ').focus({ preventScroll: true });
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 
 - **For:** business users, trainers and teachers, and their assistants.
 - **You need:** an assistant that keeps instructions and can show a web page: a Claude Project, a ChatGPT Project, a Gemini Gem. Your own material, or sources you trust.
-- **Tested in:** simulated in a fresh AI session on 23 December 2026: all six test scripts, in one conversation rather than six new chats, so memory across chats (T4) is not yet shown. Not yet run on any live platform, or by a person.
+- **Tested in:** simulated in fresh AI sessions on 24 December 2026: all eight test scripts, then T3, T6 and T8 again after fixes, each round in one conversation rather than new chats, so memory across chats (T4) is not yet shown. Not yet run on any live platform, or by a person.
 
 ## Set it up once
 
@@ -24,7 +24,10 @@ Make an explainer of our returns process for new staff, from the handbook in thi
 | --- | --- |
 | "Make an explainer of our onboarding steps" | Chooses one journey, writes the stops with a quoted fact behind every number, and builds the page |
 | "Check the facts on it" | Lists every figure with its quote and source, every open item, and every calculation redone; changes nothing |
-| "Change step 4 to 15 minutes" | Changes that stop and its fact only, reruns the check, and says what changed |
+| "Change step 4 to 15 minutes" | Changes that stop, its fact and any quiz question about it, reruns the check, and says what changed |
+| "Add a quiz" | Adds Check yourself questions from the stops' own facts, with the quote shown after each answer |
+| "Make step 3 come alive" | Gives the stop a moment (lines that draw, parts in order, a level that fills, a figure that counts) and redraws its picture; no fact changes |
+| "Add what to say at each step" | Adds a line staff can use where they act, labelled once ("Say it at the counter") |
 | "Make it match our brand" | Applies your saved colour and name, and nothing else |
 | "Give me the journey file" | Returns the stops as one JSON file, for an engineer's checker and builder |
 | "What would make this better?" | Names the three weakest stops (unchecked figures, long narration, a picture that does not read) and offers to fix them |
@@ -33,12 +36,12 @@ Make an explainer of our returns process for new staff, from the handbook in thi
 
 | Platform | Written for | Tested |
 | --- | --- | --- |
-| Claude | Yes | simulated: an AI session ran all six scripts outside a live Project |
+| Claude | Yes | simulated: AI sessions ran all eight scripts outside a live Project |
 | ChatGPT | Yes | not tested |
 | Gemini | Yes | not tested |
-| Grok | Yes | not tested |
-| GrokBot | Yes | not tested |
-| Muse | Yes | not tested |
+| Grok | Yes | not tested; if it cannot show a page, it returns an HTML file |
+| GrokBot | Yes | not tested; if it cannot show a page, it returns an HTML file |
+| Muse | Yes | not tested; if it cannot show a page, it returns an HTML file |
 
 The test scripts a person runs on each: [`level-2-tests.md`](../quality-results/level-2-tests.md).
 
@@ -48,6 +51,7 @@ The test scripts a person runs on each: [`level-2-tests.md`](../quality-results/
 | --- | --- |
 | New staff to learn a process | [A process for new staff](#a-process-for-new-staff) |
 | A lesson on a big idea, with real figures | [A lesson with real figures](#a-lesson-with-real-figures) |
+| Staff to remember it | [A quiz from the facts](#a-quiz-from-the-facts) |
 | To keep an explainer current | [Change one stop](#change-one-stop) |
 
 ## A process for new staff
@@ -71,13 +75,23 @@ Make an explainer of how a coffee bean becomes a cup, for new café staff. Open 
 Figures the assistant could not open a source for are shown as "Not yet checked". Check them before
 the lesson.
 
+## A quiz from the facts
+
+```
+Add a quiz so new staff remember it. Five questions, one on the price and one on the test ride.
+```
+
+Each right answer comes from its stop's facts, and the quote shows after each answer. Take it once
+yourself: a wrong answer should be clearly wrong, not a weaker version of the right one.
+
 ## Change one stop
 
 ```
 Change the check-in stop to 15 minutes; the handbook now says "Check-in takes 15 minutes."
 ```
 
-Only that stop changes, and the check runs again.
+Only that stop and any quiz question about it change, and the check runs again. Until the
+handbook in the project is updated, the new wording is quoted as what you said, with the day.
 
 ---
 

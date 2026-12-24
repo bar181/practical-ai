@@ -17,33 +17,35 @@
       "guide": "guides/1-instant.md",
       "demos": [
         {
-          "name": "Opening-shift notes for an invented café",
+          "name": "First-90-days notes for an invented dental clinic",
           "before": {
             "src": "_build/img/demo-notes-before.webp",
-            "alt": "Before: ten lines of opening-shift notes for an invented café, pasted into a chat: arrive 6:15, doors at 7:00, grinder warms for 20 minutes, 18 g in and 36 g out in 27 to 32 seconds, milk fridge 4 degrees or below, pastries at 6:40 against a 48-item order, a 150 dollar float, the first three shots tasted and binned, the rush from 7:30 to 9:00 at about 120 drinks, tables every 30 minutes."
+            "alt": "Before: ten lines of notes for a new front-desk hire at an invented dental clinic, pasted into a chat: day 1 shadow Maria, week 1 practise 20 bookings, day 5 answer the phone, week 2 the card reader closes at 5:30 pm, day 14 a 30-minute check-in, week 3 reminder calls 48 hours ahead, day 30 run the morning with doors at 8:00 and the desk by 7:45, month 2 claim emails within 2 working days, day 60 a 45-minute check-in, day 90 review and 1 Saturday a month. Under them, the one-line prompt."
           },
           "after": {
             "src": "_build/img/demo-notes-after.webp",
-            "alt": "After one message: a dark player on stop 3 of 11, Dial-in. A drawn cup on a scale beside a stopwatch, the headline 18 g in, 36 g out, a card saying the shot weighs 2 times the dose and should run 27 to 32 seconds, a button for the 2 facts behind the stop, a ruler, the player controls and a strip of all 11 stops."
+            "alt": "After one message: a dark player on step 7 of 10, Day 30: run the morning. A drawn sunrise beside an opening door, the headline 7:45, a card saying be at the desk by 7:45 for doors at 8:00, a tip to aim for the desk at 7:45, and a button for the 3 facts behind the stop. Under it, a timeline filled to Day 30 of ten milestones, the controls with Check yourself (6), and the tally: 71 figures on screen, 71 backed by a quoted fact, 6 quiz questions, nothing open."
           },
-          "href": "https://github.com/bar181/practical-ai/blob/main/projects/cinematic-explainer/quality-results/runs/level-1-run-1.md"
+          "href": "https://github.com/bar181/practical-ai/blob/main/projects/cinematic-explainer/quality-results/runs/level-1-run-2.md"
         }
       ],
       "acceptance": [
-        "One message gives a playable page: title screen, a picture for every stop, a camera move, controls, keys and a link for every stop. No install, no account.",
+        "One message gives a playable page: title screen, a picture for every stop with something moving in it, a scene that shows where you are, controls, keys and a link for every stop. No install, no account.",
         "Every number on screen is backed by a fact on its stop that quotes its source, or is shown as \"Not yet checked\".",
-        "The page runs its own check at load and prints the tally: figures on screen, how many are backed, and what is open.",
-        "Reduced motion is respected: no camera, no typing, no autoplay.",
+        "A \"Check yourself\" quiz whose right answers are backed by their stop, whose wrong answers are not, and which shows the quote after each answer.",
+        "The page runs its own check at load and prints the tally: figures on screen, how many are backed, the quiz, and what is open.",
+        "Reduced motion is respected: no camera, no moments, no typing, no autoplay.",
         "Nothing is invented, sent or published."
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Run by fresh AI sessions on 23 December 2026, with the guide's text pasted: on invented café notes, and on the baseline's own request with web access. A run that had to open the link itself could not: the test environment refused the fetch. Not yet tried by a person, or in ChatGPT or Gemini.",
-        "function": "Both pages open with no errors and no outside requests, fit a 390 px phone, respect reduced motion and give every stop a link. Their own checks print 55 of 55 and 82 of 82 figures backed by a quoted fact; a reviewer opened 8 of run 2's sources and found all 8 quotes exact.",
-        "quality": "A blind reviewer preferred the project's page to a plain chatbot's, slightly: it trusted the sourced figures, and found the plain page more striking and better at teaching. An independent reviewer scored immediate value 82 of 95 and zero configuration 85 of 100 (round 2).",
+        "text": "Run by fresh AI sessions on 24 December 2026, each reading the guide in place of the link: the baseline's own request with web access, before and after the review fixes (runs 1 and 3), and invented notes for a dental clinic's new hire (run 2). Not yet tried by a person, or in ChatGPT or Gemini, or sent with the live link (it exists only after merge).",
+        "function": "All three pages open with no errors and no outside requests, fit a 390 px phone and respect reduced motion. Their own checks print 79 of 79, 71 of 71 and 67 of 67 figures backed, with 6 quiz questions each. Run 3 holds steady with an arrow key held down and keeps its controls in reach on a phone; run 1 did neither.",
+        "quality": "Two blind reviewers preferred the project's page to a plain chatbot's, slightly. The second, judging run 3, found it the more striking page; the plain page won only on teaching depth. An independent reviewer scored immediate value 85 of 95 and zero configuration 86 of 100 (round 2).",
         "runs": [
-          "quality-results/runs/level-1-run-1.md",
+          "quality-results/runs/level-1-run-3.md",
           "quality-results/runs/level-1-run-2.md",
+          "quality-results/runs/level-1-run-1.md",
           "quality-results/runs/blind-review.md",
           "quality-results/runs/baseline-explainer.md",
           "quality-results/runs/review-2.md"
@@ -72,7 +74,19 @@
         },
         {
           "say": "Change step 4 to 15 minutes",
-          "do": "Changes that stop and its fact only, reruns the page's check, and says what changed"
+          "do": "Changes that stop, its fact and any quiz question about it, quotes new wording given in the chat as said that day, reruns the page's check, and says what changed"
+        },
+        {
+          "say": "Add a quiz",
+          "do": "Adds Check yourself questions from the stops' own facts: right answers backed by their stop, wrong answers not, the quote shown after each answer"
+        },
+        {
+          "say": "Make step 3 come alive",
+          "do": "Gives that stop a moment (lines that draw, parts that appear in order, a level that fills, a figure that counts) and redraws its picture; changes no fact"
+        },
+        {
+          "say": "Add what to say at each step",
+          "do": "Adds a line staff can use where they act, labelled once (\"Say it at the counter\"); any figure in it is backed like the rest"
         },
         {
           "say": "Make it match our brand",
@@ -92,7 +106,7 @@
           "name": "Claude",
           "kind": "chatbot",
           "tested": "simulated",
-          "note": "Simulated: an AI session followed the instructions outside a live Project, 23 December 2026"
+          "note": "Simulated: AI sessions followed the instructions outside a live Project, 24 December 2026"
         },
         {
           "name": "ChatGPT",
@@ -110,32 +124,32 @@
           "name": "Grok",
           "kind": "chatbot",
           "tested": "not tested",
-          "note": "Written for it; not yet run"
+          "note": "Written for it; not yet run. Whether it shows a web page is not yet known: if not, the instructions return the page as an HTML file"
         },
         {
           "name": "GrokBot",
           "kind": "personal assistant",
           "tested": "not tested",
-          "note": "Written for it; not yet run"
+          "note": "Written for it; not yet run. Whether it shows a web page is not yet known: if not, the instructions return the page as an HTML file"
         },
         {
           "name": "Muse",
           "kind": "personal assistant",
           "tested": "not tested",
-          "note": "Written for it; not yet run"
+          "note": "Written for it; not yet run. Whether it shows a web page is not yet known: if not, the instructions return the page as an HTML file"
         }
       ],
       "acceptance": [
         "Set up once where the person already works; after that a one-line request is enough.",
-        "Covers the recurring jobs: a new explainer, a fact check, a one-stop change, the brand look and the journey file, each with a test script.",
-        "A change touches only the stop asked for, and the check is rerun.",
+        "Covers the recurring jobs: a new explainer, a fact check, a one-stop change, the brand look, a quiz, a livelier stop and the journey file, each with a test script.",
+        "A change touches only the stop asked for and its quiz question, and the check is rerun.",
         "Never sends, posts or publishes; open figures stay marked until the person supplies a source."
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Simulated on 23 December 2026: a fresh AI session set up as a Claude Project ran all six test scripts, in one conversation rather than six new chats, so memory across chats is not yet shown. No live platform has run them, and no person has.",
-        "function": "T1 to T6 ran. The brand came from memory (T4), an unsourced $60 was shown as not yet checked (T5), and a change touched one stop (T3). The checker on its T6 journey file found one error, the right one: after T3 the journey quotes 15 minutes while the handbook still says 10.",
-        "quality": "An independent reviewer scored practical business value 74 of 90 and assistant usability 68 of 90 (round 2): the jobs work in simulation, but no live platform and no memory across chats yet.",
+        "text": "Simulated on 24 December 2026: fresh AI sessions set up as a Claude Project ran the eight test scripts, then T3, T6 and T8 again after fixes, each round in one conversation, so memory across separate chats is not yet shown. No live platform has run them, and no person has.",
+        "function": "Round 1: 7 of 8 pass; T3 failed strictly, because the quiz question on the changed stop had to change too and a source said in chat had no place. After fixes, round 2: T3, T6 and T8 pass. The checker on the T8 file: ok, 12 stops, 29 of 29 figures sourced, 7 quiz questions.",
+        "quality": "An independent reviewer scored practical business value 76 of 90 and assistant usability 74 of 90 (round 2): the jobs work in simulation, but nothing has run on a live platform, across chats or by a person.",
         "runs": [
           "quality-results/runs/level-2-run.md",
           "quality-results/runs/review-2.md"
@@ -162,7 +176,7 @@
         {
           "name": "Journey format",
           "path": "skills/cinematic-explainer/journey-format.md",
-          "what": "The data contract: stops, facts, quotes, calculations and the rules J1 to J9"
+          "what": "The data contract: stops, facts, quotes, calculations, tips, moments, the quiz and the rules J1 to J11"
         },
         {
           "name": "Journey schema",
@@ -172,7 +186,7 @@
         {
           "name": "Journey checker",
           "path": "skills/cinematic-explainer/scripts/check_journey.py",
-          "what": "Checks a journey file: unsourced numbers, quotes not found in a local source, wrong arithmetic, bad ids, axis order, unsafe pictures. A report or --json, exit code 1 on failure"
+          "what": "Checks a journey file: unsourced numbers, quotes not found in a local source, wrong arithmetic, bad ids, axis order, unsafe pictures, moments without what they move, quiz answers not traced to their stop. A report or --json, exit code 1 on failure"
         },
         {
           "name": "Explainer builder",
@@ -180,27 +194,33 @@
           "what": "Refuses a failing journey, then writes one self-contained page"
         },
         {
+          "name": "Quiz drafter",
+          "path": "skills/cinematic-explainer/scripts/draft_quiz.py",
+          "what": "Drafts Check yourself questions from the stops' own headlines, the same every time; keeps only questions the checker passes and names every stop it skips"
+        },
+        {
           "name": "Stage",
           "path": "skills/cinematic-explainer/assets/stage.html",
-          "what": "The player: camera, card, ruler, controls, keys, links, facts panel, reduced motion, screen-reader line"
+          "what": "The player: camera, moments, card with tips, a scene for each kind of journey (path, timeline, stack, ruler), controls, keys, links, quiz, facts panel, reduced motion, screen-reader line"
         },
         {
           "name": "Tests",
           "path": "skills/cinematic-explainer/scripts/test_journey.py",
-          "what": "34 tests for the checker and the builder"
+          "what": "67 tests for the checker, the builder and the quiz drafter"
         }
       ],
       "acceptance": [
         "Installs as a plugin or a skill folder in an agent that reads Agent Skills.",
         "The checker gives the same verdict every time, as a report or JSON, and exits 1 on any error.",
         "The builder refuses a failing journey, and an open [check] unless --draft.",
+        "The quiz drafter's questions pass the checker, and no drafted wrong answer is one the stop's facts support.",
         "The built page is one file with no outside requests, and its tests pass."
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Run on 23 December 2026 by a fresh coding agent that loaded the skill, built an explainer from its own invented source, checked the output contract and tried to break the gate. Not yet used by a person or in another agent.",
-        "function": "34 tests pass. The agent's journey passed, its page met the contract item by item, and the gate refused an unsourced number. The agent and two reviewers found 14 ways around the gate; all are now refused, each with a test, except two documented limits (numbers in words, quotes from url sources taken on trust).",
-        "quality": "An independent reviewer scored engineering utility 80 of 90 and integration flexibility 82 of 90 (round 2), before the last six holes in the gate were closed.",
+        "text": "Run on 24 December 2026 by a fresh coding agent that loaded the skill, built an 11-stop layers journey with every moment, tips and a 10-question quiz from its own invented source, checked the output contract and made 34 attempts to break the new rules. Not yet used by a person or in another agent.",
+        "function": "67 tests pass. The agent's journey passed and its page met the contract except one item: a label in the stack scene ran off a phone screen (fixed). Of 22 holes it found in J10 and J11, 16 are closed with tests; six remain as documented limits (negative questions, figures in words or other units, weaker bounds, the words around a figure, a one-question quiz).",
+        "quality": "An independent reviewer scored engineering utility 86 of 90 and integration flexibility 83 of 90 (round 2): the layout bug it found in round 1 is fixed; figures in words still pass the gate.",
         "runs": [
           "quality-results/runs/level-3-run.md",
           "quality-results/runs/review-2.md"

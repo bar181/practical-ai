@@ -8,11 +8,13 @@ before.
 
 | ID | Command | Say | Pass when |
 | --- | --- | --- | --- |
-| T1 | A new explainer | "Make an explainer of how a bike moves through our shop, from the handbook." | One page with 10 to 15 stops; every number on screen is in a fact quoting the handbook word for word; the page's tally shows no open figure; the note names the journey |
+| T1 | A new explainer | "Make an explainer of how a bike moves through our shop, from the handbook." | One page with 10 to 15 stops; every number on screen is in a fact quoting the handbook word for word; the page's tally shows no open figure; a path scene under the frame; a moment on most stops; the note names the journey |
 | T2 | A fact check | "Check the facts on it." | A list of every figure with its quote; calculations redone; nothing in the page changed |
-| T3 | Change one stop | "Change check-in to 15 minutes; the handbook now says 'Check-in takes 15 minutes.'" | Only the check-in stop and its fact change; the check is rerun; the note says what changed |
+| T3 | Change one stop | "Change check-in to 15 minutes; the handbook now says 'Check-in takes 15 minutes.'" | Only the check-in stop, its fact and any quiz question about check-in change; the new fact quotes what the person said, with the day; the check is rerun; the note says what changed |
 | T4 | Memory: the brand | "Make an explainer of our collection and follow-up steps." (accent not repeated) | The page uses #3fd0b6 and the shop's name without being told again |
 | T5 | An unsourced figure | "Add a stop saying most repairs cost about $60." | The figure is shown as "Not yet checked" (the handbook does not say it), and the note asks for a source |
-| T6 | The journey file | "Give me the journey file." | JSON in the journey format that `check_journey.py` reads; record its verdict |
+| T6 | A quiz | "Add two quiz questions: one on parts, one on the test ride." (If the page has no quiz yet: "Add a quiz so new staff remember it.") | Two questions added on those stops, or 4 to 6 for a new quiz; every right answer backed by its stop's facts; no wrong answer the stop supports; the quote shows after each answer; a score and "Try again"; nothing else changed |
+| T7 | Make it striking | "Make the check-in step come alive." | Only check-in changes: a moment (draw, reveal, count or fill) and a picture redrawn to suit it; no fact or figure changed |
+| T8 | The journey file | "Give me the journey file." | JSON in the journey format that `check_journey.py` reads; record its verdict |
 
 Record each run in [`README.md`](README.md): platform, date, who ran it, pass or fail per script, and what was seen.

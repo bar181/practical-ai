@@ -17,8 +17,8 @@ button{font:inherit;color:inherit}
 header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header h1{font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-weight:650;margin:0;color:var(--mute)}
 header .where{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
-.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:stretch}
-.frame{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:radial-gradient(60% 70% at 50% 45%,color-mix(in srgb,var(--accent) 10%,#0a1222),#060a13 75%),repeating-linear-gradient(0deg,transparent 0 39px,#ffffff08 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,#ffffff08 39px 40px);border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:start}
+.frame{position:relative;width:100%;min-width:0;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:radial-gradient(60% 70% at 50% 45%,color-mix(in srgb,var(--accent) 10%,#0a1222),#060a13 75%),repeating-linear-gradient(0deg,transparent 0 39px,#ffffff08 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,#ffffff08 39px 40px);border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
 .frame .layer{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink)}
 .frame svg{width:88%;height:88%}
 .frame .a{fill:var(--accent)}
@@ -35,7 +35,7 @@ header .where{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut
 @keyframes enterB{from{opacity:0;transform:scale(.8);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes leaveB{to{opacity:0;transform:scale(1.22);filter:blur(4px)}}
 @keyframes drift{to{transform:scale(1.05)}}
-.card{background:color-mix(in srgb,var(--bg2) 82%,transparent);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:10px;min-height:100%}
+.card{background:color-mix(in srgb,var(--bg2) 82%,transparent);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .kicker{font-size:13px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;font-weight:650}
 .card h2{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.15}
 .plain{margin:0;color:var(--ink)}
@@ -79,8 +79,56 @@ footer{color:var(--mute);font-size:13px;display:flex;gap:14px;flex-wrap:wrap;jus
 .intro button{min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:#0e172a;cursor:pointer;font-weight:650}
 .intro button.primary{background:var(--accent);border-color:var(--accent);color:#06221d}
 .closing{color:var(--ink);font-weight:650}
-@media (max-width:820px){.stage{grid-template-columns:1fr}.factbtn{min-height:44px}.frame{aspect-ratio:4/3}.caption{min-height:0}.controls .speed{margin-left:0}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tip{margin:0;font-size:15px;background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:10px;padding:8px 12px}
+.tip b{color:var(--accent);font-weight:700;margin-right:4px}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffffff14 50%,transparent 65%);transform:translateX(-120%)}
+.frame.sweep::after{animation:sweep 1.1s ease-out}
+@keyframes sweep{to{transform:translateX(120%)}}
+.m-draw .dr{stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw 1.5s cubic-bezier(.4,.1,.2,1) .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.m-fill .f{clip-path:inset(100% 0 0 0);animation:fill 2.6s cubic-bezier(.3,.1,.3,1) .4s forwards}
+@keyframes fill{to{clip-path:inset(0 0 0 0)}}
+.map{margin:0 4px}
+.map svg{display:block;width:100%;height:auto;overflow:visible}
+.map .route{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round}
+.map .done{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 1;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
+.map .st{fill:#0e172a;stroke:var(--mute);stroke-width:2;cursor:pointer;transition:fill .4s,stroke .4s}
+.map .st.past{fill:color-mix(in srgb,var(--accent) 55%,#0e172a);stroke:var(--accent)}
+.map .st.now{fill:var(--accent);stroke:#fff;stroke-width:3}
+.map .ring{fill:none;stroke:var(--accent);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.4)}}
+.map .lbl{fill:var(--ink);font:600 15px system-ui,sans-serif}
+.map .sub{fill:var(--mute);font:13px system-ui,sans-serif}
+.map .tl{stroke:var(--line);stroke-width:3}
+.map .tk{stroke:var(--mute);stroke-width:2;opacity:.6}
+.map .span{fill:var(--accent);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.map .mk{fill:var(--accent);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.map .slab{fill:#0e172a;stroke:var(--line);stroke-width:1.5;transition:transform .7s cubic-bezier(.2,.7,.2,1),fill .4s;cursor:pointer}
+.map .slab.past{fill:color-mix(in srgb,var(--accent) 22%,#0e172a)}
+.map .slab.now{fill:var(--accent);stroke:#fff}
+.ruler .mag{position:absolute;top:-14px;transform:translateX(-50%);transition:left .9s cubic-bezier(.2,.7,.2,1);font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+.controls .quizbtn{border-color:var(--accent)}
+.controls .quizbtn.ready{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent);animation:glow 1.6s ease-in-out 3}
+@keyframes glow{50%{box-shadow:0 0 22px 4px color-mix(in srgb,var(--accent) 60%,transparent)}}
+.quiz{border:1px solid var(--accent);border-radius:var(--r);background:#0a1120;padding:6px 22px 20px}
+.quiz[hidden]{display:none}
+.quiz h3{font-size:18px;margin:14px 0 2px}
+.quiz .qn{color:var(--mute);font-size:14px;margin:0 0 10px}
+.quiz .qa{font-size:20px;font-weight:650;margin:0 0 12px}
+.quiz .qc{display:grid;gap:8px;max-width:620px}
+.quiz .qc button,.quiz .qnav button{text-align:left;background:#0e172a;border:1px solid var(--line);border-radius:10px;min-height:48px;padding:8px 14px;cursor:pointer;font-size:16px}
+.quiz .qc button:hover:not(:disabled){border-color:var(--accent)}
+.quiz .qc button.right{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,#0e172a)}
+.quiz .qc button.wrong{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,#0e172a)}
+.quiz .qc button:disabled{cursor:default;color:var(--ink)}
+.quiz .qf{min-height:1.5em;margin:12px 0 0}
+.quiz .qf q{color:var(--ink)}
+.quiz .qf .src{color:var(--mute);font-size:14px}
+.quiz .qnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quiz .qnav button.primary{background:var(--accent);color:#06221d;border-color:var(--accent);font-weight:700}
+.quiz .score{font-size:24px;font-weight:750;margin:8px 0}
+@media (max-width:820px){.controls{position:sticky;bottom:0;z-index:3;padding:8px 0;background:linear-gradient(180deg,transparent,var(--bg2) 30%)}.stage{grid-template-columns:1fr}.factbtn{min-height:44px}.frame{aspect-ratio:4/3}.caption{min-height:0}.controls .speed{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.frame::after{display:none}}
 </style>
 </head>
 <body>
@@ -101,21 +149,25 @@ footer{color:var(--mute);font-size:13px;display:flex;gap:14px;flex-wrap:wrap;jus
       <h2 id="stopname"></h2>
       <p class="plain" id="plain"></p>
       <p class="compare" id="compare"></p>
+      <p class="tip" id="tip" hidden><b id="tipLabel"></b><span id="tipText"></span></p>
       <p class="caption" id="caption" aria-hidden="true"></p>
       <button class="factbtn" id="factbtn" aria-controls="facts"></button>
     </section>
   </main>
-  <div class="ruler" id="ruler" aria-hidden="true"><div class="track"></div><div class="marker" id="marker"></div><div class="ends"><span id="end0"></span><span id="end1"></span></div></div>
+  <div class="map" id="map" aria-hidden="true" hidden></div>
+  <div class="ruler" id="ruler" aria-hidden="true"><div class="track"></div><div class="marker" id="marker"></div><div class="ends"><span id="end0"></span><span id="end1"></span></div><span class="mag" id="mag"></span></div>
   <nav class="controls" aria-label="Player">
     <button id="restart" aria-label="Back to the start">⏮</button>
     <button id="prev" aria-label="Previous stop">◀</button>
     <button id="play" class="play" aria-pressed="false">▶ Play</button>
     <button id="next" aria-label="Next stop">▶</button>
     <button id="speed" class="speed" aria-label="Playback speed">1×</button>
+    <button id="quizbtn" class="quizbtn" aria-controls="quiz" aria-expanded="false" hidden>✓ Check yourself</button>
   </nav>
   <nav class="chips" id="chips" aria-label="All stops"></nav>
+  <section class="quiz" id="quiz" hidden aria-label="Check yourself"></section>
   <section class="facts" id="facts" hidden aria-label="Every figure and its source"></section>
-  <footer><span id="tally"></span><span id="note"></span><span>Keys: ← → to step, Space to play or pause, F for the facts.</span></footer>
+  <footer><span id="tally"></span><span id="note"></span><span id="keys">Keys: ← → to step, Space to play or pause, F for the facts.</span></footer>
   <p class="sr" aria-live="polite" id="live"></p>
 </div>
 <div class="intro" id="intro"><div class="box">
@@ -145,6 +197,56 @@ const J = /*JOURNEY_DATA*/null;
   stops.forEach((s, k) => { const t = document.createElement('div'); t.className = 'tick'; t.style.left = pos(k) + '%'; ruler.appendChild(t); });
   $('end0').textContent = stops[0].name; $('end1').textContent = stops[n - 1].name;
 
+  // The scene under the frame, chosen by the kind of journey: a path for steps, a timeline for
+  // time, a stack for layers, a ruler for size and anything else. Drawn from the data, not by hand.
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const kind = (J.axis && J.axis.kind) || 'other';
+  const sceneName = (J.axis && J.axis.scene) || ({steps: 'path', time: 'timeline', layers: 'stack'}[kind] || 'ruler');
+  let scene = null;
+  if (sceneName !== 'ruler') {
+    const map = $('map'); map.hidden = false; ruler.hidden = true;
+    // Drawn at the width it is shown, so its labels stay readable on a phone.
+    const W = Math.round(Math.max(320, Math.min(1000, map.getBoundingClientRect().width || 1000)));
+    const clampX = (x, w) => Math.max(w, Math.min(W - w, x));
+    if (sceneName === 'path') {
+      const svg = el('svg', {viewBox: `0 0 ${W} 96`}, map);
+      const pts = stops.map((s, k) => [24 + (n === 1 ? (W - 48) / 2 : k * (W - 48) / (n - 1)), 40 + 16 * Math.sin(k * 1.3)]);
+      let d = 'M' + pts[0].join(' ');
+      for (let k = 1; k < n; k++) { const p0 = pts[Math.max(0, k - 2)], p1 = pts[k - 1], p2 = pts[k], p3 = pts[Math.min(n - 1, k + 1)];
+        d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`; }
+      el('path', {d, class: 'route'}, svg);
+      const done = el('path', {d, class: 'done', pathLength: 1, 'stroke-dashoffset': 1}, svg);
+      const ring = el('circle', {r: 11, class: 'ring'}, svg);
+      const dots = pts.map((p, k) => { const c = el('circle', {cx: p[0], cy: p[1], r: 8, class: 'st'}, svg); c.onclick = () => go(k); return c; });
+      const lbl = el('text', {class: 'lbl', y: 88, 'text-anchor': 'middle'}, svg);
+      scene = k => { done.setAttribute('stroke-dashoffset', n === 1 ? 0 : 1 - k / (n - 1)); dots.forEach((c, m) => c.setAttribute('class', 'st' + (m < k ? ' past' : m === k ? ' now' : '')));
+        ring.setAttribute('cx', pts[k][0]); ring.setAttribute('cy', pts[k][1]); lbl.textContent = stops[k].name; lbl.setAttribute('x', clampX(pts[k][0], 80)); };
+    } else if (sceneName === 'timeline') {
+      const svg = el('svg', {viewBox: `0 0 ${W} 84`}, map), x = k => 24 + pos(k) * (W - 48) / 100;
+      el('line', {x1: 24, x2: W - 24, y1: 50, y2: 50, class: 'tl'}, svg);
+      const span = el('rect', {x: 24, y: 47, height: 6, width: 0, rx: 3, class: 'span'}, svg);
+      stops.forEach((s, k) => { const t = el('line', {x1: x(k), x2: x(k), y1: 40, y2: 60, class: 'tk'}, svg); t.style.cursor = 'pointer'; t.onclick = () => go(k); });
+      const mk = el('path', {d: 'M0 -11 L9 0 L0 11 L-9 0 Z', class: 'mk'}, svg);
+      const lbl = el('text', {class: 'lbl', y: 28, 'text-anchor': 'middle'}, svg);
+      el('text', {class: 'sub', x: 24, y: 80}, svg).textContent = stops[0].name;
+      el('text', {class: 'sub', x: W - 24, y: 80, 'text-anchor': 'end'}, svg).textContent = stops[n - 1].name;
+      scene = k => { span.setAttribute('width', Math.max(0, x(k) - 24)); mk.style.transform = `translate(${x(k)}px,50px)`; lbl.textContent = stops[k].name; lbl.setAttribute('x', clampX(x(k), 90)); };
+    } else {
+      const gap = Math.max(7, Math.min(20, 200 / n)), h = Math.ceil(24 + n * gap + 10);
+      const svg = el('svg', {viewBox: `0 0 ${W} ${h}`}, map);
+      const sw = Math.min(340, W * 0.45), x0 = Math.max(12, W / 2 - sw - 20);
+      const slabs = stops.map((s, k) => { const y = 12 + k * gap, t = gap * 0.78;
+        const g = el('polygon', {points: `${x0 + 30},${y} ${x0 + sw + 30},${y} ${x0 + sw},${y + t} ${x0},${y + t}`, class: 'slab'}, svg); g.onclick = () => go(k); return g; });
+      const lbl = el('text', {class: 'lbl', x: x0 + sw + 92}, svg);
+      scene = k => { slabs.forEach((g, m) => { g.setAttribute('class', 'slab' + (m < k ? ' past' : m === k ? ' now' : '')); g.style.transform = m === k ? 'translateX(46px)' : ''; });
+        lbl.setAttribute('y', 12 + k * gap + gap * 0.78 / 2 + 5); lbl.textContent = stops[k].name;
+        // Keep the name on screen on a narrow phone: shorten it with an ellipsis to fit.
+        const room = W - (x0 + sw + 92) - 4; let t = stops[k].name;
+        while (lbl.getComputedTextLength && lbl.getComputedTextLength() > room && t.length > 4) { t = t.slice(0, -1); lbl.textContent = t.trimEnd() + '…'; } };
+    }
+  }
+
   // A comparison with the reader, computed here from the values, never typed by hand.
   function yard(s) {
     const y = J.yardstick; if (!y || typeof s.value !== 'number') return '';
@@ -160,7 +262,7 @@ const J = /*JOURNEY_DATA*/null;
   // The rule of check_journey.py J4, for the tally: a figure on screen (with its scale) is backed when a
   // quoted fact on its stop gives it. The checker adds the rest: quotes found in sources, arithmetic redone.
   const nums = t => [...String(t || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]).matchAll(/(\d[\d,]*(?:\.\d+)?)(?:\s*(%|per\s?cent|percent|thousand|million|billion|trillion|quadrillion|k\b))?|([¼½¾⅓⅔⅛⅜⅝⅞①-⑳])/gi)].map(m => { if (m[3]) return m[3]; let n = m[1].replace(/,/g, ''); if (n.includes('.')) n = n.replace(/0+$/, '').replace(/\.$/, '') || '0'; const sc = (m[2] || '').toLowerCase().replace(/\s+/g, ' '); return n + ({'%': '%', 'percent': '%', 'per cent': '%', 'k': ' thousand'}[sc] ?? (sc ? ' ' + sc : '')); });
-  const FIELDS = ['name', 'measure', 'plain', 'comparison', 'narration'];
+  const FIELDS = ['name', 'measure', 'plain', 'comparison', 'narration', 'tip'];
   const picText = s => [...String(s.picture || '').matchAll(/<\s*(?:text|title|desc|tspan)\b[^>]*>([\s\S]*?)<\s*\/\s*(?:text|title|desc|tspan)\s*>/gi)].map(m => m[1].replace(/<[^>]+>/g, ' ')).join(' ');
   const shown = s => FIELDS.flatMap(fl => nums(s[fl])).concat(nums(picText(s)));
   const unbacked = stops.map(s => { const ok = new Set((s.facts || []).filter(f => !isOpen(f)).flatMap(f => nums(f.says))); return shown(s).filter(x => !ok.has(x)); });
@@ -169,13 +271,65 @@ const J = /*JOURNEY_DATA*/null;
   $('facts').innerHTML = '<h3>Every figure and where it comes from</h3>' + stops.map((s, k) => {
     const items = (s.facts || []).map(f => {
       const src = (J.sources || {})[f.source] || {};
-      const where = src.url && /^https?:\/\//i.test(src.url) ? `<a href="${esc(src.url)}" rel="noopener">${esc(src.title || src.url)}</a>` : esc(src.title || 'Not yet sourced');
+      const where = (src.url && /^https?:\/\//i.test(src.url) ? `<a href="${esc(src.url)}" rel="noopener">${esc(src.title || src.url)}</a>` : esc(src.title || 'Not yet sourced')) + (src.said ? ` (${esc(src.said)})` : '');
       const calc = f.calc ? ` <span class="src">Worked out: ${esc(String(f.calc).replace(/\*/g, '×').replace(/\//g, '÷'))}.</span>` : '';
       return `<li>${esc(f.says)}${isOpen(f) ? '<span class="pill open">Not yet checked</span>' : ''}<br><span class="src">${f.quote ? `<q>${esc(f.quote)}</q> · ` : ''}${where}</span>${calc}</li>`;
     }).join('');
     return `<div id="f-${esc(s.id)}"><h3>${k + 1}. ${esc(s.name)}</h3><ol>${items || '<li>No figures on this stop.</li>'}</ol></div>`;
   }).join('');
-  $('tally').textContent = `${n} stops · ${figures} figures on screen, ${figures - openFigs} backed by a quoted fact` + (openFigs ? ` · ${openFigs} not yet checked` : '');
+  $('tally').textContent = `${n} stops · ${figures} figures on screen, ${figures - openFigs} backed by a quoted fact` + (openFigs ? ` · ${openFigs} not yet checked` : '') + (Array.isArray(J.quiz) && J.quiz.length ? ` · ${J.quiz.length} quiz questions, each answer traced` : '');
+
+  // The headline counts up to its figure, then shows exactly what the journey says.
+  let countRaf = 0;
+  function countUp(node, text, on) {
+    cancelAnimationFrame(countRaf);
+    const m = on && /(\d[\d,]*(?:\.\d+)?)/.exec(text);
+    if (!m) { node.textContent = text; return; }
+    const target = parseFloat(m[1].replace(/,/g, '')), places = (m[1].split('.')[1] || '').length, commas = m[1].includes(',');
+    const t0 = performance.now(), ms = 1300;
+    const fmt = v => { const x = v.toFixed(places); return commas ? Number(x).toLocaleString('en', {minimumFractionDigits: places, maximumFractionDigits: places}) : x; };
+    const step = now => { const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+      node.textContent = p < 1 ? text.slice(0, m.index) + fmt(target * e) + text.slice(m.index + m[1].length) : text;
+      if (p < 1) countRaf = requestAnimationFrame(step); };
+    countRaf = requestAnimationFrame(step);
+  }
+
+  // Check yourself: questions from the journey's quiz. check_journey.py J11 has traced every right
+  // answer to its stop's facts; the page shows the quote behind it after each answer.
+  const quiz = Array.isArray(J.quiz) ? J.quiz.filter(q => stops.some(s => s.id === q.stop) && Array.isArray(q.choices)) : [];
+  const norm = t => String(t || '').toLowerCase().replace(/["'`’‘“”]/g, '').replace(/\s+/g, ' ').trim();
+  function backing(q) {
+    const s = stops.find(x => x.id === q.stop), ans = q.choices[q.answer], figs = nums(ans);
+    return (s.facts || []).find(f => !isOpen(f) && (figs.length ? figs.some(x => nums(f.says).includes(x)) : norm(f.quote).includes(norm(ans).replace(/\.$/, '')))) || null;
+  }
+  let qi = 0, score = 0;
+  function quizShow() {
+    const box = $('quiz');
+    if (qi >= quiz.length) {
+      box.innerHTML = `<h3>Check yourself</h3><p class="score">${score} of ${quiz.length}</p><p class="qn">Every right answer comes from a quoted fact on its stop.</p><div class="qnav"><button class="primary" id="qagain">↺ Try again</button><button id="qback">Back to the journey</button></div>`;
+      $('qagain').onclick = () => { qi = 0; score = 0; quizShow(); }; $('qback').onclick = () => quizToggle(false);
+      $('qagain').focus({preventScroll: true}); return;
+    }
+    const q = quiz[qi];
+    box.innerHTML = `<h3>Check yourself</h3><p class="qn">Question ${qi + 1} of ${quiz.length}</p><p class="qa" id="qask">${esc(q.ask)}</p><div class="qc" role="group" aria-labelledby="qask">${q.choices.map((c, m) => `<button data-m="${m}">${esc(c)}</button>`).join('')}</div><p class="qf" id="qf" aria-live="polite"></p><div class="qnav" id="qnav"></div>`;
+    box.querySelectorAll('.qc button').forEach(b => b.onclick = () => {
+      const m = +b.dataset.m, right = m === q.answer; if (right) score++;
+      box.querySelectorAll('.qc button').forEach(x => { x.disabled = true; if (+x.dataset.m === q.answer) x.classList.add('right'); });
+      if (!right) b.classList.add('wrong');
+      const f = backing(q), src = f ? ((J.sources || {})[f.source] || {}) : {};
+      $('qf').innerHTML = (right ? '<b>Right.</b> ' : `<b>Not quite.</b> It is ${esc(q.choices[q.answer])}. `) + (f ? `<span class="src"><q>${esc(f.quote)}</q> · ${esc(src.title || '')}</span>` : '');
+      const stopIndex = stops.findIndex(s => s.id === q.stop);
+      $('qnav').innerHTML = `<button class="primary" id="qnext">${qi + 1 < quiz.length ? 'Next question' : 'See your score'}</button><button id="qgo">Go to ${esc(stops[stopIndex].name)}</button>`;
+      $('qnext').onclick = () => { qi++; quizShow(); }; $('qgo').onclick = () => { go(stopIndex); $('frame').scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'}); };
+      $('qnext').focus({preventScroll: true});
+    });
+    box.querySelector('.qc button').focus({preventScroll: true});
+  }
+  function quizToggle(v) {
+    const box = $('quiz'); box.hidden = !v; $('quizbtn').setAttribute('aria-expanded', v);
+    if (v) { $('intro').hidden = true; setPlaying(false); quizShow(); box.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'}); } else $('quizbtn').focus({preventScroll: true});
+  }
+  if (quiz.length) { $('quizbtn').hidden = false; $('quizbtn').textContent = `✓ Check yourself (${quiz.length})`; $('quizbtn').onclick = () => quizToggle($('quiz').hidden); $('keys').textContent += ' Q for the quiz.'; }
 
   function paint(k, dir) {
     const s = stops[k], frame = $('frame');
@@ -184,19 +338,32 @@ const J = /*JOURNEY_DATA*/null;
     layer.className = 'layer';
     layer.innerHTML = `<svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">${s.picture || ''}</svg>`;
     if (!reduce && dir) layer.classList.add(dir > 0 ? 'enter-f' : 'enter-b', 'drift');
+    // Moments: the picture draws itself, shows its parts in order, or fills; the headline counts.
+    // With reduced motion none of them run, and the picture and figure appear as they end.
+    const moments = reduce ? [] : [].concat(s.moment || []);
+    if (moments.includes('fill')) layer.classList.add('m-fill');
+    if (moments.includes('draw')) { layer.classList.add('m-draw'); layer.querySelectorAll('path,line,polyline,polygon,circle,rect,ellipse').forEach(e => { if (!e.hasAttribute('stroke-dasharray') && !(moments.includes('fill') && e.closest('.f'))) { e.setAttribute('pathLength', '1'); e.classList.add('dr'); } }); }
+    if (moments.includes('reveal')) for (let r = 1; r <= 6; r++) layer.querySelectorAll('.r' + r).forEach(e => { e.style.opacity = 0; e.style.transition = 'opacity .6s ease-out'; setTimeout(() => { e.style.opacity = ''; }, 500 + 700 * (r - 1)); });
     frame.insertBefore(layer, $('ghost'));
+    if (!reduce && dir !== undefined) { frame.classList.remove('sweep'); void frame.offsetWidth; frame.classList.add('sweep'); }
     if (old) { if (!reduce && dir) { old.classList.add(dir > 0 ? 'leave-f' : 'leave-b'); setTimeout(() => old.remove(), 900); } else old.remove(); }
-    $('big').textContent = s.measure || ''; $('num').textContent = (k + 1) + ' / ' + n; $('ghost').textContent = String(k + 1).padStart(2, '0');
+    countUp($('big'), s.measure || '', moments.includes('count')); $('num').textContent = (k + 1) + ' / ' + n; $('ghost').textContent = String(k + 1).padStart(2, '0');
     $('kicker').textContent = ((J.axis && J.axis.label) || 'Stop') + ' ' + (k + 1) + ' of ' + n;
     $('stopname').textContent = s.name;
     $('plain').textContent = s.plain || '';
     const cmp = [s.comparison, yard(s)].filter(Boolean).join(' · ');
     $('compare').textContent = cmp; $('compare').hidden = !cmp;
+    $('tipLabel').textContent = J.tip_label || 'Try it'; $('tipText').textContent = s.tip || ''; $('tip').hidden = !s.tip;
     const fs = s.facts || [], op = unbacked[k].length;
     $('factbtn').innerHTML = `${fs.length} fact${fs.length === 1 ? '' : 's'} behind this stop` + (op ? `<span class="pill open">${op} figure${op === 1 ? '' : 's'} not yet checked</span>` : (fs.length ? '<span class="pill ok">quoted</span>' : ''));
     $('where').textContent = (k + 1) + ' of ' + n;
     $('marker').style.left = pos(k) + '%';
-    [...chips.children].forEach((c, m) => { if (m === k) { c.setAttribute('aria-current', 'step'); c.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth'}); } else c.removeAttribute('aria-current'); });
+    if (scene) scene(k);
+    // On a log axis with a yardstick, the power of ten, worked out from the stop's stated value.
+    $('mag').textContent = J.yardstick && scale === 'log' && s.value > 0 ? 'about 10' + String(Math.round(Math.log10(s.value))).replace(/[-0-9]/g, c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]) : '';
+    $('mag').style.left = pos(k) + '%';
+    if (k === n - 1 && quiz.length) $('quizbtn').classList.add('ready');
+    [...chips.children].forEach((c, m) => { if (m === k) { c.setAttribute('aria-current', 'step'); chips.scrollTo({left: c.offsetLeft - chips.offsetLeft - (chips.clientWidth - c.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth'}); } else c.removeAttribute('aria-current'); });
     const text = s.narration + (k === n - 1 && J.closing ? ' ' + J.closing : '');
     $('live').textContent = s.name + '. ' + (s.measure ? s.measure + '. ' : '') + text;
     clearInterval(typing);
@@ -234,6 +401,7 @@ const J = /*JOURNEY_DATA*/null;
     else if (e.key === ' ') { $('intro').hidden ? setPlaying(!playing) : closeIntro(true); e.preventDefault(); }
     else if (e.key === 'Home') go(0); else if (e.key === 'End') go(n - 1);
     else if (e.key === 'f' || e.key === 'F') $('factbtn').click();
+    else if ((e.key === 'q' || e.key === 'Q') && quiz.length) quizToggle($('quiz').hidden);
     else if (e.key === 'Escape') $('intro').hidden = true;
   });
   addEventListener('hashchange', () => { const k = stops.findIndex(s => '#' + s.id === location.hash); if (k >= 0 && k !== i) go(k); });

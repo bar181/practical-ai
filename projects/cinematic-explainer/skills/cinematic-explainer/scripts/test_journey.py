@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from check_journey import calculate, check, numbers  # noqa: E402
 from build_explainer import build  # noqa: E402
+from draft_quiz import draft  # noqa: E402
 
 EXAMPLE = HERE.parents[2] / "base" / "examples" / "harbour-lane-bikes" / "journey.json"
 BASE = EXAMPLE.parent
@@ -240,12 +241,224 @@ class Builder(unittest.TestCase):
         page = build(j, BASE, draft=True)[0]
         self.assertIn("DRAFT", page)
 
+    def test_page_carries_the_quiz_scene_and_moments(self):
+        page = build(GOOD, BASE)[0]
+        for part in ('id="quiz"', 'id="map"', "m-draw", "Check yourself", '"quiz":['):
+            self.assertIn(part, page)
+
     def test_data_cannot_close_the_script(self):
         j = copy.deepcopy(GOOD)
         j["title"] = "Bikes </script><b>"
         page = build(j, BASE)[0]
         self.assertEqual(page.count("</script>"), 1)
         self.assertIn("Bikes &lt;/script&gt;&lt;b&gt;", page)
+
+
+class Moments(unittest.TestCase):
+    """J10: a moment is one the stage knows, and the picture has what it moves."""
+
+    def stop(self, moment, picture=None, measure=None):
+        j = copy.deepcopy(GOOD)
+        j["stops"][1]["moment"] = moment
+        if picture is not None:
+            j["stops"][1]["picture"] = picture
+        if measure is not None:
+            j["stops"][1]["measure"] = measure
+        return check(j, BASE)
+
+    def test_example_moments_pass(self):
+        self.assertTrue(all(s.get("moment") for s in GOOD["stops"]))
+        self.assertNotIn("J10", rules(check(GOOD, BASE)))
+
+    def test_draw_needs_a_real_stroke(self):
+        for picture in ("<rect fill='currentColor' stroke='none' x='1' y='1' width='9' height='9'/>",
+                        "<desc>no stroke here</desc><rect fill='currentColor' x='1' y='1' width='9' height='9'/>",
+                        "<g stroke='currentColor'><rect stroke-dasharray='4 4' x='1' y='1' width='9' height='9'/></g>"):
+            self.assertIn("J10", rules(self.stop("draw", picture)), picture)
+
+    def test_classes_are_whole_names_outside_comments(self):
+        self.assertIn("J10", rules(self.stop("reveal", "<g class='part-r1'/><g class='part-r2'/>")))
+        self.assertIn("J10", rules(self.stop("reveal", "<!-- class='r1' class='r2' --><g fill='none' stroke='currentColor'/>")))
+        self.assertIn("J10", rules(self.stop("fill", "<rect class='a f-bar' x='1' y='1' width='9' height='9'/>")))
+        self.assertNotIn("J10", rules(self.stop("fill", "<rect class=f x='1' y='1' width='9' height='9'/>")))
+
+    def test_count_needs_digits(self):
+        self.assertIn("J10", rules(self.stop("count", measure="½ of the stand")))
+
+    def test_unknown_moment_fails(self):
+        self.assertIn("J10", rules(self.stop("explode")))
+        self.assertIn("J10", rules(self.stop(["draw", 3])))
+
+    def test_reveal_needs_r1_and_r2(self):
+        self.assertIn("J10", rules(self.stop("reveal", "<circle class='r1' cx='5' cy='5' r='4'/>")))
+        self.assertNotIn("J10", rules(self.stop("reveal", "<circle class='r1' cx='5' cy='5' r='4'/><circle class='a r2' cx='9' cy='5' r='4'/>")))
+
+    def test_fill_needs_a_part_f(self):
+        self.assertIn("J10", rules(self.stop("fill", "<rect class='a' x='1' y='1' width='9' height='9'/>")))
+        self.assertNotIn("J10", rules(self.stop("fill", "<rect class='a f' x='1' y='1' width='9' height='9'/>")))
+
+    def test_count_needs_a_figure(self):
+        self.assertIn("J10", rules(self.stop("count", measure="Side by side")))
+
+    def test_draw_needs_strokes(self):
+        self.assertIn("J10", rules(self.stop("draw", "<rect class='a' x='1' y='1' width='9' height='9'/>")))
+
+    def test_scene_must_be_known(self):
+        j = copy.deepcopy(GOOD)
+        j["axis"]["scene"] = "carousel"
+        self.assertIn("J1", rules(check(j, BASE)))
+        j["axis"]["scene"] = "stack"
+        self.assertTrue(check(j, BASE)["ok"])
+
+
+class Tips(unittest.TestCase):
+    def test_tip_figures_must_be_backed(self):
+        j = copy.deepcopy(GOOD)
+        j["stops"][1]["tip"] = "Say: it only takes 5 minutes."
+        self.assertIn("J4", rules(check(j, BASE)))
+
+    def test_tip_figures_count_on_screen(self):
+        bare = copy.deepcopy(GOOD)
+        for s in bare["stops"]:
+            s.pop("tip", None)
+        self.assertGreater(check(GOOD, BASE)["figures"], check(bare, BASE)["figures"])
+
+    def test_tip_label_holds_no_figures(self):
+        j = copy.deepcopy(GOOD)
+        j["tip_label"] = "Say it in 5 words"
+        self.assertIn("J4", rules(check(j, BASE)))
+
+
+class Quiz(unittest.TestCase):
+    """J11: the quiz teaches only what the stops back."""
+
+    def q(self, **change):
+        j = copy.deepcopy(GOOD)
+        j["quiz"] = [dict({"stop": "check-in", "ask": "How long does check-in take?",
+                           "choices": ["5 minutes", "10 minutes", "20 minutes"], "answer": 1}, **change)]
+        return check(j, BASE)
+
+    def test_example_quiz_passes_and_is_counted(self):
+        r = check(GOOD, BASE)
+        self.assertTrue(r["ok"], r["errors"])
+        self.assertEqual(r["quiz"], len(GOOD["quiz"]))
+
+    def test_right_answer_not_backed_fails(self):
+        self.assertIn("J11", rules(self.q(choices=["5 minutes", "15 minutes", "20 minutes"])))
+
+    def test_wrong_answer_the_stop_supports_fails(self):
+        r = self.q(stop="the-repair", ask="How long is a standard service on the stand?",
+                   choices=["45 minutes", "12 bookings", "90 minutes"], answer=0)
+        self.assertIn("J11", rules(r))
+
+    def test_words_answer_traced_to_a_quote(self):
+        ok = self.q(stop="the-tag", ask="Where does the tag number go?",
+                    choices=["Only on the ticket", "On the ticket, the photos and the invoice"], answer=1)
+        self.assertTrue(ok["ok"], ok["errors"])
+        bad = self.q(stop="the-tag", ask="Where does the tag number go?",
+                     choices=["On the bell", "On the ticket, the photos and the invoice"], answer=0)
+        self.assertIn("J11", rules(bad))
+
+    def test_unknown_stop_bad_answer_and_shapes_fail(self):
+        self.assertIn("J11", rules(self.q(stop="nowhere")))
+        self.assertIn("J11", rules(self.q(answer=3)))
+        self.assertIn("J11", rules(self.q(answer=True)))
+        self.assertIn("J11", rules(self.q(choices=["10 minutes"], answer=0)))
+        self.assertIn("J11", rules(self.q(choices=["10 minutes", "10  minutes"], answer=0)))
+
+    def test_right_figure_with_the_wrong_unit_fails(self):
+        self.assertIn("J11", rules(self.q(choices=["5 minutes", "10 hours", "20 minutes"])))
+        ok = self.q(choices=["5 minutes", "10 minutes", "10 hours"])  # 10 hours is not what the stop says
+        self.assertTrue(ok["ok"], ok["errors"])
+
+    def test_words_match_whole_words_without_quote_marks(self):
+        for choice in ("a", "Tick"):  # "tick" is inside "ticket"
+            self.assertIn("J11", rules(self.q(stop="the-tag", ask="Where?", choices=[choice, "On the bell"], answer=0)))
+
+    def test_same_question_twice_and_too_many_fail(self):
+        j = copy.deepcopy(GOOD)
+        j["quiz"] = GOOD["quiz"] + [GOOD["quiz"][0]]
+        self.assertIn("J11", rules(check(j, BASE)))
+        j["quiz"] = [dict(q, ask=q["ask"] + " " + "?" * k) for k in range(2) for q in GOOD["quiz"]][:11]
+        self.assertIn("J11", rules(check(j, BASE)))
+
+    def test_bound_choices_warn(self):
+        r = self.q(stop="test-ride", ask="How long is the test ride?", choices=["At least 5 minutes", "At least 50 minutes"], answer=0)
+        self.assertIn("J11", rules(r, "warnings"))
+
+    def test_question_figures_must_be_backed(self):
+        self.assertIn("J11", rules(self.q(ask="After the 3 minute walk round, how long is check-in?")))
+
+    def test_answer_backed_only_by_open_fact_fails(self):
+        j = copy.deepcopy(GOOD)
+        j["stops"][1]["facts"].append({"says": "most wait 3 minutes [check]", "source": "[check]"})
+        j["quiz"] = [{"stop": "check-in", "ask": "How long do most wait?", "choices": ["3 minutes", "9 minutes"], "answer": 0}]
+        self.assertIn("J11", rules(check(j, BASE)))
+
+
+class SaidSources(unittest.TestCase):
+    def test_a_source_said_in_chat_is_allowed_and_flagged(self):
+        j = copy.deepcopy(GOOD)
+        j["sources"]["S"] = {"title": "The owner, in chat", "said": "the owner said on 24 December 2026"}
+        j["stops"][1]["facts"][0] = {"says": "check-in takes 15 minutes", "source": "S", "quote": "Check-in takes 15 minutes."}
+        j["stops"][1]["measure"] = "15 minutes"
+        j["stops"][1]["narration"] = "Fifteen minutes, side by side with the customer."
+        j["quiz"] = [q for q in j["quiz"] if q["stop"] != "check-in"]
+        r = check(j, BASE)
+        self.assertTrue(r["ok"], r["errors"])
+        self.assertIn("J5", rules(r, "warnings"))
+        j["sources"]["S"] = {"title": "Nobody"}
+        self.assertIn("J5", rules(check(j, BASE)))
+
+
+class DraftQuiz(unittest.TestCase):
+    def test_draft_passes_the_checker_and_is_stable(self):
+        bare = copy.deepcopy(GOOD)
+        bare.pop("quiz")
+        quiz, _ = draft(bare, BASE)
+        self.assertGreaterEqual(len(quiz), 5)
+        bare["quiz"] = quiz
+        r = check(bare, BASE)
+        self.assertTrue(r["ok"], r["errors"])
+        self.assertEqual(quiz, draft(copy.deepcopy(GOOD), BASE)[0])
+
+    def test_never_offers_a_true_wrong_answer(self):
+        j = copy.deepcopy(GOOD)
+        j["stops"][0]["measure"] = "12 bookings a day"
+        quiz, _ = draft(j, BASE)
+        booking = next(q for q in quiz if q["stop"] == "booking")
+        self.assertNotIn("24 bookings a day", booking["choices"])  # 24 is on that stop (24 hours)
+
+    def test_skips_bounds_ones_and_names_them(self):
+        j = copy.deepcopy(GOOD)
+        j["stops"][1]["measure"] = "1 walk round"
+        j["stops"][1]["narration"] = "Side by side with the customer."
+        j["stops"][1]["facts"].append({"says": "1 walk round", "source": "H", "quote": "Walk round the bike with the customer", "calc": "10 / 10"})
+        quiz, skipped = draft(j, BASE)
+        stops = {q["stop"] for q in quiz}
+        self.assertNotIn("test-ride", stops)  # "At least 5 minutes": "at least 2" is also true
+        self.assertTrue(any(x.startswith("test-ride") for x in skipped))
+        self.assertNotIn("check-in", stops)
+
+    def test_no_share_above_100_percent(self):
+        from draft_quiz import variants
+        self.assertTrue(all(float(v) <= 100 for v in variants("80", percent=True)))
+        self.assertNotIn("1", variants("2"))
+
+    def test_answer_position_turns(self):
+        quiz, _ = draft(GOOD, BASE)
+        self.assertEqual([q["answer"] for q in quiz][:3], [0, 1, 2])
+
+    def test_wrong_answers_come_from_other_stops_first(self):
+        quiz, _ = draft(GOOD, BASE)
+        check_in = next(q for q in quiz if q["stop"] == "check-in")
+        self.assertIn("45 minutes", check_in["choices"])  # the repair's figure: a real mix-up
+
+    def test_refuses_a_failing_journey(self):
+        j = copy.deepcopy(GOOD)
+        j["stops"][1]["narration"] += " Most wait 3 minutes."
+        with self.assertRaises(ValueError):
+            draft(j, BASE)
 
 
 if __name__ == "__main__":

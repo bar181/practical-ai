@@ -1,225 +1,357 @@
 {
-  "title": "A returned book's way home at Elm Street Library",
-  "question": "What happens to a book between the return slot and its place on the shelf?",
-  "audience": "New volunteers at Elm Street Library, an invented community library",
-  "invented": "Elm Street Library and its returns procedure are invented for this test. No real library or person is described.",
+  "title": "The layers of Tallowfield Freight's network security",
+  "question": "What stands between the internet and the people at Tallowfield Freight?",
+  "audience": "New staff in their first week",
+  "invented": "Invented example: Tallowfield Freight and every figure here are made up.",
   "axis": {
-    "kind": "steps",
+    "kind": "layers",
     "scale": "order",
-    "label": "Step"
+    "label": "Layer"
   },
   "theme": {
-    "accent": "#e0a43a"
+    "accent": "#f2a541"
   },
-  "closing": "Ten steps, one promise: a returned book is back where the next reader can find it.",
+  "closing": "Every layer is there because the one outside it can fail.",
+  "tip_label": "Do it at your desk",
   "sources": {
-    "P": {
-      "title": "Elm Street Library returns procedure for volunteers (invented)",
-      "file": "procedures.md"
+    "H": {
+      "title": "Tallowfield Freight security handbook (invented)",
+      "file": "handbook.md"
     }
   },
   "stops": [
     {
-      "id": "return-slot",
-      "name": "The return slot",
-      "measure": "3 times a day",
-      "plain": "Empty the slot at 9am, 1pm and 5pm.",
-      "comparison": "A full bin holds about 60 books: a morning, an afternoon and an evening run.",
-      "narration": "Every book's way home starts in the dark of the return slot. Three times a day a volunteer lifts out the bin, which can hold about 60 books.",
+      "id": "the-edge",
+      "name": "The edge",
+      "measure": "2 internet links",
+      "plain": "Two providers bring the internet in. If one fails, the other takes over.",
+      "comparison": "Like a shop with two front doors: one can jam and customers still get in.",
+      "narration": "We start outside. 2 internet links arrive from different providers, and if one fails, traffic moves to the other within 30 seconds.",
+      "moment": "draw",
       "facts": [
         {
-          "says": "the slot is emptied 3 times a day, at 9am, 1pm and 5pm",
-          "source": "P",
-          "quote": "The return slot is emptied 3 times a day, at 9am, 1pm and 5pm."
+          "says": "2 internet links from different providers",
+          "source": "H",
+          "quote": "We run 2 internet links from different providers."
         },
         {
-          "says": "the bin holds about 60 books",
-          "source": "P",
-          "quote": "The slot bin holds about 60 books when full."
+          "says": "traffic moves to the other link within 30 seconds",
+          "source": "H",
+          "quote": "If one provider fails, traffic moves to the other link within 30 seconds."
         }
       ],
-      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='70' y='18' width='180' height='70' rx='6'/><path d='M125 52 h70'/><path d='M100 112 h120 l-12 52 h-96 z'/><path d='M160 88 v16'/></g><rect class='a' x='146' y='32' width='28' height='18' rx='2'/><path class='s' d='M112 132 h96 l-6 26 h-84 z'/>"
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M40 60 q20 -30 50 -10 q20 -20 40 0 q20 0 10 20 h-100 q-15 -5 0 -10'/><path d='M80 75 C 110 120 150 120 190 115'/><path d='M120 75 C 140 100 170 100 190 105'/><rect x='190' y='95' width='80' height='34' rx='6'/></g><circle class='a' cx='212' cy='112' r='5'/><circle class='s' cx='248' cy='112' r='5'/>"
     },
     {
-      "id": "check-in",
-      "name": "Check in",
-      "measure": "5 seconds a book",
-      "plain": "Scan the barcode on the back cover to clear the book from the member's record.",
-      "comparison": "A full bin of 60 books takes about 5 minutes to scan.",
-      "narration": "Turn the book over and scan the barcode. Five seconds, and the screen shows who had it and clears it from their record.",
+      "id": "the-firewall",
+      "name": "The firewall",
+      "measure": "38 rules",
+      "plain": "The firewall blocks anything a rule does not allow.",
+      "comparison": "A guest list at the door: if your name is not on it, you do not get in.",
+      "narration": "Next, the firewall. It holds 38 rules, and each is reviewed every 90 days. Anything a rule does not allow is blocked.",
+      "moment": [
+        "draw",
+        "count"
+      ],
       "facts": [
         {
-          "says": "each scan takes about 5 seconds",
-          "source": "P",
-          "quote": "each scan takes about 5 seconds"
+          "says": "38 rules, reviewed every 90 days",
+          "source": "H",
+          "quote": "The firewall holds 38 rules, reviewed every 90 days."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='70' y='40' width='180' height='100'/><path d='M70 73 h180 M70 106 h180 M130 40 v33 M190 40 v33 M100 73 v33 M160 73 v33 M220 73 v33 M130 106 v34 M190 106 v34'/></g><path class='a' d='M150 20 q10 10 0 20 q-10 -10 0 -20' />"
+    },
+    {
+      "id": "public-zone",
+      "name": "The public zone",
+      "measure": "3 servers face the internet",
+      "plain": "The website, the mail relay and the file drop live apart from the office.",
+      "comparison": "A shop counter: customers reach it, but not the stock room behind it.",
+      "narration": "Only 3 servers face the internet: the website, the mail relay and the file drop. They sit in their own zone.",
+      "moment": "reveal",
+      "facts": [
+        {
+          "says": "only 3 servers face the internet",
+          "source": "H",
+          "quote": "Only 3 servers face the internet: the website, the mail relay and the file drop."
+        }
+      ],
+      "picture": "<g class='r1' fill='none' stroke='currentColor' stroke-width='3'><rect x='50' y='50' width='60' height='80' rx='4'/><path d='M60 70 h40 M60 85 h40'/></g><g class='r2' fill='none' stroke='currentColor' stroke-width='3'><rect x='130' y='50' width='60' height='80' rx='4'/><path d='M140 70 h40 M140 85 h40'/></g><g class='r3' fill='none' stroke='currentColor' stroke-width='3'><rect x='210' y='50' width='60' height='80' rx='4'/><path d='M220 70 h40 M220 85 h40'/></g><rect class='s' x='40' y='140' width='240' height='8' rx='4'/>"
+    },
+    {
+      "id": "vpn-gateway",
+      "name": "The VPN gateway",
+      "measure": "8 hours a session",
+      "plain": "From outside, staff reach the office network through the VPN gateway.",
+      "comparison": "A tunnel with a toll booth at each end.",
+      "narration": "Working from home? You come in through the VPN gateway. A session ends after 8 hours and must be started again.",
+      "tip": "When your VPN drops after 8 hours, start it again. That is expected.",
+      "moment": "draw",
+      "facts": [
+        {
+          "says": "a VPN session ends after 8 hours",
+          "source": "H",
+          "quote": "A VPN session ends after 8 hours and must be started again."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M40 140 q0 -90 70 -90 h100 q70 0 70 90'/><path d='M70 140 q0 -60 40 -60 h100 q40 0 40 60'/><path d='M20 140 h280'/></g><circle class='a' cx='160' cy='110' r='8'/>"
+    },
+    {
+      "id": "sign-in",
+      "name": "Sign-in",
+      "measure": "At least 14 characters",
+      "plain": "A long password, and a hardware key as the second factor.",
+      "comparison": "Two locks on one door: a long code and a key you carry.",
+      "narration": "Every account needs a password of at least 14 characters and a hardware key. After 5 wrong passwords, the account locks for 15 minutes.",
+      "tip": "Keep your hardware key on your keyring, not in your laptop bag.",
+      "moment": [
+        "reveal",
+        "count"
+      ],
+      "facts": [
+        {
+          "says": "passwords are at least 14 characters",
+          "source": "H",
+          "quote": "Passwords are at least 14 characters long."
         },
         {
-          "says": "the bin holds about 60 books",
-          "source": "P",
-          "quote": "The slot bin holds about 60 books when full."
+          "says": "a hardware key as the second factor",
+          "source": "H",
+          "quote": "Every account uses a hardware key as its second factor."
         },
         {
-          "says": "a full bin of 60 books takes about 5 minutes to scan",
-          "source": "P",
-          "quote": "each scan takes about 5 seconds",
-          "calc": "60 * 5 / 60"
+          "says": "after 5 wrong passwords, it locks for 15 minutes",
+          "source": "H",
+          "quote": "After 5 wrong passwords, the account locks for 15 minutes."
         }
       ],
-      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='60' y='40' width='100' height='120' rx='4'/><path d='M76 120 v24 M82 120 v24 M90 120 v24 M95 120 v24 M102 120 v24 M110 120 v24 M116 120 v24'/><path d='M230 40 h50 l-6 34 h-20 l-8 56 h-18 l8 -56 h-6 z'/></g><path class='a' d='M226 60 L124 126 L124 138 Z'/><rect class='s' x='70' y='112' width='56' height='40' rx='3'/>"
+      "picture": "<g class='r1' fill='none' stroke='currentColor' stroke-width='3'><rect x='60' y='80' width='90' height='60' rx='8'/><path d='M80 80 v-20 a25 25 0 0 1 50 0 v20'/></g><g class='r2' fill='none' stroke='currentColor' stroke-width='3'><circle cx='210' cy='100' r='18'/><path d='M228 100 h50 M262 100 v14 M274 100 v10'/></g><circle class='a r2' cx='210' cy='100' r='6'/>"
     },
     {
-      "id": "look-it-over",
-      "name": "Look it over",
-      "measure": "Kept for 30 days",
-      "plain": "Check for damage, loose pages and anything left inside.",
-      "comparison": "Bookmarks, receipts and photos go to the lost property tray for 30 days.",
-      "narration": "Fan the pages. Readers leave things behind: bookmarks, receipts, even photos. They wait in the lost property tray for 30 days.",
+      "id": "segments",
+      "name": "Network segments",
+      "measure": "5 segments",
+      "plain": "Staff, guests, warehouse scanners, cameras and servers each have their own segment.",
+      "comparison": "Rooms with locked doors between them, not one open hall.",
+      "narration": "Inside, the network is split into 5 segments. A device in one cannot reach another without a firewall rule.",
+      "moment": "reveal",
       "facts": [
         {
-          "says": "lost property is kept for 30 days",
-          "source": "P",
-          "quote": "Bookmarks, receipts and photos go in the lost property tray, which is kept for 30 days."
+          "says": "split into 5 segments",
+          "source": "H",
+          "quote": "The office network is split into 5 segments: staff, guests, warehouse scanners, cameras and servers."
         }
       ],
-      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M40 60 q60 -20 110 0 v100 q-50 -20 -110 0 z'/><path d='M150 60 q60 -20 110 0 v100 q-50 -20 -110 0 z'/><path d='M58 84 h74 M58 100 h74 M168 84 h74 M168 100 h74'/><circle cx='214' cy='112' r='30'/><path d='M236 134 l30 30'/></g><rect class='a' x='96' y='30' width='16' height='60' rx='2'/><circle class='s' cx='214' cy='112' r='24'/>"
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3'><rect class='r1' x='20' y='60' width='50' height='60' rx='6'/><rect class='r2' x='80' y='60' width='50' height='60' rx='6'/><rect class='r3' x='140' y='60' width='50' height='60' rx='6'/><rect class='r4' x='200' y='60' width='50' height='60' rx='6'/><rect class='r5' x='260' y='60' width='50' height='60' rx='6'/></g><rect class='a r5' x='275' y='80' width='20' height='20' rx='3'/>"
     },
     {
-      "id": "holds-first",
-      "name": "Holds first",
-      "measure": "7 days to collect",
-      "plain": "If the screen says the book is on hold, put it on the holds shelf with a slip.",
-      "comparison": "The member gets an email and has a week, 7 days, to collect it.",
-      "narration": "Someone may be waiting for this book. A hold jumps the queue: slip in, onto the holds shelf, and the member has 7 days to collect.",
+      "id": "laptops-and-phones",
+      "name": "Laptops and phones",
+      "measure": "14 days to patch",
+      "plain": "Security updates go on within 14 days of release.",
+      "comparison": "Like a recall notice: fix it soon, not when you get round to it.",
+      "narration": "Every laptop and phone takes its security updates within 14 days of release. Miss one, and the laptop is shut out until it catches up.",
+      "tip": "When your laptop asks to restart for an update, let it.",
+      "moment": "count",
       "facts": [
         {
-          "says": "the member is sent an email and has 7 days to collect it",
-          "source": "P",
-          "quote": "The member is sent an email and has 7 days to collect it."
+          "says": "updates are installed within 14 days of release",
+          "source": "H",
+          "quote": "Security updates are installed within 14 days of release."
         }
       ],
-      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M30 150 h170'/><rect x='50' y='70' width='24' height='80'/><rect x='78' y='80' width='20' height='70'/><rect x='102' y='60' width='26' height='90'/><rect x='132' y='76' width='22' height='74'/><rect x='214' y='60' width='84' height='56' rx='4'/><path d='M214 62 l42 30 l42 -30'/></g><rect class='a' x='108' y='40' width='14' height='30' rx='2'/><rect class='s' x='220' y='66' width='72' height='44' rx='3'/>"
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='90' y='40' width='140' height='90' rx='6'/><path d='M70 140 h180'/><path d='M260 60 v50 M240 90 l20 20 l20 -20'/></g><circle class='a' cx='160' cy='85' r='10'/>"
     },
     {
-      "id": "repair-crate",
-      "name": "The repair crate",
-      "measure": "Up to 10 a week",
-      "plain": "Damaged books go in the blue repair crate.",
-      "comparison": "Our volunteer mender repairs up to 10 books a week, so tell the desk about bad damage.",
-      "narration": "A torn spine or loose pages? Into the blue repair crate. One volunteer mender fixes up to 10 books a week, so the crate should never overflow.",
+      "id": "applications",
+      "name": "Applications",
+      "measure": "120 approved apps",
+      "plain": "Staff install apps only from the approved list.",
+      "comparison": "A set menu: you choose from what the kitchen has checked.",
+      "narration": "Staff install apps only from an approved list of 120. Anything else waits for the security desk to check it.",
+      "tip": "Need an app that is not on the list? Ask the security desk.",
+      "moment": "draw",
       "facts": [
         {
-          "says": "the volunteer mender repairs up to 10 books a week",
-          "source": "P",
-          "quote": "Our volunteer mender repairs up to 10 books a week."
+          "says": "the approved list of 120 apps",
+          "source": "H",
+          "quote": "Staff can install apps only from the approved list of 120 apps."
         }
       ],
-      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M70 90 h180 l-14 70 h-152 z'/><path d='M100 106 v40 M130 106 v40 M160 106 v40 M190 106 v40 M220 106 v40'/><rect x='120' y='30' width='60' height='70' rx='3' transform='rotate(-12 150 65)'/></g><rect class='s' x='72' y='92' width='176' height='12'/><path class='a' d='M188 30 l26 26 l-8 8 l-26 -26 z'/>"
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='70' y='30' width='40' height='40' rx='8'/><rect x='140' y='30' width='40' height='40' rx='8'/><rect x='210' y='30' width='40' height='40' rx='8'/><rect x='70' y='100' width='40' height='40' rx='8'/><rect x='140' y='100' width='40' height='40' rx='8'/><path d='M215 120 l12 12 l22 -26'/></g><rect class='s' x='70' y='150' width='180' height='6' rx='3'/>"
     },
     {
-      "id": "sort-trolleys",
-      "name": "Sort onto the trolleys",
-      "measure": "120 books a trolley",
-      "plain": "One trolley each for adult fiction, adult non-fiction and children's books.",
-      "comparison": "Three trolleys, three corners of the library.",
-      "narration": "Now the books part ways. Adult fiction, adult non-fiction and children's books each get their own trolley, and each trolley holds 120 books.",
+      "id": "encryption",
+      "name": "Encryption",
+      "measure": "100% of laptops",
+      "plain": "All 240 company laptops have an encrypted disk.",
+      "comparison": "A diary in a code only you can read.",
+      "narration": "Every laptop disk is encrypted: 100% of the 240 company laptops. A lost laptop shows nothing to whoever finds it.",
+      "moment": "fill",
       "facts": [
         {
-          "says": "each trolley holds 120 books",
-          "source": "P",
-          "quote": "Each trolley holds 120 books."
+          "says": "100% of the 240 company laptops are encrypted",
+          "source": "H",
+          "quote": "Every laptop disk is encrypted: 100% of the 240 company laptops."
         }
       ],
-      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='20' y='60' width='80' height='80'/><path d='M20 100 h80'/><circle cx='34' cy='154' r='8'/><circle cx='86' cy='154' r='8'/><rect x='120' y='60' width='80' height='80'/><path d='M120 100 h80'/><circle cx='134' cy='154' r='8'/><circle cx='186' cy='154' r='8'/><rect x='220' y='60' width='80' height='80'/><path d='M220 100 h80'/><circle cx='234' cy='154' r='8'/><circle cx='286' cy='154' r='8'/></g><rect class='a' x='28' y='72' width='64' height='22'/><rect class='s' x='128' y='72' width='64' height='22'/><rect class='s' x='228' y='108' width='64' height='26'/>"
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3'><rect x='60' y='130' width='200' height='24' rx='12'/><rect x='120' y='30' width='80' height='70' rx='8'/><path d='M140 30 v-10 a20 20 0 0 1 40 0 v10'/></g><rect class='a f' x='62' y='132' width='196' height='20' rx='10'/>"
     },
     {
-      "id": "in-order",
-      "name": "Put them in order",
-      "measure": "Surname, then Dewey",
-      "plain": "Fiction goes by the author's surname; non-fiction by the Dewey number on the spine label.",
-      "comparison": "Like a dictionary for stories, and a street address for facts.",
-      "narration": "Order is what lets the next reader find the book. Stories line up by the author's surname. Everything else follows the Dewey number on its spine label.",
+      "id": "backups",
+      "name": "Backups",
+      "measure": "3 copies",
+      "plain": "3 copies of the data, on 2 kinds of storage, with 1 copy off site.",
+      "comparison": "A spare house key with you, one in a drawer, and one with a neighbour.",
+      "narration": "Near the centre, the data itself. We keep 3 copies on 2 kinds of storage, 1 off site, and keep backups for 35 days.",
+      "moment": [
+        "reveal",
+        "fill"
+      ],
       "facts": [
         {
-          "says": "fiction is ordered by the author's surname",
-          "source": "P",
-          "quote": "Fiction goes in order by the author's surname."
+          "says": "3 copies, on 2 kinds of storage, with 1 copy off site",
+          "source": "H",
+          "quote": "We keep 3 copies of the data, on 2 kinds of storage, with 1 copy off site."
         },
         {
-          "says": "non-fiction is ordered by the Dewey number on the spine label",
-          "source": "P",
-          "quote": "Non-fiction goes in order by the Dewey number on the spine label."
+          "says": "backups are kept for 35 days",
+          "source": "H",
+          "quote": "Backups are kept for 35 days."
         }
       ],
-      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M30 160 h260'/><rect x='50' y='70' width='26' height='90'/><rect x='80' y='60' width='26' height='100'/><rect x='110' y='80' width='26' height='80'/><rect x='140' y='66' width='26' height='94'/><rect x='170' y='74' width='26' height='86'/><path d='M220 120 l40 -40 m0 0 v24 m0 -24 h-24'/></g><rect class='a' x='54' y='140' width='18' height='12'/><rect class='a' x='84' y='140' width='18' height='12'/><rect class='s' x='114' y='140' width='18' height='12'/><rect class='s' x='144' y='140' width='18' height='12'/><rect class='s' x='174' y='140' width='18' height='12'/>"
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3'><rect class='r1' x='50' y='40' width='60' height='100' rx='10'/><rect class='r2' x='130' y='40' width='60' height='100' rx='10'/><rect class='r3' x='210' y='40' width='60' height='100' rx='10'/></g><rect class='s f' x='53' y='60' width='54' height='77' rx='8'/><rect class='s f' x='133' y='60' width='54' height='77' rx='8'/><rect class='a f r3' x='213' y='60' width='54' height='77' rx='8'/>"
     },
     {
-      "id": "shelve-it",
-      "name": "Shelve within the day",
-      "measure": "Within 24 hours",
-      "plain": "Every returned book should be back on the shelf within 24 hours of the slot.",
-      "comparison": "A trained volunteer shelves about 40 books an hour, so a full trolley of 120 takes about 3 hours.",
-      "narration": "The promise to readers: back on the shelf within 24 hours. At about 40 books an hour, one full trolley is an afternoon's work, about 3 hours.",
+      "id": "people",
+      "name": "People",
+      "measure": "6% clicked",
+      "plain": "In the last phishing test, 6% of staff clicked the link.",
+      "comparison": "The last layer is the one that reads the email.",
+      "narration": "At the centre, people. Everyone takes a 20-minute lesson each quarter. In the last phishing test, 6% of staff still clicked.",
+      "tip": "See a red flag? Forward it to the security desk, then delete it.",
+      "moment": "count",
       "facts": [
         {
-          "says": "back on the shelf within 24 hours",
-          "source": "P",
-          "quote": "Every returned book should be back on the shelf within 24 hours of coming through the slot."
+          "says": "6% of staff clicked the link",
+          "source": "H",
+          "quote": "In the last phishing test, 6% of staff clicked the link."
         },
         {
-          "says": "a trained volunteer shelves about 40 books an hour",
-          "source": "P",
-          "quote": "A trained volunteer shelves about 40 books an hour."
+          "says": "a 20-minute security lesson each quarter",
+          "source": "H",
+          "quote": "Every member of staff takes a 20-minute security lesson each quarter."
         },
         {
-          "says": "each trolley holds 120 books",
-          "source": "P",
-          "quote": "Each trolley holds 120 books."
-        },
-        {
-          "says": "a full trolley takes about 3 hours to shelve",
-          "source": "P",
-          "quote": "A trained volunteer shelves about 40 books an hour.",
-          "calc": "120 / 40"
+          "says": "a strange message is a red flag, reported to the security desk",
+          "source": "H",
+          "quote": "Staff call a strange message a “red flag” and report it to the security desk."
         }
       ],
-      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='30' y='30' width='170' height='130'/><path d='M30 95 h170'/><path d='M44 95 v-50 M60 95 v-50 M76 95 v-50 M92 95 v-50 M44 160 v-50 M60 160 v-50'/><circle cx='252' cy='90' r='42'/><path d='M252 90 v-26 M252 90 l18 12'/></g><rect class='a' x='108' y='45' width='14' height='50'/><path class='s' d='M252 90 L252 48 A42 42 0 0 1 294 90 Z'/>"
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><circle cx='160' cy='60' r='22'/><path d='M120 150 q0 -50 40 -50 q40 0 40 50'/><rect x='220' y='40' width='60' height='40' rx='4'/><path d='M220 40 l30 22 l30 -22'/></g><path class='a' d='M90 40 v40 M90 40 h20 l-5 8 l5 8 h-20' />"
+    }
+  ],
+  "quiz": [
+    {
+      "stop": "the-edge",
+      "ask": "How many internet links come in at the edge?",
+      "choices": [
+        "1 link",
+        "2 links",
+        "4 links"
+      ],
+      "answer": 1
     },
     {
-      "id": "read-the-shelf",
-      "name": "Read the shelf",
-      "measure": "15 minutes a shift",
-      "plain": "At the end of each shift, check that one bay is in order.",
-      "comparison": "A bay has 6 shelves, so that is a few minutes a shelf.",
-      "narration": "Books drift. Readers pull them out and push them back in the wrong place. Spend 15 minutes at the end of your shift reading one bay of 6 shelves.",
-      "facts": [
-        {
-          "says": "spend 15 minutes at the end of each shift checking one bay",
-          "source": "P",
-          "quote": "Spend 15 minutes at the end of each shift checking one bay is in order."
-        },
-        {
-          "says": "a bay has 6 shelves",
-          "source": "P",
-          "quote": "A bay has 6 shelves."
-        }
+      "stop": "the-firewall",
+      "ask": "How many rules does the firewall hold?",
+      "choices": [
+        "19 rules",
+        "38 rules",
+        "76 rules"
       ],
-      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='40' y='14' width='130' height='156'/><path d='M40 40 h130 M40 66 h130 M40 92 h130 M40 118 h130 M40 144 h130'/><path d='M206 90 q36 -36 72 0 q-36 36 -72 0 z'/><circle cx='242' cy='90' r='12'/></g><circle class='a' cx='242' cy='90' r='6'/><rect class='s' x='42' y='68' width='126' height='22'/>"
+      "answer": 1
     },
     {
-      "id": "log-your-shift",
-      "name": "Log your shift",
-      "measure": "Hours and trolleys",
-      "plain": "Write your hours and the trolleys you emptied in the volunteer book at the front desk.",
-      "comparison": "It is how the library knows how many hands the returns need.",
-      "narration": "Last of all, sign the volunteer book at the front desk: your hours and the trolleys you emptied. That is how the next shift is planned.",
-      "facts": [
-        {
-          "says": "write your hours and the number of trolleys you emptied in the volunteer book",
-          "source": "P",
-          "quote": "Write your hours and the number of trolleys you emptied in the volunteer book at the front desk."
-        }
+      "stop": "public-zone",
+      "ask": "Which of these faces the internet?",
+      "choices": [
+        "The mail relay",
+        "The payroll server",
+        "The camera recorder"
       ],
-      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M40 50 q60 -18 120 0 v110 q-60 -18 -120 0 z'/><path d='M160 50 q60 -18 120 0 v110 q-60 -18 -120 0 z'/><path d='M60 80 h80 M60 100 h80 M60 120 h60 M180 80 h80 M180 100 h40'/><path d='M226 134 l50 -70 l10 8 l-50 70 l-14 6 z'/></g><path class='a' d='M226 134 l10 8 l-14 6 z'/><rect class='s' x='178' y='92' width='46' height='14'/>"
+      "answer": 0
+    },
+    {
+      "stop": "vpn-gateway",
+      "ask": "How long does a VPN session last before you start it again?",
+      "choices": [
+        "4 hours",
+        "8 hours",
+        "16 hours"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "sign-in",
+      "ask": "What is the shortest password allowed?",
+      "choices": [
+        "7 characters",
+        "14 characters",
+        "28 characters"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "sign-in",
+      "ask": "What is every account's second factor?",
+      "choices": [
+        "A text message code",
+        "A hardware key",
+        "A security question"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "laptops-and-phones",
+      "ask": "How soon after release must a security update be installed?",
+      "choices": [
+        "Within 7 days",
+        "Within 14 days",
+        "Within 28 days"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "encryption",
+      "ask": "What share of company laptops have an encrypted disk?",
+      "choices": [
+        "50%",
+        "75%",
+        "100%"
+      ],
+      "answer": 2
+    },
+    {
+      "stop": "people",
+      "ask": "Where do you report a strange message?",
+      "choices": [
+        "To the security desk",
+        "To your manager",
+        "Nowhere: just delete it"
+      ],
+      "answer": 0
+    },
+    {
+      "stop": "people",
+      "ask": "In the last phishing test, what share of staff clicked the link?",
+      "choices": [
+        "3%",
+        "6%",
+        "12%"
+      ],
+      "answer": 1
     }
   ]
 }

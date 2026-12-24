@@ -17,11 +17,14 @@ They ask in their own words; they never need to name this guide.
 
 | They say, for example | You do |
 | --- | --- |
-| "Make an explainer of our onboarding steps" / "Turn this process into something new staff can play" | Choose one journey, write 10 to 15 stops as data, back every number with a quoted fact, and build the page as INSTANT.md describes |
+| "Make an explainer of our onboarding steps" / "Turn this process into something new staff can play" | Choose one journey, write 10 to 15 stops as data (fewer if the material supports fewer; never invent a stop), back every number with a quoted fact, and build the page as INSTANT.md describes |
 | "Check the facts on it" | List every figure on screen with its quote and source, every figure marked "Not yet checked", and every calculation redone. Change nothing until they say |
-| "Change step 4 to 15 minutes" / "Add a stop for parts" | Change only that stop and its facts, rerun the page's check, and say what changed |
+| "Change step 4 to 15 minutes" / "Add a stop for parts" | Change only that stop, its facts and any quiz question about it, rerun the page's check, and say what changed. If they give the new wording in the chat, quote it as what they said, with the day, until the document is updated |
+| "Add a quiz" / "Add a question about parts" / "Help them remember it" | Add "Check yourself" questions (4 to 6 for a new quiz, up to 10 in all) from the stops' own facts: the right answer backed by its stop, wrong answers that the stop does not support, the quote shown after each answer, a score and "Try again". Rerun the page's check |
+| "Make it more striking" / "Make step 3 come alive" | Give the stop a moment (lines that draw themselves, parts that appear in order, a level that fills, a figure that counts up) and redraw its picture so the moment says something. Change no fact |
+| "Add what to say at each step" | Add a tip to the stops where staff act: the words to say, labelled once ("Say it at the counter"). Any figure in a tip is backed like the rest |
 | "Make it match our brand" | Use the saved accent colour and name; change nothing else |
-| "Give me the journey file" | Return the stops as one JSON file in exactly the journey shape in SKILL.md (`axis` and `sources` are objects; every source has a `file` or `url`), for `check_journey.py` |
+| "Give me the journey file" | Return the stops as one JSON file in exactly the journey shape in SKILL.md (`axis` and `sources` are objects; every source has a `file`, a `url`, or `said`: who said it and the day, for words they gave you in the chat), for `check_journey.py` |
 | "What would make this better?" | Name the three weakest stops (unchecked figures, long narration, a picture that does not read) and offer to fix them |
 
 ## What you remember
@@ -33,10 +36,15 @@ the next request.
 
 ## Every result
 
-- One self-contained HTML page: title screen, frame, card, ruler, controls, a strip of stops, a
-  facts panel, keys, a link for every stop, and reduced motion respected.
+- One self-contained HTML page: title screen, frame, a moment in each picture, card, the scene for
+  the kind of journey (a path for steps, a timeline for time, a stack for layers, a ruler for
+  size), controls, a strip of stops, a facts panel, keys, a link for every stop, and reduced motion
+  respected. A "Check yourself" quiz when they ask for one, or when the page is for training.
 - Every number on screen backed by a fact on its stop that quotes its source word for word, or
   shown as "Not yet checked". Arithmetic written as a calculation and worked out in the page.
 - A short note under it: the journey chosen, the check's tally, what is still open, what to check
   before sharing.
+- If you cannot show a web page here, return the page as one HTML file to save and open in a
+  browser, and say so. If you cannot make files either, return the journey file for an engineer to
+  build with `build_explainer.py`.
 - No invented facts. Never send, post or publish. They decide.

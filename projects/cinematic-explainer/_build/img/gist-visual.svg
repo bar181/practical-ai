@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
 <title id="t">How Cinematic Explainer works</title>
-<desc id="d">An animated card, played once. Four steps join left to right. One: your notes, a process or a topic. Two: stops as data, each figure with the words it came from. Three: a fixed rule checks every figure, J1 to J9, and in the worked example 31 of 31 figures are traced. Four: one playable page, with the camera, the controls, a link per stop and a facts panel. Under it, a red figure with no source is stopped at the check, labelled not yet checked.</desc>
+<desc id="d">An animated card, played once. Four steps join left to right. One: your notes, a process or a topic. Two: stops as data, each with a moving picture, a figure, a tip and the words each figure came from, and a quiz. Three: a fixed rule checks every figure and quiz answer, rules J1 to J11; in the worked example 38 of 38 figures and 6 quiz answers pass. Four: one playable page, with moving pictures, a path or timeline that shows where you are, and a quiz that shows its quotes. Under it, a red figure with no source is stopped at the check, labelled not yet checked.</desc>
 <style>
   .bg { fill: #111520 }
   .card { fill: #1a2030; stroke: #2c3448; stroke-width: 2 }
@@ -29,15 +29,15 @@
   <text class="m" x="64" y="340">"Check-in takes 10</text><text class="m" x="64" y="360"> minutes."</text></g>
 <g class="in c2"><rect class="card" x="325" y="120" width="255" height="250" rx="20"/>
   <text class="k" x="349" y="156">2 · DATA</text><text class="h" x="349" y="200">Stops as data</text>
-  <text class="s" x="349" y="240">Each stop: a picture,</text><text class="s" x="349" y="264">a figure, a caption,</text><text class="s" x="349" y="288">and its facts</text>
+  <text class="s" x="349" y="240">Each stop: a moving</text><text class="s" x="349" y="264">picture, a figure, a tip,</text><text class="s" x="349" y="288">its facts; a quiz</text>
   <text class="m" x="349" y="340">says: "10 minutes"</text><text class="m" x="349" y="360">quote: "...10 minutes."</text></g>
 <g class="in c3"><rect class="card" x="610" y="120" width="255" height="250" rx="20" stroke="#3fd0b6"/>
   <text class="k" x="634" y="156">3 · CHECK</text><text class="h" x="634" y="200">A fixed rule</text>
-  <text class="s" x="634" y="240">Every figure in its</text><text class="s" x="634" y="264">quote; sums redone;</text><text class="s" x="634" y="288">rules J1 to J9</text>
-  <text class="m" x="634" y="340">31 of 31 traced</text><text class="m" x="634" y="360">PASS</text></g>
+  <text class="s" x="634" y="240">Every figure and quiz</text><text class="s" x="634" y="264">answer in its quote;</text><text class="s" x="634" y="288">rules J1 to J11</text>
+  <text class="m" x="634" y="340">38 of 38 traced</text><text class="m" x="634" y="360">6 quiz answers PASS</text></g>
 <g class="in c4"><rect class="card" x="895" y="120" width="265" height="250" rx="20"/>
   <text class="k" x="919" y="156">4 · PAGE</text><text class="h" x="919" y="200">One playable page</text>
-  <text class="s" x="919" y="240">Camera, controls,</text><text class="s" x="919" y="264">a link per stop,</text><text class="s" x="919" y="288">a facts panel</text>
+  <text class="s" x="919" y="240">Moving pictures, a</text><text class="s" x="919" y="264">path or timeline, a</text><text class="s" x="919" y="288">quiz with its quotes</text>
   <rect x="919" y="322" width="80" height="34" rx="9" fill="#3fd0b6"/><path d="M948 330 v18 l14 -9 z" fill="#06221d"/>
   <text class="s" x="1012" y="345">Play</text></g>
 <g class="in c5"><rect x="325" y="400" width="540" height="76" rx="16" fill="#2a1d12" stroke="#f3a64a" stroke-width="2"/>

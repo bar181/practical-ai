@@ -1,37 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
 <title id="t">Cinematic Explainer</title>
-<desc id="d">An animated stage, played once. Three stops of a journey through an invented bike shop appear in turn: a booking on a phone, up to 12 a day; a bike at check-in, 10 minutes; and a speech bubble with a tick, their yes, first. A marker slides along a ruler of twelve ticks, and the tally reads 31 figures on screen, 31 backed by a quoted fact.</desc>
+<desc id="d">An animated stage, played once, from an invented bike shop's journey. First the check-in stop: a bike draws itself line by line while the headline reads 10 minutes, and a card offers a line to say at the counter. Then the quote stop: a price bubble fills and the headline counts up to 85 dollars. Under the frame, a winding path of twelve stations lights up to the current stop. Last, a Check yourself card asks how long check-in takes; 10 minutes is marked right, and the quote from the shop's handbook appears under it: Check-in takes 10 minutes. The tally reads 38 figures on screen, 38 backed by a quoted fact, 6 quiz questions.</desc>
 <style>
 .bg{fill:#0b1220}.frame{fill:#070c16;stroke:#24324d;stroke-width:2}.card{fill:#111a2e;stroke:#24324d;stroke-width:2}
-.a{fill:#3fd0b6}.s{fill:#3fd0b647}
-.big{font:800 44px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#e8eef6}
-.kick{font:700 16px system-ui,sans-serif;letter-spacing:.1em;fill:#3fd0b6}
-.nm{font:750 40px system-ui,sans-serif;fill:#e8eef6}
-.line{font:500 20px system-ui,sans-serif;fill:#9fb0c6}
-.tally{font:600 20px system-ui,sans-serif;fill:#3fd0b6}
-.f{opacity:0}
-.f0{animation:f0 9s ease both}.f1{animation:f1 9s ease both}.f2{animation:f2 9s ease both}
-@keyframes f0{0%{opacity:0;transform:scale(1.04)}5%{opacity:1;transform:none}30%{opacity:1}36%{opacity:0}100%{opacity:0}}
-@keyframes f1{0%,33%{opacity:0}40%{opacity:1}63%{opacity:1}69%{opacity:0}100%{opacity:0}}
-@keyframes f2{0%,66%{opacity:0}73%,100%{opacity:1}}
-.mk{animation:mk 9s cubic-bezier(.2,.7,.2,1) both}
-@keyframes mk{0%,30%{transform:translateX(0)}40%,63%{transform:translateX(95px)}73%,100%{transform:translateX(473px)}}
-.t0{animation:t0 9s both}.t1{animation:t1 9s both}.t2{animation:t2 9s both}
-@keyframes t0{0%,33%{opacity:1}36%,100%{opacity:0}}
-@keyframes t1{0%,33%{opacity:0}36%,66%{opacity:1}69%,100%{opacity:0}}
-@keyframes t2{0%,66%{opacity:0}69%,100%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.f,.f0,.f1,.t0,.t1{animation:none;opacity:0}.f2,.t2{animation:none;opacity:1}.mk{animation:none;transform:translateX(473px)}}
+.ln{fill:none;stroke:#e8eef6;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.a{fill:#3fd0b6}.s{fill:#3fd0b633}
+.big{font:800 46px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#e8eef6}
+.kick{font:700 15px system-ui,sans-serif;letter-spacing:.1em;fill:#3fd0b6}
+.nm{font:750 36px system-ui,sans-serif;fill:#e8eef6}
+.line{font:500 19px system-ui,sans-serif;fill:#9fb0c6}
+.tipb{fill:#3fd0b617}.tip{font:600 17px system-ui,sans-serif;fill:#e8eef6}.tipk{font:700 17px system-ui,sans-serif;fill:#3fd0b6}
+.tally{font:600 19px system-ui,sans-serif;fill:#3fd0b6}
+.route{fill:none;stroke:#24324d;stroke-width:5;stroke-linecap:round}
+.done{fill:none;stroke:#3fd0b6;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 1}
+.st{fill:#0e172a;stroke:#9fb0c6;stroke-width:2.5}.lit{fill:#3fd0b6;stroke:#3fd0b6}
+.q{font:650 22px system-ui,sans-serif;fill:#e8eef6}.ch{fill:#0e172a;stroke:#24324d;stroke-width:2}.ok{fill:#3fd0b62e;stroke:#3fd0b6;stroke-width:2}
+.ct{font:500 18px system-ui,sans-serif;fill:#e8eef6}.qt{font:italic 500 16px system-ui,sans-serif;fill:#9fb0c6}
+.s1{animation:s1 12s ease both}.s2{animation:s2 12s ease both}.s3{animation:s3 12s ease both}
+@keyframes s1{0%{opacity:0}4%{opacity:1}31%{opacity:1}35%,100%{opacity:0}}
+@keyframes s2{0%,33%{opacity:0}38%{opacity:1}63%{opacity:1}67%,100%{opacity:0}}
+@keyframes s3{0%,65%{opacity:0}71%,100%{opacity:1}}
+.draw{stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw 12s ease both}
+@keyframes draw{0%,3%{stroke-dashoffset:1}20%,100%{stroke-dashoffset:0}}
+.fill{animation:fill 12s ease both}
+@keyframes fill{0%,38%{clip-path:inset(100% 0 0 0)}55%,100%{clip-path:inset(0 0 0 0)}}
+.c0{animation:c0 12s step-end both}.c1{animation:c1 12s step-end both}.c2{animation:c2 12s step-end both}
+@keyframes c0{0%,40%{opacity:1}41%,100%{opacity:0}}
+@keyframes c1{0%,40%{opacity:0}41%{opacity:1}46%,100%{opacity:0}}
+@keyframes c2{0%,46%{opacity:0}47%,100%{opacity:1}}
+.prog{animation:prog 12s cubic-bezier(.2,.7,.2,1) both}
+@keyframes prog{0%,33%{stroke-dashoffset:.91}38%,66%{stroke-dashoffset:.64}71%,100%{stroke-dashoffset:.91}}
+.l2{animation:l2 12s step-end both}.l5{animation:l5 12s step-end both}
+@keyframes l2{0%,100%{fill:#3fd0b6;stroke:#3fd0b6}}
+@keyframes l5{0%,35%{fill:#0e172a;stroke:#9fb0c6}36%,66%{fill:#3fd0b6;stroke:#3fd0b6}67%,100%{fill:#0e172a;stroke:#9fb0c6}}
+.pick{animation:pick 12s ease both}@keyframes pick{0%,76%{opacity:0}80%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.s1,.s2,.c0,.c1,.pick,.draw,.fill,.prog,.l5,.l2{animation:none}.s1,.s2{opacity:0}.s3{animation:none;opacity:1}.c0,.c1{opacity:0}.draw{stroke-dashoffset:0}.prog{stroke-dashoffset:.91}.l2{fill:#3fd0b6;stroke:#3fd0b6}}
 </style>
-<rect class="bg" width="1200" height="520" rx="28"/>
-<rect class="frame" x="40" y="40" width="660" height="410" rx="16"/>
-<rect class="card" x="710" y="40" width="450" height="410" rx="16"/>
-<g class='f f0'><g transform='translate(70 70) scale(2.0)' color='#e8eef6'><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='128' y='22' width='64' height='124' rx='10'/><path d='M152.0 136 h16'/><path d='M140 46 h40 M140 60 h40 M140 74 h40 M140 88 h40 M140 102 h40 M153 46 v56 M167 46 v56'/></g><circle class='a' cx='174' cy='81' r='6'/><circle class='s' cx='236' cy='54' r='18'/><path class='a' d='M228 54 l6 6 l11 -12' fill='none' stroke-width='3'/></g><text class='big' x='90' y='430'>Up to 12 a day</text><text class='kick' x='730' y='120'>STEP 1 OF 12</text><text class='nm' x='730' y='170'>Booking</text></g><g class='f f1'><g transform='translate(70 70) scale(2.0)' color='#e8eef6'><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(-30 0) scale(1)'><circle cx='110' cy='120' r='28'/><circle cx='210' cy='120' r='28'/><path d='M110 120 L140 82 L196 82 L210 120 M140 82 L160 120 L196 82 M160 120 L110 120 M132 72 L150 72 M140 82 L136 72 M196 82 L190 64 L206 61'/></g><rect x='222' y='30' width='56' height='72' rx='6'/><path d='M234 48 h32 M234 60 h32 M234 72 h20'/></g><circle class='a' cx='150' cy='98' r='5'/><circle class='a' cx='180' cy='86' r='5'/></g><text class='big' x='90' y='430'>10 minutes</text><text class='kick' x='730' y='120'>STEP 2 OF 12</text><text class='nm' x='730' y='170'>Check-in</text></g><g class='f f2'><g transform='translate(70 70) scale(2.0)' color='#e8eef6'><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M100 40 h120 a12 12 0 0 1 12 12 v56 a12 12 0 0 1 -12 12 h-70 l-24 22 v-22 h-26 a12 12 0 0 1 -12 -12 v-56 a12 12 0 0 1 12 -12 z'/></g><path d='M134 80 l18 18 l36 -40' fill='none' stroke='#3fd0b6' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/></g><text class='big' x='90' y='430'>Their yes, first</text><text class='kick' x='730' y='120'>STEP 6 OF 12</text><text class='nm' x='730' y='170'>Approval</text></g>
-<text class="line" x="730" y="230">Every figure on screen shows</text>
-<text class="line" x="730" y="258">the words it came from.</text>
-<text class="line t0" x="730" y="320">“We take up to 12 bookings a day.”</text>
-<text class="line t1" x="730" y="320">“Check-in takes 10 minutes.”</text>
-<text class="line t2" x="730" y="320">$85 + $40 = $125: worked out, shown.</text>
-<text class="tally" x="730" y="410">31 figures on screen · 31 backed</text>
-<rect x="80" y="479" width="1040" height="2" fill="#24324d"/><rect x='79' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='174' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='268' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='363' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='457' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='552' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='646' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='741' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='835' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='930' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='1024' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/><rect x='1119' y='472' width='2' height='16' fill='#9fb0c6' opacity='.55'/>
-<rect class="mk" x="72" y="466" width="16" height="28" rx="8" fill="#3fd0b6"/>
+<rect class="bg" width="1200" height="560" rx="22"/>
+<rect class="frame" x="40" y="40" width="660" height="372" rx="16"/>
+<rect class="card" x="724" y="40" width="436" height="372" rx="16"/>
+<!-- Stop 2: check-in. The bike draws itself. -->
+<g class="s1">
+  <g transform="translate(150 40)">
+    <circle class="ln draw" pathLength="1" cx="110" cy="200" r="58"/><circle class="ln draw" pathLength="1" cx="320" cy="200" r="58"/>
+    <path class="ln draw" pathLength="1" d="M110 200 L170 120 L290 120 L320 200 M170 120 L210 200 L290 120 M210 200 L110 200 M155 100 L195 100 M170 120 L162 100 M290 120 L278 86 L312 80"/>
+    <circle class="a" cx="205" cy="160" r="9"/><circle class="a" cx="262" cy="138" r="9"/>
+  </g>
+  <text class="big" x="70" y="388">10 minutes</text>
+  <text class="kick" x="756" y="86">STEP 2 OF 12</text>
+  <text class="nm" x="756" y="132">Check-in</text>
+  <text class="line" x="756" y="170">Walk round the bike with the</text>
+  <text class="line" x="756" y="196">customer; note every scratch.</text>
+  <rect class="tipb" x="752" y="222" width="380" height="80" rx="12"/>
+  <text class="tipk" x="770" y="252">Say it at the counter</text>
+  <text class="tip" x="770" y="282">“Let’s walk round it together.”</text>
+  <text class="line" x="756" y="380">2 facts behind this stop · quoted</text>
+</g>
+<!-- Stop 5: the quote. The bubble fills; the price counts up. -->
+<g class="s2">
+  <rect class="ln" x="300" y="70" width="140" height="270" rx="22"/><path class="ln" d="M352 318 h36"/>
+  <rect class="s" x="322" y="104" width="96" height="62" rx="16"/>
+  <rect class="a fill" x="330" y="186" width="84" height="84" rx="16"/>
+  <text x="372" y="244" text-anchor="middle" style="font:800 46px system-ui,sans-serif;fill:#0b1220">$</text>
+  <g class="big"><text class="c0" x="70" y="388">$0</text><text class="c1" x="70" y="388">$57</text><text class="c2" x="70" y="388">$85 for a standard service</text></g>
+  <text class="kick" x="756" y="86">STEP 5 OF 12</text>
+  <text class="nm" x="756" y="132">The quote</text>
+  <text class="line" x="756" y="170">A written quote goes by text</text>
+  <text class="line" x="756" y="196">before any work starts.</text>
+  <text class="line" x="756" y="380">2 facts behind this stop · quoted</text>
+</g>
+<!-- Check yourself: the answer shows its quote. -->
+<g class="s3">
+  <rect x="58" y="58" width="624" height="336" rx="14" fill="#0a1120" stroke="#3fd0b6" stroke-width="2"/>
+  <text class="kick" x="88" y="100">CHECK YOURSELF · QUESTION 1 OF 6</text>
+  <text class="q" x="88" y="142">How long does check-in take?</text>
+  <rect class="ch" x="88" y="164" width="420" height="44" rx="10"/><text class="ct" x="106" y="192">5 minutes</text>
+  <rect class="ch" x="88" y="216" width="420" height="44" rx="10"/><rect class="ok pick" x="88" y="216" width="420" height="44" rx="10"/><text class="ct" x="106" y="244">10 minutes</text>
+  <rect class="ch" x="88" y="268" width="420" height="44" rx="10"/><text class="ct" x="106" y="296">20 minutes</text>
+  <g class="pick"><text class="ct" x="88" y="344" style="font-weight:700">Right.</text><text class="qt" x="150" y="344">“Check-in takes 10 minutes.” · Service handbook (invented)</text></g>
+  <text class="kick" x="756" y="86">EVERY ANSWER</text>
+  <text class="nm" x="756" y="132">is traced</text>
+  <text class="line" x="756" y="170">The right answer comes from</text>
+  <text class="line" x="756" y="196">its stop's quoted facts; a</text>
+  <text class="line" x="756" y="222">checker refuses a wrong one</text>
+  <text class="line" x="756" y="248">the stop says is true.</text>
+</g>
+<!-- The path scene: stations light up to the current stop. -->
+<path class="route" d="M60 476 C120 456 160 456 220 470 S320 500 380 484 S480 452 540 466 S640 500 700 486 S800 452 860 462 S960 496 1020 480 S1110 456 1140 470"/>
+<path class="done prog" pathLength="1" d="M60 476 C120 456 160 456 220 470 S320 500 380 484 S480 452 540 466 S640 500 700 486 S800 452 860 462 S960 496 1020 480 S1110 456 1140 470"/>
+<g>
+  <circle class="st lit" cx="60" cy="476" r="11"/><circle class="st l2" cx="158" cy="462" r="11"/><circle class="st l5" cx="256" cy="478" r="11"/>
+  <circle class="st l5" cx="354" cy="489" r="11"/><circle class="st l5" cx="452" cy="464" r="11"/><circle class="st" cx="550" cy="468" r="11"/>
+  <circle class="st" cx="648" cy="490" r="11"/><circle class="st" cx="746" cy="470" r="11"/><circle class="st" cx="844" cy="459" r="11"/>
+  <circle class="st" cx="942" cy="484" r="11"/><circle class="st" cx="1040" cy="476" r="11"/><circle class="st" cx="1140" cy="470" r="11"/>
+</g>
+<text class="tally" x="40" y="540">38 figures on screen, 38 backed by a quoted fact · 6 quiz questions, each answer traced</text>
 </svg>
