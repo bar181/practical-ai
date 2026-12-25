@@ -1162,3 +1162,37 @@ td { color: var(--ivory-dim); }
 .feature-steps li::marker { color: var(--brass); font: 600 1.05rem var(--display); }
 @media (min-width: 980px) { .feature-build { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: clamp(2.5rem, 1rem + 4vw, 5rem); } }
 @media (prefers-reduced-motion: reduce) { .screen img, .screen-play, .screen-dot { transition: none; } .screen:hover img, .screen:focus-visible img { transform: none; } }
+
+/* Home, December 2026: the research video is the picture in the opening scene. No photograph behind
+   it, so the screen is the one bright thing in the room. Phone: the name, then the screen. */
+.hero-show { align-items: center; min-height: 0; background: radial-gradient(70% 80% at 82% 30%, var(--velvet-3), var(--velvet) 72%); }
+.hero.hero-show .hero-inner { padding-block: calc(var(--header-h) + 2rem) 3rem; }
+.hero-split { display: grid; gap: 2.25rem; align-items: center; }
+.hero-show .hero-title.hero-name { font-size: clamp(3.2rem, 1.9rem + 5.4vw, 6.2rem); }
+.hero-show .hero-lead { max-width: 46ch; }
+.showcase { margin: 0; min-width: 0; }
+.showcase-kicker { margin: 0 0 0.7rem; font: 700 0.8rem/1.2 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); display: flex; align-items: center; gap: 0.6rem; }
+.showcase-kicker::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--crimson-hi); box-shadow: 0 0 0 4px rgb(208 64 90 / 0.22); flex: none; }
+.showcase-screen { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; border: 1px solid rgb(217 173 85 / 0.55);
+  box-shadow: 0 0 0 6px rgb(27 13 17 / 0.6), 0 30px 80px rgb(0 0 0 / 0.6), 0 0 120px rgb(217 173 85 / 0.14); }
+.showcase-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.showcase-play { position: absolute; inset: 0; display: block; }
+.showcase-play img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease), filter 300ms; }
+.showcase-play:hover img, .showcase-play:focus-visible img { transform: scale(1.03); filter: brightness(1.08); }
+.showcase-play:focus-visible { outline-offset: -5px; }
+.showcase-button { position: absolute; left: 50%; top: 50%; width: 4.75rem; height: 4.75rem; margin: -2.375rem 0 0 -2.375rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--ivory); color: var(--velvet); box-shadow: 0 10px 40px rgb(0 0 0 / 0.55), 0 0 0 10px rgb(244 235 221 / 0.18); transition: transform 300ms var(--ease), background-color 300ms; }
+.showcase-button svg { width: 2rem; height: 2rem; fill: currentColor; margin-left: 0.2rem; }
+.showcase-play:hover .showcase-button, .showcase-play:focus-visible .showcase-button { transform: scale(1.08); background: #fff; }
+.showcase-caption { margin-top: 1rem; }
+.showcase-title { margin: 0; font: 600 var(--step-2)/1.1 var(--display); letter-spacing: -0.015em; }
+.showcase-line { margin: 0.3rem 0 0; color: var(--ivory-dim); }
+.showcase-links { margin: 0.35rem 0 0; display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+.showcase-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+@media (min-width: 980px) {
+  .hero.hero-show { min-height: calc(100svh - 9rem); }
+  .hero.hero-show .hero-inner { padding-block: calc(var(--header-h) + 3rem) 4rem; }
+  .hero-split { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: clamp(2.5rem, 1rem + 4vw, 5rem); }
+}
+@media (max-width: 600px) { .showcase-button { width: 3.75rem; height: 3.75rem; margin: -1.875rem 0 0 -1.875rem; } .showcase-button svg { width: 1.6rem; height: 1.6rem; } }
+@media (prefers-reduced-motion: reduce) { .showcase-play img, .showcase-button { transition: none; } }

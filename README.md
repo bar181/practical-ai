@@ -165,6 +165,14 @@ that use are recorded here. Tested in Claude so far. The starter prompt above ha
 run yet. Every example uses invented data. Each project says what was checked in its own evidence
 page, and [the priority list](docs/README.md) says what comes next.
 
+## Research showcase
+
+<a href="https://www.youtube.com/watch?v=_vpwk-SB5oE"><img src="projects/site-studio/_build/img/research-video.webp" width="560" alt="Video: Can AI agents teach each other? A deterministic AI experiment. The title picture reads Teacher offline"></a>
+
+**Can AI agents teach each other?** A deterministic AI experiment, from Bradley's current research.
+[Watch the video on YouTube](https://www.youtube.com/watch?v=_vpwk-SB5oE). It also opens
+[Bradley Academy](https://bar181.github.io/practical-ai/), the website.
+
 ## About Bradley Ross
 
 <img src="assets/images/bradley-ross.jpg" width="96" alt="Bradley Ross, creator of Practical AI">

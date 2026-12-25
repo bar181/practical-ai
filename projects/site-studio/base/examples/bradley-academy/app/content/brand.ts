@@ -81,6 +81,22 @@ export const brand = {
     ],
   },
 
+  // The research showcase: Bradley's video, on the screen of the opening scene (Bradley, 25 December 2026).
+  // Minimal on purpose: the title and the subtitle are the video's own. Nothing about what the
+  // experiment found is written here; the video says it.
+  showcase: {
+    videoId: "_vpwk-SB5oE",
+    kicker: "Now showing: the research",
+    title: "Can AI agents teach each other?",
+    line: "A deterministic AI experiment.",
+    playLabel: "Play the video: Can AI agents teach each other? A deterministic AI experiment",
+    // The video's own title picture, kept in projects/site-studio/_build/img/.
+    poster: "site-studio/research-video",
+    posterAlt: "The video's title picture: the words Teacher offline beside a paper plane flying from a glowing sphere toward a sun",
+    watch: { href: "https://www.youtube.com/watch?v=_vpwk-SB5oE", label: "Watch on YouTube" },
+    repo: { href: "https://github.com/bar181/practical-ai#research-showcase", label: "Find it on GitHub" },
+  },
+
   proof: [
     { strong: "Creator", rest: "of AISP, ACL and BAR Observatory" },
     { strong: "Research lead", rest: "in deterministic AI" },
