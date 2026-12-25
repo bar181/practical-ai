@@ -165,6 +165,15 @@ that use are recorded here. Tested in Claude so far. The starter prompt above ha
 run yet. Every example uses invented data. Each project says what was checked in its own evidence
 page, and [the priority list](docs/README.md) says what comes next.
 
+## Research showcase
+
+<a href="https://www.youtube.com/watch?v=_vpwk-SB5oE"><img src="assets/videos/aisp-milestone-2-poster.webp" width="640" alt="Film: Can one AI teach another? A paper plane flies through a hangar toward a low sun"></a>
+
+**Can one AI teach another?** One student got the answers. One got the method. Then the teacher went
+offline. A film of AISP's second milestone, from Bradley's research, in 2 minutes 40.
+[Watch it on YouTube](https://www.youtube.com/watch?v=_vpwk-SB5oE), or find the file, its captions
+and its transcript in [`assets/videos/`](assets/videos/README.md).
+
 ## About Bradley Ross
 
 <img src="assets/images/bradley-ross.jpg" width="96" alt="Bradley Ross, creator of Practical AI">

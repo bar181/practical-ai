@@ -3,6 +3,7 @@ import type { Route } from "./+types/home";
 import { brand, contact } from "../content/brand";
 import { Lattice } from "../components/Art";
 import { SceneImage } from "../components/Scene";
+import { Showcase } from "../components/Showcase";
 import { SmartLink } from "../components/SmartLink";
 import { SplitText } from "../components/SplitText";
 import { Works } from "../components/Works";
@@ -34,31 +35,32 @@ function DoorArt({ id }: { id: string }) {
 }
 
 /**
- * Bradley's home page: a short profile for a business reader. Who he is, what he does as three doors
+ * Bradley's home page: a short profile for a business reader. Who he is beside the research video, what he does as three doors
  * (research, client work and teaching), the research in two or three lines for
  * each body of work, his roles, and one way to get in touch.
  */
 export default function Home() {
   return (
     <>
-      {/* Opening scene: Bradley, and what he does */}
-      <section className="hero hero-brand" aria-labelledby="hero-h">
-        <SceneImage id="home-hero" cine="kenburns" eager className="hero-img" />
-        <div className="hero-shade" aria-hidden="true" />
+      {/* Opening scene: Bradley and what he does, beside the research video on the screen */}
+      <section className="hero hero-brand hero-show" aria-labelledby="hero-h">
         <div className="letterbox top" data-letterbox aria-hidden="true" />
         <div className="letterbox bottom" data-letterbox aria-hidden="true" />
-        <div className="wrap hero-inner">
-          <p className="hero-kicker hero-id" data-cine-after="0">
-            <img src={media(site.labels.authorPhoto)} alt="" width={56} height={56} className="hero-face" />
-            <span>{brand.hero.kicker}</span>
-          </p>
-          <SplitText as="h1" id="hero-h" className="hero-title hero-name" cine="title" text={brand.hero.title} />
-          <p className="hero-lead" data-cine-after="1">{brand.hero.lead}</p>
-          <div className="actions" data-cine-after="2">
-            {brand.hero.actions.map((a, i) => (
-              <SmartLink key={a.href} href={a.href} className={i === 0 ? "btn btn-light" : i === 1 ? "btn btn-ghost" : "btn-text"}>{a.label}</SmartLink>
-            ))}
+        <div className="wrap hero-inner hero-split">
+          <div className="hero-copy">
+            <p className="hero-kicker hero-id" data-cine-after="0">
+              <img src={media(site.labels.authorPhoto)} alt="" width={56} height={56} className="hero-face" />
+              <span>{brand.hero.kicker}</span>
+            </p>
+            <SplitText as="h1" id="hero-h" className="hero-title hero-name" cine="title" text={brand.hero.title} />
+            <p className="hero-lead" data-cine-after="1">{brand.hero.lead}</p>
+            <div className="actions" data-cine-after="2">
+              {brand.hero.actions.map((a, i) => (
+                <SmartLink key={a.href} href={a.href} className={i === 0 ? "btn btn-light" : i === 1 ? "btn btn-ghost" : "btn-text"}>{a.label}</SmartLink>
+              ))}
+            </div>
           </div>
+          <Showcase eager />
         </div>
       </section>
 
