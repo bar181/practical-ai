@@ -46,7 +46,7 @@ Vercel settings and its own rules. Bradley Academy links to it through `SITE_WIS
 | The look | `app/styles/site.css`: colour and type tokens at the top. A night at the cinema: velvet, ivory, Harvard crimson and brass, Bodoni Moda titles |
 | The motion | `app/lib/cinema.ts`: GSAP ScrollTrigger and Lenis, driven by `data-cine="..."` attributes on the pages. Off when the reader asks for reduced motion; every page reads fully without it |
 | The large pictures | `app/content/images.ts`: one slot per picture, each one of the owner's own photographs with its alt text. `scripts/make_webp.py` makes light WebP copies (1600 and 800 pixels wide) in `../../_build/photos-webp/`; the page serves those with `srcset` |
-| The research video | `showcase` in `app/content/brand.ts`: the YouTube video on the home page's opening scene, with its title, one line and two links (YouTube, and the repository README's `## Research showcase`). `app/components/Showcase.tsx` draws it: the site's own picture (`projects/site-studio/_build/img/research-video.webp`) until the reader presses play, then YouTube's no-cookie player. Keep the words to the video's own title; the Privacy page says the player is YouTube's |
+| The research film | `showcase` in `app/content/brand.ts`: the AISP milestone 2 film on the home page's opening scene and on Research, with its title, one line, two figures and two links (YouTube, and `assets/videos/` on GitHub). `app/components/Showcase.tsx` plays the site's own copy from [`assets/videos/`](../../assets/videos/README.md), which `scripts/sync.mjs` copies to `media/videos/`; nothing loads from YouTube. Every figure is one the film shows on screen, with the film's own limit beside it |
 | The research in brief | `works` in `app/content/brand.ts`: each body of work in two or three lines, whether it is open, and one link. `app/components/Works.tsx` draws them, with a small drawing each, on the home page and on Research |
 | Analytics and Search Console | Off unless set at build time: `SITE_GA_ID` (a Google Analytics 4 ID) shows a consent banner and loads analytics only after Yes; `SITE_GSC` adds the Search Console verification tag. The Privacy page (`/privacy`) says which is on |
 | The pages | `app/routes/`: home (Bradley), research, practical-ai (the `/tools` page), one tool page, featured (the featured explainer), About Bradley, privacy, not found |
@@ -102,11 +102,12 @@ Vercel settings and its own rules. Bradley Academy links to it through `SITE_WIS
    (`python3 workshop/tools/make_readme_art.py`), which reads the new entry.
 8. A person approves anything that is published or merged.
 9. **Protect the research.** aisp-open-core and bar-observatory are public (Bradley, 23 November
-   2026), so anything in them may appear, verbatim or summarised, with a link. Research is shown to
+   2026), so anything in them may appear, verbatim or summarised, with a link. So is the AISP milestone 2
+   film (Bradley, 25 December 2026): what it says and shows on screen may appear, with its own limits. Research is shown to
    showcase the work for a business reader (Bradley, 29 November 2026), not as a checklist for
    reviewers: each figure is stated exactly as its public source states it ("stated in the paper
    draft", "in a pilot"), with a link to the source, where its limits are.
-   Nothing beyond those two repositories: no proprietary architecture, learning processes,
+   Nothing beyond those two repositories, the ACL gist and the film: no proprietary architecture, learning processes,
    formulas, thresholds, settings or unpublished results, here or in comments, generated files,
    commits or pull requests. Make no guarantees about AI reliability. Unpublished work is "available for
    discussion with qualified research partners", and is never described as validated.

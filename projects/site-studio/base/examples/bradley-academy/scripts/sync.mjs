@@ -24,6 +24,8 @@ for (const p of projects) {
   if (existsSync(img)) cpSync(img, join(media, p), { recursive: true });
 }
 cpSync(join(repo, "assets", "images"), join(media, "shared"), { recursive: true });
+// The research film, its poster and its captions.
+cpSync(join(repo, "assets", "videos"), join(media, "videos"), { recursive: true, filter: (f) => !f.endsWith(".md") });
 // The owner's photographs, and their light WebP copies (made by scripts/make_webp.py).
 cpSync(join(repo, "projects", "artifact-studio", "_build", "photos"), join(media, "photos"), { recursive: true });
 cpSync(join(site, "..", "..", "..", "_build", "photos-webp"), join(media, "photos-webp"), { recursive: true });

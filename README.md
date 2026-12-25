@@ -167,11 +167,12 @@ page, and [the priority list](docs/README.md) says what comes next.
 
 ## Research showcase
 
-<a href="https://www.youtube.com/watch?v=_vpwk-SB5oE"><img src="projects/site-studio/_build/img/research-video.webp" width="560" alt="Video: Can AI agents teach each other? A deterministic AI experiment. The title picture reads Teacher offline"></a>
+<a href="https://www.youtube.com/watch?v=_vpwk-SB5oE"><img src="assets/videos/aisp-milestone-2-poster.webp" width="640" alt="Film: Can one AI teach another? A paper plane flies through a hangar toward a low sun"></a>
 
-**Can AI agents teach each other?** A deterministic AI experiment, from Bradley's current research.
-[Watch the video on YouTube](https://www.youtube.com/watch?v=_vpwk-SB5oE). It also opens
-[Bradley Academy](https://bar181.github.io/practical-ai/), the website.
+**Can one AI teach another?** One student got the answers. One got the method. Then the teacher went
+offline. A film of AISP's second milestone, from Bradley's research, in 2 minutes 40.
+[Watch it on YouTube](https://www.youtube.com/watch?v=_vpwk-SB5oE), or find the file, its captions
+and its transcript in [`assets/videos/`](assets/videos/README.md).
 
 ## About Bradley Ross
 

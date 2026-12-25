@@ -1,6 +1,7 @@
 import type { Route } from "./+types/research";
-import { contact, research } from "../content/brand";
+import { brand, contact, research } from "../content/brand";
 import { Lattice } from "../components/Art";
+import { Showcase } from "../components/Showcase";
 import { SmartLink } from "../components/SmartLink";
 import { SplitText } from "../components/SplitText";
 import { Works } from "../components/Works";
@@ -38,6 +39,14 @@ export default function Research() {
         <div className="wrap">
           <h2 id="works-h" className="results-h" data-cine="reveal">{research.works.heading}</h2>
           <Works contactHref="#contact" />
+        </div>
+      </section>
+
+      {/* The film of the second milestone */}
+      <section className="showcase-section" aria-labelledby="film-h">
+        <div className="wrap">
+          <h2 id="film-h" className="results-h" data-cine="reveal">{brand.showcaseHeading}</h2>
+          <Showcase />
         </div>
       </section>
 
