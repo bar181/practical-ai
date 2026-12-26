@@ -1,13 +1,13 @@
 # Practical AI: what is ready, and what comes next
 
-A one-page summary for anyone deciding where to start. Updated 30 November 2026.
+A one-page summary for anyone deciding where to start. Updated 23 December 2026.
 
 ## What is ready
 
-Seventeen projects are built. Eleven are in use by people other than the author, from business owners
+Eighteen projects are built. Eleven are in use by people other than the author, from business owners
 to agentic developers (reported by Bradley, 22 November 2026). Artifact Studio, Agentic Process,
 Document to action brief and Rare Find have been in user testing since 18 November 2026. Results are
-not recorded here yet. Research brief with checked sources, Website audit and Decision support are new, tested by their author only. Rubric reviewer, Weekly status update and Gist publisher are drafts built and reviewed by AI, not yet tried by a person. Three are described below; the rest follow in the
+not recorded here yet. Research brief with checked sources, Website audit and Decision support are new, tested by their author only. Rubric reviewer, Weekly status update, Gist publisher and Cinematic Explainer are drafts built and reviewed by AI, not yet tried by a person. Three are described below; the rest follow in the
 lists. Artifact Studio, Agentic Process, the Learnings database and Rare Find each have an explainer
 page in [`reports/`](reports/) (download the HTML file and open it in a browser).
 
@@ -112,6 +112,7 @@ Support tools that make every other tool better. Each starts with a version a pe
 | 8 | **Core memory** | Keep policies, facts and pointers you ask to be kept, and find them with their source | Plan |
 | 9 | **Connections hub** | Read a meeting or an email thread and propose what is worth keeping, for you to accept | Plan |
 | 10 | **Daily builder** | Take one approved item from this list through Agentic Process and hand back a reviewable change | Plan |
+| 11 | **Cinematic Explainer** | Turn notes, a process or a topic into a playable explainer page, with every figure traced to a quoted source and checked by a script | **Draft, milestone 1 of 5, built and reviewed by AI on 23 December 2026, not yet tried by a person:** [project](../projects/cinematic-explainer/) · [plan](../workshop/plans/cinematic-explainer/) |
 
 ### Side quest
 
@@ -143,6 +144,7 @@ review. None has been tried by a person yet.
 | --- | --- | --- | --- |
 | [Rubric reviewer](../projects/rubric-reviewer/) | Scores any piece of work out of 100 against a rubric written before the work was read, with the work's own words as evidence for every line | Both | Promoted to `projects/` on 24 November 2026; not yet tried by a person |
 | [Weekly status update](../projects/weekly-status-update/) | Turns a week of rough notes into a short update the reader can act on, and keeps last week's risks and promises from disappearing | Both | Promoted to `projects/` on 24 November 2026; not yet tried by a person |
+| [Cinematic Explainer](../projects/cinematic-explainer/) | Turns notes, a process or a topic into a playable explainer page, with every figure traced to a quoted source | Both | Milestone 1 of 5 built on 23 December 2026, in a draft pull request; not yet tried by a person |
 
 ## How the order is chosen
 

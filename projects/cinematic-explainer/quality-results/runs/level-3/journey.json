@@ -1,0 +1,357 @@
+{
+  "title": "The layers of Tallowfield Freight's network security",
+  "question": "What stands between the internet and the people at Tallowfield Freight?",
+  "audience": "New staff in their first week",
+  "invented": "Invented example: Tallowfield Freight and every figure here are made up.",
+  "axis": {
+    "kind": "layers",
+    "scale": "order",
+    "label": "Layer"
+  },
+  "theme": {
+    "accent": "#f2a541"
+  },
+  "closing": "Every layer is there because the one outside it can fail.",
+  "tip_label": "Do it at your desk",
+  "sources": {
+    "H": {
+      "title": "Tallowfield Freight security handbook (invented)",
+      "file": "handbook.md"
+    }
+  },
+  "stops": [
+    {
+      "id": "the-edge",
+      "name": "The edge",
+      "measure": "2 internet links",
+      "plain": "Two providers bring the internet in. If one fails, the other takes over.",
+      "comparison": "Like a shop with two front doors: one can jam and customers still get in.",
+      "narration": "We start outside. 2 internet links arrive from different providers, and if one fails, traffic moves to the other within 30 seconds.",
+      "moment": "draw",
+      "facts": [
+        {
+          "says": "2 internet links from different providers",
+          "source": "H",
+          "quote": "We run 2 internet links from different providers."
+        },
+        {
+          "says": "traffic moves to the other link within 30 seconds",
+          "source": "H",
+          "quote": "If one provider fails, traffic moves to the other link within 30 seconds."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M40 60 q20 -30 50 -10 q20 -20 40 0 q20 0 10 20 h-100 q-15 -5 0 -10'/><path d='M80 75 C 110 120 150 120 190 115'/><path d='M120 75 C 140 100 170 100 190 105'/><rect x='190' y='95' width='80' height='34' rx='6'/></g><circle class='a' cx='212' cy='112' r='5'/><circle class='s' cx='248' cy='112' r='5'/>"
+    },
+    {
+      "id": "the-firewall",
+      "name": "The firewall",
+      "measure": "38 rules",
+      "plain": "The firewall blocks anything a rule does not allow.",
+      "comparison": "A guest list at the door: if your name is not on it, you do not get in.",
+      "narration": "Next, the firewall. It holds 38 rules, and each is reviewed every 90 days. Anything a rule does not allow is blocked.",
+      "moment": [
+        "draw",
+        "count"
+      ],
+      "facts": [
+        {
+          "says": "38 rules, reviewed every 90 days",
+          "source": "H",
+          "quote": "The firewall holds 38 rules, reviewed every 90 days."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='70' y='40' width='180' height='100'/><path d='M70 73 h180 M70 106 h180 M130 40 v33 M190 40 v33 M100 73 v33 M160 73 v33 M220 73 v33 M130 106 v34 M190 106 v34'/></g><path class='a' d='M150 20 q10 10 0 20 q-10 -10 0 -20' />"
+    },
+    {
+      "id": "public-zone",
+      "name": "The public zone",
+      "measure": "3 servers face the internet",
+      "plain": "The website, the mail relay and the file drop live apart from the office.",
+      "comparison": "A shop counter: customers reach it, but not the stock room behind it.",
+      "narration": "Only 3 servers face the internet: the website, the mail relay and the file drop. They sit in their own zone.",
+      "moment": "reveal",
+      "facts": [
+        {
+          "says": "only 3 servers face the internet",
+          "source": "H",
+          "quote": "Only 3 servers face the internet: the website, the mail relay and the file drop."
+        }
+      ],
+      "picture": "<g class='r1' fill='none' stroke='currentColor' stroke-width='3'><rect x='50' y='50' width='60' height='80' rx='4'/><path d='M60 70 h40 M60 85 h40'/></g><g class='r2' fill='none' stroke='currentColor' stroke-width='3'><rect x='130' y='50' width='60' height='80' rx='4'/><path d='M140 70 h40 M140 85 h40'/></g><g class='r3' fill='none' stroke='currentColor' stroke-width='3'><rect x='210' y='50' width='60' height='80' rx='4'/><path d='M220 70 h40 M220 85 h40'/></g><rect class='s' x='40' y='140' width='240' height='8' rx='4'/>"
+    },
+    {
+      "id": "vpn-gateway",
+      "name": "The VPN gateway",
+      "measure": "8 hours a session",
+      "plain": "From outside, staff reach the office network through the VPN gateway.",
+      "comparison": "A tunnel with a toll booth at each end.",
+      "narration": "Working from home? You come in through the VPN gateway. A session ends after 8 hours and must be started again.",
+      "tip": "When your VPN drops after 8 hours, start it again. That is expected.",
+      "moment": "draw",
+      "facts": [
+        {
+          "says": "a VPN session ends after 8 hours",
+          "source": "H",
+          "quote": "A VPN session ends after 8 hours and must be started again."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M40 140 q0 -90 70 -90 h100 q70 0 70 90'/><path d='M70 140 q0 -60 40 -60 h100 q40 0 40 60'/><path d='M20 140 h280'/></g><circle class='a' cx='160' cy='110' r='8'/>"
+    },
+    {
+      "id": "sign-in",
+      "name": "Sign-in",
+      "measure": "At least 14 characters",
+      "plain": "A long password, and a hardware key as the second factor.",
+      "comparison": "Two locks on one door: a long code and a key you carry.",
+      "narration": "Every account needs a password of at least 14 characters and a hardware key. After 5 wrong passwords, the account locks for 15 minutes.",
+      "tip": "Keep your hardware key on your keyring, not in your laptop bag.",
+      "moment": [
+        "reveal",
+        "count"
+      ],
+      "facts": [
+        {
+          "says": "passwords are at least 14 characters",
+          "source": "H",
+          "quote": "Passwords are at least 14 characters long."
+        },
+        {
+          "says": "a hardware key as the second factor",
+          "source": "H",
+          "quote": "Every account uses a hardware key as its second factor."
+        },
+        {
+          "says": "after 5 wrong passwords, it locks for 15 minutes",
+          "source": "H",
+          "quote": "After 5 wrong passwords, the account locks for 15 minutes."
+        }
+      ],
+      "picture": "<g class='r1' fill='none' stroke='currentColor' stroke-width='3'><rect x='60' y='80' width='90' height='60' rx='8'/><path d='M80 80 v-20 a25 25 0 0 1 50 0 v20'/></g><g class='r2' fill='none' stroke='currentColor' stroke-width='3'><circle cx='210' cy='100' r='18'/><path d='M228 100 h50 M262 100 v14 M274 100 v10'/></g><circle class='a r2' cx='210' cy='100' r='6'/>"
+    },
+    {
+      "id": "segments",
+      "name": "Network segments",
+      "measure": "5 segments",
+      "plain": "Staff, guests, warehouse scanners, cameras and servers each have their own segment.",
+      "comparison": "Rooms with locked doors between them, not one open hall.",
+      "narration": "Inside, the network is split into 5 segments. A device in one cannot reach another without a firewall rule.",
+      "moment": "reveal",
+      "facts": [
+        {
+          "says": "split into 5 segments",
+          "source": "H",
+          "quote": "The office network is split into 5 segments: staff, guests, warehouse scanners, cameras and servers."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3'><rect class='r1' x='20' y='60' width='50' height='60' rx='6'/><rect class='r2' x='80' y='60' width='50' height='60' rx='6'/><rect class='r3' x='140' y='60' width='50' height='60' rx='6'/><rect class='r4' x='200' y='60' width='50' height='60' rx='6'/><rect class='r5' x='260' y='60' width='50' height='60' rx='6'/></g><rect class='a r5' x='275' y='80' width='20' height='20' rx='3'/>"
+    },
+    {
+      "id": "laptops-and-phones",
+      "name": "Laptops and phones",
+      "measure": "14 days to patch",
+      "plain": "Security updates go on within 14 days of release.",
+      "comparison": "Like a recall notice: fix it soon, not when you get round to it.",
+      "narration": "Every laptop and phone takes its security updates within 14 days of release. Miss one, and the laptop is shut out until it catches up.",
+      "tip": "When your laptop asks to restart for an update, let it.",
+      "moment": "count",
+      "facts": [
+        {
+          "says": "updates are installed within 14 days of release",
+          "source": "H",
+          "quote": "Security updates are installed within 14 days of release."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='90' y='40' width='140' height='90' rx='6'/><path d='M70 140 h180'/><path d='M260 60 v50 M240 90 l20 20 l20 -20'/></g><circle class='a' cx='160' cy='85' r='10'/>"
+    },
+    {
+      "id": "applications",
+      "name": "Applications",
+      "measure": "120 approved apps",
+      "plain": "Staff install apps only from the approved list.",
+      "comparison": "A set menu: you choose from what the kitchen has checked.",
+      "narration": "Staff install apps only from an approved list of 120. Anything else waits for the security desk to check it.",
+      "tip": "Need an app that is not on the list? Ask the security desk.",
+      "moment": "draw",
+      "facts": [
+        {
+          "says": "the approved list of 120 apps",
+          "source": "H",
+          "quote": "Staff can install apps only from the approved list of 120 apps."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='70' y='30' width='40' height='40' rx='8'/><rect x='140' y='30' width='40' height='40' rx='8'/><rect x='210' y='30' width='40' height='40' rx='8'/><rect x='70' y='100' width='40' height='40' rx='8'/><rect x='140' y='100' width='40' height='40' rx='8'/><path d='M215 120 l12 12 l22 -26'/></g><rect class='s' x='70' y='150' width='180' height='6' rx='3'/>"
+    },
+    {
+      "id": "encryption",
+      "name": "Encryption",
+      "measure": "100% of laptops",
+      "plain": "All 240 company laptops have an encrypted disk.",
+      "comparison": "A diary in a code only you can read.",
+      "narration": "Every laptop disk is encrypted: 100% of the 240 company laptops. A lost laptop shows nothing to whoever finds it.",
+      "moment": "fill",
+      "facts": [
+        {
+          "says": "100% of the 240 company laptops are encrypted",
+          "source": "H",
+          "quote": "Every laptop disk is encrypted: 100% of the 240 company laptops."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3'><rect x='60' y='130' width='200' height='24' rx='12'/><rect x='120' y='30' width='80' height='70' rx='8'/><path d='M140 30 v-10 a20 20 0 0 1 40 0 v10'/></g><rect class='a f' x='62' y='132' width='196' height='20' rx='10'/>"
+    },
+    {
+      "id": "backups",
+      "name": "Backups",
+      "measure": "3 copies",
+      "plain": "3 copies of the data, on 2 kinds of storage, with 1 copy off site.",
+      "comparison": "A spare house key with you, one in a drawer, and one with a neighbour.",
+      "narration": "Near the centre, the data itself. We keep 3 copies on 2 kinds of storage, 1 off site, and keep backups for 35 days.",
+      "moment": [
+        "reveal",
+        "fill"
+      ],
+      "facts": [
+        {
+          "says": "3 copies, on 2 kinds of storage, with 1 copy off site",
+          "source": "H",
+          "quote": "We keep 3 copies of the data, on 2 kinds of storage, with 1 copy off site."
+        },
+        {
+          "says": "backups are kept for 35 days",
+          "source": "H",
+          "quote": "Backups are kept for 35 days."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3'><rect class='r1' x='50' y='40' width='60' height='100' rx='10'/><rect class='r2' x='130' y='40' width='60' height='100' rx='10'/><rect class='r3' x='210' y='40' width='60' height='100' rx='10'/></g><rect class='s f' x='53' y='60' width='54' height='77' rx='8'/><rect class='s f' x='133' y='60' width='54' height='77' rx='8'/><rect class='a f r3' x='213' y='60' width='54' height='77' rx='8'/>"
+    },
+    {
+      "id": "people",
+      "name": "People",
+      "measure": "6% clicked",
+      "plain": "In the last phishing test, 6% of staff clicked the link.",
+      "comparison": "The last layer is the one that reads the email.",
+      "narration": "At the centre, people. Everyone takes a 20-minute lesson each quarter. In the last phishing test, 6% of staff still clicked.",
+      "tip": "See a red flag? Forward it to the security desk, then delete it.",
+      "moment": "count",
+      "facts": [
+        {
+          "says": "6% of staff clicked the link",
+          "source": "H",
+          "quote": "In the last phishing test, 6% of staff clicked the link."
+        },
+        {
+          "says": "a 20-minute security lesson each quarter",
+          "source": "H",
+          "quote": "Every member of staff takes a 20-minute security lesson each quarter."
+        },
+        {
+          "says": "a strange message is a red flag, reported to the security desk",
+          "source": "H",
+          "quote": "Staff call a strange message a “red flag” and report it to the security desk."
+        }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><circle cx='160' cy='60' r='22'/><path d='M120 150 q0 -50 40 -50 q40 0 40 50'/><rect x='220' y='40' width='60' height='40' rx='4'/><path d='M220 40 l30 22 l30 -22'/></g><path class='a' d='M90 40 v40 M90 40 h20 l-5 8 l5 8 h-20' />"
+    }
+  ],
+  "quiz": [
+    {
+      "stop": "the-edge",
+      "ask": "How many internet links come in at the edge?",
+      "choices": [
+        "1 link",
+        "2 links",
+        "4 links"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "the-firewall",
+      "ask": "How many rules does the firewall hold?",
+      "choices": [
+        "19 rules",
+        "38 rules",
+        "76 rules"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "public-zone",
+      "ask": "Which of these faces the internet?",
+      "choices": [
+        "The mail relay",
+        "The payroll server",
+        "The camera recorder"
+      ],
+      "answer": 0
+    },
+    {
+      "stop": "vpn-gateway",
+      "ask": "How long does a VPN session last before you start it again?",
+      "choices": [
+        "4 hours",
+        "8 hours",
+        "16 hours"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "sign-in",
+      "ask": "What is the shortest password allowed?",
+      "choices": [
+        "7 characters",
+        "14 characters",
+        "28 characters"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "sign-in",
+      "ask": "What is every account's second factor?",
+      "choices": [
+        "A text message code",
+        "A hardware key",
+        "A security question"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "laptops-and-phones",
+      "ask": "How soon after release must a security update be installed?",
+      "choices": [
+        "Within 7 days",
+        "Within 14 days",
+        "Within 28 days"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "encryption",
+      "ask": "What share of company laptops have an encrypted disk?",
+      "choices": [
+        "50%",
+        "75%",
+        "100%"
+      ],
+      "answer": 2
+    },
+    {
+      "stop": "people",
+      "ask": "Where do you report a strange message?",
+      "choices": [
+        "To the security desk",
+        "To your manager",
+        "Nowhere: just delete it"
+      ],
+      "answer": 0
+    },
+    {
+      "stop": "people",
+      "ask": "In the last phishing test, what share of staff clicked the link?",
+      "choices": [
+        "3%",
+        "6%",
+        "12%"
+      ],
+      "answer": 1
+    }
+  ]
+}

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From cherry to cup: the life of a coffee bean</title>
+<meta name="description" content="A cinematic explainer for new café staff: thirteen stops from the coffee tree to the cup, every figure traced to a quoted source.">
+<style>
+:root{--bg:#0d0907;--panel:#17110d;--panel2:#1f1712;--line:#3a2b22;--ink:#f4e9de;--dim:#bba895;--accent:#e4553f;--soft:#c08a52;--glow:#ffb36b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{padding-bottom:100px;background:radial-gradient(1200px 600px at 30% -10%,#2a1a11 0%,transparent 60%),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--glow)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:14px 16px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.top h1{font:600 19px/1.2 Georgia,"Times New Roman",serif;margin:0;letter-spacing:.01em}
+.top p{margin:0;color:var(--dim);font-size:14px}
+.main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;margin-top:12px;align-items:start}
+.frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;outline:none;
+  background:radial-gradient(110% 90% at 50% 38%,#2c1c13 0%,#140d0a 58%,#070504 100%);
+  box-shadow:0 30px 80px -30px #000,inset 0 0 0 1px #ffffff12}
+.frame:focus-visible{box-shadow:0 0 0 3px var(--glow)}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 100% at 50% 45%,transparent 55%,#000a 100%)}
+#pics{position:absolute;inset:0;z-index:1}
+.layer::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;z-index:1;pointer-events:none;background:linear-gradient(to top,#000d 0%,#0000 100%)}
+.layer{position:absolute;inset:0;will-change:transform,opacity,filter}
+.layer svg{position:absolute;left:2%;top:3%;width:96%;height:83%;color:var(--ink);overflow:visible}
+.layer svg .a{fill:var(--accent);stroke:none}
+.layer svg .s{fill:var(--soft);stroke:none}
+.num{position:absolute;top:12px;left:16px;z-index:2;font:600 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--glow)}
+.num span{color:var(--dim)}
+.head{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;font:700 clamp(22px,3.3vw,44px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.01em;text-shadow:0 2px 18px #000;font-variant-numeric:tabular-nums}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:#ffffff14}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--glow));transform-origin:left;transform:scaleX(0)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px}
+.step{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--glow);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nyc{display:inline-block;font:600 11px/1 system-ui,sans-serif;letter-spacing:.04em;text-transform:none;color:#1a0f08;background:#f2c14e;border-radius:99px;padding:4px 8px}
+.card h2{font:600 28px/1.15 Georgia,"Times New Roman",serif;margin:10px 0 8px}
+.plain{margin:0 0 8px}
+.comp{margin:0 0 12px;color:var(--dim);font-style:italic}
+.tip{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#e4553f1f;border:1px solid #e4553f55}
+.tip b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--glow);margin-bottom:2px}
+.narr{min-height:4.6em;margin:0 0 14px;color:#e9dccf;border-left:2px solid var(--accent);padding-left:12px}
+.narr.typing::after{content:"▍";color:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btn{min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#2a1e17;font-weight:600}
+.btn:hover{background:#352519}
+.btn:focus-visible,.strip button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.scene{margin-top:14px;background:#120c09;border:1px solid var(--line);border-radius:16px;padding:6px 0}
+.scene svg{display:block;width:100%}
+.scene .seg{fill:none;stroke:#4a372b;stroke-width:3;stroke-linecap:round}
+.scene .seg.lit{stroke:var(--accent)}
+.scene .st{cursor:pointer}
+.scene .dot{fill:#120c09;stroke:#6b5444;stroke-width:2.5}
+.scene .st.past .dot{fill:var(--accent);stroke:var(--accent)}
+.scene .st.cur .dot{fill:var(--glow);stroke:var(--glow)}
+.scene .ring{fill:none;stroke:var(--glow);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.scene text{fill:var(--dim);font:500 12px/1 system-ui,sans-serif}
+.scene .st.cur text{fill:var(--ink);font-weight:700}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:thin}
+.strip button{flex:0 0 auto;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#1a130f;color:var(--dim);font-size:14px;white-space:nowrap}
+.strip button[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.strip button b{font-family:ui-monospace,Menlo,monospace;margin-right:6px;opacity:.8}
+.controls{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0d0907e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.controls .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px}
+.controls .sp{flex:1}
+.controls .btn{min-width:48px}
+.glow{animation:glow 1.4s ease-in-out infinite;border-color:var(--glow)!important}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 #ffb36b00}50%{box-shadow:0 0 18px 4px #ffb36b88}}
+footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line);margin-top:22px;padding-top:12px}
+footer .tally{color:var(--ink);font-weight:700}
+footer ul{margin:6px 0;padding-left:18px}
+.overlay{position:fixed;inset:0;z-index:40;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px}
+.overlay[hidden]{display:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;width:min(760px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 30px 90px #000}
+.panel header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.panel header h2{margin:0;font:600 22px/1.2 Georgia,serif}
+.pbody{overflow:auto;padding:6px 16px 16px}
+.fs h3{font:600 17px/1.3 Georgia,serif;margin:18px 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fs.here h3{color:var(--glow)}
+.fs ol{margin:0;padding-left:20px}
+.fs li{margin:0 0 10px}
+blockquote{margin:4px 0;padding:6px 10px;border-left:3px solid var(--soft);background:#ffffff08;border-radius:0 8px 8px 0;color:#eadfd3}
+.src{font-size:13px;color:var(--dim)}
+.calc{font:13px ui-monospace,Menlo,monospace;color:var(--glow)}
+.qchoices{display:grid;gap:8px;margin:12px 0}
+.qchoices button{text-align:left;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#231912;font-size:16px}
+.qchoices button.right{background:#1f3a24;border-color:#5fbf75}
+.qchoices button.wrong{background:#3d1914;border-color:var(--accent)}
+.qfeed{margin:8px 0}
+.qrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#title{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(900px 520px at 50% 35%,#3a2216 0%,#120b08 60%,#050302 100%)}
+#title[hidden]{display:none}
+.tin{max-width:760px;text-align:center}
+.tin svg{width:min(560px,92vw);height:auto;color:var(--ink);margin-bottom:6px}
+.tin .k{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--glow)}
+.tin h1{font:700 clamp(34px,6vw,64px)/1.02 Georgia,"Times New Roman",serif;margin:12px 0 10px;letter-spacing:-.02em}
+.tin p{color:#e2d3c4;font-size:clamp(17px,2.2vw,21px);margin:0 auto 20px;max-width:34em}
+.tin .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tin .btn{font-size:17px;padding:12px 22px;min-height:52px}
+.tin small{display:block;margin-top:16px;color:var(--dim)}
+.tdraw path,.tdraw circle,.tdraw ellipse{stroke-dasharray:1;stroke-dashoffset:1;animation:td 2.6s ease forwards}
+.tdraw .d2{animation-delay:.7s}.tdraw .d3{animation-delay:1.4s}
+@keyframes td{to{stroke-dashoffset:0}}
+.tfill{opacity:0;animation:tf .8s ease forwards 2.2s}
+@keyframes tf{to{opacity:1}}
+@media (max-width:760px){
+  .main{grid-template-columns:1fr;gap:14px}
+  .frame{aspect-ratio:4/3;border-radius:14px}
+  .layer svg{top:10%;height:74%}
+  .head{font-size:24px;left:14px;bottom:14px}
+  .card{padding:14px}
+  .card h2{font-size:24px}
+  .lc{display:contents}
+  .frame{order:1}.card{order:2}.scene{order:3;margin-top:0}
+  .controls .wrap{padding:8px 8px;gap:5px;flex-wrap:nowrap}
+  .controls .btn{padding:8px 6px;min-width:44px;font-size:14px}
+  #bFacts2{display:none}
+  #bQuiz{margin-left:auto;padding:8px 8px;white-space:nowrap;font-size:13.5px}
+  .controls .sp{display:none}
+  .hide-s{display:none}
+  body{padding-bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tdraw path,.tdraw circle,.tdraw ellipse{animation:none;stroke-dashoffset:0;stroke-dasharray:none}
+  .tfill{animation:none;opacity:1}
+  .scene .ring,.glow,.narr.typing::after{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div id="title" role="dialog" aria-modal="true" aria-labelledby="ttl">
+  <div class="tin">
+    <svg viewBox="0 0 560 150" aria-hidden="true" class="tdraw">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1" d="M10,120 C90,40 170,150 260,80 S420,30 540,96" stroke="#e4553f"/>
+        <circle pathLength="1" cx="70" cy="66" r="26" class="d2"/>
+        <path pathLength="1" d="M70,40 Q76,28 90,26" class="d2"/>
+        <ellipse pathLength="1" cx="260" cy="58" rx="30" ry="20" class="d2"/>
+        <path pathLength="1" d="M236,58 Q248,48 260,58 T284,58" class="d2"/>
+        <path pathLength="1" d="M440,40 L520,40 L512,104 Q480,118 448,104 Z" class="d3"/>
+        <path pathLength="1" d="M520,54 q24,4 2,32" class="d3"/>
+        <path pathLength="1" d="M466,30 q-8,-10 0,-20 M484,30 q-8,-10 0,-20 M502,30 q-8,-10 0,-20" class="d3"/>
+      </g>
+      <circle class="tfill" cx="70" cy="66" r="18" fill="#e4553f"/>
+      <ellipse class="tfill" cx="260" cy="58" rx="20" ry="11" fill="#c08a52"/>
+    </svg>
+    <div class="k">A cinematic explainer for new café staff</div>
+    <h1 id="ttl">From cherry to cup</h1>
+    <p>What happens to a coffee bean before it reaches the cup you hand over the counter?</p>
+    <div class="row">
+      <button class="btn primary" id="tPlay">Play the journey</button>
+      <button class="btn" id="tStep">Step through it</button>
+    </div>
+    <small id="tMeta"></small>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="top">
+    <h1>From cherry to cup</h1>
+    <p>Arrow keys step · Space plays · F facts · Q quiz</p>
+  </div>
+  <div class="main">
+    <div class="lc">
+      <div class="frame" id="frame" tabindex="-1" aria-label="Picture of the current stop">
+        <div id="pics"></div>
+        <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+      </div>
+      <div class="scene" id="scene" aria-label="Map of the journey: click a station to go there"></div>
+    </div>
+    <div class="card" id="card">
+      <div class="step"><span id="cStep">Step 1</span><span id="cNyc"></span></div>
+      <h2 id="cName"></h2>
+      <p class="plain" id="cPlain"></p>
+      <p class="comp" id="cComp"></p>
+      <div class="tip" id="cTip" hidden><b>Try it at the bar</b><span></span></div>
+      <p class="narr" id="cNarr"></p>
+      <button class="btn" id="cFacts">Facts behind this stop</button>
+    </div>
+  </div>
+  <nav class="strip" id="strip" aria-label="Every stop"></nav>
+  <footer id="foot"></footer>
+</div>
+
+<div class="controls" role="toolbar" aria-label="Journey controls">
+  <div class="wrap">
+    <button class="btn" id="bStart" aria-label="Back to the start" title="Back to the start">⏮</button>
+    <button class="btn" id="bPrev" aria-label="Previous stop" title="Previous (Left arrow)">◀</button>
+    <button class="btn primary" id="bPlay" aria-label="Play">▶<span class="hide-s"> Play</span></button>
+    <button class="btn" id="bNext" aria-label="Next stop" title="Next (Right arrow)">▶</button>
+    <button class="btn" id="bSpeed" aria-label="Speed 1×">1×</button>
+    <span class="sp"></span>
+    <button class="btn" id="bFacts2" title="Facts (F)"><span class="hide-s">All </span>facts</button>
+    <button class="btn" id="bQuiz" title="Quiz (Q)">Check yourself (6)</button>
+  </div>
+</div>
+
+<div class="overlay" id="facts" hidden role="dialog" aria-modal="true" aria-labelledby="fTitle">
+  <div class="panel">
+    <header><h2 id="fTitle">Every fact, with its source</h2><button class="btn" id="fClose">Close</button></header>
+    <div class="pbody" id="fBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="quiz" hidden role="dialog" aria-modal="true" aria-labelledby="qTitle">
+  <div class="panel">
+    <header><h2 id="qTitle">Check yourself</h2><button class="btn" id="qClose">Close</button></header>
+    <div class="pbody" id="qBody"></div>
+  </div>
+</div>
+
+<div class="sr" aria-live="polite" id="live"></div>
+
+<script>
+// Small drawing helpers used inside the pictures below.
+const B = (x, y, r = 0, c = '') => `<g transform='translate(${x} ${y}) rotate(${r})'><ellipse rx='8' ry='5.5'${c ? ` class='${c}'` : ''}/><path d='M-6,0 Q-3,-2.5 0,0 T6,0'/></g>`;
+const LEAF = (x, y, r) => `<path transform='translate(${x} ${y}) rotate(${r})' d='M0,0 Q12,-9 26,0 Q12,9 0,0 Z M4,0 L21,0'/>`;
+const DOT = (x, y, r = 6, c = 'a') => `<circle cx='${x}' cy='${y}' r='${r}'${c ? ` class='${c}'` : ''}/>`;
+const HANG = (x, y, c1, c2) => `<path d='M${x},${y} L${x - 6},${y + 12} M${x},${y} L${x + 6},${y + 14}'/>${DOT(x - 6, y + 19, 7, c1)}${DOT(x + 6, y + 21, 7, c2)}`;
+
+const SOURCES = {
+  ift: { title: 'Processing: How coffee is processed (Food Technology Magazine, IFT, September 2017)', url: 'https://www.ift.org/news-and-publications/food-technology-magazine/issues/2017/september/columns/processing-how-coffee-is-processed' },
+  wef: { title: 'From crop to cup: How coffee travels through its supply chain (World Economic Forum)', url: 'https://www.weforum.org/stories/supply-chains-and-transportation/from-bean-to-brew-the-coffee-supply-chain' },
+  wiki: { title: 'Coffee production (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Coffee_production' },
+  sm: { title: 'Coffee Growing Regions (Sweet Maria\'s Coffee Library)', url: 'https://library.sweetmarias.com/glossary/coffee-growing-regions/' },
+  cb: { title: 'Commodity Profile: Coffee (Carbon Brief)', url: 'https://interactive.carbonbrief.org/commodity-profile-coffee/' },
+  ci: { title: 'Shipping Info (Cafe Imports Europe)', url: 'https://www.cafeimports.com/europe/blog/shippinginfo/' },
+  bo: { title: 'How Is Coffee Roasted? 5 Stages of the Roasting Process (Blackout Coffee Co, a roaster)', url: 'https://www.blackoutcoffee.com/blogs/the-reading-room/how-coffee-is-roasted' },
+  clive: { title: 'Espresso Extraction Time & Ratio: A Complete Guide (Clive Coffee)', url: 'https://clivecoffee.com/blogs/learn/espresso-extraction-time-ratio-a-complete-guide-clive-coffee' },
+  ee: { title: 'The Basic Elements of Coffee Brewing (Equal Exchange Resource Center)', url: 'https://www.info.equalexchange.coop/articles/the-basic-elements-of-coffee-brewing' }
+};
+
+const STOPS = [
+  { id: 'where-it-grows', name: 'Where it grows',
+    measure: '15–24 °C, all year round',
+    plain: 'Coffee grows in a belt around the middle of the Earth, between the two tropics, often high on hillsides.',
+    comparison: 'Mild every day of the year: never frosty, never baking.',
+    narration: 'Arabica, 60% of the world\'s coffee, likes it mild all year. Specialty coffee grows high up: from 1,800 to 6,000 feet.',
+    moment: ['draw'],
+    facts: [
+      { says: 'best between 15 and 24 °C, all year', source: 'sm', quote: 'The optimum temperature is between 15-24ºC (59-75ºF) year round.' },
+      { says: 'specialty coffee grows at 1,800 to 6,000 feet', source: 'sm', quote: 'For specialty grade coffee, altitude ranges from 1800- 6000 feet.' },
+      { says: 'arabica is 60% of world production', source: 'cb', quote: 'Arabica coffee accounts for 60% of global coffee production, and robusta coffee makes up the remaining 40%.' }
+    ],
+    picture: `<path class='s' d='M57.5,70 L212.5,70 A80 80 0 0 1 212.5,110 L57.5,110 A80 80 0 0 1 57.5,70 Z'/>
+      <circle cx='135' cy='90' r='80'/><ellipse cx='135' cy='90' rx='32' ry='80'/><ellipse cx='135' cy='90' rx='62' ry='80'/>
+      <line x1='135' y1='10' x2='135' y2='170'/><line x1='57.5' y1='70' x2='212.5' y2='70'/><line x1='57.5' y1='110' x2='212.5' y2='110'/>
+      <line x1='55' y1='90' x2='215' y2='90' stroke-dasharray='3 6'/>
+      <path d='M222,162 L256,98 L272,122 L292,82 L318,162'/><path d='M285,96 L292,82 L299,96'/><line x1='214' y1='162' x2='318' y2='162'/>
+      <path d='M262,152 Q271,128 280,152'/>${DOT(271, 134, 5)}` },
+
+  { id: 'the-tree', name: 'The tree',
+    measure: '4–7 years to the first crop',
+    plain: 'A coffee plant is a shrub. It takes years to give its first harvest, then fruits for decades.',
+    comparison: 'Longer than most university degrees, before a single cherry.',
+    narration: 'Coffee plants take 4 to 7 years to produce their first harvest, then keep fruiting for around 25 years.',
+    moment: ['reveal', 'count'],
+    facts: [
+      { says: '4 to 7 years to the first harvest; fruit for around 25 years', source: 'wef', quote: 'Plants take anywhere from 4-7 years to produce their first harvest, and grow fruit for around 25 years.' }
+    ],
+    picture: `<g class='r1'><path d='M30,168 L290,168'/><path d='M160,168 L160,34'/><path d='M146,168 Q160,158 174,168'/></g>
+      <g class='r2'><path d='M160,138 Q128,126 88,112'/><path d='M160,138 Q192,126 232,112'/><path d='M160,106 Q134,90 104,76'/><path d='M160,106 Q186,90 216,76'/><path d='M160,74 Q144,60 126,48'/><path d='M160,74 Q176,60 194,48'/></g>
+      <g class='r3'>${LEAF(90, 112, 200)}${LEAF(112, 124, 160)}${LEAF(230, 112, -20)}${LEAF(208, 124, 20)}${LEAF(104, 76, 205)}${LEAF(126, 94, 150)}${LEAF(216, 76, -25)}${LEAF(194, 94, 30)}${LEAF(126, 48, 215)}${LEAF(194, 48, -35)}${LEAF(160, 36, -90)}</g>
+      <g class='r4'>${DOT(124, 134)}${DOT(134, 140)}${DOT(142, 131, 6, 's')}${DOT(184, 132)}${DOT(194, 139)}${DOT(203, 130)}${DOT(128, 100)}${DOT(138, 104, 6, 's')}${DOT(184, 102)}${DOT(193, 98)}${DOT(146, 70)}${DOT(175, 70)}</g>` },
+
+  { id: 'flower-to-cherry', name: 'Flower to cherry',
+    measure: 'About eight months to ripen',
+    plain: 'White blossoms become green cherries, which ripen to red. Inside each cherry are two beans.',
+    comparison: 'Nearly as long as a human pregnancy.',
+    narration: 'The cherries ripen about eight months after flowering, changing colour from green to red. Each one holds two beans.',
+    moment: ['reveal'],
+    facts: [
+      { says: 'cherries ripen about eight months after flowering, green to red', source: 'ift', quote: 'The cherries ripen about eight months after flowering and change color from green to red.' },
+      { says: 'each cherry holds two beans', source: 'wef', quote: 'The fruit of the coffea plant is the coffee berry, containing two beans within.' }
+    ],
+    picture: `<g class='r1'><path d='M6,130 Q160,98 314,126'/>${LEAF(30, 126, -140)}${LEAF(116, 112, -70)}${LEAF(206, 110, -110)}${LEAF(292, 124, -60)}</g>
+      <g class='r2'><path d='M64,98 L68,120'/><g transform='translate(64 74)'><ellipse rx='8' ry='18' transform='rotate(0) translate(0 -18)'/><ellipse rx='8' ry='18' transform='rotate(72) translate(0 -18)'/><ellipse rx='8' ry='18' transform='rotate(144) translate(0 -18)'/><ellipse rx='8' ry='18' transform='rotate(216) translate(0 -18)'/><ellipse rx='8' ry='18' transform='rotate(288) translate(0 -18)'/><circle r='6' class='s'/></g></g>
+      <g class='r3'><path d='M100,60 Q116,46 132,60'/><path d='M124,54 L132,60 L122,63'/><path d='M160,106 L152,92 M160,106 L170,94'/><circle cx='150' cy='84' r='11'/><circle cx='172' cy='86' r='11'/><path d='M146,80 l4,4 M168,82 l4,4'/></g>
+      <g class='r4'><path d='M198,60 Q214,46 230,60'/><path d='M222,54 L230,60 L220,63'/><path d='M258,110 L248,94 M258,110 L270,96 M258,110 L258,92'/>${DOT(246, 84, 13)}${DOT(272, 86, 13)}${DOT(259, 70, 12)}</g>` },
+
+  { id: 'picking', name: 'Picking',
+    measure: 'Every eight to ten days',
+    plain: 'Cherries on one branch ripen at different times, so pickers come back to the same trees again and again.',
+    comparison: 'Like picking only the ripe strawberries, then coming back for the rest.',
+    narration: 'Pickers rotate around the trees every eight to ten days, taking the red cherries and leaving the green ones to ripen.',
+    moment: ['reveal'],
+    facts: [
+      { says: 'pickers return to the trees every eight to ten days', source: 'ift', quote: 'Pickers rotate picking trees every eight to ten days.' },
+      { says: 'some countries harvest once a year, others twice', source: 'ift', quote: 'Some countries harvest once a year and others twice.' }
+    ],
+    picture: `<g class='r1'><path d='M0,34 Q160,12 320,38'/>${LEAF(20, 32, -150)}${LEAF(140, 24, -30)}${LEAF(260, 28, -150)}${LEAF(300, 35, -40)}</g>
+      <g class='r2'>${HANG(40, 29, 'a', '')}${HANG(80, 26, 'a', 'a')}${HANG(120, 24, '', 'a')}${HANG(200, 25, 'a', '')}${HANG(240, 28, '', '')}${HANG(280, 32, 'a', 'a')}</g>
+      <g class='r3'><path d='M96,118 L224,118 L208,172 L112,172 Z'/><path d='M100,132 L220,132 M104,146 L216,146 M108,160 L212,160'/><path d='M130,118 L126,172 M160,118 L160,172 M190,118 L194,172'/></g>
+      <g class='r4'>${DOT(116, 112, 7)}${DOT(131, 108, 7)}${DOT(146, 112, 7)}${DOT(174, 112, 7)}${DOT(189, 108, 7)}${DOT(204, 112, 7)}</g>
+      <g class='r5'><path d='M160,40 L160,58 M150,46 L150,56 M170,46 L170,56' stroke-dasharray='3 4'/>${DOT(160, 80, 8)}<path d='M160,94 L160,104' stroke-dasharray='2 4'/></g>` },
+
+  { id: 'pulp-and-ferment', name: 'Pulp and ferment',
+    measure: '16–36 hours of fermenting',
+    plain: 'In the washed method the skin and fruit come off first. The sticky pulp left on the bean then ferments away.',
+    comparison: 'Up to a day and a half for the sticky layer to break down.',
+    narration: 'Cut a cherry open: skin, fruit, a sticky layer, a papery parchment, then the bean. Fermenting for 16 to 36 hours breaks the sticky layer down.',
+    tip: 'A customer asks what “washed” means? Say: “The fruit is taken off before the bean is dried.”',
+    moment: ['reveal', 'fill', 'count'],
+    facts: [
+      { says: 'the pulp left on the beans ferments for 16 to 36 hours', source: 'ift', quote: 'The remaining pulp on these beans is fermented for 16 to 36 hours, breaking down the cellulose and pectin.' },
+      { says: 'after the pulp is removed, the bean in its parchment is dried', source: 'ift', quote: 'After the pulp has been removed, the beans with their parchment skin are dried to 11% moisture.' }
+    ],
+    picture: `<g class='r1'><path class='a' fill-rule='evenodd' d='M38,92a80,80 0 1,0 160,0a80,80 0 1,0 -160,0Z M48,92a70,70 0 1,0 140,0a70,70 0 1,0 -140,0Z'/><path d='M118,12 Q124,2 140,0'/></g>
+      <g class='r2'><circle cx='118' cy='92' r='70'/><path d='M118,26 L118,34 M164,46 L159,52 M184,92 L176,92 M164,138 L159,132 M118,158 L118,150 M72,138 L77,132 M52,92 L60,92 M72,46 L77,52 M142,30 L139,37 M180,68 L173,71 M94,30 L97,37 M56,68 L63,71 M56,116 L63,113 M180,116 L173,113'/></g>
+      <g class='r3'><circle cx='118' cy='92' r='56' stroke-dasharray='2 6'/></g>
+      <g class='r4'><ellipse cx='118' cy='92' rx='44' ry='48'/></g>
+      <g class='r5'><path class='s' d='M116,52 A26,40 0 0 0 116,132 Z'/><path class='s' d='M120,52 A26,40 0 0 1 120,132 Z'/><path d='M106,62 Q98,92 106,122 M130,62 Q138,92 130,122'/></g>
+      <g class='r6'><rect x='224' y='34' width='82' height='136' rx='8'/><rect class='f s' x='230' y='70' width='70' height='94' rx='4'/><circle cx='246' cy='120' r='5'/><circle cx='264' cy='100' r='7'/><circle cx='284' cy='84' r='4'/><circle cx='252' cy='88' r='3'/>${B(252, 150, 10)}${B(278, 152, -20)}${B(266, 136, 30)}</g>` },
+
+  { id: 'drying', name: 'Drying',
+    measure: 'Dried to 11% moisture',
+    plain: 'Beans dry in the sun on patios or raised beds, turned at least two times an hour so they dry evenly.',
+    comparison: 'From soft, juicy fruit to a hard seed that keeps.',
+    narration: 'Sun drying can take up to four weeks. The target is 11% moisture: coffee above 12% may be turned away by the buyer.',
+    moment: ['draw', 'count'],
+    facts: [
+      { says: 'drying continues until moisture drops to 11%, for up to four weeks', source: 'ift', quote: 'The process may continue for up to four weeks until the moisture content of the cherries drops to 11%.' },
+      { says: 'coffee above 12% moisture may be rejected', source: 'wiki', quote: 'Coffee above 12 per cent moisture may be rejected at the buying station' },
+      { says: 'beans are mixed at least two times an hour', source: 'ift', quote: 'Drying needs to be monitored closely, and the coffee beans need to be mixed at least two times an hour.' }
+    ],
+    picture: `${DOT(272, 40, 20)}<path d='M272,8 L272,14 M272,66 L272,72 M240,40 L246,40 M298,40 L304,40 M250,18 L254,22 M290,58 L294,62 M294,18 L290,22 M254,58 L250,62'/>
+      <path d='M60,86 q6,-8 0,-16 t0,-16 M110,86 q6,-8 0,-16 t0,-16 M160,86 q6,-8 0,-16 t0,-16 M210,86 q6,-8 0,-16 t0,-16'/>
+      <path d='M16,114 L252,114 L264,126 L28,126 Z'/><path d='M40,126 L40,170 M140,126 L140,170 M246,126 L246,170 M10,170 L310,170'/>
+      ${B(36, 106, 10)}${B(54, 104, -20, 's')}${B(72, 106, 30)}${B(90, 104, 0)}${B(108, 106, -30, 's')}${B(126, 104, 20)}${B(144, 106, 0)}${B(162, 104, 35, 's')}${B(180, 106, -10)}${B(198, 104, 20)}${B(216, 106, -25, 's')}${B(234, 104, 10)}` },
+
+  { id: 'across-the-sea', name: 'Across the sea',
+    measure: '4–12 weeks to arrive',
+    plain: 'Green, unroasted beans travel in big bags of 59 to 70 kg each, from the farm to a roaster far away.',
+    comparison: 'One full bag weighs about as much as a grown adult.',
+    narration: 'The journey takes anywhere from 4 to 12 weeks. Each year the world produces about 150 million bags of 60 kg.',
+    moment: ['reveal', 'count'],
+    facts: [
+      { says: '4 to 12 weeks to arrive', source: 'ci', quote: 'The length of this journey will vary, but coffee can take anywhere from 4–12 weeks to arrive in its final destination.' },
+      { says: 'full bags weigh 59 to 70 kg', source: 'ci', quote: 'Full bags of coffee (59–70kg) will be stacked, wrapped, and strapped onto a wooden pallet.' },
+      { says: 'about 150 million bags of 60 kg a year', source: 'ift', quote: 'Approximately 150 million 60 kg bags of coffee are produced each year worldwide…' }
+    ],
+    picture: `<g class='r1'><path d='M0,158 q20,-10 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0'/><path d='M0,172 q20,-8 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0'/><path d='M30,118 L290,118 L266,150 L54,150 Z'/><rect x='238' y='86' width='34' height='32' rx='2'/><path d='M244,96 L266,96'/><rect x='248' y='70' width='12' height='16'/></g>
+      <g class='r2'><rect x='46' y='102' width='30' height='16'/><rect x='78' y='102' width='30' height='16'/><rect x='110' y='102' width='30' height='16'/><rect x='142' y='102' width='30' height='16'/><rect x='174' y='102' width='30' height='16'/><rect x='206' y='102' width='30' height='16'/></g>
+      <g class='r3'><rect x='62' y='86' width='30' height='16'/><rect x='94' y='86' width='30' height='16'/><rect class='a' x='126' y='86' width='30' height='16'/><rect x='158' y='86' width='30' height='16'/><rect x='190' y='86' width='30' height='16'/></g>
+      <g class='r4'><path d='M14,62 Q160,-22 306,54' stroke-dasharray='4 7'/><path d='M295,46 L306,54 L293,58'/>${DOT(14, 62, 5)}</g>` },
+
+  { id: 'roasting', name: 'Roasting',
+    measure: 'First crack at 196 °C',
+    plain: 'A drum roaster tumbles the green beans in heat until they brown and crack open with a pop.',
+    comparison: 'Listen for it: first crack sounds a lot like popcorn.',
+    narration: 'A typical drum roast takes 10 to 15 minutes. First crack comes at about 196 °C (385 °F), and moisture falls from 10 to 12% to 2 to 3%.',
+    moment: ['draw', 'count'],
+    facts: [
+      { says: 'a typical drum roast takes 10 to 15 minutes', source: 'bo', quote: 'A typical commercial drum roast takes 10 to 15 minutes.' },
+      { says: 'first crack at about 196 °C (385 °F)', source: 'bo', quote: 'First crack occurs at approximately 196 degrees Celsius (385°F).' },
+      { says: 'moisture falls from 10 to 12% to 2 to 3%', source: 'bo', quote: 'reducing the bean from roughly 10 to 12 percent moisture content down to approximately 2 to 3 percent.' },
+      { says: 'roasting takes beans to between 180 °C and 230 °C', source: 'ift', quote: 'Roasting gradually raises the temperature of the beans to between 180°C and 230°C.' }
+    ],
+    picture: `<path d='M36,14 L36,160 L306,160'/><path d='M30,40 L36,40 M30,80 L36,80 M30,120 L36,120 M100,160 L100,166 M170,160 L170,166 M240,160 L240,166'/>
+      <path d='M36,58 L198,58 M212,70 L212,160' stroke-dasharray='3 6'/>
+      <path d='M36,132 C70,150 100,128 140,96 S200,60 300,34' stroke-width='3.4'/>
+      ${DOT(212, 58, 8)}<path d='M212,40 L212,46 M226,46 L222,50 M230,58 L224,58 M198,46 L202,50 M226,70 L222,66'/>
+      <path d='M64,178 q-6,-6 0,-13 q6,7 0,13 M96,178 q-6,-6 0,-13 q6,7 0,13 M128,178 q-6,-6 0,-13 q6,7 0,13'/>
+      ${B(80, 136, -20)}${B(150, 112, -30, 's')}${B(262, 64, -15, 's')}` },
+
+  { id: 'resting', name: 'Resting',
+    measure: '5–14 days of rest for espresso',
+    plain: 'Freshly roasted beans give off gas. Let them rest before you brew, then use them while they are at their best.',
+    comparison: 'Like letting bread cool before you slice it.',
+    narration: 'For espresso, beans typically rest 5 to 14 days after roasting; for filter coffee the best window is 7 to 21 days.',
+    tip: 'Read the roast date on every bag before you open it.',
+    moment: ['reveal'],
+    facts: [
+      { says: 'espresso: typically 5 to 14 days', source: 'bo', quote: 'For espresso, typically 5 to 14 days.' },
+      { says: 'filter: typically 7 to 21 days after roasting', source: 'bo', quote: 'For filter coffee, the peak freshness window is typically 7 to 21 days post-roast.' }
+    ],
+    picture: `<g class='r1'><path d='M70,60 L190,60 L202,172 L58,172 Z'/><path d='M70,60 L82,76 L178,76 L190,60'/><rect x='92' y='130' width='76' height='30' rx='4'/><path d='M102,140 L158,140 M102,150 L140,150'/></g>
+      <g class='r2'><circle cx='130' cy='104' r='13'/>${DOT(130, 104, 4)}</g>
+      <g class='r3'><circle cx='138' cy='48' r='4'/></g>
+      <g class='r4'><circle cx='150' cy='30' r='6'/></g>
+      <g class='r5'><circle cx='166' cy='12' r='8'/></g>
+      <g class='r6'><rect x='222' y='58' width='84' height='84' rx='6'/><path d='M222,78 L306,78 M242,50 L242,64 M286,50 L286,64'/>
+        <rect x='230' y='86' width='10' height='10'/><rect x='244' y='86' width='10' height='10'/><rect x='258' y='86' width='10' height='10'/><rect x='272' y='86' width='10' height='10'/><rect class='a' x='286' y='86' width='10' height='10'/>
+        <rect class='a' x='230' y='102' width='10' height='10'/><rect class='a' x='244' y='102' width='10' height='10'/><rect class='a' x='258' y='102' width='10' height='10'/><rect class='a' x='272' y='102' width='10' height='10'/><rect class='a' x='286' y='102' width='10' height='10'/>
+        <rect x='230' y='118' width='10' height='10'/><rect x='244' y='118' width='10' height='10'/><rect x='258' y='118' width='10' height='10'/><rect x='272' y='118' width='10' height='10'/><rect x='286' y='118' width='10' height='10'/></g>` },
+
+  { id: 'the-dose', name: 'The dose',
+    measure: '18 g in the basket',
+    plain: 'Every shot starts with ground coffee weighed into the portafilter basket.',
+    comparison: 'Weigh it, never guess it by eye.',
+    narration: 'Most modern 58 mm baskets are designed to hold 18 grams. Grind, weigh, level, then tamp.',
+    tip: 'Put the scale under every dose, every time.',
+    moment: ['draw', 'count'],
+    facts: [
+      { says: '58 mm baskets are designed for 18 grams', source: 'clive', quote: 'Most modern 58mm portafilter baskets are designed for 18 grams.' }
+    ],
+    picture: `<rect x='140' y='0' width='40' height='16' rx='3'/><path d='M160,22 L160,50' stroke-dasharray='2 6'/>
+      <path class='s' d='M110,92 Q160,56 210,92 Z'/>
+      <path d='M100,92 L220,92 M108,92 L118,132 L202,132 L212,92'/><path d='M220,100 L304,86 L308,98 L222,114'/>
+      <path d='M150,132 L150,138 M170,132 L170,138'/>
+      <rect x='50' y='138' width='220' height='26' rx='6'/><rect x='136' y='144' width='48' height='14' rx='2'/><path d='M66,164 L66,172 M254,164 L254,172'/>` },
+
+  { id: 'the-shot', name: 'The shot', long: true,
+    measure: '25–30 seconds, 1:2',
+    plain: 'Start from 18 g of coffee in and 36 g of espresso out, in 25 to 30 seconds, at 9 bar of pump pressure.',
+    comparison: 'Twice the weight out as you put in.',
+    narration: 'The machine pushes water through at 9 bar. Aim for 36 g in the cup in 25 to 30 seconds, then taste it.',
+    tip: 'Sour and fast? Grind finer. Bitter and slow? Grind coarser.',
+    moment: ['reveal', 'fill', 'count'],
+    facts: [
+      { says: 'start from a 1:2 brew ratio', source: 'clive', quote: 'A good starting point for an espresso recipe is a 1:2 brew ratio' },
+      { says: 'extraction time of 25 to 30 seconds', source: 'clive', quote: 'with an extraction time of 25–30 seconds.' },
+      { says: 'full 9 bar pump pressure', source: 'clive', quote: 'Pre-infusion is a brief, low-pressure wetting phase before full 9-bar pump pressure kicks in.' },
+      { says: '18 g in the basket', source: 'clive', quote: 'Most modern 58mm portafilter baskets are designed for 18 grams.' },
+      { says: '36 g out: twice the dose', source: 'clive', quote: 'A good starting point for an espresso recipe is a 1:2 brew ratio', calc: '18 * 2' },
+      { says: 'sour means grind finer, bitter means grind coarser', source: 'clive', quote: 'if it\'s sour, go finer; if it\'s bitter, go coarser.' }
+    ],
+    picture: `<g class='r1'><rect x='96' y='4' width='128' height='20' rx='4'/><path d='M118,24 L202,24 L194,44 L126,44 Z'/><path d='M202,32 L292,24 L294,34 L200,40'/><path d='M154,44 L154,52 M166,44 L166,52'/>
+        <circle cx='46' cy='62' r='30'/><path d='M46,62 L68,48'/><path d='M22,76 L27,73 M18,58 L24,58 M26,40 L30,44 M46,32 L46,38 M66,40 L62,44'/>${DOT(46, 62, 4)}
+        <circle cx='272' cy='124' r='30'/><path d='M272,124 L272,104 M266,88 L278,88 M272,88 L272,94'/></g>
+      <g class='r2'><rect class='a' x='152' y='52' width='4' height='62' rx='2'/><rect class='a' x='164' y='52' width='4' height='62' rx='2'/></g>
+      <g class='r3'><path d='M112,110 L208,110 L200,160 Q160,172 120,160 Z'/><path d='M208,120 q26,4 2,30'/><path d='M84,172 L236,172'/><path d='M116,122 L204,122' stroke-dasharray='3 5'/></g>
+      <path class='f s' d='M118,123 L202,123 L198,156 Q160,166 122,156 Z'/>` },
+
+  { id: 'filter-coffee', name: 'Filter coffee',
+    measure: '195–205 °F water',
+    plain: 'For filter and French press, the water should be hot but not boiling.',
+    comparison: 'Just off the boil, not straight from it.',
+    narration: 'The perfect brewing water sits between 195 and 205 °F. The general standard is 1 to 2 tablespoons of coffee for every 6 oz of water.',
+    tip: 'Kettle just boiled? Let it sit 2 minutes before you pour.',
+    moment: ['draw', 'fill'],
+    facts: [
+      { says: 'brew between 195 and 205 °F', source: 'ee', quote: 'The perfect temperature to brew coffee is between 195˚ and 205˚F.' },
+      { says: '1 to 2 tablespoons for every 6 oz of water', source: 'ee', quote: 'Whatever method of brewing you use, the general standard is 1-2 Tbsp of coffee for every 6 oz of water.' },
+      { says: 'let boiled water sit 2 minutes before pouring', source: 'ee', quote: 'let it sit 2 minutes before pouring over your ground coffee.' }
+    ],
+    picture: `<path d='M18,152 L18,108 Q18,76 56,76 Q94,76 94,108 L94,152 Z'/><path d='M94,112 Q124,100 136,78'/><path d='M30,82 Q56,46 82,82'/>
+      <path d='M42,66 q-6,-8 0,-16 t0,-16 M62,64 q-6,-8 0,-16 t0,-16'/>
+      <path d='M136,78 Q146,84 152,100'/>
+      <path d='M134,100 L218,100 L196,134 L156,134 Z'/><path d='M150,100 L176,126 L202,100'/>
+      <path d='M146,138 L206,138 L222,174 L130,174 Z'/>
+      <path class='f s' d='M141,150 L211,150 L219,172 L133,172 Z'/>
+      <rect x='262' y='22' width='18' height='120' rx='9'/><path d='M284,40 L292,40 M284,62 L292,62 M284,84 L292,84 M284,106 L292,106'/>
+      <rect class='a f' x='267' y='46' width='8' height='100' rx='4'/>${DOT(271, 154, 15)}` },
+
+  { id: 'the-cup', name: 'The cup',
+    measure: '70 beans in one cup',
+    plain: 'Years on the tree, weeks of drying, weeks at sea and minutes in the roaster end in the cup you hand over.',
+    comparison: 'A small handful of beans for one person\'s moment.',
+    narration: 'One average cup takes 70 roasted beans to make. Around the world, people drink over 2.25 billion cups a day.',
+    tip: 'Hand it over with a line of its story: “These cherries were picked by hand.”',
+    moment: ['reveal', 'count'],
+    facts: [
+      { says: 'one average cup takes 70 roasted beans', source: 'wef', quote: 'One average cup takes 70 roasted beans to make.' },
+      { says: 'over 2.25 billion cups a day worldwide', source: 'wef', quote: 'Globally, consumption is estimated at over 2.25 billion cups per day.' }
+    ],
+    picture: `<g class='r1'><circle cx='160' cy='92' r='80'/><circle cx='160' cy='92' r='56'/><path d='M216,82 L242,82 A11,11 0 0 1 242,104 L216,104'/></g>
+      <g class='r2'><circle class='s' cx='160' cy='92' r='46'/><path d='M138,94 Q148,72 168,80 Q186,90 172,106 Q158,118 146,104'/></g>
+      <g class='r3'><path d='M140,62 C130,46 150,38 140,22 M160,58 C150,40 170,32 160,12 M180,62 C170,46 190,38 180,22'/></g>
+      <g class='r4'>${B(28, 36, 20, 'a')}${B(52, 58, -30, 'a')}${B(22, 88, 60, 'a')}${B(46, 118, 10, 'a')}${B(26, 148, -40, 'a')}${B(64, 162, 30, 'a')}${B(292, 36, -20, 'a')}${B(270, 58, 40, 'a')}${B(298, 88, -60, 'a')}${B(274, 132, 15, 'a')}${B(298, 152, 50, 'a')}${B(256, 166, -25, 'a')}</g>` }
+];
+
+const QUIZ = [
+  { stop: 'drying', ask: 'What moisture level is coffee dried down to?', choices: ['11%', '3%', '25%'], answer: 0 },
+  { stop: 'pulp-and-ferment', ask: 'In the washed method, how long does the sticky pulp ferment?', choices: ['2 to 3 days', '16 to 36 hours', '10 to 15 minutes'], answer: 1 },
+  { stop: 'roasting', ask: 'At about what temperature does first crack happen?', choices: ['160 °C', '250 °C', '196 °C'], answer: 2 },
+  { stop: 'the-shot', ask: 'A new barista asks how long a shot should run, to start with. What do you say?', choices: ['25 to 30 seconds', '10 to 15 seconds', '45 to 60 seconds'], answer: 0 },
+  { stop: 'filter-coffee', ask: 'What water temperature brews filter coffee?', choices: ['212 °F', '195 to 205 °F', '175 °F'], answer: 1 },
+  { stop: 'the-cup', ask: 'How many roasted beans go into one average cup?', choices: ['7 beans', '700 beans', '70 beans'], answer: 2 }
+];
+
+// The page's own check, as the guide gives it.
+function checkStops(stops, quiz = []) {
+  const nums = t => [...String(t || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]).matchAll(/(\d[\d,]*(?:\.\d+)?)(?:\s*(%|per\s?cent|percent|thousand|million|billion|trillion|quadrillion|k\b))?|([¼½¾⅓⅔⅛⅜⅝⅞①-⑳])/gi)].map(m => { if (m[3]) return m[3]; let n = m[1].replace(/,/g, ''); if (n.includes('.')) n = n.replace(/0+$/, '').replace(/\.$/, '') || '0'; const sc = (m[2] || '').toLowerCase().replace(/\s+/g, ' '); return n + ({'%': '%', 'percent': '%', 'per cent': '%', 'k': ' thousand'}[sc] ?? (sc ? ' ' + sc : '')); });
+  const near = (a, b) => Math.abs(a - b) <= Math.max(0.005 * Math.abs(a), 0.005);
+  let figures = 0, backed = 0; const open = [];
+  for (const s of stops) {
+    const ok = new Set();
+    const onStop = new Set((s.facts || []).flatMap(f => nums(f.quote)));
+    for (const f of s.facts || []) {
+      if (!f.source || f.source === '[check]') continue;
+      const quoted = new Set(nums(f.quote));
+      const r = f.calc && /^[\d\s+\-*/().]+$/.test(f.calc) ? Function('return (' + f.calc + ')')() : null;
+      if (r !== null) for (const x of nums(f.calc))   // a calculation's inputs are quoted on the stop, or are units
+        if (!onStop.has(x) && !['60', '24', '7', '12', '365', '100', '1000'].includes(x)) open.push(s.name + ': ' + x + ' in ' + f.calc + ' is not quoted');
+      for (const n of nums(f.says)) {
+        if (quoted.has(n) || (r !== null && near(+n, r))) ok.add(n);   // in the quote, or the worked result
+        else open.push(s.name + ': ' + n + ' is not in its quote');
+      }
+    }
+    for (const field of ['name', 'measure', 'plain', 'comparison', 'narration', 'tip'])
+      for (const n of nums(s[field])) { figures++; if (ok.has(n)) backed++; else open.push(s.name + ': ' + n); }
+    s.backed = ok;
+  }
+  const low = t => String(t || '').toLowerCase().replace(/["'`’‘“”]/g, '').replace(/\s+/g, ' ').replace(/\.$/, '').trim();
+  const units = c => [...String(c).matchAll(/\d[\d,.]*\s*(?:(?:to|and|or|of|a|the|per)\s+)*([a-z]+)/gi)].map(m => m[1].toLowerCase().slice(0, 4));
+  for (const q of quiz) {     // a choice is true when the stop backs it: its figures with their units, or its words in a quote
+    const s = stops.find(x => x.id === q.stop);
+    if (!s) { open.push('Quiz: no stop ' + q.stop); continue; }
+    const sourced = (s.facts || []).filter(f => f.source && f.source !== '[check]');
+    const said = sourced.map(f => low(f.says + ' ' + f.quote)).join(' ');
+    const holds = c => nums(c).length ? nums(c).every(n => s.backed.has(n)) && units(c).every(u => new RegExp('\\b' + u).test(said))
+      : /[a-z]{3}/.test(low(c)) && sourced.some(f => new RegExp('(^|[^a-z0-9])' + low(c).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9]|$)').test(low(f.quote)));
+    q.choices.forEach((c, k) => { if (holds(c) !== (k === q.answer))
+      open.push('Quiz on ' + s.name + ': "' + c + '" ' + (k === q.answer ? 'is not backed by the stop' : 'is true, but marked wrong')); });
+  }
+  return { figures, backed, open };  // footer: "31 figures on screen, 31 backed by a quoted fact · 5 quiz questions"
+}
+
+const CHECK = checkStops(STOPS, QUIZ);
+const openFor = s => CHECK.open.filter(o => o.startsWith(s.name + ': ') || o.startsWith('Quiz on ' + s.name + ':'));
+
+// ---------- The stage ----------
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N = STOPS.length;
+const pics = $('pics'), frame = $('frame'), strip = $('strip'), scene = $('scene'), bar = $('bar');
+let cur = -1, playing = false, speed = 1;
+let anims = [], timers = [], raf = 0, countEl = null, countText = '', typeT = 0;
+let advT = 0, progA = null, remain = 0, startT = 0;
+
+const calcOf = f => f.calc && /^[\d\s+\-*/().]+$/.test(f.calc) ? Function('return (' + f.calc + ')')() : null;
+function srcHTML(id) {
+  if (id === '[check]') return '<span class="nyc">Not yet checked</span> No source opened';
+  if (id === 'notes') return 'Your message';
+  const s = SOURCES[id]; if (!s) return esc(id);
+  return /^https?:\/\//.test(s.url) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title);
+}
+function dwellMs(s) { const w = s.narration.trim().split(/\s+/).length; return Math.max(5, w / 2.6 + 2.5) * 1000 / speed; }
+
+function clearRun() {
+  anims.forEach(a => { try { a.cancel(); } catch (e) {} }); anims = [];
+  timers.forEach(clearTimeout); timers = [];
+  cancelAnimationFrame(raf); if (countEl) countEl.textContent = countText; countEl = null;
+  clearInterval(typeT);
+}
+
+function makeLayer(s, i) {
+  const d = document.createElement('div'); d.className = 'layer';
+  d.innerHTML = `<svg viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${s.picture}</g></svg>` +
+    `<div class="num">${String(i + 1).padStart(2, '0')}<span> / ${N}</span></div><div class="head">${esc(s.measure)}</div>`;
+  return d;
+}
+
+function runMoment(layer, s) {
+  if (reduced) return;
+  const svg = layer.querySelector('svg'), long = !!s.long, m = s.moment || [];
+  const groups = [1, 2, 3, 4, 5, 6].map(k => [...svg.querySelectorAll('.r' + k)]).filter(g => g.length);
+  if (m.includes('draw')) {
+    const els = [...svg.querySelectorAll('path,line,polyline,polygon,circle,ellipse,rect')].filter(e => !e.matches('.a,.s'));
+    els.forEach((e, j) => {
+      e.setAttribute('pathLength', '1');
+      anims.push(e.animate([{ strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0 }],
+        { duration: (long ? 2200 : 1100), delay: 150 + (j / els.length) * (long ? 1600 : 800), easing: 'ease-in-out', fill: 'backwards' }));
+    });
+    svg.querySelectorAll('.a,.s').forEach(e => anims.push(e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 900, fill: 'backwards' })));
+  }
+  if (m.includes('reveal')) groups.forEach((g, k) => g.forEach(e =>
+    anims.push(e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, delay: 200 + k * 700, easing: 'ease-out', fill: 'backwards' }))));
+  const afterReveal = m.includes('reveal') && groups.length ? 200 + (Math.min(groups.length, long ? 3 : 2) - 1) * 700 : 300;
+  if (m.includes('fill')) svg.querySelectorAll('.f').forEach(e => {
+    const g = m.includes('reveal') ? groups.findIndex(gr => gr.some(x => x.contains(e))) : -1;   // a level inside a revealed part starts when that part appears
+    anims.push(e.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: long ? 4000 : 1600, delay: g >= 0 ? 200 + g * 700 + 300 : afterReveal, easing: 'ease-in-out', fill: 'backwards' }));
+  });
+  if (m.includes('count')) countUp(layer.querySelector('.head'), s.measure, long ? 4000 : 1300, m.includes('fill') ? afterReveal : 250);
+}
+
+function countUp(el, text, dur, delay) {
+  const mt = text.match(/\d[\d,]*(?:\.\d+)?/); if (!mt) return;
+  const target = parseFloat(mt[0].replace(/,/g, '')), dec = (mt[0].split('.')[1] || '').length;
+  const pre = text.slice(0, mt.index), post = text.slice(mt.index + mt[0].length);
+  countEl = el; countText = text;
+  const t0 = performance.now() + delay;
+  const step = now => {
+    const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+    let v = (target * e).toFixed(dec); if (mt[0].includes(',')) v = Number(v).toLocaleString('en-US');
+    el.textContent = pre + v + post;
+    if (p < 1) raf = requestAnimationFrame(step); else { el.textContent = text; countEl = null; }
+  };
+  el.textContent = pre + (0).toFixed(dec) + post;
+  raf = requestAnimationFrame(step);
+}
+
+function typeOut(el, text) {
+  clearInterval(typeT); el.classList.remove('typing');
+  if (reduced) { el.textContent = text; return; }
+  let n = 0; el.textContent = ''; el.classList.add('typing');
+  typeT = setInterval(() => { n += 2; el.textContent = text.slice(0, n); if (n >= text.length) { clearInterval(typeT); el.classList.remove('typing'); } }, 45 / speed);
+}
+
+function go(i, focus = true) {
+  i = Math.max(0, Math.min(N - 1, i));
+  clearRun();
+  const s = STOPS[i]; cur = i;
+  const layers = [...pics.querySelectorAll('.layer')];
+  layers.slice(0, -1).forEach(l => l.remove());          // only the picture on screen may leave; older ones go now
+  const old = layers[layers.length - 1];
+  const layer = makeLayer(s, i);
+  pics.appendChild(layer);
+  if (old) {
+    if (reduced) old.remove();
+    else {
+      const a = old.animate([{ opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }, { opacity: 0, transform: 'scale(.86)', filter: 'blur(4px)' }], { duration: 460, easing: 'ease-in', fill: 'forwards' });
+      a.onfinish = () => old.remove(); anims.push(a);
+    }
+  }
+  if (!reduced) anims.push(layer.animate([{ opacity: 0, transform: 'scale(1.16)', filter: 'blur(12px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }], { duration: 760, easing: 'cubic-bezier(.2,.8,.2,1)' }));
+  runMoment(layer, s);
+  renderCard(s, i); renderScene(); updateStrip();
+  history.replaceState(null, '', '#' + s.id);
+  $('live').textContent = `Step ${i + 1} of ${N}. ${s.name}. ${s.measure}. ${s.narration}`;
+  $('bQuiz').classList.toggle('glow', i === N - 1 && !reduced);
+  if (focus) frame.focus({ preventScroll: true });
+  if (playing) schedule(); else { if (progA) progA.cancel(); progA = null; }
+}
+
+function renderCard(s, i) {
+  $('cStep').textContent = `Step ${i + 1} of ${N}`;
+  $('cNyc').innerHTML = openFor(s).length ? '<span class="nyc">Not yet checked</span>' : '';
+  $('cName').textContent = s.name;
+  $('cPlain').textContent = s.plain;
+  $('cComp').textContent = s.comparison;
+  const tip = $('cTip'); tip.hidden = !s.tip; tip.querySelector('span').textContent = s.tip || '';
+  typeOut($('cNarr'), s.narration);
+  const n = s.facts.length; $('cFacts').textContent = `${n} fact${n === 1 ? '' : 's'} behind this stop`;
+}
+
+function updateStrip() {
+  [...strip.children].forEach((b, k) => b.toggleAttribute('aria-current', false) || (k === cur && b.setAttribute('aria-current', 'step')));
+  const b = strip.children[cur]; if (!b) return;
+  strip.scrollTo({ left: b.offsetLeft - strip.clientWidth / 2 + b.offsetWidth / 2, behavior: reduced ? 'auto' : 'smooth' });
+}
+
+function wrapLabel(name, room) {
+  if (name.length * 6.6 <= room || !name.includes(' ')) return [name];
+  const w = name.split(' '); let best = [name, ''], diff = 1e9;
+  for (let k = 1; k < w.length; k++) { const a = w.slice(0, k).join(' '), b = w.slice(k).join(' '); const d = Math.abs(a.length - b.length); if (d < diff) { diff = d; best = [a, b]; } }
+  return best;
+}
+function renderScene() {
+  const w = Math.max(280, Math.round(scene.clientWidth));
+  const cols = w < 520 ? 5 : Math.max(4, Math.min(7, Math.floor((w - 40) / 96)));
+  const rows = Math.ceil(N / cols), pad = w < 520 ? 40 : 54, rowH = 78, top = 24;
+  const gap = (w - 2 * pad) / (cols - 1);
+  const P = STOPS.map((s, i) => { const r = Math.floor(i / cols); let c = i % cols; if (r % 2) c = cols - 1 - c; return { x: pad + c * gap, y: top + r * rowH }; });
+  const h = top + (rows - 1) * rowH + 56;
+  let segs = '', sts = '';
+  for (let i = 0; i < N - 1; i++) {
+    const a = P[i], b = P[i + 1];
+    let d;
+    if (a.y === b.y) d = `M${a.x},${a.y} Q${(a.x + b.x) / 2},${a.y + (i % 2 ? 9 : -9)} ${b.x},${b.y}`;
+    else { const dir = a.x > w / 2 ? 1 : -1; d = `M${a.x},${a.y} C${a.x + dir * 42},${a.y} ${b.x + dir * 42},${b.y} ${b.x},${b.y}`; }
+    segs += `<path class="seg${i < cur ? ' lit' : ''}" d="${d}"/>`;
+  }
+  STOPS.forEach((s, i) => {
+    const p = P[i], cls = i < cur ? 'past' : i === cur ? 'cur' : '';
+    const lines = wrapLabel(s.name, gap - 8);
+    const label = lines.map((t, k) => `<tspan x="${p.x}" dy="${k ? 14 : 0}">${esc(t)}</tspan>`).join('');
+    sts += `<g class="st ${cls}" data-i="${i}"><circle cx="${p.x}" cy="${p.y}" r="22" fill="transparent"/>` +
+      (i === cur && !reduced ? `<circle class="ring" cx="${p.x}" cy="${p.y}" r="9"/>` : '') +
+      `<circle class="dot" cx="${p.x}" cy="${p.y}" r="${i === cur ? 9 : 7}"/><text x="${p.x}" y="${p.y + 26}" text-anchor="middle">${label}</text></g>`;
+  });
+  scene.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Journey map, step ${cur + 1} of ${N}: ${esc(STOPS[Math.max(cur, 0)].name)}">${segs}${sts}</svg>`;
+}
+scene.addEventListener('click', e => { const g = e.target.closest('.st'); if (g) go(+g.dataset.i); });
+
+// Play, pause and the progress line
+function schedule(resume = false) {
+  clearTimeout(advT);
+  if (!playing || reduced) return;
+  if (!resume || !progA) {
+    remain = dwellMs(STOPS[cur]);
+    if (progA) progA.cancel();
+    progA = bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: remain, fill: 'forwards' });
+  } else progA.play();
+  startT = performance.now();
+  advT = setTimeout(() => { if (cur < N - 1) go(cur + 1, false); else setPlaying(false); }, remain);
+}
+function setPlaying(v) {
+  if (v && reduced) { $('live').textContent = 'Motion is reduced on this device, so the journey does not play by itself. Use Next or the arrow keys.'; v = false; }
+  const was = playing; playing = v;
+  const b = $('bPlay'); b.innerHTML = v ? '❚❚<span class="hide-s"> Pause</span>' : '▶<span class="hide-s"> Play</span>'; b.setAttribute('aria-label', v ? 'Pause' : 'Play');
+  if (v) { if (cur < 0 || (cur === N - 1 && !was && progA === null)) go(0); else schedule(true); }
+  else { clearTimeout(advT); if (progA) { remain -= performance.now() - startT; progA.pause(); } }
+}
+
+// Facts panel
+function buildFacts() {
+  $('fBody').innerHTML = STOPS.map((s, i) => `<section class="fs" id="facts-${s.id}"><h3>${i + 1}. ${esc(s.name)} ${openFor(s).length ? '<span class="nyc">Not yet checked</span>' : ''}</h3><ol>` +
+    s.facts.map(f => { const r = calcOf(f); return `<li><b>${esc(f.says)}</b><blockquote>“${esc(f.quote)}”</blockquote><div class="src">${srcHTML(f.source)}</div>` +
+      (r !== null ? `<div class="calc">Worked out: ${esc(f.calc)} = ${r}</div>` : '') + (f.source === '[check]' ? '<span class="nyc">Not yet checked</span>' : '') + '</li>'; }).join('') +
+    '</ol>' + (openFor(s).length ? `<p class="src">Open: ${openFor(s).map(esc).join('; ')}</p>` : '') + '</section>').join('');
+}
+let lastFocus = null;
+function openOverlay(id) { lastFocus = document.activeElement; $(id).hidden = false; if (playing) setPlaying(false); }
+function closeOverlays() { $('facts').hidden = true; $('quiz').hidden = true; (lastFocus && lastFocus !== document.body ? lastFocus : frame).focus({ preventScroll: true }); }
+function openFacts() {
+  openOverlay('facts');
+  const body = $('fBody'); body.querySelectorAll('.fs').forEach(x => x.classList.remove('here'));
+  const sec = $('facts-' + STOPS[Math.max(cur, 0)].id); sec.classList.add('here'); body.scrollTop = sec.offsetTop - body.offsetTop - 6;
+  $('fClose').focus({ preventScroll: true });
+}
+
+// Quiz
+let qi = 0, score = 0;
+function openQuiz() { openOverlay('quiz'); qi = 0; score = 0; showQ(); }
+function showQ() {
+  const body = $('qBody');
+  if (qi >= QUIZ.length) {
+    body.innerHTML = `<p style="font:600 24px Georgia,serif;margin:14px 0">You got ${score} of ${QUIZ.length}.</p><p>${score === QUIZ.length ? 'Ready for the bar.' : 'Step through the stops you missed, then try again.'}</p><div class="qrow"><button class="btn primary" id="qAgain">Try again</button></div>`;
+    $('qAgain').onclick = () => { qi = 0; score = 0; showQ(); }; $('qAgain').focus({ preventScroll: true }); return;
+  }
+  const q = QUIZ[qi];
+  body.innerHTML = `<p class="src">Question ${qi + 1} of ${QUIZ.length}</p><p style="font:600 20px/1.3 Georgia,serif;margin:4px 0">${esc(q.ask)}</p><div class="qchoices">${q.choices.map((c, k) => `<button data-k="${k}">${esc(c)}</button>`).join('')}</div><div id="qFeed"></div>`;
+  body.querySelectorAll('.qchoices button').forEach(b => b.onclick = () => answer(+b.dataset.k));
+  body.querySelector('.qchoices button').focus({ preventScroll: true });
+}
+function answer(k) {
+  const q = QUIZ[qi], s = STOPS.find(x => x.id === q.stop), right = k === q.answer;
+  if (right) score++;
+  const btns = [...$('qBody').querySelectorAll('.qchoices button')];
+  btns.forEach((b, j) => { b.disabled = true; if (j === q.answer) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); });
+  const digits = (q.choices[q.answer].match(/\d[\d,.]*/g) || []);
+  const f = s.facts.find(x => x.source !== '[check]' && digits.every(d => x.quote.replace(/,/g, '').includes(d.replace(/,/g, '')))) || s.facts[0];
+  $('qFeed').innerHTML = `<p class="qfeed"><b>${right ? 'Right.' : 'Not quite. It is ' + esc(q.choices[q.answer]) + '.'}</b></p><blockquote>“${esc(f.quote)}”</blockquote><div class="src">${srcHTML(f.source)}</div>` +
+    `<div class="qrow"><button class="btn primary" id="qNext">Next question</button><button class="btn" id="qGo">Go to this stop</button></div>`;
+  $('qNext').onclick = () => { qi++; showQ(); };
+  $('qGo').onclick = () => { $('quiz').hidden = true; go(STOPS.indexOf(s)); };
+  $('qNext').focus({ preventScroll: true });
+}
+
+// Wiring
+strip.innerHTML = STOPS.map((s, i) => `<button data-i="${i}"><b>${i + 1}</b>${esc(s.name)}</button>`).join('');
+strip.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
+$('bStart').onclick = () => go(0);
+$('bPrev').onclick = () => go(cur - 1);
+$('bNext').onclick = () => go(cur + 1);
+$('bPlay').onclick = () => setPlaying(!playing);
+$('bSpeed').onclick = () => { speed = speed === 1 ? 1.5 : speed === 1.5 ? 2 : 1; $('bSpeed').textContent = speed + '×'; $('bSpeed').setAttribute('aria-label', 'Speed ' + speed + '×'); if (playing) schedule(); };
+$('cFacts').onclick = openFacts; $('bFacts2').onclick = openFacts;
+$('bQuiz').textContent = `Check yourself (${QUIZ.length})`; $('bQuiz').onclick = openQuiz;
+$('fClose').onclick = closeOverlays; $('qClose').onclick = closeOverlays;
+['facts', 'quiz'].forEach(id => $(id).addEventListener('click', e => { if (e.target.id === id) closeOverlays(); }));
+function closeTitle() { $('title').hidden = true; }
+$('tPlay').onclick = () => { closeTitle(); go(0); setPlaying(true); };
+$('tStep').onclick = () => { closeTitle(); go(0); };
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const overlay = !$('facts').hidden || !$('quiz').hidden;
+  if (e.key === 'Escape') { if (overlay) closeOverlays(); return; }
+  if (!$('title').hidden) return;
+  if (overlay) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  else if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
+  else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); openFacts(); }
+  else if (e.key === 'q' || e.key === 'Q') { e.preventDefault(); openQuiz(); }
+});
+let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(renderScene, 120); });
+addEventListener('hashchange', () => { const k = STOPS.findIndex(s => '#' + s.id === location.hash); if (k >= 0 && k !== cur) { closeTitle(); go(k); } });
+
+// Footer: the check's tally
+const tally = `${CHECK.figures} figures on screen, ${CHECK.backed} backed by a quoted fact · ${QUIZ.length} quiz questions`;
+$('foot').innerHTML = `<p class="tally" id="tally">${tally}</p>` +
+  (CHECK.open.length ? `<p>Still open:</p><ul>${CHECK.open.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : '<p>No figure is waiting for a check.</p>') +
+  `<p>Every figure comes from a public web page, quoted in the facts panel (press F). Sources: ${Object.values(SOURCES).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(' · ')}.</p>` +
+  `<p>A few figures are written in words, as their sources write them (eight months, every eight to ten days, up to four weeks). Each has its quote, but the counter above only counts digits. Comparisons are plain-English judgements, not measurements.</p>`;
+buildFacts();
+const total = STOPS.reduce((t, s) => t + dwellMs(s), 0);
+$('tMeta').textContent = `${N} stops · about ${Math.round(total / 60000)} minutes · press Space to pause`;
+
+// Open on a stop's link, or on the title screen
+const start = STOPS.findIndex(s => '#' + s.id === location.hash);
+renderScene();
+if (start >= 0) { closeTitle(); go(start); }
+else { cur = -1; $('tPlay').focus({ preventScroll: true }); }
+</script>
+</body>
+</html>
