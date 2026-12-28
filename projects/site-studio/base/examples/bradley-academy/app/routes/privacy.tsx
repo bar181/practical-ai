@@ -22,6 +22,7 @@ export default function Privacy() {
         <p>The site is hosted on GitHub Pages, which keeps standard server logs, such as addresses that visit, under GitHub's own privacy statement.</p>
         <h2>Links that leave the site</h2>
         <p>LinkedIn, GitHub and other sites linked from here have their own privacy policies.</p>
+        <p>The research film plays from this site, not from YouTube. Its "Watch on YouTube" link leaves the site.</p>
         <h2>Who runs it</h2>
         <p>{site.labels.operator} Questions: <a href={site.linkedin} rel="noopener">connect on LinkedIn</a>.</p>
       </div>

@@ -4,7 +4,8 @@
 // then teaching at every level and his public roles. Services are on WiseGeo.
 // Research boundary: github.com/bar181/aisp-open-core and github.com/bar181/bar-observatory are
 // public, so anything in them may be used, with a link and its limits; so is the ACL gist
-// (gist.github.com/bar181/ecbc597fc9885810678e83f28e19b6a0). Nothing beyond them: no
+// (gist.github.com/bar181/ecbc597fc9885810678e83f28e19b6a0), and so is the AISP milestone 2 film
+// (youtube.com/watch?v=_vpwk-SB5oE, in assets/videos/; Bradley, 25 December 2026). Nothing beyond them: no
 // proprietary architecture, learning processes, orchestration, optimisation, formulas, thresholds,
 // settings or unpublished results. That work is discussed with research partners, never here.
 // Position: senior agentic engineer and research lead (Bradley, 22 November 2026). He also allows
@@ -80,6 +81,28 @@ export const brand = {
       { href: "https://www.linkedin.com/in/bradaross/", label: "Connect on LinkedIn" },
     ],
   },
+
+  // The research showcase: Bradley's film of AISP's second milestone, on the screen of the opening
+  // scene (Bradley, 25 December 2026). He made the film, published it on YouTube and cleared what it
+  // says for these pages. Every figure here is one the film shows on screen, with the film's own
+  // limits beside it ("single-computer pilot"). Nothing about how it works beyond what the film says.
+  showcase: {
+    // The film, its poster and its captions: assets/videos/<file>.mp4, -poster.webp and .en.vtt.
+    file: "videos/aisp-milestone-2",
+    kicker: "Now showing: AISP milestone 2",
+    title: "Can one AI teach another?",
+    line: "One student got the answers. One got the method. Then the teacher went offline.",
+    stats: [
+      { big: "36%", text: "solved alone, given the answers" },
+      { big: "100%", text: "solved alone, given the method" },
+    ],
+    note: "18,000 trials each, in a single-computer pilot. A film of 2 minutes 40, with captions.",
+    videoLabel: "Film: Can one AI teach another? AISP milestone 2",
+    watch: { href: "https://www.youtube.com/watch?v=_vpwk-SB5oE", label: "Watch on YouTube" },
+    repo: { href: "https://github.com/bar181/practical-ai/tree/main/assets/videos", label: "Find it on GitHub" },
+  },
+  // The same film on Research.
+  showcaseHeading: "The research, on film",
 
   proof: [
     { strong: "Creator", rest: "of AISP, ACL and BAR Observatory" },

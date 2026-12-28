@@ -16,14 +16,6 @@ export type ImageSlot = {
 
 export const imageSlots: ImageSlot[] = [
   {
-    id: "home-hero",
-    page: "Home",
-    where: "Full-screen opening scene, behind the headline",
-    src: "photos/toronto.jpg",
-    alt: "The Toronto skyline at night under a fiery infinity loop, reflected in still water",
-    focus: "72% 55%",
-  },
-  {
     id: "about-portrait",
     page: "About Bradley",
     where: "The portrait in the opening scene",

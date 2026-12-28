@@ -16,9 +16,9 @@ name: Practical AI site on GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["projects/**", "assets/images/**", "README.md", "docs/reports/**", "workshop/tools/build_site.py", ".github/workflows/pages.yml"]
+    paths: ["projects/**", "assets/images/**", "assets/videos/**", "README.md", "docs/reports/**", "workshop/tools/build_site.py", ".github/workflows/pages.yml"]
   pull_request:
-    paths: ["projects/**", "assets/images/**", "README.md", "docs/reports/**", "workshop/tools/build_site.py", ".github/workflows/pages.yml"]
+    paths: ["projects/**", "assets/images/**", "assets/videos/**", "README.md", "docs/reports/**", "workshop/tools/build_site.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
