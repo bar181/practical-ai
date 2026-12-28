@@ -8,13 +8,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from check_journey import calculate, check, numbers  # noqa: E402
+from check_journey import calc_steps, calculate, check, numbers, report, sci_values  # noqa: E402
 from build_explainer import build  # noqa: E402
 from draft_quiz import draft  # noqa: E402
 
 EXAMPLE = HERE.parents[2] / "base" / "examples" / "harbour-lane-bikes" / "journey.json"
 BASE = EXAMPLE.parent
 GOOD = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+ZOOM = HERE.parents[2] / "base" / "examples" / "cosmic-zoom" / "journey.json"
 
 
 def rules(result, kind="errors"):
@@ -459,6 +460,167 @@ class DraftQuiz(unittest.TestCase):
         j["stops"][1]["narration"] += " Most wait 3 minutes."
         with self.assertRaises(ValueError):
             draft(j, BASE)
+
+
+class OpenFigures(unittest.TestCase):
+    """Milestone 3: scientific notation, and figures worked out from figures not yet checked."""
+    AU = {"title": "AU", "url": "https://example.org/au", "opened": "2026-12-28"}
+
+    def journey(self, facts, value=2.992e11):
+        return {"title": "T", "question": "Q?", "axis": {"kind": "size", "scale": "log"}, "yardstick": {"name": "You", "value": 1.7},
+                "sources": {"A": self.AU, "S": {"title": "S", "url": "https://example.org/s"}},
+                "stops": [{"id": f"s{i}", "name": f"Stop", "narration": "N.", "value": v,
+                           "facts": [{"says": f"{v:g} m", "source": "A", "quote": f"{v:g} m"}]} for i, v in ((1, 1.0), (2, 10.0))]
+                         + [{"id": "orbit", "name": "Orbit", "narration": "N.", "measure": "2 AU across", "value": value, "facts": facts}]}
+
+    AUQ = "exactly 149,597,870,700 m"
+
+    def test_scientific_notation_is_read_whole(self):
+        self.assertEqual(round(sci_values("1.6 × 10⁻³⁵ m")[0][0] / 1.6e-35, 6), 1.0)
+        self.assertEqual(sci_values("about 2.992 x 10^11 m")[0][1], {"2.992", "10", "11"})
+        self.assertEqual(sci_values("12,742 km"), [])
+
+    def test_a_calc_from_an_open_figure_is_open_not_an_error(self):
+        facts = [{"says": "2 AU across [check]", "source": "S", "quote": "[check]"},
+                 {"says": "2 AU is about 2.992 × 10¹¹ m", "source": "A", "quote": self.AUQ, "calc": "2 * 149597870700"}]
+        r = check(self.journey(facts))
+        self.assertTrue(r["ok"], r["errors"])
+        self.assertEqual(r["open_checks"], 2)  # the open figure, and the figure worked out from it
+        self.assertIn("worked out from 2", " ".join(w["message"] for w in r["warnings"]))
+
+    def test_a_calc_with_wrong_arithmetic_still_fails_when_open(self):
+        facts = [{"says": "2 AU across [check]", "source": "S", "quote": "[check]"},
+                 {"says": "2 AU is about 3.5 × 10¹¹ m", "source": "A", "quote": self.AUQ, "calc": "2 * 149597870700"}]
+        self.assertIn("J6", rules(check(self.journey(facts, 3.5e11))))
+
+    def test_a_unit_number_stated_by_an_open_fact_is_open(self):
+        facts = [{"says": "60 AU across [check]", "source": "S", "quote": "[check]"},
+                 {"says": "60 AU is about 8.976 × 10¹² m", "source": "A", "quote": self.AUQ, "calc": "60 * 149597870700"}]
+        j = self.journey(facts, 8.976e12)
+        j["stops"][2]["measure"] = "60 AU across"
+        r = check(j)
+        self.assertTrue(r["ok"], r["errors"])
+        self.assertEqual(r["open_checks"], 2)  # 60 is a unit, but here it is the open count of AU
+
+    def test_a_calc_from_a_figure_nobody_states_still_fails(self):
+        facts = [{"says": "2 AU is about 2.992 × 10¹¹ m", "source": "A", "quote": self.AUQ, "calc": "2 * 149597870700"}]
+        self.assertIn("J6", rules(check(self.journey(facts))))
+
+    def test_value_stated_only_by_an_open_fact_is_listed_not_an_error(self):
+        facts = [{"says": "2 AU, about 2.992 × 10¹¹ m, across [check]", "source": "S", "quote": "[check]"}]
+        r = check(self.journey(facts))
+        self.assertTrue(r["ok"], r["errors"])
+        self.assertNotIn("J3", rules(r))
+
+    def test_report_never_says_traced_while_checks_are_open(self):
+        facts = [{"says": "2 AU, about 2.992 × 10¹¹ m, across [check]", "source": "S", "quote": "[check]"}]
+        text = report(check(self.journey(facts)), "j.json")
+        self.assertIn("PASS WITH OPEN CHECKS", text)
+        self.assertNotIn("every figure is traced", text)
+
+
+class CosmicZoom(unittest.TestCase):
+    """The checked journey of Cosmic Zoom: 38 stops, every figure open until its source is quoted."""
+
+    def setUp(self):
+        self.j = json.loads(ZOOM.read_text(encoding="utf-8"))
+        self.r = check(self.j, ZOOM.parent)
+
+    def test_passes_with_every_unquoted_figure_open(self):
+        self.assertTrue(self.r["ok"], self.r["errors"])
+        self.assertEqual(self.r["stops"], 38)
+        self.assertGreater(self.r["open_checks"], 0)
+        self.assertEqual(self.r["sourced"], 0)  # no figure on screen is quoted yet: none may claim to be
+
+    def test_values_run_from_planck_to_the_observable_universe(self):
+        values = [s["value"] for s in self.j["stops"]]
+        self.assertEqual(values, sorted(values))
+        self.assertAlmostEqual(values[0], 1.6e-35)
+        self.assertEqual(next(s["value"] for s in self.j["stops"] if s["id"] == "human"), self.j["yardstick"]["value"])
+
+    def test_build_refuses_without_draft_and_says_draft_with_it(self):
+        page, _ = build(self.j, ZOOM.parent)
+        self.assertIsNone(page)
+        page, _ = build(self.j, ZOOM.parent, draft=True)
+        self.assertIn("DRAFT", page)
+        # the page marks the figures worked out from open ones as open too: it never claims more than the checker
+        self.assertEqual(page.count('"open":true'), self.r["open_checks"])
+        self.assertIn("prefers-reduced-motion", page)
+        self.assertNotIn("<script src", page)
+
+
+class OpenFigureHoles(unittest.TestCase):
+    """Holes an engineer agent found in milestone 3's first round, 28 December 2026, each closed."""
+    LY = "1 light-year = 9460730472580800 metres (exactly)"
+
+    def journey(self, facts, value=4.011e16, measure="4.24 light-years"):
+        return {"title": "T", "question": "Q?", "axis": {"kind": "size", "scale": "log"}, "yardstick": {"name": "You", "value": 1.7},
+                "sources": {"L": {"title": "LY", "url": "https://example.org/ly", "opened": "2026-12-28"},
+                            "S": {"title": "S", "url": "https://example.org/s"}},
+                "stops": [{"id": f"s{i}", "name": "Stop", "narration": "N.", "value": v,
+                           "facts": [{"says": f"{v:g} m", "source": "L", "quote": f"{v:g} m"}]} for i, v in ((1, 1.0), (2, 10.0))]
+                         + [{"id": "star", "name": "Star", "narration": "N.", "measure": measure, "value": value, "facts": facts}]}
+
+    def open_fact(self, quote="[check]"):
+        return {"says": "4.24 light-years away [check]", "source": "S", "quote": quote}
+
+    def calc(self, expr="4.24 * 9460730472580800", says="4.24 light-years is about 4.011 × 10¹⁶ m"):
+        return {"says": says, "source": "L", "quote": self.LY, "calc": expr}
+
+    def assertOpen(self, facts, **kw):
+        r = check(self.journey(facts, **kw))
+        self.assertTrue(r["ok"], r["errors"])
+        self.assertEqual(r["sourced"], 0, "an open figure came out backed")
+        return r
+
+    def test_an_open_facts_own_quote_backs_nothing(self):
+        self.assertOpen([self.open_fact("Proxima Centauri is 4.24 light-years away."), self.calc()])
+
+    def test_an_unrelated_quote_with_the_same_number_does_not_back_an_open_input(self):
+        facts = [self.open_fact(), {"says": "a ticket costs 4.24 dollars", "source": "L", "quote": "The ticket costs 4.24 dollars."}, self.calc()]
+        r = check(self.journey(facts))
+        self.assertIn([2, 2], r["open_facts"])  # the calc is open
+
+    def test_an_open_figure_spelled_from_units_is_open(self):
+        r = check(self.journey([self.open_fact(), self.calc("(12*24+100+24+12)/100 * 9460730472580800")]))
+        self.assertIn([2, 1], r["open_facts"])
+        self.assertIn(4.24, calc_steps("(12*24+100+24+12)/100 * 2"))
+
+    def test_a_correct_sum_is_not_opened_by_an_unrelated_open_figure(self):
+        self.assertNotIn(540, calc_steps("12 * 45 / 60"))  # 12 * 45 holds a quoted 45: not a spelled figure
+
+    def test_an_open_calc_is_still_redone(self):
+        r = check(self.journey([self.open_fact(), {**self.calc(says="about 9 × 10²⁰ m"), "says": "about 9 × 10²⁰ m [check]"}]))
+        self.assertIn("J6", rules(r))
+
+    def test_notation_needs_a_caret_or_superscript(self):
+        self.assertEqual(sci_values("3 x 105 m"), [])
+        self.assertEqual(sci_values("2 × 10 6"), [])
+        self.assertAlmostEqual(sci_values("2 × 10^6")[0][0], 2e6)
+
+    def test_parts_of_notation_do_not_state_a_value(self):
+        r = check(self.journey([{"says": "4.011 × 10¹⁶ m [check]", "source": "S", "quote": "[check]"}], value=4.011, measure="4.011 m"))
+        self.assertIn("J3", rules(r))
+
+    def test_a_superscript_exponent_is_its_own_figure(self):
+        self.assertEqual(numbers("4 × 10¹⁶ m"), ["4", "10", "16"])
+        self.assertNotIn("1016", numbers("10¹⁶"))
+
+    def test_a_fact_that_is_not_an_object_is_an_error_and_indexes_hold(self):
+        j = self.journey([None, self.open_fact(), self.calc()])
+        r = check(j)
+        self.assertIn("J5", rules(r))
+        r = check(self.journey(["text", self.open_fact(), self.calc()]))
+        self.assertFalse(r["ok"])
+        page, _ = build(j, BASE, draft=True)
+        self.assertIsNone(page)
+
+    def test_the_ratio_from_an_open_value_is_marked_on_the_page(self):
+        j = self.journey([self.open_fact(), self.calc()])
+        r = check(j)
+        self.assertEqual(r["open_value_stops"], [2])
+        page, _ = build(j, BASE, draft=True)
+        self.assertIn('"value_open":true', page)
 
 
 if __name__ == "__main__":

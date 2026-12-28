@@ -23,7 +23,7 @@ header .where{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut
 .frame svg{width:88%;height:88%}
 .frame .a{fill:var(--accent)}
 .frame .s{fill:color-mix(in srgb,var(--accent) 28%,transparent)}
-.frame .big{position:absolute;left:18px;bottom:14px;font-size:clamp(20px,3.2vw,40px);font-weight:750;letter-spacing:-.01em;text-shadow:0 2px 18px #000;max-width:80%}
+.frame .big{position:absolute;left:14px;bottom:12px;font-size:clamp(18px,2.7vw,34px);font-weight:750;letter-spacing:-.01em;text-shadow:0 2px 18px #000;max-width:82%;padding:4px 12px;border-radius:10px;background:rgba(6,10,20,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .frame .ghost{position:absolute;right:-8px;bottom:-34px;font-size:clamp(120px,18vw,230px);font-weight:800;line-height:1;color:#ffffff07;font-variant-numeric:tabular-nums;pointer-events:none}
 .frame .num{position:absolute;right:16px;top:12px;font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
 .progress{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent)}
@@ -46,7 +46,7 @@ header .where{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut
 .pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .pill.ok{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent)}
 .pill.open{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
-.ruler{position:relative;height:38px;margin:0 8px}
+.ruler{position:relative;height:38px;margin:18px 8px 0}
 .ruler .track{position:absolute;left:0;right:0;top:18px;height:2px;background:var(--line)}
 .ruler .tick{position:absolute;top:12px;width:2px;height:14px;background:var(--mute);opacity:.55;transform:translateX(-1px)}
 .ruler .marker{position:absolute;top:6px;width:14px;height:26px;border-radius:7px;background:var(--accent);transform:translateX(-7px);transition:left .9s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 18px var(--accent)}
@@ -106,7 +106,7 @@ footer{color:var(--mute);font-size:13px;display:flex;gap:14px;flex-wrap:wrap;jus
 .map .slab{fill:#0e172a;stroke:var(--line);stroke-width:1.5;transition:transform .7s cubic-bezier(.2,.7,.2,1),fill .4s;cursor:pointer}
 .map .slab.past{fill:color-mix(in srgb,var(--accent) 22%,#0e172a)}
 .map .slab.now{fill:var(--accent);stroke:#fff}
-.ruler .mag{position:absolute;top:-14px;transform:translateX(-50%);transition:left .9s cubic-bezier(.2,.7,.2,1);font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+.ruler .mag{position:absolute;top:-14px;transform:translateX(-50%);white-space:nowrap;transition:left .9s cubic-bezier(.2,.7,.2,1);font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
 .controls .quizbtn{border-color:var(--accent)}
 .controls .quizbtn.ready{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent);animation:glow 1.6s ease-in-out 3}
 @keyframes glow{50%{box-shadow:0 0 22px 4px color-mix(in srgb,var(--accent) 60%,transparent)}}
@@ -184,7 +184,7 @@ const J = {"title":"A bike's day at Harbour Lane","question":"What happens to a 
   let i = 0, playing = false, timer = null, typing = null, spi = 0, startAt = 0, dwellMs = 0, raf = 0;
   if (J.theme && J.theme.accent) document.documentElement.style.setProperty('--accent', J.theme.accent);
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const isOpen = f => /\[check\]/.test((f.says||'') + (f.quote||'')) || !f.source || f.source === '[check]';
+  const isOpen = f => f.open === true || /\[check\]/.test((f.says||'') + (f.quote||'')) || !f.source || f.source === '[check]';
   $('title').textContent = J.title; $('introTitle').textContent = J.title; $('introQuestion').textContent = J.question;
   $('note').textContent = J.invented || '';
 
@@ -251,9 +251,12 @@ const J = {"title":"A bike's day at Harbour Lane","question":"What happens to a 
   function yard(s) {
     const y = J.yardstick; if (!y || typeof s.value !== 'number') return '';
     const r = s.value / y.value; if (Math.abs(Math.log10(r)) < 0.05) return 'About the same as ' + y.name.toLowerCase();
+    // The checker marks a stop whose value only an open fact states: the ratio from it is open too.
+    const open = s.value_open === true ? ' (not yet checked)' : '';
     const big = r > 1 ? r : 1 / r;
-    const txt = big >= 1e6 ? big.toExponential(1).replace('e+', ' × 10^') : Math.round(big).toLocaleString('en');
-    return txt + (r > 1 ? ' times larger than ' : ' times smaller than ') + y.name.toLowerCase();
+    const sup = e => String(e).replace(/[-0-9]/g, c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]);
+    const txt = big >= 1e6 ? big.toExponential(1).replace(/e\+(\d+)/, (_, e) => ' × 10' + sup(e)) : Math.round(big).toLocaleString('en');
+    return txt + (r > 1 ? ' times larger than ' : ' times smaller than ') + y.name.toLowerCase() + open;
   }
 
   // Chips and the facts panel.
@@ -261,7 +264,7 @@ const J = {"title":"A bike's day at Harbour Lane","question":"What happens to a 
   stops.forEach((s, k) => { const b = document.createElement('button'); b.textContent = (k + 1) + ' · ' + s.name; b.onclick = () => go(k); chips.appendChild(b); });
   // The rule of check_journey.py J4, for the tally: a figure on screen (with its scale) is backed when a
   // quoted fact on its stop gives it. The checker adds the rest: quotes found in sources, arithmetic redone.
-  const nums = t => [...String(t || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]).matchAll(/(\d[\d,]*(?:\.\d+)?)(?:\s*(%|per\s?cent|percent|thousand|million|billion|trillion|quadrillion|k\b))?|([¼½¾⅓⅔⅛⅜⅝⅞①-⑳])/gi)].map(m => { if (m[3]) return m[3]; let n = m[1].replace(/,/g, ''); if (n.includes('.')) n = n.replace(/0+$/, '').replace(/\.$/, '') || '0'; const sc = (m[2] || '').toLowerCase().replace(/\s+/g, ' '); return n + ({'%': '%', 'percent': '%', 'per cent': '%', 'k': ' thousand'}[sc] ?? (sc ? ' ' + sc : '')); });
+  const nums = t => [...String(t || '').replace(/(\d)(?=[⁰¹²³⁴⁵⁶⁷⁸⁹⁻])/g, '$1 ').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]).matchAll(/(\d[\d,]*(?:\.\d+)?)(?:\s*(%|per\s?cent|percent|thousand|million|billion|trillion|quadrillion|k\b))?|([¼½¾⅓⅔⅛⅜⅝⅞①-⑳])/gi)].map(m => { if (m[3]) return m[3]; let n = m[1].replace(/,/g, ''); if (n.includes('.')) n = n.replace(/0+$/, '').replace(/\.$/, '') || '0'; const sc = (m[2] || '').toLowerCase().replace(/\s+/g, ' '); return n + ({'%': '%', 'percent': '%', 'per cent': '%', 'k': ' thousand'}[sc] ?? (sc ? ' ' + sc : '')); });
   const FIELDS = ['name', 'measure', 'plain', 'comparison', 'narration', 'tip'];
   const picText = s => [...String(s.picture || '').matchAll(/<\s*(?:text|title|desc|tspan)\b[^>]*>([\s\S]*?)<\s*\/\s*(?:text|title|desc|tspan)\s*>/gi)].map(m => m[1].replace(/<[^>]+>/g, ' ')).join(' ');
   const shown = s => FIELDS.flatMap(fl => nums(s[fl])).concat(nums(picText(s)));
@@ -273,7 +276,8 @@ const J = {"title":"A bike's day at Harbour Lane","question":"What happens to a 
       const src = (J.sources || {})[f.source] || {};
       const where = (src.url && /^https?:\/\//i.test(src.url) ? `<a href="${esc(src.url)}" rel="noopener">${esc(src.title || src.url)}</a>` : esc(src.title || 'Not yet sourced')) + (src.said ? ` (${esc(src.said)})` : '');
       const calc = f.calc ? ` <span class="src">Worked out: ${esc(String(f.calc).replace(/\*/g, '×').replace(/\//g, '÷'))}.</span>` : '';
-      return `<li>${esc(f.says)}${isOpen(f) ? '<span class="pill open">Not yet checked</span>' : ''}<br><span class="src">${f.quote ? `<q>${esc(f.quote)}</q> · ` : ''}${where}</span>${calc}</li>`;
+      const said = String(f.says || '').replace(/\s*\[check\]\s*/g, ' ').trim(), q = String(f.quote || '').replace(/\s*\[check\]\s*/g, ' ').trim();
+      return `<li>${esc(said)}${isOpen(f) ? '<span class="pill open">Not yet checked</span>' : ''}<br><span class="src">${q ? `<q>${esc(q)}</q> · ` : (f.quote ? 'No quote yet · ' : '')}${where}</span>${calc}</li>`;
     }).join('');
     return `<div id="f-${esc(s.id)}"><h3>${k + 1}. ${esc(s.name)}</h3><ol>${items || '<li>No figures on this stop.</li>'}</ol></div>`;
   }).join('');
@@ -361,7 +365,7 @@ const J = {"title":"A bike's day at Harbour Lane","question":"What happens to a 
     if (scene) scene(k);
     // On a log axis with a yardstick, the power of ten, worked out from the stop's stated value.
     $('mag').textContent = J.yardstick && scale === 'log' && s.value > 0 ? 'about 10' + String(Math.round(Math.log10(s.value))).replace(/[-0-9]/g, c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]) : '';
-    $('mag').style.left = pos(k) + '%';
+    $('mag').style.left = Math.min(92, Math.max(8, pos(k))) + '%';
     if (k === n - 1 && quiz.length) $('quizbtn').classList.add('ready');
     [...chips.children].forEach((c, m) => { if (m === k) { c.setAttribute('aria-current', 'step'); chips.scrollTo({left: c.offsetLeft - chips.offsetLeft - (chips.clientWidth - c.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth'}); } else c.removeAttribute('aria-current'); });
     const text = s.narration + (k === n - 1 && J.closing ? ' ' + J.closing : '');

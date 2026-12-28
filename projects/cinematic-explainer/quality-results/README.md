@@ -4,8 +4,27 @@ What has been checked for each level, who ran it, and where the raw evidence is.
 [`runs/`](runs/) is edited after the run that made it. Each level's summary is also in
 `_build/site.json` under `evidence`, which the README's status and the website show.
 
-**Milestone 1 was run by AI on 23 December 2026, milestone 2 on 24 December 2026. No person has
-tried any level yet.** Milestone 1's runs and reviews are in the git history.
+**Milestone 1 was run by AI on 23 December 2026, milestone 2 on 24 December 2026, milestone 3 on
+28 December 2026. No person has tried any level yet.** Milestone 1's runs and reviews, and milestone
+2's Level 3 run, are in the git history.
+
+## Milestone 3: Cosmic Zoom as a journey file
+
+[`base/examples/cosmic-zoom/`](../base/examples/cosmic-zoom/): the 38 stops of Cosmic Zoom in the
+journey format, on a log axis with "You" as the yardstick, built on the stage as a draft.
+
+| What | Result |
+| --- | --- |
+| The checker | `38 stops, 87 figures on screen, 0 traced to a quoted source, 69 marked [check].` No errors. The build refuses without `--draft` |
+| Why nothing is quoted | The run could not open the 38 source pages: a permission request went unanswered in an unattended run. Two pages came back and are quoted exactly: the light-year and the astronomical unit |
+| What the page says | "87 figures on screen, 0 backed by a quoted fact · 87 not yet checked", a badge on every stop, "(not yet checked)" on 37 ratio lines, DRAFT in the footer |
+| New rules | Scientific notation read whole; a figure worked out from an open figure stays open; the page marks exactly the checker's open facts and open values |
+| Attacked | An engineer agent, two rounds: 13 holes in round 1, all closed with tests; round 2 found 2 deliberate respellings that still pass (documented limits), 1 false open and 1 page-tally mismatch (both fixed). [The record](runs/level-3-run.md) |
+| Quality | An independent reviewer: honest about what is unchecked, "very"; less memorable than the original, which has a continuous zoom, a voice and music the stage lacks. [The review](runs/review-3.md) |
+| Captures | [Desktop](runs/cosmic-zoom-desktop.webp), [a worked-out size](runs/cosmic-zoom-nearest-star.webp), [the facts panel](runs/cosmic-zoom-facts.webp), [phone](runs/cosmic-zoom-phone.webp) |
+
+No blind comparison was run for this milestone: Level 1's guide did not change, and the baseline's
+request was about coffee, not scale.
 
 ## Why a chatbot alone falls short
 
@@ -31,7 +50,7 @@ depth ([the verdicts](runs/blind-review.md)). Not a clear choice, so the pull re
 | --- | --- | --- | --- | --- |
 | 1 | Pass | Three fresh AI sessions, two inputs, each reading the guide in place of the link: the baseline's coffee request with web access (twice: before and after the review fixes) and an invented clinic's notes. No errors, no outside requests, phone and reduced motion fine; 79 of 79, 71 of 71 and 67 of 67 figures backed, 6 quiz questions each. Path and timeline scenes chosen by kind | Blind reviewers: preferred, slightly, twice; the second found it more striking. Rubric below | [run 1](runs/level-1-run-1.md), [run 2](runs/level-1-run-2.md), [run 3](runs/level-1-run-3.md), [blind](runs/blind-review.md) |
 | 2 | Pass | Simulated: fresh sessions set up as a Claude Project. Round 1, T1 to T8: 7 pass, T3 failed strictly. After fixes, round 2, T3, T6 and T8: all pass; the checker on the T8 file: ok, 29 of 29, 7 quiz questions | Rubric below | [runs](runs/level-2-run.md) |
-| 3 | Pass | 67 tests pass. A fresh agent built an 11-stop layers journey with every moment and a 10-question quiz (38 of 38 traced), met the contract except a phone label (fixed), and made 34 attempts on J10 and J11: 16 of 22 holes closed with tests, six documented limits | Rubric below | [run](runs/level-3-run.md) |
+| 3 | Pass | 87 tests pass. Milestone 3: a fresh agent checked the Cosmic Zoom page against the contract (met) and attacked the open-figure rules in two rounds: 13 holes closed with tests, 2 deliberate respellings left as documented limits. Milestone 2's agent (in the git history) built an 11-stop layers journey and closed 16 of 22 holes in J10 and J11 | Rubric below | [run](runs/level-3-run.md) |
 
 ## Level 2 on each platform
 
@@ -53,19 +72,24 @@ The test scripts: [`level-2-tests.md`](level-2-tests.md).
 
 Scored by reviewers who did not build it, with evidence for each line
 (`projects/agentic-process/base/LEVELS.md`). Milestone 2's rounds are [here](runs/review-1.md) and
-[here](runs/review-2.md), unedited. Two AI rounds are the limit for a milestone; the rest needs a
+[here](runs/review-2.md), milestone 3's [here](runs/review-3.md), unedited. Two AI rounds are the limit for a milestone; the rest needs a
 person.
 
-| Criterion | Target | Milestone 1, round 2 | Milestone 2, round 1 | Milestone 2, round 2 |
-| --- | --- | --- | --- | --- |
-| Level 1: immediate value | 95 | 82 | 80 | 85 |
-| Level 1: zero configuration | 100 | 85 | 84 | 86 |
-| Level 2: practical business value | 90 | 74 | 75 | 76 |
-| Level 2: personal assistant usability | 90 | 68 | 70 | 74 |
-| Level 3: engineering utility | 90 | 80 | 82 | 86 |
-| Level 3: integration flexibility | 90 | 82 | 82 | 83 |
-| Differentiation between levels | 95 | 85 | 86 | 87 |
-| Consistency with the tool's purpose | 95 | 80 | 78 | 81 |
+| Criterion | Target | Milestone 1, round 2 | Milestone 2, round 1 | Milestone 2, round 2 | Milestone 3 |
+| --- | --- | --- | --- | --- | --- |
+| Level 1: immediate value | 95 | 82 | 80 | 85 | 84 |
+| Level 1: zero configuration | 100 | 85 | 84 | 86 | 86 |
+| Level 2: practical business value | 90 | 74 | 75 | 76 | 75 |
+| Level 2: personal assistant usability | 90 | 68 | 70 | 74 | 73 |
+| Level 3: engineering utility | 90 | 80 | 82 | 86 | 87 |
+| Level 3: integration flexibility | 90 | 82 | 82 | 83 | 83 |
+| Differentiation between levels | 95 | 85 | 86 | 87 | 86 |
+| Consistency with the tool's purpose | 95 | 80 | 78 | 81 | 78 |
+
+Milestone 3's scores were given before the fixes in its review record; its rounds were spent on the
+engineer agent's attacks on Level 3, so the quality review was not run a second time. Consistency
+was marked down for the status files not yet updated (now fixed) and for a flagship example with no
+figure quoted (milestone 4).
 
 **Fixed after round 1:** the stage let the frame cover the card at laptop widths (now checked at
 900, 1024, 1280 and 1440 px on every stop, no overlap); the worked example's quiz broke its own
@@ -98,5 +122,7 @@ words are not counted. Each needs a person or a later milestone.
 - ChatGPT, Gemini, Grok, GrokBot and Muse; a live Claude Project.
 - The README's prompt sent word for word with its link: it can only be fetched from `main` after merge.
 - Python 3.9: written for it, run on 3.13.
+- Cosmic Zoom's 38 source pages: not opened in this run, so none of its figures is quoted yet.
+- At phone width the ruler starts below the first screen, under the controls; it shows on scroll.
 - Numbers written as words are not counted, and `url` and `said` sources are not opened by the
-  checker. J10 and J11 match class names, figures and words, not meaning. All documented limits.
+  checker. A figure deliberately respelled as a sum of units can pass as backed. J10 and J11 match class names, figures and words, not meaning. All documented limits.

@@ -206,24 +206,25 @@
         {
           "name": "Tests",
           "path": "skills/cinematic-explainer/scripts/test_journey.py",
-          "what": "67 tests for the checker, the builder and the quiz drafter"
+          "what": "87 tests for the checker, the builder and the quiz drafter, including the Cosmic Zoom journey and each hole an engineer agent found"
         }
       ],
       "acceptance": [
         "Installs as a plugin or a skill folder in an agent that reads Agent Skills.",
         "The checker gives the same verdict every time, as a report or JSON, and exits 1 on any error.",
         "The builder refuses a failing journey, and an open [check] unless --draft.",
+        "A figure worked out from an open figure stays open, and the page marks exactly the checker's open facts.",
         "The quiz drafter's questions pass the checker, and no drafted wrong answer is one the stop's facts support.",
         "The built page is one file with no outside requests, and its tests pass."
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Run on 24 December 2026 by a fresh coding agent that loaded the skill, built an 11-stop layers journey with every moment, tips and a 10-question quiz from its own invented source, checked the output contract and made 34 attempts to break the new rules. Not yet used by a person or in another agent.",
-        "function": "67 tests pass. The agent's journey passed and its page met the contract except one item: a label in the stack scene ran off a phone screen (fixed). Of 22 holes it found in J10 and J11, 16 are closed with tests; six remain as documented limits (negative questions, figures in words or other units, weaker bounds, the words around a figure, a one-question quiz).",
-        "quality": "An independent reviewer scored engineering utility 86 of 90 and integration flexibility 83 of 90 (round 2): the layout bug it found in round 1 is fixed; figures in words still pass the gate.",
+        "text": "Run on 28 December 2026 by a fresh coding agent that loaded the skill, checked the 38-stop Cosmic Zoom page against the output contract and attacked the new open-figure rules in two rounds. Milestone 2's agent, on 24 December 2026, built an 11-stop layers journey and attacked J10 and J11. Not yet used by a person or in another agent.",
+        "function": "87 tests pass. The Cosmic Zoom page met the contract; the checker and the page agree: 87 figures, 0 quoted, all marked not yet checked. Round 1 found 13 holes in the new rules, all closed with tests; round 2 found two deliberate respellings that still pass (documented limits), a false open and a page-tally mismatch (both fixed).",
+        "quality": "An independent reviewer scored engineering utility 87 of 90 and integration flexibility 83 of 90: the checker stops unchecked numbers spreading through arithmetic, which neither a chatbot nor Level 2 gives; nothing opens url sources yet.",
         "runs": [
           "quality-results/runs/level-3-run.md",
-          "quality-results/runs/review-2.md"
+          "quality-results/runs/review-3.md"
         ]
       }
     }

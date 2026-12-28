@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+<title id="t">An unchecked figure stays unchecked through arithmetic</title>
+<desc id="d">An animated card, played once, from the Cosmic Zoom journey. Three cards join left to right. One, in orange: Proxima Centauri is 4.24 light-years away, not yet checked, because nobody has copied the source's sentence yet. Two, in green: one light-year is 9,460,730,472,580,800 metres, quoted word for word from the source. Three, the result the checker works out: 4.24 times one light-year is about 4.011 times ten to the sixteenth metres. The checker redoes the sum, and because one input is unchecked, the result turns orange too: not yet checked. Under it, the tally for the whole journey: 38 stops, 87 figures on screen, 0 quoted yet, every one marked not yet checked on the page.</desc>
+<!-- Made from projects/agentic-process/templates/gist-visual.svg. Plays once and ends on a frame that
+     reads on its own; with reduced motion it shows that frame at once. No script: GitHub runs none. -->
+<style>
+  .bg { fill: #111520 }
+  .card { fill: #1a2030; stroke: #2c3448; stroke-width: 2 }
+  .open { stroke: #f3a64a }
+  .ok { stroke: #3fd0b6 }
+  .k { font: 700 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .12em; fill: #9aa6b8 }
+  .h { font: 700 28px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f3f5f9 }
+  .s { font: 500 17px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #c3ccd9 }
+  .m { font: 600 15px/1 ui-monospace, "SF Mono", Menlo, monospace; fill: #c3ccd9 }
+  .po { font: 700 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f3a64a }
+  .pk { font: 700 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #3fd0b6 }
+  .op { font: 800 40px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #9aa6b8 }
+  .title { font: 800 34px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f3f5f9 }
+  .tally { font: 600 17px/1 ui-monospace, "SF Mono", Menlo, monospace; fill: #c3ccd9 }
+  @media (prefers-reduced-motion: no-preference) {
+    .in { opacity: 0; animation: in .7s cubic-bezier(.22,1,.36,1) forwards }
+    .c1 { animation-delay: .3s } .c2 { animation-delay: .9s } .c3 { animation-delay: 1.6s } .c4 { animation-delay: 2.9s } .c5 { animation-delay: 3.4s }
+    .late { opacity: 0; animation: in .5s ease-out 2.6s forwards }
+    .turn { animation: turn .6s ease-out 2.5s both }
+  }
+  @keyframes in { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+  @keyframes turn { from { stroke: #2c3448 } to { stroke: #f3a64a } }
+</style>
+<rect class="bg" width="1200" height="520" rx="28"/>
+<text class="title in" x="60" y="84">An unchecked figure stays unchecked through arithmetic</text>
+
+<g class="in c1"><rect class="card open" x="60" y="130" width="330" height="230" rx="20"/>
+  <text class="k" x="88" y="170">FROM A SOURCE NOT YET QUOTED</text>
+  <text class="h" x="88" y="216">4.24 light-years</text>
+  <text class="s" x="88" y="250">Proxima Centauri, the</text>
+  <text class="s" x="88" y="274">nearest star</text>
+  <rect x="88" y="306" width="150" height="30" rx="15" fill="#3a2a12"/><text class="po" x="102" y="326">Not yet checked</text></g>
+
+<text class="op in c2" x="408" y="258">×</text>
+
+<g class="in c2"><rect class="card ok" x="450" y="130" width="330" height="230" rx="20"/>
+  <text class="k" x="478" y="170">QUOTED WORD FOR WORD</text>
+  <text class="h" x="478" y="216">1 light-year</text>
+  <text class="m" x="478" y="250">= 9460730472580800</text>
+  <text class="m" x="478" y="274">metres (exactly)</text>
+  <rect x="478" y="306" width="82" height="30" rx="15" fill="#123a33"/><text class="pk" x="492" y="326">Quoted</text></g>
+
+<text class="op in c3" x="798" y="258">=</text>
+
+<g class="in c3"><rect class="card turn" x="840" y="130" width="300" height="230" rx="20"/>
+  <text class="k" x="868" y="170">REDONE BY THE CHECKER</text>
+  <text class="h" x="868" y="216">4.011 × 10¹⁶ m</text>
+  <text class="s" x="868" y="250">the stop's size on the</text>
+  <text class="s" x="868" y="274">axis, worked out</text>
+  <g class="late"><rect x="868" y="306" width="150" height="30" rx="15" fill="#3a2a12"/><text class="po" x="882" y="326">Not yet checked</text></g></g>
+
+<text class="s in c4" x="60" y="410">One open input makes the result open. The page marks exactly what the checker holds open.</text>
+<text class="tally in c5" x="60" y="458">Cosmic Zoom: 38 stops · 87 figures on screen · 0 quoted yet · 87 marked "Not yet checked"</text>
+</svg>

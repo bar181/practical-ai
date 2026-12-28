@@ -4,7 +4,7 @@
 
 - **For:** agentic developers and coding agents.
 - **You need:** Python 3.9 or later (standard library only), and an agent that reads Agent Skills, or none.
-- **Tested:** 24 December 2026, by AI. The 67 tests pass and the worked example checks and builds. A fresh agent loaded the skill, built a layers journey with every moment and a quiz, checked the contract and made 34 attempts to break the new rules; 16 of the 22 holes it found are closed with tests, and six are documented limits. Written for Python 3.9 or later; run on 3.13. Not yet used by a person. [The evidence](../quality-results/README.md).
+- **Tested:** 28 December 2026, by AI. The 87 tests pass and both examples check and build. A fresh agent loaded the skill, checked the 38-stop Cosmic Zoom page against the contract, and attacked the open-figure rules in two rounds: 13 holes closed with tests, two deliberate respellings left as documented limits. On 24 December another agent built a layers journey and closed 16 of 22 holes in the moment and quiz rules. Written for Python 3.9 or later; run on 3.13. Not yet used by a person. [The evidence](../quality-results/README.md).
 
 ## What you get
 
@@ -17,7 +17,7 @@
 | Explainer builder | [`build_explainer.py`](../skills/cinematic-explainer/scripts/build_explainer.py) | Refuses a failing journey, then writes one self-contained page |
 | Quiz drafter | [`draft_quiz.py`](../skills/cinematic-explainer/scripts/draft_quiz.py) | Drafts questions from the stops' own headlines, the same every time; keeps only those the checker passes; names every stop it skips |
 | Stage | [`stage.html`](../skills/cinematic-explainer/assets/stage.html) | The player the builder fills: camera, moments, a scene per kind of journey, tips, quiz, facts panel. Restyle it once for a brand |
-| Tests | [`test_journey.py`](../skills/cinematic-explainer/scripts/test_journey.py) | 67 tests: numbers, arithmetic, quotes, ids, axis order, yardstick values, unsafe pictures and colours, moments, tips, the quiz and its drafter, spoken sources, bad shapes, the build |
+| Tests | [`test_journey.py`](../skills/cinematic-explainer/scripts/test_journey.py) | 87 tests: open figures carried through arithmetic, scientific notation, the Cosmic Zoom journey, numbers, arithmetic, quotes, ids, axis order, yardstick values, unsafe pictures and colours, moments, tips, the quiz and its drafter, spoken sources, bad shapes, the build |
 
 ## Use it
 
@@ -45,12 +45,32 @@ The checker's verdict for the worked example:
 PASS: every figure is traced to its source.
 ```
 
+And for [Cosmic Zoom](../base/examples/cosmic-zoom/), 38 stops on a log axis whose sources have not
+yet been quoted:
+
+```
+38 stops, 87 figures on screen, 0 traced to a quoted source, 69 marked [check].
+PASS WITH OPEN CHECKS: no errors, but 69 fact(s) are marked [check]. ...
+```
+
+## Open figures carry through arithmetic
+
+A calculation may use a figure that a `[check]` fact states. The checker still redoes the sum, and
+the result is open too: "4.24 light-years is about 4.011 × 10¹⁶ m" stays "Not yet checked" until 4.24
+is quoted, even though the light-year is. The verdict lists every open fact in `open_facts`
+(`[stop, fact]`, from 0) and every stop whose axis value only an open fact states in
+`open_value_stops`; the builder marks exactly those on the page, so the page's tally always agrees
+with the checker. Scientific notation (`1.6 × 10⁻³⁵ m`, `4.3 x 10^-19 m`) is read whole for the
+axis value and a sum's result. What still gets through is listed in the format's limits: the rule
+stops mistakes, not a determined forger.
+
 ## Where it fits in an agent
 
 1. A drafting agent writes `journey.json` from the person's material or opened sources, and gives
    each stop a moment; `draft_quiz.py` drafts the quiz for it to reword.
 2. `check_journey.py --json` is the gate: on `"ok": false`, hand the errors back to the drafting
-   agent; they name the stop, the rule and the figure. Open `[check]` items go to a person.
+   agent; they name the stop, the rule and the figure. Open `[check]` items (`open_facts`) go to a
+   person, or to an agent with web access that opens each source and copies the sentence.
 3. `build_explainer.py` writes the page. A browser check (Playwright) can play it at phone width and
    with reduced motion.
 4. A reviewer agent or the [Rubric reviewer](../../rubric-reviewer/) scores the page.

@@ -17,7 +17,8 @@ This script gives the same verdict every time. It checks that:
       appear in that file word for word
   J6  every calculation is redone here: it uses at least one quoted figure, its other inputs
       are quoted on the stop or are units such as 60 or 1000, and its result matches
-  J7  anything marked [check] is listed as open; a build refuses it unless --draft
+  J7  anything marked [check] is listed as open; a build refuses it unless --draft. A figure
+      worked out from an open figure is open too: the arithmetic is redone, the result not trusted
   J8  narration is short enough to read while the stop is on screen (40 words)
   J9  pictures are plain SVG drawing: no script, style, event handler, link, url() or embed;
       theme.accent is a hex colour; a source url is http or https;
@@ -45,6 +46,12 @@ import sys
 from pathlib import Path
 
 SUPERSCRIPT = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
+SUPER_RUN = re.compile(r"(?<=\d)(?=[⁻⁰¹²³⁴⁵⁶⁷⁸⁹])")
+
+
+def plain(text: str) -> str:
+    """Superscripts as plain digits, an exponent kept apart from its base: '10¹⁶' -> '10 16', not '1016'."""
+    return SUPER_RUN.sub(" ", str(text)).translate(SUPERSCRIPT)
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 HEX = re.compile(r"^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -73,8 +80,8 @@ def picture_parts(picture: str) -> tuple[set[str], str]:
 def unit_after(text: str) -> list[str]:
     """The word after each figure: '8 hours' -> ['hour'], '18 g in' -> ['g']."""
     out = []
-    for m in FIGURE.finditer(str(text).translate(SUPERSCRIPT)):
-        words = re.findall(r"[a-z]+", str(text).translate(SUPERSCRIPT)[m.end():m.end() + 30].lower())
+    for m in FIGURE.finditer(plain(text)):
+        words = re.findall(r"[a-z]+", plain(text)[m.end():m.end() + 30].lower())
         words = [w for w in words if w not in SKIP_UNIT]
         if words and not m.group(2):
             out.append(words[0][:4] if len(words[0]) > 4 else words[0])
@@ -108,7 +115,7 @@ def numbers(text: str) -> list[str]:
     if not text:
         return []
     out = []
-    for raw, scale, glyph in FIGURE.findall(str(text).translate(SUPERSCRIPT)):
+    for raw, scale, glyph in FIGURE.findall(plain(text)):
         if glyph:
             out.append(glyph)
             continue
@@ -122,6 +129,68 @@ def numbers(text: str) -> list[str]:
 def value_of(token: str) -> float | None:
     m = re.match(r"[\d.]+", token)
     return float(m.group(0)) if m else None
+
+
+SCI = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(?:×|x|\*)\s*10(?:\s*\^\s*\{?\s*([-−]?\d+)\}?|([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))")
+MULTIPLIER = {"%": 1.0, " thousand": 1e3, " million": 1e6, " billion": 1e9, " trillion": 1e12, " quadrillion": 1e15}
+
+
+def sci_values(text: str) -> list[tuple[float, set[str]]]:
+    """Figures in scientific notation, each as one value and the plain figures it is made of:
+    '1.6 × 10⁻³⁵ m' -> [(1.6e-35, {'1.6', '10', '35'})]. Numbers like these are read whole for
+    the yardstick (J3) and for a calculation's result (J6); on screen each part is still a figure."""
+    out = []
+    for m in SCI.finditer(str(text)):
+        mantissa = float(m.group(1).replace(",", ""))
+        exponent = (m.group(2) or m.group(3)).translate(SUPERSCRIPT).replace("−", "-")
+        out.append((mantissa * 10 ** int(exponent), set(numbers(m.group(0)))))
+    return out
+
+
+def full_value(token: str) -> float | None:
+    """A figure's value with its scale: '10 million' -> 10000000.0, '45%' -> 45.0."""
+    v = value_of(token)
+    if v is None:
+        return None
+    for suffix, factor in MULTIPLIER.items():
+        if token.endswith(suffix):
+            return v * factor
+    return v
+
+
+def values_in(text: str) -> list[float]:
+    """Every value a text states: its figures with their scale, and its scientific notation read whole
+    (the parts of '1.6 × 10⁻³⁵' are not values on their own)."""
+    rest = SCI.sub(" ", str(text))
+    vals = [v for v in (full_value(t) for t in numbers(rest)) if v is not None]
+    return vals + [v for v, _ in sci_values(text)]
+
+
+def calc_steps(expression: str) -> list[float]:
+    """The value of every part of a calculation made only of unit numbers, and of the whole:
+    '(24 + 24 + 12) * 7' -> [420, 60, 48, ...]. A figure spelled from units ('(24+24+12)' for 60)
+    is found this way. A part that holds a quoted figure is not listed ('12 * 45' is not 540 here),
+    so a correct sum is not marked open by an unrelated open figure."""
+    out: list[float] = []
+    whole = ast.parse(str(expression), mode="eval").body if str(expression).strip() else None
+
+    def walk(node):
+        leaves = [n.value for n in ast.walk(node) if isinstance(n, ast.Constant)]
+        units_only = all(str(int(v)) in UNIT_CONSTANTS if float(v).is_integer() else False for v in leaves)
+        if node is whole or units_only:
+            try:
+                out.append(calculate(ast.unparse(node)))
+            except (ValueError, SyntaxError, ZeroDivisionError, OverflowError):
+                pass
+        for child in ast.iter_child_nodes(node):
+            walk(child)
+    if whole is not None:
+        walk(whole)
+    return out
+
+
+def close(a: float, b: float) -> bool:
+    return a == b or (b != 0 and abs(a - b) <= 0.005 * abs(b))
 
 
 def normalise(text: str) -> str:
@@ -168,6 +237,8 @@ def check(journey: dict, base: Path | None = None) -> dict:
     errors: list[dict] = []
     warnings: list[dict] = []
     open_checks: list[dict] = []
+    open_facts: list[list[int]] = []  # [stop, fact], counted from 0: the builder marks these on the page
+    open_value_stops: list[int] = []  # stops whose value only an open fact states: the page marks the ratio
 
     def err(rule, stop, message):
         errors.append({"rule": rule, "stop": stop, "message": message})
@@ -177,7 +248,7 @@ def check(journey: dict, base: Path | None = None) -> dict:
 
     # J1: the frame of the journey
     if not isinstance(journey, dict):
-        return {"ok": False, "stops": 0, "figures": 0, "sourced": 0, "open_checks": 0, "quiz": 0,
+        return {"ok": False, "stops": 0, "figures": 0, "sourced": 0, "open_checks": 0, "quiz": 0, "open_facts": [], "open_value_stops": [],
                 "errors": [{"rule": "J1", "stop": None, "message": "a journey is one JSON object"}], "warnings": []}
     for field in ("title", "question"):
         if not str(journey.get(field, "")).strip():
@@ -289,24 +360,46 @@ def check(journey: dict, base: Path | None = None) -> dict:
         if not isinstance(facts, list):
             err("J5", label, "facts must be a list")
             facts = []
-        facts = [x for x in facts if isinstance(x, dict)]
+        for f_index, fact in enumerate(facts, start=1):
+            if not isinstance(fact, dict):
+                err("J5", f"{label}, fact {f_index}", "a fact must be an object with says, source and quote")
         backed: set[str] = set()
         pending: set[str] = set()
         stated: list[float] = []
         stop_quoted: set[str] = set()
+        open_values: list[float] = []  # values stated by facts not yet checked: a calc from them stays open
+        def is_open(fact: dict) -> bool:
+            return CHECK_MARK in str(fact.get("says", "")) + str(fact.get("quote", "")) or fact.get("source") in (None, "", CHECK_MARK)
         for fact in facts:
-            stop_quoted.update(numbers(fact.get("quote", "")))
+            if not isinstance(fact, dict):
+                continue
+            if is_open(fact):  # an open fact's quote is not yet the source's words: it backs nothing
+                open_values.extend(values_in(str(fact.get("says", ""))))
+            else:
+                stop_quoted.update(numbers(fact.get("quote", "")))
         for f_index, fact in enumerate(facts, start=1):
+            if not isinstance(fact, dict):
+                continue
             where = f"{label}, fact {f_index}"
             says = str(fact.get("says", ""))
             src_id = fact.get("source")
             quote = str(fact.get("quote", ""))
             if CHECK_MARK in says or CHECK_MARK in quote or src_id in (None, "", CHECK_MARK):
                 open_checks.append({"stop": label, "says": says})
+                open_facts.append([index - 1, f_index - 1])
                 pending.update(numbers(says))
+                if fact.get("calc"):  # open or not, arithmetic is redone
+                    try:
+                        result = calculate(fact["calc"])
+                        if not ([n for n in numbers(says) if matches(result, n)] or [1 for v, _ in sci_values(says) if close(result, v)]):
+                            err("J6", where, f"'{fact['calc']}' = {result:g}, but the fact says {says!r}")
+                        open_values.append(result)
+                    except (ValueError, SyntaxError, ZeroDivisionError) as e:
+                        err("J6", where, f"cannot calculate '{fact['calc']}': {e}")
                 continue
-            backed.update(numbers(says))
-            stated.extend(v for v in (value_of(x) for x in numbers(says)) if v is not None)
+            if not fact.get("calc"):
+                backed.update(numbers(says))
+                stated.extend(values_in(says))
             if src_id not in sources:
                 err("J5", where, f"unknown source '{src_id}'")
                 continue
@@ -323,27 +416,48 @@ def check(journey: dict, base: Path | None = None) -> dict:
                     err("J6", where, f"cannot calculate '{fact['calc']}': {e}")
                     continue
                 inputs = set(numbers(fact["calc"]))
-                missing = sorted(inputs - stop_quoted - UNIT_CONSTANTS)
+                # An input stated only by a fact marked [check] is allowed, and makes the result open too:
+                # the arithmetic is still redone, but a figure worked out from an unchecked one is unchecked.
+                # A unit such as 60 or 1000 counts as that figure when an open fact on the stop states it
+                # ("60 AU", "1,000 light-years"), so an unchecked count cannot pass as a unit.
+                # An input that an open fact states is open even when another quote on the stop holds the
+                # same number; and a part of the sum that comes to an open figure ('(24+24+12)' for an open
+                # 60) is open too.
+                tainted = sorted(m for m in inputs if any(close(full_value(m) or 0, v) for v in open_values))
+                spelled = [x for x in calc_steps(fact["calc"]) if any(close(x, v) for v in open_values if v)]
+                if spelled and not tainted:
+                    tainted = [f"{spelled[0]:g}"]
+                missing = sorted(inputs - stop_quoted - UNIT_CONSTANTS - set(tainted))
                 if not (inputs - UNIT_CONSTANTS):
                     err("J6", where, "a calculation needs at least one quoted figure, not only units such as 60 or 1000")
                 if missing:
                     err("J6", where, f"calculation uses {', '.join(missing)}, which no quote on this stop holds")
                 shown = numbers(says)
-                stated.append(result)
-                hits = [n for n in shown if matches(result, n)]
+                hits = [{n} for n in shown if matches(result, n)] + [parts for v, parts in sci_values(says) if close(result, v)]
                 if not shown:
                     err("J6", where, "a calculated fact must say its result")
                 elif not hits:
                     err("J6", where, f"'{fact['calc']}' = {result:g}, but the fact says {says!r}")
                 else:
-                    extra = sorted(set(shown) - {hits[0]} - stop_quoted)
+                    extra = sorted(n for n in set(shown) - hits[0] - stop_quoted
+                                   if not (tainted and any(close(full_value(n) or 0, v) for v in open_values)))
                     if extra:
                         err("J6", where, f"the fact also says {', '.join(extra)}, which no quote on this stop holds")
+                if tainted:
+                    open_checks.append({"stop": label, "says": f"{says} (worked out from {', '.join(tainted)}, not yet checked)"})
+                    open_facts.append([index - 1, f_index - 1])
+                    pending.update(shown)
+                    open_values.append(result)
+                else:
+                    backed.update(shown)
+                    stated.append(result)
+                    stated.extend(values_in(says))
             else:
                 missing = sorted(set(numbers(says)) - quoted)
                 if missing:
                     err("J5", where, f"the quote does not hold {', '.join(missing)}: quote the words that give it, or add a calc")
 
+        facts = [x for x in facts if isinstance(x, dict)]  # refused above under J5; the rest is read as usual
         backed_on[str(stop.get("id"))] = set(backed)
         text_on[str(stop.get("id"))] = " ".join(bare(str(f.get("says", "")) + " " + str(f.get("quote", ""))) for f in facts
                                                 if not (CHECK_MARK in str(f.get("says", "")) + str(f.get("quote", ""))
@@ -355,7 +469,11 @@ def check(journey: dict, base: Path | None = None) -> dict:
         # J3: with a yardstick, the page computes ratios from value, so value needs a fact too
         if yardstick and isinstance(stop.get("value"), (int, float)):
             v = float(stop["value"])
-            if not any(x and abs(x - v) <= 0.005 * abs(v) for x in stated):
+            if any(x and close(x, v) for x in stated):
+                pass
+            elif any(x and close(x, v) for x in open_values):
+                open_value_stops.append(index - 1)  # stated by a fact marked [check]: listed under J7
+            else:
                 err("J3", label, f"value {v:g} drives the yardstick ratio but no fact on this stop states it: add a fact, or a calc such as \"1.6 * 10 ** -35\"")
 
         shown_text = {field: str(stop.get(field, "")) for field in TEXT_FIELDS}
@@ -474,6 +592,8 @@ def check(journey: dict, base: Path | None = None) -> dict:
         "sourced": sourced,
         "open_checks": len(open_checks),
         "quiz": questions,
+        "open_facts": open_facts,
+        "open_value_stops": open_value_stops,
         "errors": errors,
         "warnings": warnings,
     }
@@ -488,8 +608,13 @@ def report(result: dict, name: str) -> str:
         for item in result[kind]:
             where = f" stop {item['stop']}:" if item["stop"] else ""
             lines.append(f"  {kind[:-1].upper()} {item['rule']}{where} {item['message']}")
-    lines.append("PASS: every figure is traced to its source." if result["ok"] else
-                 f"FAIL: {len(result['errors'])} error(s). Fix them before building.")
+    if not result["ok"]:
+        lines.append(f"FAIL: {len(result['errors'])} error(s). Fix them before building.")
+    elif result["open_checks"]:
+        lines.append(f"PASS WITH OPEN CHECKS: no errors, but {result['open_checks']} fact(s) are marked [check]. "
+                     "Their figures show as \"Not yet checked\"; the build needs --draft until each is quoted.")
+    else:
+        lines.append("PASS: every figure is traced to its source.")
     return "\n".join(lines)
 
 

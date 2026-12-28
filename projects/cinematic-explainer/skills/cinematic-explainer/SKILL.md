@@ -57,7 +57,9 @@ If only the audience is missing, assume "a newcomer to the topic", say so, and s
 3. **Back every number.** Every digit on screen appears in a fact on the same stop. Each fact quotes
    its source word for word: the person's material, a page you opened (record its title, address
    and the day), or `[check]` when you could not open one. Never present a remembered figure as
-   sourced. Put arithmetic in `calc`; the checker redoes it.
+   sourced. Put arithmetic in `calc`; the checker redoes it. A conversion (light-years to metres)
+   quotes its constant on the stop; when the distance itself is still `[check]`, the result stays
+   open too, and the page says so ([the Cosmic Zoom journey](../../base/examples/cosmic-zoom/) shows it).
 4. **Check the journey before drawing.** If you can run code:
    `python3 scripts/check_journey.py journey.json`. Fix every error (J1 to J11). Show the person the
    list of stops and the open `[check]` items, and ask them to confirm or supply the source.
@@ -108,5 +110,5 @@ If only the audience is missing, assume "a newcomer to the topic", say so, and s
 | [`scripts/check_journey.py`](scripts/check_journey.py) | The checker: the same verdict every time, as a report or `--json` |
 | [`scripts/build_explainer.py`](scripts/build_explainer.py) | The builder: checks, then writes one self-contained page |
 | [`scripts/draft_quiz.py`](scripts/draft_quiz.py) | Drafts a quiz from the stops' own facts; keeps only questions that pass J11 |
-| [`scripts/test_journey.py`](scripts/test_journey.py) | 67 tests for all three |
+| [`scripts/test_journey.py`](scripts/test_journey.py) | 87 tests for all three, including the Cosmic Zoom journey |
 | [`assets/stage.html`](assets/stage.html) | The stage the builder fills: camera, moments, card, the scene for each kind of journey, controls, quiz, facts panel |

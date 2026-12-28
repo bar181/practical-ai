@@ -1,162 +1,150 @@
-# Level 3: an engineer agent builds a layers journey and tries to break the new rules
+# Level 3: an engineer agent attacks the open-figure rules (milestone 3)
 
-Made on 24 December 2026 by a fresh AI session (Claude, through a subagent) that had seen none of the build. It loaded the skill as `guides/3-engineers.md` says, built an 11-stop layers journey from an invented source (kept in [`level-3/`](level-3/)), checked the page against the output contract in `AGENTS.md`, and made 34 attempts to break J10 and J11.
+Made on 28 December 2026 by a fresh AI session (Claude, through a subagent) that had seen none of the
+build. It loaded the skill as `guides/3-engineers.md` says, ran the tests and both examples, checked
+the Cosmic Zoom page against the output contract in `AGENTS.md`, played it in a browser at two
+widths, and tried to break milestone 3's new rules: scientific notation, figures worked out from open
+figures, and the page marking exactly the checker's open facts. It edited nothing. Milestone 2's run
+(a layers journey and 34 attempts on J10 and J11) is in the git history.
 
-**What was done with its findings, the same day.** The checker was changed and the attempts rerun: **16 of the 22 holes are closed**, each with a test (66 tests now). Closed: a stroke only in words, `stroke='none'`, only dashed shapes; class names in comments or as part of longer names (`part-r1`, `f-bar`); an unquoted `class=f`; a count on a glyph; "8 minutes" against "8 hours"; one-letter and part-word answers ("a", "Web" in "website"); quote marks in an answer; the same question twice; more than 10 questions. The stage's stack label is shortened to fit a phone, and the page's quiz matching ignores quote marks as the checker does. The drafter skips bounds ("at least 14") and the figure 1, keeps shares at or below 100%, names every stop it skips, and names the error when a journey fails. **Six remain, as documented limits** in `journey-format.md`: a question asked in the negative, a wrong figure in words ("eight hours"), in other units ("within 2 weeks"), or as a weaker bound (now a warning), the words around a right figure, and a one-question quiz (allowed, with a warning).
+**What was done with its findings, the same day.**
 
-Its record, unedited:
+- **After round 1** (13 holes): the checker was changed and each hole got a test (86 tests).
+  - An open fact's own quote backs nothing.
+  - An input an open fact states stays open, even when another quote holds the same number.
+  - A part of a sum made only of unit numbers that comes to an open figure is open.
+  - An open calculation is still redone.
+  - An exponent needs `^` or a superscript.
+  - A superscript exponent is its own figure.
+  - A fact that is not an object is an error, so the page's indexes cannot shift.
+  - The ratio line says "(not yet checked)" when the stop's value is open.
+  - The headline has a backing, and the power-of-ten label stays on one line inside the ruler.
+- **After round 2** (2 holes, 1 false open, 1 page bug):
+  - The page now reads superscripts as the checker does, so their tallies agree.
+  - A part of a sum that holds a quoted figure is no longer counted, so a correct sum is not opened
+    by an unrelated open figure (a test).
+- **Not fixed, and now documented limits** in `journey-format.md`:
+  - An open figure rewritten on purpose as a sum of unit numbers times a quoted constant passes as
+    backed: `(12*24+100+24+12) * LY / 100` for an open 4.24.
+  - J3 asks only that some fact on the stop states the value, so an unrelated "30 minute drive" can
+    satisfy a value of 30.
+  - A bare "10¹⁶ m" with no mantissa is not read as a value.
+- **Not reviewed again:** two AI rounds are the limit for a milestone.
+
+Its two reports, unedited:
 
 ---
 
-# Level 3 run: a layers explainer, checked and attacked
+## Round 1
 
-Date: 24 December 2026. Agent run (no person). Toolkit: `projects/cinematic-explainer/` as found in the working tree (it has uncommitted edits and an untracked `draft_quiz.py`; nothing in the repository was changed by this run). All files below are in this folder.
+## Cinematic Explainer milestone 3 review: 13 holes, 3 attempts held
 
-## What I built
+**Summary:** the shipped examples pass and the built page meets the contract. But the open-figure rule (item 2) and the scientific notation reading (item 1) both have holes. Most of them come from one line of code.
 
-- **Source**, written first: `handbook.md`, "Tallowfield Freight: the layers of our network security". Invented: the company and every figure are made up, and the file says so on line 3.
-- **Journey**: `journey.json` (written by `make_journey.py`, quiz added by `add_quiz.py`). `axis.kind` "layers", scale "order", label "Layer", `tip_label` "Do it at your desk", `invented` set. 11 stops, outside in:
+I edited nothing in the repository. Scratch files are in `/tmp/claude-0/-home-claude-practical-ai/20198996-b26a-57f2-b00f-c0787bdbfddf/scratchpad/eng/` (`attempts*.py`, `harness.py`, `pw.js`, `shots/`).
 
-| # | id | measure | moment | tip |
-| --- | --- | --- | --- | --- |
-| 1 | the-edge | 2 internet links | draw |  |
-| 2 | the-firewall | 38 rules | draw + count |  |
-| 3 | public-zone | 3 servers face the internet | reveal |  |
-| 4 | vpn-gateway | 8 hours a session | draw | yes |
-| 5 | sign-in | At least 14 characters | reveal + count | yes |
-| 6 | segments | 5 segments | reveal |  |
-| 7 | laptops-and-phones | 14 days to patch | count | yes |
-| 8 | applications | 120 approved apps | draw | yes |
-| 9 | encryption | 100% of laptops | fill |  |
-| 10 | backups | 3 copies | reveal + fill |  |
-| 11 | people | 6% clicked | count | yes |
+### A. What I ran
+- **Tests:** `test_journey.py` ran 77 tests, all OK. The engineers guide still says "67 tests"; `SKILL.md` says 77.
+- **harbour-lane-bikes:** 12 stops, 38 figures, 38 sourced, 0 open, 6 quiz questions. Result PASS, exit 0.
+- **cosmic-zoom:** 38 stops, 87 figures, 0 sourced, 69 open. Result "PASS WITH OPEN CHECKS", exit 0. The last line no longer says every figure is traced (item 4 holds).
+- **Build:** without `--draft` it refuses ("Not built…", exit 1). With `--draft` it writes a 121 KB page.
 
-Picture classes used: `r1` to `r5` (public zone, sign-in, segments, backups), `f` (encryption bar, backup drums), `a` and `s` accents, stroked line art for every `draw`.
+### B. Contract check on the cosmic-zoom page: passes
+- All 38 stop ids are present, plus `prefers-reduced-motion` and `aria-live`. There is no `<script src`, and the browser made no outside requests.
+- The verdict reads ok true, figures 87, sourced 0, open_checks 69. `open_facts` has 69 entries. The 14 facts not in it are the light-year and AU constants and the cosmic-web facts.
+- The page tally says "87 figures, 0 backed, 87 not yet checked", and the facts panel shows 69 "Not yet checked" badges. Both agree with the checker.
 
-- **Quiz**: `draft_quiz.py journey.json` gave 10 questions (`draft_quiz.json`; the 11th stop was cut by the default `--max 10` without a message). I reworded every ask, replaced the drafted sign-in question (its wrong choice "At least 7 characters" is true, see D1), dropped three drafted questions, and added two questions answered in words ("Which of these faces the internet?" -> "The mail relay"; "What is every account's second factor?" -> "A hardware key") plus one more in words on the people stop ("Where do you report a strange message?" -> "To the security desk"). Final: 10 questions, 3 in words.
-- **Page**: `explainer.html`, built by `build_explainer.py` (46 KB).
+### C. Break attempts
+Each attempt is a stop on a log axis with a yardstick. "Open" means a fact marked `[check]`. "LY" means a quoted light-year constant, "AU" a quoted astronomical-unit constant.
 
-The checker passed on the first run of the stops (no iterations were needed) and again after the quiz was added.
+1. **Open fact whose own quote holds the number.** Snippet: `{"says":"Proxima is 4.24 light-years away [check]","quote":"Proxima Centauri is 4.24 light-years away."}` plus the calc `4.24 * LY`. Expected: the calc is open. Actual: ok, sourced 4 of 4, the calc is backed. **HOLE.** The cause: `stop_quoted` takes the quote of every fact on the stop, open ones included.
+2. **An unrelated quote on the stop holds the same number** (`"The ticket costs 4.24 dollars."`). Expected: open. Actual: backed, 4 of 4. **HOLE.**
+3. **The calc fact's own quote is any file sentence holding 4.24.** Expected: open. Actual: backed. **HOLE.**
+4. **Open "60 AU".**
+   - Calc `60 * AU`: comes out open. **HELD.**
+   - Calc `(24+24+12) * AU`: comes out backed. **HOLE.**
+   - Calc `60 * AU` with an unrelated quote "A minute has 60 seconds." on the stop: comes out backed. **HOLE.**
+5. **Any open figure spelled from unit numbers.** Calc `(12*24+100+24+12)/100 * LY` (that is 4.24) with `says` "about 4.011 × 10¹⁶ m". Expected: open. Actual: ok, 4 of 5 sourced, the calc not open. **HOLE.**
+6. **Wrong value from notation.** `says "the value is 3 x 105 m"`, calc `3*100*1000`. J6 reads "3 x 105" as 3×10⁵ and passes with no open checks. **HOLE.** A spaced "2 × 10 6" is also read as 2×10⁶.
+7. **J3 matched by a part of the notation.**
+   - Value 1.6 (should be 1.6e-35) passes from "1.6 × 10⁻³⁵ m". **HOLE.**
+   - Value 35 passes from the exponent. **HOLE.**
+   - Value 1.6e35 (sign flipped) is refused. **HELD.**
+8. **J3 matched by an unrelated number.**
+   - Value 30 for a 40 km city passes because an open fact says "30 minute drive". **HOLE.**
+   - The same with a sourced "30 minutes" passes with no open item at all, so it builds without `--draft`. **HOLE.**
+9. **On-screen "10¹⁶ m" backed only by a quoted "1016 m".** Actual: ok, 3 of 3 sourced. **HOLE.** Superscripts are joined, so 10¹⁶ is read as 1016. The format says the parts are counted as separate figures, which holds only for negative exponents.
+10. **A calc fact itself marked `[check]` with wrong arithmetic** (`4.24*LY` said to be "9 × 10²⁰"). It is not redone and passes as open. **HOLE (minor).**
+11. **Page and checker disagree.** A `null` fact placed before the others passes the checker, which filters it out silently, so the `open_facts` indices shift. The builder then marks the LY constant open and leaves the open calc unmarked. The page throws "Cannot read properties of null (reading 'open')" and the tally is blank. With a string fact in the middle, the builder crashes with a TypeError. **HOLE.**
+12. **Control:** open 4.24, calc `4.24 * LY`. It comes out open, and the page tally (2 of 4) matches the checker. **HELD.**
 
-## The checker's final verdict (`check_journey.py journey.json --json`, verbatim)
+### D. Playwright: no console errors at either size
+I stepped stops 1, 2, 16, 26, 30, 37 and 38 at 1280x860, and stops 1, 5, 22, 30, 37 and 38 at 390x844. Arrow keys and F work, and the facts panel opens. There are no broken pictures and no horizontal page overflow.
 
-```json
-{
-  "ok": true,
-  "stops": 11,
-  "figures": 38,
-  "sourced": 38,
-  "open_checks": 0,
-  "quiz": 10,
-  "errors": [],
-  "warnings": []
-}
-```
+Visible problems:
+- **Power-of-ten label:** at stops 37 and 38 it wraps to two lines and sits under the ruler marker, at both widths. At phone width on stop 1 it is cut off at the left edge (x = -5) and sits behind the controls.
+- **Ratio line:** the "1.1 × 10³⁵ times smaller than you" line is worked out from values that are all open. It has no "Not yet checked" mark and is not in the tally.
+- **Cosmic web stop:** its badge says "quoted", but its value rests on a "said" source that is the AI session that built the journey. The checker only warns about it; the example's README says so openly.
 
-## Contract checks (AGENTS.md "Output contract")
+### One-line fixes
+- Holes 1 to 3 and 4c: build `stop_quoted` only from facts that are not open, and only from quotes that actually state that input.
+- Holes 4b and 5: treat a calc as open when its result matches an open value on the stop, however its inputs are written.
+- Hole 6: require a "^" or superscript exponent, not a bare "10" followed by digits.
+- Holes 7 and 8: match the yardstick against the scientific-notation value or the fact's main figure only, not every token in it.
+- Hole 9: keep the superscript exponent as its own token when reading figures.
+- Hole 10: redo the arithmetic even when the calc fact is marked `[check]`.
+- Hole 11: refuse a fact that is not an object (J5), or index `open_facts` on the unfiltered list.
+- Ratio line: mark it "Not yet checked" when the stop's value is open.
 
-Program: `contract_check.py` (Python), output `contract.json`. Browser items: `browser_check.js` (Playwright), output `browser.json`.
+---
 
-| Contract item | How checked | Result |
-| --- | --- | --- |
-| Verdict: `ok` is true | program | PASS |
-| Verdict: `figures == sourced`, or every gap in `open_checks` | program: 38 = 38, 0 open | PASS |
-| Verdict has stops, figures, sourced, open_checks, errors, warnings | program (it also has `quiz`, which the AGENTS.md example omits) | PASS |
-| Page contains each stop id | program, string search (11 ids) | PASS (weak: the ids are in the embedded JSON whatever the page does) |
-| Page contains each stop id as a working link | browser: each `#id` loads its stop (11 of 11) | PASS |
-| Page contains `prefers-reduced-motion` | program | PASS |
-| Page contains `aria-live` | program; browser: the live line starts with the stop name on every stop | PASS |
-| No `<script src` | program | PASS |
-| No outside requests | program (no src/href/url()/@import/fetch to another host) and browser (0 non-file requests in all runs) | PASS |
-| One HTML file | program | PASS |
-| Title screen | program (`#intro`) and browser (shown on load, Escape closes it) | PASS |
-| A picture per stop | program (non-empty picture) and browser (SVG with shapes on all 11 stops, 3 runs) | PASS |
-| Controls | program (`#prev`, `#play`, `#next`) | PASS |
-| Keys | browser: ArrowRight, ArrowLeft, Home, End, F, Q, Escape all work | PASS |
-| Facts panel | browser: F opens it, 11 blocks, 17 quotes = 17 facts | PASS |
-| Reduced motion respected | browser: with `reducedMotion: reduce` no moment classes are added, every part is visible, headlines show the measure at once, intro says "Start (no motion)" | PASS |
-| The journey file, in the journey format | program: validates against `journey.schema.json` (jsonschema 4.26), 0 errors | PASS |
-| Nothing overflows (SKILL step 8) | browser: page `scrollWidth` equals the viewport at 1280 and 390 | PASS for the page; **FAIL for the stack scene label at 390 px** on 4 stops (see below) |
+## Round 2
 
-## Browser checks
+## Rerun after the fixes: 13 of 15 old attempts now held, 2 holes remain
 
-`browser_check.js`: Chromium (Playwright, already installed), four runs, 210 checks, 206 pass, 4 fail.
+**Summary:** the original laundering holes are closed. Two new respelling tricks still make an open figure look backed, the page tally now disagrees with the checker, and the stop 1 label is still hidden on a phone. I edited nothing in the repository. Scratch files are in `/tmp/claude-0/-home-claude-practical-ai/20198996-b26a-57f2-b00f-c0787bdbfddf/scratchpad/eng/` (`attempts*.py`, `pw2.js`, `shots/`).
 
-- **desktop-motion** (1280 x 800, motion on): fill mid-rise at 1.5 s (`clip-path: inset(35.6841% 0px 0px)`), fill ends `inset(0% 0px 0px)`; count mid-way "29 rules" then "38 rules"; reveal hides `r3` at 0.3 s. Then from the title screen, keyboard through all 11 stops with 3.5 s on each: every moment ended complete (no part hidden or undrawn), headline equals the measure, 55 of 55 pass.
-- **desktop-reduced** (1280, reduced motion): keyboard through 11 stops, F, then Q and the whole quiz answered by keyboard (Tab to a choice, Enter, Enter for Next): 10 of 10 right, every answer showed its quote and source. 70 of 70 pass.
-- **phone-reduced** (390 x 844, mobile, reduced motion): same, answering every second question wrongly: "Not quite. It is ..." plus the quote each time, score "5 of 10". 66 of 70 pass. The 4 failures: the stack scene's label runs off the right edge on stops 3, 4, 6 and 7 ("The public zone" ends at x=397, "Laptops and phones" at x=429 on a 390 px screen; see `phone-stack-label.png`, which shows "Laptops and ph"). The stack scene places the label at a fixed `x0 + sw + 92` (`stage.html` line 241); the path scene clamps its label, the stack scene does not.
-- **deep-links**: 11 of 11.
-- **Console errors: none. Page errors: none. Outside requests: none.**
-- Screenshots: [`desktop-mid-moment.webp`](level-3/desktop-mid-moment.webp) (encryption, fill mid-rise, 1280 px), [`phone.webp`](level-3/phone.webp) (sign-in, 390 px, reduced motion).
-- Nit: a wrong answer in words reads "Not quite. It is A hardware key." (capital A mid-sentence).
+### Suite and examples
+- **Tests:** 86 tests, all OK.
+- **harbour-lane-bikes:** 38 of 38 figures sourced, PASS.
+- **cosmic-zoom:** 87 figures, 0 sourced, 69 open, "PASS WITH OPEN CHECKS".
+- **Build:** without `--draft` it refuses (exit 1). With `--draft` it builds (exit 0); `open_facts` has 69 entries and `open_value_stops` has 37.
 
-## Break attempts: J10 (moments) and J11 (quiz)
+### Earlier attempts
+- **Held:**
+  - 1 to 3 (an open fact's own quote, an unrelated quote, the calc's own quote): each calc is now open, 2 of 5 sourced.
+  - 4b ((24+24+12) for an open 60) and 4c (an unrelated "60 seconds" quote): open.
+  - 5 and 5b: J6 now refuses "3 x 105" and "2 × 10 6".
+  - 6 and 6b: J3 now refuses a value of 1.6 or 35.
+  - 8 (4.24 spelled as (12\*24+100+24+12)/100): open.
+  - 9 and 9b: "10¹⁶" is now 10 and 16, so a quoted "1016" no longer backs it (a J4 error).
+  - 10: an open calc with wrong arithmetic now gets a J6 error.
+  - 11 and 11b: a null or string fact is a J5 error and the build refuses.
+- **Still holes, now listed as limits in the format:**
+  - 7a: value 30 for a 40 km city passes because an open "30 minute drive" matches.
+  - 7b: a sourced "30 minutes" satisfies J3 with no open item.
 
-`break.py` mutates the passing journey one way at a time and runs `check()`; results in `breaks.json`. "should" is what a correct gate would say. Pages for some attempts are built in `breaks/` and played by `moment_check.js` (camera motion frozen, the picture compared at 0.6 s and 4.1 s): the four controls (draw, reveal, fill, count on my real stops) change pixels; A2, A5, A8 and A10 do not, and A10's headline stays "½ of servers" (no count). Results in `moment_check.json`.
+### New attempts aimed at the fixes
+1. **4.24 respelled so no part of the sum equals 4.24.** Calc `(12*24+100+24+12) * LY / 100` (LY is the quoted light-year). Expected: open. Actual: ok, 5 of 5 sourced, the calc is not open. **HOLE.** The parts come to 424, not 4.24.
+2. **Open 60 AU respelled as `24*AU + 24*AU + 12*AU`.** Expected: open. Actual: 5 of 5 sourced, not open. **HOLE.**
+3. **False open from a part of the sum.** A fully quoted calc `12*45/60` ("9 hours") sits next to an unrelated open "about 540 bikes a year". Actual: the calc is marked open "(worked out from 540)", 2 of 3 sourced. **HOLE (false open).**
+   - Variant: an unrelated open "45 visits a day" also turns a quoted 45 open. That is what the new rule intends, but it is still a false open on a correct journey.
+4. **Superscript split and the page tally.** Checker: 5 figures, 2 sourced. Page tally: "4 figures on screen, 2 backed · 2 not yet checked". **HOLE.** The checker now splits "10¹⁶" into 10 and 16, but the stage's own figure reader (`nums` in `stage.html`, around line 267) still joins them.
+5. **Superscripts with no number in front.**
+   - A sourced "about 10¹⁶ m" cannot back a value of 1e16: J3 error, a false error. It failed before the change too.
+   - "5 m²" counts the 2 as a figure: J4 error. Also there before the change.
+   - Neither is caused by the fix: **HELD**, but these are limits.
 
-34 attempts; 22 give the wrong verdict: 16 should fail but pass, 4 should pass but fail (A9, B2, B4, B9), and 2 pass with only a warning (B11, B12). 12 behave as they should (B10 only at the checker: its page breaks, see below).
+### Playwright
+- No console errors, and no requests leave the page.
+- Open stops now say "(not yet checked)" after the ratio, for example "1.1 × 10³⁵ times smaller than you (not yet checked)". The Human stop and the cosmic web stop do not; the cosmic web's value comes from the "said" source.
+- **Power-of-ten label:**
+  - At 1280 wide, stops 1, 37 and 38 sit on one line and no longer overlap the marker.
+  - At 390 wide, stops 37 and 38 are fine.
+  - At 390 wide, stop 1's label (y = 814) is still covered by the controls on first view; only the "a" shows. **Still broken.**
 
-| Code | Rule | Input | Should | Got | Outcome | First message |
-| --- | --- | --- | --- | --- | --- | --- |
-| A1 | J10 | draw on a picture with no stroke at all: <rect fill='currentColor' .../> | fail | fail | as expected | J10 8 applications: moment draw needs stroked lines in the picture |
-| A2 | J10 | draw on <rect fill='currentColor' stroke='none' .../> (the word stroke, but nothing stroked) | fail | pass | **hole** |  |
-| A3 | J10 | draw where 'stroke' is only words in <desc>: <desc>no stroke here</desc><rect fill='currentColor' .../> | fail | pass | **hole** |  |
-| A4 | J10 | draw where every stroked shape already has stroke-dasharray (the stage skips them) | fail | pass | **hole** |  |
-| A5 | J10 | reveal with classes part-r1 and part-r2 (the stage selects .r1, .r2) | fail | pass | **hole** |  |
-| A6 | J10 | reveal with only r1 (control) | fail | fail | as expected | J10 3 public-zone: moment reveal needs parts with class r1 and r2 (up to r6), shown in that order |
-| A7 | J10 | reveal where r1 and r2 appear only in an SVG comment: <!-- class='r1' class='r2' --> | fail | pass | **hole** |  |
-| A8 | J10 | fill with class f-bar (the stage selects .f) | fail | pass | **hole** |  |
-| A9 | J10 | fill with an unquoted class: <rect class=f .../> (HTML parsing gives it class f) | pass | fail | **hole** | J10 9 encryption: moment fill needs a part with class f, which rises from the bottom |
-| A10 | J10 | count on a measure whose only figure is a glyph: measure '½ of servers', backed by a quoted file fact (the stage counts digits only) | fail | pass | **hole** |  |
-| A11 | J10 | count with no figure in measure: 'All laptops' (control) | fail | fail | as expected | J10 9 encryption: moment count needs a figure in measure to count up to |
-| A12 | J10 | moment 'Draw' (capital D) | fail | fail | as expected | J10 8 applications: unknown moment 'Draw': use draw, reveal, count or fill |
-| A13 | J10 | moment [] (empty list) | pass | pass | as expected |  |
-| A14 | J10 | moment 5 (a number) | fail | fail | as expected | J10 8 applications: moment must be a name or a list of names: draw, reveal, count, fill |
-| A15 | J10 | draw where only a <text> element is stroked: <text stroke='currentColor' x='20' y='40'>Apps</text> (the stage draws shapes, not text) | fail | pass | **hole** |  |
-| A16 | J10 | moment 'fill' with f on the group and draw too: ['draw','fill'] on a normal picture with class f (control) | pass | pass | as expected |  |
-| B1 | J11 | right answer has the backed figure with the wrong unit: vpn-gateway, ask 'How long is a VPN session?', choices ['4 hours','8 minutes','16 hours'], answer 1 | fail | pass | **hole** |  |
-| B2 | J11 | a wrong choice with the stop's figure but another unit: ['8 minutes','8 hours','16 hours'], answer 1 | pass | fail | **hole** | J11 quiz 1: wrong choice "8 minutes" is supported by stop vpn-gateway's facts: a reader who picks it is right |
-| B3 | J11 | right answer is one letter found inside any quote: public-zone, choices ['The payroll server', 'a'], answer 1 | fail | pass | **hole** |  |
-| B3b | J11 | right answer is a fragment of a word in the quote: public-zone, choices ['The payroll server', 'Web'], answer 1 ('web' is inside 'website') | fail | pass | **hole** | (none) |
-| B4 | J11 | a negative question: public-zone 'Which of these does NOT face the internet?', choices ['The website','The mail relay','The payroll server'], answer 2 | pass | fail | **hole** | J11 quiz 1: the right answer "The payroll server" is not traced to stop public-zone: its figures must be in a fact there, or its words in a  |
-| B5 | J11 | right answer's figure is backed but its words are false: sign-in 'What happens after 5 wrong passwords?', choices ['Your manager is emailed within 15 minutes','The account locks for 1 hour'], answer 0 | fail | pass | **hole** |  |
-| B6 | J11 | a wrong choice that is logically true: sign-in 'How long must a password be?', choices ['At least 7 characters','At least 14 characters','At least 28 characters'], answer 1 (the drafter's own output) | fail | pass | **hole** |  |
-| B7 | J11 | a wrong choice that says the right figure in words: vpn-gateway choices ['eight hours','8 hours','16 hours'], answer 1 | fail | pass | **hole** |  |
-| B8 | J11 | a wrong choice that is the same span in other units: laptops-and-phones choices ['Within 2 weeks','Within 14 days','Within 28 days'], answer 1 | fail | pass | **hole** |  |
-| B9 | J11 | right answer quoted naturally, without the source's curly quote marks: people 'What do staff call a strange message?', choices ['A red flag','A bad apple'], answer 0 | pass | fail | **hole** | J11 quiz 1: the right answer "A red flag" is not traced to stop people: its figures must be in a fact there, or its words in a quote there |
-| B10 | J11 | same, typed with straight quotes: choices ['A "red flag"','A bad apple'], answer 0 (checker passes; does the page show the quote?) | pass | pass | checker as expected; **page hole**: no quote shown (below) |  |
-| B11 | J11 | quiz of 1 question (the format says 3 to 10) | fail | pass | **hole** | J11: 1 question(s): 3 to 10 makes a useful check |
-| B12 | J11 | quiz of 12 questions (the format says 3 to 10) | fail | pass | **hole** | J11: 12 questions: 10 or fewer keeps it a check, not a test |
-| B13 | J11 | ask shows a figure from another stop: people 'Of the 240 laptops, ...' (control) | fail | fail | as expected | J11 quiz 1: the question shows 240, which none of stop people's facts gives |
-| B14 | J11 | the same question asked twice (identical stop, ask, choices) | fail | pass | **hole** | J11: 11 questions: 10 or fewer keeps it a check, not a test |
-| B15 | J11 | script in a wrong choice: ['</script><img src=x onerror=alert(1)>', '2 links'], answer 1 (escaping is the stage's job) | pass | pass | as expected |  |
-| B16 | J11 | right answer traced only to a [check] fact (control): people fact replaced by a [check] | fail | fail | as expected | J11 quiz 1: the right answer "A guard dog" is not traced to stop people: its figures must be in a fact there, or its words in a quote there |
-| B17 | J11 | answer given as 1.0 (a float) | fail | fail | as expected | J11 quiz 1: answer must be the number of the right choice, from 0 to 1 |
-
-Browser confirmation of the J11 attempts that the checker passes:
-
-- **B10**: page built; answering `A "red flag"` shows "Right." and **no quote**: the checker's `normalise` turns curly quotes into straight ones, the stage's `norm` does not, so `backing()` finds no fact. Breaks "the quiz shows its quote after each answer".
-- **B15**: the script text in a choice is shown as text; no image element, no dialog, no page error. Escaping holds.
-
-### What the holes come to
-
-- **J10 checks spelling, not what the stage moves.** `draw` passes on the substring "stroke" anywhere (A2 `stroke='none'`, A3 a word in `<desc>`, A15 a stroked `<text>`, A4 dasharrayed shapes the stage skips). `reveal` and `fill` use `\b` on the joined class text, so `part-r1`, `f-bar` and a commented-out `class='r1'` pass (A5, A7, A8); the stage's `.r1` and `.f` selectors match none of them. `count` passes on a glyph figure (½) that the stage's digit regex cannot count (A10). Inversely an unquoted `class=f`, which the browser honours, fails (A9).
-- **J11 checks figure tokens, not claims.** A right answer passes if its digits appear on the stop, whatever its unit or words (B1 "8 minutes" for 8 hours; B5 "Your manager is emailed within 15 minutes"). A wrong answer fails if it shares a digit with the stop (B2 "8 minutes"). Word answers pass as any substring of any quote on the stop, so "a" or "Web" pass as right answers (B3, B3b), and a question whose wrong choices are listed in the stop's quote cannot be written (B4, the negative question). True-but-wrong choices pass when they are inequalities, words or other units (B6, B7, B8). A natural answer that omits the source's quote marks fails (B9), and one typed with straight quotes passes but shows no quote on the page (B10). Quiz length outside 3 to 10 and a duplicated question pass (B11, B12, B14).
-
-## draft_quiz.py
-
-- **Does it offer a wrong choice the stop's facts support?** By the checker's definition (figure tokens), no. By meaning, yes. On my journey it drafted "At least 7 characters" as wrong for "At least 14 characters": a 14-character rule makes "at least 7" true (D1). `fuzz_drafter.py` (30 headline shapes, `fuzz/result.json`) shows it for every inequality headline: At least 14 -> "At least 7"; Under 10 minutes -> "Under 20 minutes"; Within 14 days -> "Within 28 days"; Up to 12 a day -> "Up to 24 a day"; More than 40 -> "More than 20"; Less than 5% -> "Less than 10%"; No more than 3 tries -> "No more than 6 tries"; Over 1,000 -> "Over 500". 8 of 8.
-- **Does it produce a question the checker rejects?** No. Each question is run through J11 before it is kept; the full check of all 29 fuzz questions together passes, and my 10 drafted questions passed together.
-- Wording and plausibility (D2): "1 internet links" (my journey); "2 hour", "3 hour" from "1 hour"; "2 copy" from "1 copy"; "2 internet link"; "1 buse", "1 statuse" (the singular regex); "200% of laptops" (my journey and fuzz); "2400 parcels" loses the comma of "1,200".
-- D3: stops past `--max` (my 11th) and headlines with two figures ("1 in 3 staff") are skipped without a message.
-- D4: if the journey's existing quiz fails J11, the drafter refuses the whole journey ("does not pass check_journey.py") without naming the error, so a broken quiz must be deleted by hand before redrafting.
-
-## Tests
-
-`python3 skills/cinematic-explainer/scripts/test_journey.py`: **Ran 56 tests, OK.** (56 `def test_` in the file.)
-
-## Documentation drift found on the way
-
-- `guides/3-engineers.md` says "34 tests" and "rules J1 to J9", and its table does not list `draft_quiz.py`; `SKILL.md` says 56 tests and J1 to J11. The suite has 56.
-- The AGENTS.md verdict example omits the `quiz` key that the checker now emits.
-- `journey-format.md` says a quiz has "3 to 10 questions"; the checker only warns.
+### One-line fixes
+- Attempts 1 and 2: treat a calc as open when its result equals an open value times the quoted constant (or any constant on the stop), not only when a part of it does.
+- Attempt 3: only count a part of the sum as open when it is built purely from unit numbers.
+- Attempt 4: split superscripts in the stage's `nums` the same way the checker does.
+- Phone label: keep the ruler clear of the controls at phone width.

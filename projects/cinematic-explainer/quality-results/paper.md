@@ -22,7 +22,7 @@ exact words it came from, and no figure without such words reaches the page unma
   minutes, give me the journey file.
 - **Level 3, engineering toolkit:** a journey file format with a JSON Schema, a checker with rules
   J1 to J11 that gives the same verdict every time, a builder that refuses a failing journey, a quiz
-  drafter, the stage the builder fills, and 67 tests. Python standard library only.
+  drafter, the stage the builder fills, and 87 tests. Python standard library only.
 
 ## Value for business people
 
@@ -32,10 +32,8 @@ project, a plain chatbot's page about coffee for new café staff carried about 4
 figures and named no source for any of them, and its quiz could not be reset.
 
 Here each figure sits beside the words it came from: a line of your handbook, or a sentence on a page
-the assistant opened. Anything without such words shows as "Not yet checked". Milestone 2 adds what
-makes a page remembered: pictures that draw themselves, show their parts in order, fill or count up;
-a line staff can say at the counter; and a quiz whose right answers come from the stops' own facts.
-The person still checks the open figures, judges the sources, reads the quiz once, and decides
+the assistant opened. Anything without such words shows as "Not yet checked". Pictures that draw themselves, a line
+staff can say at the counter and a quiz traced to the facts make it remembered. The person still checks the open figures, judges the sources, reads the quiz once, and decides
 whether to share. The time saved has not been measured.
 
 ## Value for agentic engineers
@@ -53,11 +51,17 @@ memorable:
 | J10 | A moment with nothing to move: `draw` with no stroked shape, `reveal` without parts `r1` and `r2`, `fill` without a part `f`, `count` with no digits |
 | J11 | A quiz answer marked right that its stop does not back (figure and unit, or whole words in a quote); a wrong answer the stop supports; a question asked twice; more than 10 |
 
+Milestone 3 carries the contract through arithmetic. A calculation may use a figure that is still
+marked `[check]`; the checker redoes the sum and keeps the result open. Converting 4.24 light-years
+to metres with a quoted light-year gives a figure that stays "Not yet checked" until 4.24 itself is
+quoted. A unit number such as 60 counts as the open figure when an open fact states it. Scientific
+notation is read whole. The verdict names each open fact, and the builder marks exactly those on the
+page, so the page's tally always agrees with the checker.
+
+![An unchecked figure stays unchecked through arithmetic: 4.24 light-years, not yet checked, times a quoted light-year, gives 4.011 times ten to the sixteenth metres, which the checker redoes and marks not yet checked too](../_build/img/open-figures.svg)
+
 The checker returns a report or JSON with an exit code, so it works as a gate. `draft_quiz.py`
-drafts questions from the stops' own headlines, the same way every time: wrong answers come first
-from other stops' figures in the same unit (the mix-ups a newcomer makes), and only questions that
-pass J11 are kept. The stage chooses its scene from the journey's kind and never runs a moment under
-reduced motion.
+drafts questions from the stops' own headlines, keeping only those that pass J11.
 
 ## How it works
 
@@ -69,50 +73,42 @@ reduced motion.
 6. **Build:** `build_explainer.py journey.json -o explainer.html`.
 7. **Look:** desktop, phone, keyboard, held arrow key, reduced motion.
 
-The one mistake it is designed to catch: a figure, or a quiz answer, that looks sourced but is not.
+The one mistake it is designed to catch: a figure, or a quiz answer, that looks sourced but is not,
+including one worked out from a figure nobody has checked.
 Level 1 cannot run Python, so its guide puts a short version of the same rules in the page's own
 script, for the stops and for the quiz.
 
 ## Evidence
 
-All runs were made by AI sessions on 23 and 24 December 2026, in Claude only, on invented inputs or
-public web pages. No person has tried any level.
+All runs were made by AI sessions on 23, 24 and 28 December 2026, in Claude only, on invented
+inputs or public web pages. No person has tried any level.
 
 **Structure.** The repository's project and link checks pass.
 
 **Function.**
 
-- **Level 1:** three fresh sessions, each reading the guide from disk in place of the link: the
-  baseline's coffee request with web access, before and after the review fixes, and an invented
-  clinic's notes. Their own checks reported 79 of 79, 67 of 67 and 71 of 71 figures backed, each
-  with a 6-question quiz. The sessions chose a path scene for a process and a timeline for 90 days.
-- **Level 2:** simulated in fresh sessions set up as a Claude Project, each round in one
-  conversation. Round 1 ran eight scripts: 7 passed, and T3 failed strictly because a one-stop
-  change also had to change its quiz question and a source said in chat had no place. After fixes,
-  T3, T6 and T8 passed, and the checker accepted the journey file.
+- **Level 1:** three fresh sessions, two inputs (a coffee request with web access, twice, and an
+  invented clinic's notes). Their own checks found every figure backed: 79, 67 and 71, each with a
+  6-question quiz.
+- **Level 2:** simulated in fresh sessions set up as a Claude Project. Round 1: 7 of 8 scripts
+  passed. After fixes, the three rerun passed and the checker accepted the journey file.
 - **Level 3:** a fresh coding agent built an 11-stop layers journey with every moment and a
   10-question quiz, and made 34 attempts to break J10 and J11. It found 22 holes; 16 are closed with
-  tests and six remain as documented limits.
+  tests and six remain as documented limits. For milestone 3, Cosmic Zoom's 38 stops became a journey
+  file on a log axis with the reader as the yardstick. The run could not open the source pages, so
+  all 87 figures on screen are marked "Not yet checked"; two constants are quoted. A second agent
+  attacked the new rules in two rounds: 13 holes closed with tests, and two deliberate respellings
+  remain as documented limits.
 
 **Quality.** A blind reviewer compared a plain chatbot's page with the project's for the same
-request, without knowing which was which. In milestone 1 it preferred the project's slightly, for
-trust alone, and found the plain page more striking. In this milestone a second blind reviewer,
-judging the run made after the fixes, again preferred the project's slightly, and found it the more
-striking page. The plain page now wins only on teaching depth. Two independent AI review rounds
-scored the rubric. Round 2:
+request, without knowing which was which. Two such reviewers, in turn, preferred the project's slightly; the second
+also found it the more striking page. The plain page now wins only on teaching depth. Two independent AI review rounds
+scored the rubric. Round 2 scored 74 to 87 against targets of 90 to 100.
 
-| Criterion | Target | Round 2 |
-| --- | --- | --- |
-| Level 1: immediate value | 95 | 85 |
-| Level 1: zero configuration | 100 | 86 |
-| Level 2: practical business value | 90 | 76 |
-| Level 2: personal assistant usability | 90 | 74 |
-| Level 3: engineering utility | 90 | 86 |
-| Level 3: integration flexibility | 90 | 83 |
-| Differentiation between levels | 95 | 87 |
-| Consistency with the tool's purpose | 95 | 81 |
-
-No criterion reaches its target. Small fixes made after round 2 have not been reviewed again.
+No criterion reaches its target. Small fixes made after round 2 have not been reviewed again. A
+third reviewer, judging milestone 3, scored engineering utility 87 of 90 and found the Cosmic Zoom
+journey honest about what is unchecked, but less memorable than the original, which has a continuous
+zoom, a voice and music that the stage lacks.
 
 ## Limits and later steps
 
@@ -122,10 +118,13 @@ No criterion reaches its target. Small fixes made after round 2 have not been re
   ("at least 7" when the rule is 14) is not caught. A person reads the quiz.
 - Quotes from web sources and words said in chat are taken on trust.
 - The plain chatbot's page still teaches more per chapter.
+- An open figure deliberately rewritten as a sum of unit numbers can pass as backed. The rule stops
+  mistakes, not a determined forger.
+- Cosmic Zoom's figures are named but not yet quoted.
 
-Three milestones remain: Cosmic Zoom, the 38-stop zoom from the Planck length to the observable
-universe, rebuilt as a checked journey; an agent step that opens each web source and records the
-day; and video export, with tests by a person on live platforms.
+Two milestones remain: an agent step that opens each web source, copies the sentence and records the
+day, starting with Cosmic Zoom's 69 open facts; and video export, with tests by a person on live
+platforms.
 
 ## Try it
 

@@ -38,17 +38,20 @@ Every run returns, in this order:
    items by stop. From `check_journey.py --json` when code can run:
 
 ```json
-{ "ok": true, "stops": 12, "figures": 38, "sourced": 38, "open_checks": 0, "quiz": 6, "errors": [], "warnings": [] }
+{ "ok": true, "stops": 12, "figures": 38, "sourced": 38, "open_checks": 0, "quiz": 6,
+  "open_facts": [], "open_value_stops": [], "errors": [], "warnings": [] }
 ```
 
-A program checks a run by: `ok` is true; `figures == sourced` or every gap is in `open_checks`; the
+A program checks a run by: `ok` is true; `figures == sourced` or every gap is in `open_checks`
+(a figure worked out from an open figure is open too, and `open_facts` names each open fact); the
 page contains each stop id, `prefers-reduced-motion` and `aria-live`, and no `<script src`; with a
 quiz, `quiz` counts its questions, each traced by J11.
 
 ## Rules that never bend
 
 1. No invented facts, numbers, sources or quotes. A figure without a source is shown as "Not yet checked".
-2. Examples use invented data and say so.
+2. Examples use invented data and say so. The one exception is [Cosmic Zoom](base/examples/cosmic-zoom/):
+   public science with a named source on every fact, no company and no person.
 3. Stop before anything is sent, posted, paid or published. A person decides.
 
 ## How the folder is laid out

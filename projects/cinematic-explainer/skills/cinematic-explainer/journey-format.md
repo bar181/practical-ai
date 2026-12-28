@@ -4,6 +4,8 @@ One JSON file holds a cinematic explainer's content: the journey, its stops, and
 every figure. `scripts/check_journey.py` checks it; `scripts/build_explainer.py` turns it into one
 page. The worked example is
 [`base/examples/harbour-lane-bikes/journey.json`](../../base/examples/harbour-lane-bikes/journey.json).
+A real one with open checks, 38 stops on a log axis with a yardstick, is
+[`base/examples/cosmic-zoom/journey.json`](../../base/examples/cosmic-zoom/journey.json).
 
 ```json
 {
@@ -55,7 +57,7 @@ page. The worked example is
 | `stops[].id` | Lowercase words joined by hyphens, unique: it is the stop's link |
 | `stops[].facts` | Every number in `name`, `measure`, `plain`, `comparison` and `narration` must appear in one fact's `says` on the same stop |
 | `facts[].quote` | The source's own words, holding the fact's numbers. From a `file` source it must appear in the file word for word (case, spacing and quote marks are ignored) |
-| `facts[].calc` | Numbers and `+ - * / **` only. Its inputs must be quoted on the same stop, or be a unit (60, 24, 7, 12, 365, 100, 1000). The result must match the number in `says` |
+| `facts[].calc` | Numbers and `+ - * / **` only. Its inputs must be quoted on the same stop, or be a unit (60, 24, 7, 12, 365, 100, 1000). The result must match the number in `says`, written plainly or in scientific notation ("about 4.011 × 10¹⁶ m"). An input stated only by a fact marked `[check]` is allowed, and makes the result open too |
 | `[check]` | In `source`, `says` or `quote`: an open item. The check lists it; the build refuses it unless `--draft`, and the page shows "Not yet checked" |
 | `tip` | Optional: one practical line the viewer can use, such as words to say or a thing to do. Its figures are checked like any other (J4). `tip_label` names it on every card; default "Try it" |
 | `moment` | Optional: what moves inside the picture when the stop arrives. `draw`: the lines draw themselves. `reveal`: parts with class `r1` to `r6` appear in that order. `count`: the headline counts up to its figure, then shows the measure exactly. `fill`: a part with class `f` rises from the bottom, like a glass filling. One name or a list. With reduced motion none of them run |
@@ -71,8 +73,8 @@ page. The worked example is
 | J3 | On a `log` or `linear` axis, every value is numeric (above zero for `log`) and the values run one way. With a `yardstick`, a fact on each stop states its value, because the page computes ratios from it |
 | J4 | No figure on screen without a fact on its stop: name, measure, plain, comparison, narration, tip and any text drawn in the picture. The title, question, closing, `invented` note, `tip_label` and yardstick name hold no figures. A figure keeps its scale: "10 million" and "10%" are not "10" |
 | J5 | Every fact names a known source and quotes it; the quote holds the fact's figures; a file quote is found word for word |
-| J6 | Every calculation is redone. It uses at least one quoted figure; its other inputs are quoted on the stop or are units (60, 24, 7, 12, 365, 100, 1000); its result matches |
-| J7 | Every `[check]` is listed, never silent, and its figures are not counted as sourced |
+| J6 | Every calculation is redone. It uses at least one quoted figure; its other inputs are quoted on the stop, are units (60, 24, 7, 12, 365, 100, 1000), or are stated by an open fact on the stop; its result matches, plainly or in scientific notation |
+| J7 | Every `[check]` is listed, never silent, and its figures are not counted as sourced. A figure worked out from an open figure is open too, even when its other inputs are quoted: "4.24 light-years is about 4.011 × 10¹⁶ m" stays open until 4.24 is quoted. A unit such as 60 or 1000 counts as an open figure when an open fact on the stop states it ("60 AU", "1,000 light-years"). On a measured axis, a value stated only by an open fact is listed, not an error. The verdict's `open_facts` names each open fact by stop and place, and the builder marks exactly those on the page, so the page never claims more than the checker |
 | J8 | Narration of 40 words or fewer |
 | J9 | Pictures are plain SVG drawing (no script, style, event handler, link, `url()` or embed), `theme.accent` is a hex colour, and a source `url` starts with http or https |
 | J10 | A `moment` is `draw`, `reveal`, `count` or `fill`, and the stop has what it moves: stroked lines, parts `r1` and `r2`, a part `f`, a figure in `measure` |
@@ -89,8 +91,24 @@ hours"), in other units ("within 2 weeks" for 14 days), or as a weaker bound pas
 The words around a right figure are not checked ("emailed within 15 minutes" when the stop says
 "texted"). A person reads the quiz and watches each moment before sharing.
 
+Scientific notation ("1.6 × 10⁻³⁵ m", "4.3 x 10^-19 m") is read as one value for the yardstick (J3)
+and for a calculation's result (J6). On screen its parts are still figures that a fact must give:
+1.6, 10 and 35.
+
+Since 28 December 2026 an engineer agent's attempts to launder an open figure are closed with tests:
+an open fact's own quote backs nothing; an input an open fact states stays open even when another
+quote on the stop holds the same number; a part of a sum that comes to an open figure
+("(24 + 24 + 12)" for an open 60) is open; an open calculation is still redone; an exponent needs
+`^` or a superscript ("3 x 105" is not 3 × 10⁵); a superscript exponent is its own figure ("10¹⁶" is
+10 and 16, not 1016); a fact that is not an object is an error. The "times larger than you" line is
+marked "not yet checked" when only an open fact states the stop's value (`open_value_stops`).
+
 Limits: numbers written as words ("ten minutes") are not counted; a unit number used as a real count
-inside a calculation is not caught; and a `url` source is not opened by the checker: a person or an
+inside a calculation is caught only when an open fact on the stop states it, or a part of the sum made only of units comes to one; J3 asks that some fact
+on the stop states the value, not that it states it as the stop's size ("a 30 minute drive" can
+satisfy a value of 30); an open figure rewritten on purpose as a sum of units times a quoted constant
+(`(12*24+100+24+12) * LY / 100` for an open 4.24) passes as backed, so the rule stops mistakes, not a
+determined forger; a bare "10¹⁶ m" with no figure before it is not read as a value; and a `url` source is not opened by the checker: a person or an
 agent opens it, records the day, and is trusted for the quote.
 
 The same shape as JSON Schema: [`journey.schema.json`](journey.schema.json).

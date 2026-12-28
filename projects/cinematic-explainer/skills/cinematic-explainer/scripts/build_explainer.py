@@ -30,7 +30,13 @@ def build(journey: dict, base: Path, draft: bool = False) -> tuple[str | None, d
     result = check(journey, base)
     if not result["ok"] or (result["open_checks"] and not draft):
         return None, result
-    data = dict(journey)
+    data = json.loads(json.dumps(journey))
+    # The page shows "Not yet checked" on exactly the facts the checker holds open, including a figure
+    # worked out from an open one, so the page never claims more than the checker does.
+    for stop_index, fact_index in result.get("open_facts", []):
+        data["stops"][stop_index]["facts"][fact_index]["open"] = True
+    for stop_index in result.get("open_value_stops", []):
+        data["stops"][stop_index]["value_open"] = True  # the "times larger than you" line says "not yet checked"
     if draft and result["open_checks"]:
         data["invented"] = (str(data.get("invented", "")) + " DRAFT: some facts are not yet checked.").strip()
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
