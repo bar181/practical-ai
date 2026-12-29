@@ -17,8 +17,9 @@
   "closing": "From where known physics runs out to the farthest light that can reach us, and you sit near the middle.",
   "sources": {
     "S1": {
-      "title": "Planck length, minimal length? (Fermilab)",
-      "url": "https://fnal.gov/pub/today/archive/archive_2013/today13-11-01_NutshellReadMore.html"
+      "title": "Planck length, minimal length? (Fermilab Today, 1 November 2013)",
+      "url": "https://www.fnal.gov/pub/today/archive/archive_2013/today13-11-01.html",
+      "opened": "2026-12-29"
     },
     "S2": {
       "title": "Limits on the effective quark radius from inclusive ep scattering at HERA",
@@ -41,8 +42,9 @@
       "url": "https://water.lsbu.ac.uk/water/water_molecule.html"
     },
     "S7": {
-      "title": "Chromosomal DNA and Its Packaging, Molecular Biology of the Cell (NCBI Bookshelf)",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK26834/"
+      "title": "Chromosomal DNA and Its Packaging in the Chromatin Fiber - Molecular Biology of the Cell",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK26834/",
+      "opened": "2026-12-29"
     },
     "S8": {
       "title": "Hemoglobin (Chemistry Explained)",
@@ -53,8 +55,9 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK8611/"
     },
     "S10": {
-      "title": "Length of cell, E. coli (Harvard BioNumbers)",
-      "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=102065"
+      "title": "Length of cell - Bacteria Escherichia coli - BNID 102065",
+      "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=102065&ver=7",
+      "opened": "2026-12-29"
     },
     "S11": {
       "title": "Revised Estimates for the Number of Human and Bacteria Cells in the Body (PLOS Biology)",
@@ -69,8 +72,9 @@
       "url": "https://opentextbc.ca/geology/chapter/6-1-clastic-sedimentary-rocks/"
     },
     "S14": {
-      "title": "The abundance, biomass, and distribution of ants on Earth (PNAS)",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546634"
+      "title": "The abundance, biomass, and distribution of ants on Earth - PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546634",
+      "opened": "2026-12-29"
     },
     "S15": {
       "title": "Whole apple specification (USDA)",
@@ -85,12 +89,14 @@
       "url": "https://nhm.ac.uk/bluewhale/ocean/record-breaker"
     },
     "S18": {
-      "title": "Why does the Eiffel Tower change size? (official Eiffel Tower site)",
-      "url": "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size"
+      "title": "Why does the Eiffel Tower change size? - The Eiffel Tower",
+      "url": "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
+      "opened": "2026-12-29"
     },
     "S19": {
-      "title": "River is pushing up Mount Everest's peak (UCL)",
-      "url": "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/river-pushing-mount-everests-peak"
+      "title": "A river is pushing up Mount Everest's peak | Faculty of Mathematical & Physical Sciences",
+      "url": "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/river-pushing-mount-everests-peak",
+      "opened": "2026-12-29"
     },
     "S20": {
       "title": "Greater London (Wikipedia)",
@@ -101,32 +107,37 @@
       "url": "https://www.snopes.com/fact-check/australia-wider-than-earths-moon/"
     },
     "S22": {
-      "title": "Venus, Earth, Sun fact sheet (NASA NSSDCA)",
-      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/ves.html"
+      "title": "Venus-Earth-Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/ves.html",
+      "opened": "2026-12-29"
     },
     "S23": {
-      "title": "Jupiter Facts (NASA)",
-      "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+      "title": "Jupiter Facts - NASA Science",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "opened": "2026-12-29"
     },
     "S24": {
       "title": "Planetary Fact Sheet, Metric (NASA NSSDCA)",
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
     },
     "S25": {
-      "title": "Sun: Facts (NASA)",
-      "url": "https://science.nasa.gov/sun/facts"
+      "title": "Sun: Facts - NASA Science",
+      "url": "https://science.nasa.gov/sun/facts",
+      "opened": "2026-12-29"
     },
     "S26": {
       "title": "Voyager 1: What is a light-day? (NASA)",
       "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/"
     },
     "S27": {
-      "title": "Neptune: Facts (NASA)",
-      "url": "https://science.nasa.gov/neptune/facts"
+      "title": "Neptune: Facts - NASA Science",
+      "url": "https://science.nasa.gov/neptune/neptune-facts/",
+      "opened": "2026-12-29"
     },
     "S28": {
-      "title": "NASA's Voyager 1 Makes History, Reaching One Light-Day From Earth (JPL)",
-      "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"
+      "title": "NASA's Voyager 1 Makes History Reaching One Light-Day from Earth | NASA JPL",
+      "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+      "opened": "2026-12-29"
     },
     "S29": {
       "title": "Oort Cloud: Facts (NASA)",
@@ -137,32 +148,38 @@
       "url": "https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html"
     },
     "S31": {
-      "title": "Celebrating 100 Years of Commercial Radio (FCC)",
-      "url": "https://www.fcc.gov/news-events/blog/2020/11/02/celebrating-100-years-commercial-radio"
+      "title": "Celebrating 100 Years of Commercial Radio | FCC",
+      "url": "https://www.fcc.gov/news-events/blog/2020/11/02/celebrating-100-years-commercial-radio",
+      "opened": "2026-12-29"
     },
     "S32": {
       "title": "1,000-Light-Year-Wide Bubble Surrounding Earth Is Source of All Nearby, Young Stars (Smithsonian)",
       "url": "https://dashboard.si.edu/newsdesk/releases/1000-light-year-wide-bubble-surrounding-earth-source-all-young-stars-nearby"
     },
     "S33": {
-      "title": "Guide to the Milky Way, our home galaxy (Royal Museums Greenwich)",
-      "url": "https://www.rmg.co.uk/stories/space-astronomy/guide-milky-way-our-home-galaxy"
+      "title": "A guide to the Milky Way: our home galaxy | Royal Museums Greenwich",
+      "url": "https://www.rmg.co.uk/stories/space-astronomy/guide-milky-way-our-home-galaxy",
+      "opened": "2026-12-29"
     },
     "S34": {
-      "title": "A guide to our galactic neighborhood (Astronomy)",
-      "url": "https://www.astronomy.com/science/a-guide-to-our-galactic-neighborhood/"
+      "title": "A guide to our galactic neighborhood - Astronomy",
+      "url": "https://www.astronomy.com/science/a-guide-to-our-galactic-neighborhood/",
+      "opened": "2026-12-29"
     },
     "S35": {
-      "title": "Virgo Supercluster (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Virgo_Supercluster"
+      "title": "Virgo Supercluster - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Virgo_Supercluster",
+      "opened": "2026-12-29"
     },
     "S36": {
-      "title": "The Laniakea supercluster of galaxies (Nature)",
-      "url": "https://www.nature.com/articles/nature13674"
+      "title": "The Laniakea supercluster of galaxies (Nature 513, 71-73, 2014)",
+      "url": "https://www.nature.com/articles/nature13674",
+      "opened": "2026-12-29"
     },
     "S38": {
-      "title": "Observable universe (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Observable_universe"
+      "title": "Observable universe - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Observable_universe",
+      "opened": "2026-12-29"
     },
     "LY": {
       "title": "Light-year (Wikipedia)",
@@ -189,9 +206,14 @@
       "narration": "We begin at the Planck length, the scale where our theories of space and gravity stop working. Down here, space itself may fizz with quantum uncertainty.",
       "facts": [
         {
-          "says": "the Planck length is about 1.6 × 10⁻³⁵ m (NIST gives 1.616255 × 10⁻³⁵ m) [check]",
-          "source": "S1",
-          "quote": "[check]"
+          "says": "the Planck length is about 1.6 × 10⁻³⁵ m",
+          "quote": "This length is the Planck length, and it is 1.6 x 10-35 meters.",
+          "source": "S1"
+        },
+        {
+          "says": "NIST gives 1.616255 × 10⁻³⁵ m [check]",
+          "quote": "[check]",
+          "source": "[check]"
         }
       ],
       "picture": "<g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M30,40.0 L34,45.9 L38,42.1 L42,34.8 L46,36.1 L50,43.9 L54,45.2 L58,37.9 L62,34.1 L66,40.0 L70,45.9 L74,42.1 L78,34.8 L82,36.1 L86,43.9 L90,45.2 L94,37.9 L98,34.1 L102,40.0 L106,45.9 L110,42.1 L114,34.8 L118,36.1 L122,43.9 L126,45.2 L130,37.9 L134,34.1 L138,40.0 L142,45.9 L146,42.1 L150,34.8 L154,36.1 L158,43.9 L162,45.2 L166,37.9 L170,34.1 L174,40.0 L178,45.9 L182,42.1 L186,34.8 L190,36.1 L194,43.9 L198,45.2 L202,37.9 L206,34.1 L210,40.0 L214,45.9 L218,42.1 L222,34.8 L226,36.1 L230,43.9 L234,45.2 L238,37.9 L242,34.1 L246,40.0 L250,45.9 L254,42.1 L258,34.8 L262,36.1 L266,43.9 L270,45.2 L274,37.9 L278,34.1 L282,40.0 L286,45.9 L290,42.1'/><path d='M30,67.6 L34,68.0 L38,60.4 L42,52.4 L46,52.0 L50,59.6 L54,67.6 L58,68.0 L62,60.4 L66,52.4 L70,52.0 L74,59.6 L78,67.6 L82,68.0 L86,60.4 L90,52.4 L94,52.0 L98,59.6 L102,67.6 L106,68.0 L110,60.4 L114,52.4 L118,52.0 L122,59.6 L126,67.6 L130,68.0 L134,60.4 L138,52.4 L142,52.0 L146,59.6 L150,67.6 L154,68.0 L158,60.4 L162,52.4 L166,52.0 L170,59.6 L174,67.6 L178,68.0 L182,60.4 L186,52.4 L190,52.0 L194,59.6 L198,67.6 L202,68.0 L206,60.4 L210,52.4 L214,52.0 L218,59.6 L222,67.6 L226,68.0 L230,60.4 L234,52.4 L238,52.0 L242,59.6 L246,67.6 L250,68.0 L254,60.4 L258,52.4 L262,52.0 L266,59.6 L270,67.6 L274,68.0 L278,60.4 L282,52.4 L286,52.0 L290,59.6'/><path d='M30,90.9 L34,83.6 L38,73.9 L42,68.2 L46,70.4 L50,78.9 L54,88.1 L58,92.0 L62,87.9 L66,78.6 L70,70.2 L74,68.3 L78,74.1 L82,83.8 L86,91.0 L90,90.9 L94,83.6 L98,73.9 L102,68.2 L106,70.4 L110,78.9 L114,88.1 L118,92.0 L122,87.9 L126,78.6 L130,70.2 L134,68.3 L138,74.1 L142,83.8 L146,91.0 L150,90.9 L154,83.6 L158,73.9 L162,68.2 L166,70.4 L170,78.9 L174,88.1 L178,92.0 L182,87.9 L186,78.6 L190,70.2 L194,68.3 L198,74.1 L202,83.8 L206,91.0 L210,90.9 L214,83.6 L218,73.9 L222,68.2 L226,70.4 L230,78.9 L234,88.1 L238,92.0 L242,87.9 L246,78.6 L250,70.2 L254,68.3 L258,74.1 L262,83.8 L266,91.0 L270,90.9 L274,83.6 L278,73.9 L282,68.2 L286,70.4 L290,78.9'/><path d='M30,100.8 L34,96.8 L38,94.3 L42,94.4 L46,97.2 L50,101.2 L54,104.7 L58,106.0 L62,104.5 L66,100.8 L70,96.8 L74,94.3 L78,94.4 L82,97.2 L86,101.2 L90,104.7 L94,106.0 L98,104.5 L102,100.8 L106,96.8 L110,94.3 L114,94.4 L118,97.2 L122,101.2 L126,104.7 L130,106.0 L134,104.5 L138,100.8 L142,96.8 L146,94.3 L150,94.4 L154,97.2 L158,101.2 L162,104.7 L166,106.0 L170,104.5 L174,100.8 L178,96.8 L182,94.3 L186,94.4 L190,97.2 L194,101.2 L198,104.7 L202,106.0 L206,104.5 L210,100.8 L214,96.8 L218,94.3 L222,94.4 L226,97.2 L230,101.2 L234,104.7 L238,106.0 L242,104.5 L246,100.8 L250,96.8 L254,94.3 L258,94.4 L262,97.2 L266,101.2 L270,104.7 L274,106.0 L278,104.5 L282,100.8 L286,96.8 L290,94.3'/><path d='M30,113.2 L34,113.0 L38,124.4 L42,128.5 L46,118.6 L50,111.0 L54,118.3 L58,128.4 L62,124.6 L66,113.2 L70,113.0 L74,124.4 L78,128.5 L82,118.6 L86,111.0 L90,118.3 L94,128.4 L98,124.6 L102,113.2 L106,113.0 L110,124.4 L114,128.5 L118,118.6 L122,111.0 L126,118.3 L130,128.4 L134,124.6 L138,113.2 L142,113.0 L146,124.4 L150,128.5 L154,118.6 L158,111.0 L162,118.3 L166,128.4 L170,124.6 L174,113.2 L178,113.0 L182,124.4 L186,128.5 L190,118.6 L194,111.0 L198,118.3 L202,128.4 L206,124.6 L210,113.2 L214,113.0 L218,124.4 L222,128.5 L226,118.6 L230,111.0 L234,118.3 L238,128.4 L242,124.6 L246,113.2 L250,113.0 L254,124.4 L258,128.5 L262,118.6 L266,111.0 L270,118.3 L274,128.4 L278,124.6 L282,113.2 L286,113.0 L290,124.4'/><path d='M30,128.5 L34,137.2 L38,148.7 L42,151.5 L46,142.8 L50,131.3 L54,128.5 L58,137.2 L62,148.7 L66,151.5 L70,142.8 L74,131.3 L78,128.5 L82,137.2 L86,148.7 L90,151.5 L94,142.8 L98,131.3 L102,128.5 L106,137.2 L110,148.7 L114,151.5 L118,142.8 L122,131.3 L126,128.5 L130,137.2 L134,148.7 L138,151.5 L142,142.8 L146,131.3 L150,128.5 L154,137.2 L158,148.7 L162,151.5 L166,142.8 L170,131.3 L174,128.5 L178,137.2 L182,148.7 L186,151.5 L190,142.8 L194,131.3 L198,128.5 L202,137.2 L206,148.7 L210,151.5 L214,142.8 L218,131.3 L222,128.5 L226,137.2 L230,148.7 L234,151.5 L238,142.8 L242,131.3 L246,128.5 L250,137.2 L254,148.7 L258,151.5 L262,142.8 L266,131.3 L270,128.5 L274,137.2 L278,148.7 L282,151.5 L286,142.8 L290,131.3'/></g><circle class='a' cx='105.5' cy='54.8' r='2.6'/><circle class='a' cx='259.3' cy='113.6' r='2.1'/><circle class='a' cx='118.3' cy='71.9' r='2.0'/><circle class='a' cx='152.1' cy='130.0' r='2.6'/><circle class='a' cx='34.3' cy='101.6' r='2.4'/><circle class='a' cx='177.0' cy='144.0' r='2.3'/><circle class='a' cx='219.8' cy='129.3' r='1.5'/><circle class='a' cx='92.9' cy='126.4' r='2.5'/><circle class='a' cx='258.6' cy='76.2' r='1.5'/><circle class='a' cx='95.7' cy='95.4' r='2.6'/><circle class='a' cx='190.1' cy='77.2' r='2.7'/><circle class='a' cx='145.1' cy='118.8' r='2.2'/><circle class='a' cx='99.2' cy='108.3' r='1.9'/><circle class='a' cx='61.3' cy='113.6' r='1.7'/><circle class='a' cx='115.7' cy='114.5' r='2.6'/><circle class='a' cx='161.4' cy='150.2' r='1.5'/><circle class='a' cx='212.4' cy='54.0' r='2.9'/><circle class='a' cx='194.0' cy='28.4' r='1.5'/>",
@@ -209,12 +231,23 @@
         {
           "says": "an upper limit of 4.3 × 10⁻¹⁹ m on the quark radius, so under 0.000000000000000001 m (1 × 10⁻¹⁸ m) [check]",
           "source": "S2",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives the limit in centimetres, 0.43⋅10^-16 cm. That is 4.3 × 10⁻¹⁹ m, but the page does not write it in metres.",
+            "words": "The resulting 95% C.L. upper limit on the effective quark radius is 0.43⋅10^-16 cm."
+          }
         },
         {
           "says": "a proton, at 1.7 × 10⁻¹⁵ m across, is at least 1,000 times larger [check]",
           "source": "S3",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "The page gives no size for the proton."
+          }
         }
       ],
       "picture": "<circle class='s r1' cx='160' cy='90' r='60'/><circle class='s r1' cx='160' cy='90' r='36'/><circle class='a r2' cx='160' cy='90' r='9'/>",
@@ -231,12 +264,22 @@
         {
           "says": "a proton is about 1.7 femtometres (1.7 × 10⁻¹⁵ m) across [check]",
           "source": "S3",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "The page names the charge radius as the measure of size but gives no number."
+          }
         },
         {
           "says": "scaled so the proton is a 0.5 mm grain, the atom is about 30 m wide [check]",
           "source": "S3",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "The page has no scaling example."
+          }
         }
       ],
       "picture": "<circle class='r1' cx='160' cy='90' r='72' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><g class='r3' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M132,70.0 L136,72.4 L140,66.2 L144,73.8 L148,67.6 L152,70.0 L156,72.4 L160,66.2 L164,73.8 L168,67.6 L172,70.0 L176,72.4 L180,66.2 L184,73.8 L188,67.6'/><path d='M140 76 Q150 100 160 116'/><path d='M180 76 Q170 100 160 116'/></g><circle class='a r2' cx='132' cy='70' r='14'/><circle class='a r2' cx='188' cy='70' r='14'/><circle class='s r2' cx='160' cy='118' r='14'/>",
@@ -253,7 +296,13 @@
         {
           "says": "a carbon nucleus is about 5.5 femtometres (5.5 × 10⁻¹⁵ m) across [check]",
           "source": "S4",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives a root-mean-square charge radius of 2.471 fm, not a width. Twice that is about 4.9 fm, not 5.5 fm.",
+            "words": "Rr.m.s.=2.471 fm 9 (=2.478 fm with dispersion corrections) (1991Of01)."
+          }
         }
       ],
       "picture": "<circle class='s' cx='160' cy='86' r='14' stroke='currentColor' stroke-width='1.5'/><circle class='a' cx='182' cy='89' r='14' stroke='currentColor' stroke-width='1.5'/><circle class='s' cx='140' cy='91' r='14' stroke='currentColor' stroke-width='1.5'/><circle class='a' cx='166' cy='69' r='14' stroke='currentColor' stroke-width='1.5'/><circle class='s' cx='152' cy='104' r='14' stroke='currentColor' stroke-width='1.5'/><circle class='a' cx='178' cy='73' r='14' stroke='currentColor' stroke-width='1.5'/><circle class='s' cx='138' cy='75' r='14' stroke='currentColor' stroke-width='1.5'/><circle class='a' cx='186' cy='104' r='14' stroke='currentColor' stroke-width='1.5'/><circle class='s' cx='134' cy='107' r='14' stroke='currentColor' stroke-width='1.5'/><circle class='a' cx='162' cy='118' r='14' stroke='currentColor' stroke-width='1.5'/><circle class='s' cx='194' cy='84' r='14' stroke='currentColor' stroke-width='1.5'/><circle class='a' cx='124' cy='83' r='14' stroke='currentColor' stroke-width='1.5'/>"
@@ -291,12 +340,24 @@
         {
           "says": "a water molecule is about 0.28 nanometres (2.8 × 10⁻¹⁰ m) across [check]",
           "source": "S6",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives a molecular diameter of about 2.75 Å (0.275 nm), not 0.28 nanometres.",
+            "words": "and molecular diameter of about 2.75 Å."
+          }
         },
         {
           "says": "a drop of water holds about 1.7 sextillion molecules [check]",
           "source": "S6",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "The page gives about 33 million million million million molecules in one litre, not a count for a drop.",
+            "words": "contains about 33 million million million million molecules."
+          }
         }
       ],
       "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path class='r2' d='M160 80 L112 120 M160 80 L208 120'/></g><circle class='a r1' cx='160' cy='78' r='34'/><circle class='s r2' cx='108' cy='124' r='20'/><circle class='s r2' cx='212' cy='124' r='20'/>",
@@ -313,12 +374,22 @@
         {
           "says": "the double helix is 2 nanometres (2 × 10⁻⁹ m) wide [check]",
           "source": "S7",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "No width of the double helix in the part of the page read (about the first 40,000 characters)."
+          }
         },
         {
-          "says": "a cell holds about 2 m of DNA, in a nucleus about 6 micrometres across [check]",
-          "source": "S7",
-          "quote": "[check]"
+          "says": "a cell holds about 2 m of DNA",
+          "quote": "Each human cell contains approximately 2 meters of DNA if stretched end-to-end;",
+          "source": "S7"
+        },
+        {
+          "says": "in a nucleus about 6 micrometres across",
+          "quote": "yet the nucleus of a human cell, which contains the DNA, is only about 6 μm in diameter.",
+          "source": "S7"
         }
       ],
       "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M30,90.0 L34,99.6 L38,108.7 L42,117.0 L46,124.2 L50,129.8 L54,133.7 L58,135.7 L62,135.7 L66,133.7 L70,129.8 L74,124.2 L78,117.0 L82,108.7 L86,99.6 L90,90.0 L94,80.4 L98,71.3 L102,63.0 L106,55.8 L110,50.2 L114,46.3 L118,44.3 L122,44.3 L126,46.3 L130,50.2 L134,55.8 L138,63.0 L142,71.3 L146,80.4 L150,90.0 L154,99.6 L158,108.7 L162,117.0 L166,124.2 L170,129.8 L174,133.7 L178,135.7 L182,135.7 L186,133.7 L190,129.8 L194,124.2 L198,117.0 L202,108.7 L206,99.6 L210,90.0 L214,80.4 L218,71.3 L222,63.0 L226,55.8 L230,50.2 L234,46.3 L238,44.3 L242,44.3 L246,46.3 L250,50.2 L254,55.8 L258,63.0 L262,71.3 L266,80.4 L270,90.0 L274,99.6 L278,108.7 L282,117.0 L286,124.2 L290,129.8'/><path d='M30,90.0 L34,80.4 L38,71.3 L42,63.0 L46,55.8 L50,50.2 L54,46.3 L58,44.3 L62,44.3 L66,46.3 L70,50.2 L74,55.8 L78,63.0 L82,71.3 L86,80.4 L90,90.0 L94,99.6 L98,108.7 L102,117.0 L106,124.2 L110,129.8 L114,133.7 L118,135.7 L122,135.7 L126,133.7 L130,129.8 L134,124.2 L138,117.0 L142,108.7 L146,99.6 L150,90.0 L154,80.4 L158,71.3 L162,63.0 L166,55.8 L170,50.2 L174,46.3 L178,44.3 L182,44.3 L186,46.3 L190,50.2 L194,55.8 L198,63.0 L202,71.3 L206,80.4 L210,90.0 L214,99.6 L218,108.7 L222,117.0 L226,124.2 L230,129.8 L234,133.7 L238,135.7 L242,135.7 L246,133.7 L250,129.8 L254,124.2 L258,117.0 L262,108.7 L266,99.6 L270,90.0 L274,80.4 L278,71.3 L282,63.0 L286,55.8 L290,50.2'/></g><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' opacity='.7'><path d='M42 117.0 L42 63.0'/><path d='M56 135.0 L56 45.0'/><path d='M70 129.8 L70 50.2'/><path d='M84 104.2 L84 75.8'/><path d='M98 71.3 L98 108.7'/><path d='M112 48.0 L112 132.0'/><path d='M126 46.3 L126 133.7'/><path d='M140 67.0 L140 113.0'/><path d='M154 99.6 L154 80.4'/><path d='M168 127.2 L168 52.8'/><path d='M182 135.7 L182 44.3'/><path d='M196 120.8 L196 59.2'/><path d='M210 90.0 L210 90.0'/><path d='M224 59.2 L224 120.8'/><path d='M238 44.3 L238 135.7'/><path d='M252 52.8 L252 127.2'/><path d='M266 80.4 L266 99.6'/><path d='M280 113.0 L280 67.0'/></g>",
@@ -335,12 +406,23 @@
         {
           "says": "hemoglobin is about 5.5 nanometres (5.5 × 10⁻⁹ m) across [check]",
           "source": "S8",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives 55 angstrom, which is 5.5 nm, but it does not write nanometres.",
+            "words": "of 55-angstrom (2.17 ×10 −7 -inch) diameter."
+          }
         },
         {
           "says": "a red blood cell carries about 270 million hemoglobin molecules [check]",
           "source": "S8",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "The page gives no count of hemoglobin molecules in a red blood cell."
+          }
         }
       ],
       "picture": "<circle class='s r1' cx='138' cy='70' r='34'/><circle class='a r2' cx='184' cy='72' r='34'/><circle class='a r3' cx='136' cy='112' r='34'/><circle class='s r4' cx='182' cy='112' r='34'/><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><circle cx='138' cy='70' r='34'/><circle cx='184' cy='72' r='34'/><circle cx='136' cy='112' r='34'/><circle cx='182' cy='112' r='34'/></g>",
@@ -357,12 +439,23 @@
         {
           "says": "a flu virus is about 100 nanometres (1 × 10⁻⁷ m) across [check]",
           "source": "S9",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives a range, 80 to 120 nm, not about 100 nanometres.",
+            "words": "Influenza viruses are spherical and 80 to 120 nm in diameter, although filamentous forms may also occur."
+          }
         },
         {
           "says": "about 700 fit across a 70 micrometre hair [check]",
           "source": "S9",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "The page has no comparison with a hair."
+          }
         }
       ],
       "picture": "<circle class='s' cx='160' cy='90' r='52'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><circle cx='160' cy='90' r='52'/><path d='M212.0 90.0 L230.0 90.0'/><path d='M210.2 103.5 L227.6 108.1'/><path d='M205.0 116.0 L220.6 125.0'/><path d='M196.8 126.8 L209.5 139.5'/><path d='M186.0 135.0 L195.0 150.6'/><path d='M173.5 140.2 L178.1 157.6'/><path d='M160.0 142.0 L160.0 160.0'/><path d='M146.5 140.2 L141.9 157.6'/><path d='M134.0 135.0 L125.0 150.6'/><path d='M123.2 126.8 L110.5 139.5'/><path d='M115.0 116.0 L99.4 125.0'/><path d='M109.8 103.5 L92.4 108.1'/><path d='M108.0 90.0 L90.0 90.0'/><path d='M109.8 76.5 L92.4 71.9'/><path d='M115.0 64.0 L99.4 55.0'/><path d='M123.2 53.2 L110.5 40.5'/><path d='M134.0 45.0 L125.0 29.4'/><path d='M146.5 39.8 L141.9 22.4'/><path d='M160.0 38.0 L160.0 20.0'/><path d='M173.5 39.8 L178.1 22.4'/><path d='M186.0 45.0 L195.0 29.4'/><path d='M196.8 53.2 L209.5 40.5'/><path d='M205.0 64.0 L220.6 55.0'/><path d='M210.2 76.5 L227.6 71.9'/></g><circle class='a' cx='159.7' cy='63.9' r='4.8'/><circle class='a' cx='140.6' cy='81.4' r='4.8'/><circle class='a' cx='176.9' cy='89.4' r='3.3'/><circle class='a' cx='132.7' cy='100.5' r='3.3'/><circle class='a' cx='137.2' cy='76.4' r='4.6'/><circle class='a' cx='168.2' cy='100.7' r='4.0'/><circle class='a' cx='160.4' cy='62.4' r='4.5'/><circle class='a' cx='159.4' cy='96.5' r='4.4'/><circle class='a' cx='156.4' cy='85.2' r='3.2'/><circle class='a' cx='150.6' cy='62.1' r='3.4'/>",
@@ -377,14 +470,25 @@
       "narration": "A bacterium, a complete living cell. In good conditions it can split in two every 20 minutes.",
       "facts": [
         {
-          "says": "E. coli is about 2 micrometres (2 × 10⁻⁶ m) long [check]",
-          "source": "S10",
-          "quote": "[check]"
+          "says": "E. coli is about 2 micrometres long",
+          "quote": "Value 2 µm",
+          "source": "S10"
+        },
+        {
+          "says": "2 micrometres is 2 × 10⁻⁶ m",
+          "quote": "Value 2 µm",
+          "calc": "2 / 1000 / 1000",
+          "source": "S10"
         },
         {
           "says": "about 35 match the width of a hair; it can divide every 20 minutes [check]",
           "source": "S10",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "The page gives only the length: no hair comparison and no division time."
+          }
         }
       ],
       "picture": "<rect class='s' x='90' y='62' width='140' height='56' rx='28'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='90' y='62' width='140' height='56' rx='28'/><path d='M230,90.0 L234,97.3 L238,96.0 L242,87.7 L246,82.1 L250,85.7 L254,94.3 L258,97.9 L262,92.3 L266,84.0 L270,82.7 L274,90.0 L278,97.3 L282,96.0 L286,87.7 L290,82.1 L294,85.7 L298,94.3'/><path d='M100 66 Q70 40 40 50'/><path d='M100 114 Q70 140 36 128'/></g>"
@@ -400,12 +504,23 @@
         {
           "says": "a red blood cell is 7.5 micrometres (7.5 × 10⁻⁶ m) across [check]",
           "source": "S11",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "No cell width in the part of the page read (about the first 40,000 characters)."
+          }
         },
         {
           "says": "the body holds about 25 trillion red cells, each living about 120 days [check]",
           "source": "S11",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives 2.5·10^13 red blood cells (25 trillion), written as a power of ten. No lifespan of 120 days in the part read.",
+            "words": "This led to a total of 2.5·1013 red blood cells (SEM 2%, CV 12%)."
+          }
         }
       ],
       "picture": "<ellipse class='a' cx='160' cy='90' rx='96' ry='62'/><ellipse class='s' cx='160' cy='90' rx='50' ry='30'/><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><ellipse cx='160' cy='90' rx='96' ry='62'/></g>"
@@ -421,7 +536,13 @@
         {
           "says": "a hair is about 70 micrometres (7 × 10⁻⁵ m) wide [check]",
           "source": "S12",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives 0.04 mm for a fine hair, not about 70 micrometres.",
+            "words": "In practice, objects 0.04mm wide (the width of a fine human hair) are just distinguishable by good eyes,"
+          }
         }
       ],
       "picture": "<rect class='s' x='0' y='50' width='320' height='80'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M0 50 H320 M0 130 H320'/></g><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' opacity='.8'><path d='M14 50 Q36 90 14 130'/><path d='M48 50 Q70 90 48 130'/><path d='M82 50 Q104 90 82 130'/><path d='M116 50 Q138 90 116 130'/><path d='M150 50 Q172 90 150 130'/><path d='M184 50 Q206 90 184 130'/><path d='M218 50 Q240 90 218 130'/><path d='M252 50 Q274 90 252 130'/><path d='M286 50 Q308 90 286 130'/></g>"
@@ -437,7 +558,13 @@
         {
           "says": "a grain of sand is about 0.5 mm (5 × 10⁻⁴ m) across [check]",
           "source": "S13",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives sand as a range, 2 mm down to 0.063 mm; 0.5 mm appears only as a class boundary in a table.",
+            "words": "Sand ranges from 2 mm down to 0.063 mm"
+          }
         }
       ],
       "picture": "<polygon class='a' points='112,64 168,40 222,66 236,112 196,142 128,138 96,104'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polygon points='112,64 168,40 222,66 236,112 196,142 128,138 96,104'/><path d='M150 70 L188 92'/></g>"
@@ -453,12 +580,17 @@
         {
           "says": "an ant is about 5 mm (5 × 10⁻³ m) long [check]",
           "source": "S14",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "No length of an ant in the part of the page read (about the first 40,000 characters)."
+          }
         },
         {
-          "says": "around 20 quadrillion ants live on Earth [check]",
-          "source": "S14",
-          "quote": "[check]"
+          "says": "around 20 quadrillion ants live on Earth",
+          "quote": "we conservatively estimate 20 × 1015 (20 quadrillion) ants on Earth",
+          "source": "S14"
         }
       ],
       "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='100' cy='92' rx='18' ry='14'/><ellipse cx='150' cy='96' rx='22' ry='12'/><ellipse cx='214' cy='98' rx='38' ry='24'/><path d='M140 104 L120 140 M150 106 L150 144 M160 104 L182 140 M140 88 L118 52 M150 86 L152 48 M160 88 L184 54 M90 82 L72 50 M104 80 L112 48'/></g>",
@@ -475,7 +607,13 @@
         {
           "says": "an apple is about 8 cm (8 × 10⁻² m) across [check]",
           "source": "S15",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives apple diameters in inches only, from about 2.68 to 3.05 inches (about 6.8 to 7.7 cm).",
+            "words": "88 3.05” +- .06”"
+          }
         }
       ],
       "picture": "<path class='a' d='M160 58 C130 34 74 46 76 96 C78 140 120 160 160 146 C200 160 242 140 244 96 C246 46 190 34 160 58 Z'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M160 58 C130 34 74 46 76 96 C78 140 120 160 160 146 C200 160 242 140 244 96 C246 46 190 34 160 58 Z'/><path d='M160 58 Q164 34 176 22'/></g><path class='s' d='M168 40 Q196 18 214 34 Q190 50 168 40 Z'/>"
@@ -491,12 +629,23 @@
         {
           "says": "a person is about 1.7 metres tall [check]",
           "source": "S16",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives heights in centimetres (171 cm for men born in 1996, around 170cm over two millennia), not 1.7 metres.",
+            "words": "The global mean height of adult men born in 1996 is 171 centimeters (cm), or 5 feet and 7.5 inches."
+          }
         },
         {
           "says": "1.7 m is about 35 powers of ten above the Planck length and 27 below the observable universe [check]",
           "source": "S16",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "The powers of ten are worked out from the journey's own sizes; the page does not state them."
+          }
         }
       ],
       "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><circle cx='160' cy='36' r='14'/><path d='M160 50 L160 108 M160 64 L132 94 M160 64 L188 94 M160 108 L140 160 M160 108 L180 160'/></g><path class='a' d='M110 166 H210' stroke='currentColor' stroke-width='2'/>",
@@ -513,7 +662,13 @@
         {
           "says": "a blue whale is around 30 metres long [check]",
           "source": "S17",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives up to about 29 metres for the largest subspecies, and 33 metres for one caught by whalers; not around 30 metres.",
+            "words": "The Antarctic blue whale is the largest subspecies, and measures up to about 29 metres."
+          }
         }
       ],
       "picture": "<path class='s' d='M30 96 C60 60 180 56 250 84 L292 60 L284 96 L298 128 L250 104 C190 126 70 130 30 96 Z'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M30 96 C60 60 180 56 250 84 L292 60 L284 96 L298 128 L250 104 C190 126 70 130 30 96 Z'/><path d='M60 104 L120 110'/></g><circle class='a' cx='62' cy='88' r='3'/>"
@@ -527,14 +682,20 @@
       "narration": "The Eiffel Tower. For about 40 years it was the tallest structure people had ever built.",
       "facts": [
         {
-          "says": "the Eiffel Tower is 330 metres tall [check]",
-          "source": "S18",
-          "quote": "[check]"
+          "says": "the Eiffel Tower is 330 metres tall",
+          "quote": "today measures 330 meters including the antennas that were successively added at the summit,",
+          "source": "S18"
         },
         {
           "says": "about 190 people standing on each other's heads; the tallest structure for about 40 years [check]",
           "source": "S18",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page says the world's tallest tower for 42 years, not about 40; it has no figure for people standing on each other's heads.",
+            "words": "The world's tallest tower for 42 years"
+          }
         }
       ],
       "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M160 10 L160 30 M150 30 L170 30 L188 98 L132 98 Z M132 98 L104 170 M188 98 L216 170 M120 132 L200 132 M126 98 L194 98 M140 170 Q160 140 180 170 M148 64 L172 64'/></g>",
@@ -552,9 +713,9 @@
       "narration": "Mount Everest, the highest point on Earth's surface, still rising a few millimetres a year.",
       "facts": [
         {
-          "says": "Mount Everest is 8,849 metres above sea level [check]",
-          "source": "S19",
-          "quote": "[check]"
+          "says": "Mount Everest is 8,849 metres high",
+          "quote": "At 8,849 metres high, Mount Everest",
+          "source": "S19"
         }
       ],
       "picture": "<polygon class='s' points='20,170 120,70 150,96 196,30 300,170'/><polygon class='a' points='176,56 196,30 216,58 204,52 194,62 186,54'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20,170 120,70 150,96 196,30 300,170'/></g>",
@@ -571,12 +732,23 @@
         {
           "says": "a large city is about 40 km (40,000 m) across [check]",
           "source": "S20",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "The page gives an area, 1,572 km2, not a width.",
+            "words": "Greater London has a land area of 1,572 km2 (607 sq mi)"
+          }
         },
         {
           "says": "about a 30 minute drive across [check]",
           "source": "S20",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "The page gives no drive time."
+          }
         }
       ],
       "picture": "<rect class='s r1' x='28' y='24' width='26' height='28' rx='3'/><rect class='s r2' x='28' y='60' width='26' height='28' rx='3'/><rect class='a r3' x='28' y='96' width='26' height='28' rx='3'/><rect class='s r4' x='28' y='132' width='26' height='28' rx='3'/><rect class='s r2' x='62' y='24' width='26' height='28' rx='3'/><rect class='a r3' x='62' y='60' width='26' height='28' rx='3'/><rect class='s r4' x='62' y='96' width='26' height='28' rx='3'/><rect class='s r1' x='62' y='132' width='26' height='28' rx='3'/><rect class='s r3' x='96' y='24' width='26' height='28' rx='3'/><rect class='s r4' x='96' y='60' width='26' height='28' rx='3'/><rect class='s r1' x='96' y='96' width='26' height='28' rx='3'/><rect class='a r2' x='96' y='132' width='26' height='28' rx='3'/><rect class='s r4' x='130' y='24' width='26' height='28' rx='3'/><rect class='a r1' x='130' y='60' width='26' height='28' rx='3'/><rect class='a r2' x='130' y='96' width='26' height='28' rx='3'/><rect class='s r3' x='130' y='132' width='26' height='28' rx='3'/><rect class='s r1' x='164' y='24' width='26' height='28' rx='3'/><rect class='s r2' x='164' y='60' width='26' height='28' rx='3'/><rect class='a r3' x='164' y='96' width='26' height='28' rx='3'/><rect class='a r4' x='164' y='132' width='26' height='28' rx='3'/><rect class='a r2' x='198' y='24' width='26' height='28' rx='3'/><rect class='s r4' x='198' y='96' width='26' height='28' rx='3'/><rect class='s r1' x='198' y='132' width='26' height='28' rx='3'/><rect class='a r3' x='232' y='24' width='26' height='28' rx='3'/><rect class='s r1' x='232' y='96' width='26' height='28' rx='3'/><rect class='a r2' x='232' y='132' width='26' height='28' rx='3'/><rect class='s r4' x='266' y='24' width='26' height='28' rx='3'/><rect class='s r1' x='266' y='60' width='26' height='28' rx='3'/><rect class='s r2' x='266' y='96' width='26' height='28' rx='3'/><rect class='s r3' x='266' y='132' width='26' height='28' rx='3'/>",
@@ -593,7 +765,13 @@
         {
           "says": "the Moon is 3,474 km (3.474 × 10⁶ m) wide [check]",
           "source": "S21",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives the Moon's equatorial diameter as 3,476 km, not 3,474 km.",
+            "words": "According to NASA, the moon's equatorial diameter is 3,476 km (2,159 miles)"
+          }
         }
       ],
       "picture": "<circle class='s' cx='160' cy='90' r='72'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><circle cx='160' cy='90' r='72'/></g><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><circle cx='136' cy='70' r='14'/><circle cx='188' cy='104' r='20'/><circle cx='146' cy='122' r='9'/><circle cx='190' cy='58' r='7'/></g>"
@@ -607,14 +785,25 @@
       "narration": "Earth. Every person, ocean and city we passed fits on this one blue sphere.",
       "facts": [
         {
-          "says": "Earth is 12,742 km (1.2742 × 10⁷ m) wide [check]",
-          "source": "S22",
-          "quote": "[check]"
+          "says": "Earth is 12,742 km wide",
+          "quote": "Diameter (km) | 12,104 | 12,742 | 1,392,000",
+          "source": "S22"
+        },
+        {
+          "says": "12,742 km is 1.2742 × 10⁷ m",
+          "quote": "Diameter (km) | 12,104 | 12,742 | 1,392,000",
+          "calc": "12742 * 1000",
+          "source": "S22"
         },
         {
           "says": "at 100 km/h you would circle it in about 17 days [check]",
           "source": "S22",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "The drive time is worked out from Earth's size; the page does not state it."
+          }
         }
       ],
       "picture": "<circle class='s' cx='160' cy='90' r='72'/><path class='a' d='M120 48 C140 40 150 58 140 70 C130 84 150 96 136 114 C124 128 106 110 104 90 C102 70 108 54 120 48 Z M176 40 C196 44 214 60 206 74 C198 86 182 78 180 96 C178 120 200 130 190 146 C172 156 160 140 166 118 C172 96 160 80 166 62 Z'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><circle cx='160' cy='90' r='72'/></g>",
@@ -629,9 +818,20 @@
       "narration": "Jupiter, the largest planet. Its Great Red Spot is a storm wider than Earth.",
       "facts": [
         {
-          "says": "Jupiter is 139,820 km (1.3982 × 10⁸ m) wide, about 11 Earths [check]",
+          "says": "Jupiter is about 11 Earths wide",
+          "quote": "With a radius of 43,440.7 miles (69,911 kilometers), Jupiter is 11 times wider than Earth.",
+          "source": "S23"
+        },
+        {
+          "says": "Jupiter is 139,820 km (1.3982 × 10⁸ m) wide [check]",
+          "quote": "[check]",
           "source": "S23",
-          "quote": "[check]"
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives a radius, 69,911 kilometers, not the width 139,820 km.",
+            "words": "With a radius of 43,440.7 miles (69,911 kilometers), Jupiter is 11 times wider than Earth."
+          }
         }
       ],
       "picture": "<circle class='s' cx='160' cy='90' r='76'/><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M90 62 H230 M86 80 H234 M86 100 H234 M90 118 H230 M104 138 H216 M104 42 H216'/></g><ellipse class='a' cx='190' cy='110' rx='18' ry='9'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><circle cx='160' cy='90' r='76'/></g>",
@@ -648,12 +848,23 @@
         {
           "says": "the Moon's orbit is 768,800 km (7.688 × 10⁸ m) across [check]",
           "source": "S24",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives the Moon's distance as 0.384 million km, not an orbit 768,800 km across.",
+            "words": "Distance from Sun (106 km) | 57.9 | 108.2 | 149.6 | 0.384*"
+          }
         },
         {
           "says": "light takes about 1.3 seconds to reach the Moon [check]",
           "source": "S24",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "The page gives no light travel time."
+          }
         }
       ],
       "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='160' cy='90' rx='132' ry='70'/></g><circle class='a' cx='160' cy='90' r='8'/><circle class='s' cx='292' cy='90' r='4' stroke='currentColor' stroke-width='1.5'/>",
@@ -668,9 +879,20 @@
       "narration": "The Sun holds 99.8% of the Solar System's mass. It's an ordinary star, and we're about to pass billions more.",
       "facts": [
         {
-          "says": "the Sun is 1.39 million km (1.3927 × 10⁹ m) wide, about 109 Earths, with 99.8% of the Solar System's mass [check]",
+          "says": "the Sun holds 99.8% of the Solar System's mass",
+          "quote": "which accounts for 99.8% of our solar system’s mass",
+          "source": "S25"
+        },
+        {
+          "says": "the Sun is 1.39 million km (1.3927 × 10⁹ m) wide, about 109 Earths [check]",
+          "quote": "[check]",
           "source": "S25",
-          "quote": "[check]"
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives about 1.4 million kilometers and about 100 times wider than Earth, not 1.39 million km and 109 Earths.",
+            "words": "Its diameter is about 865,000 miles (1.4 million kilometers)."
+          }
         }
       ],
       "picture": "<circle class='a' cx='160' cy='90' r='56'/><circle class='s' cx='146' cy='76' r='22'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M224.0 90.0 L244.0 90.0'/><path d='M219.1 114.5 L237.6 122.1'/><path d='M205.3 135.3 L219.4 149.4'/><path d='M184.5 149.1 L192.1 167.6'/><path d='M160.0 154.0 L160.0 174.0'/><path d='M135.5 149.1 L127.9 167.6'/><path d='M114.7 135.3 L100.6 149.4'/><path d='M100.9 114.5 L82.4 122.1'/><path d='M96.0 90.0 L76.0 90.0'/><path d='M100.9 65.5 L82.4 57.9'/><path d='M114.7 44.7 L100.6 30.6'/><path d='M135.5 30.9 L127.9 12.4'/><path d='M160.0 26.0 L160.0 6.0'/><path d='M184.5 30.9 L192.1 12.4'/><path d='M205.3 44.7 L219.4 30.6'/><path d='M219.1 65.5 L237.6 57.9'/></g>",
@@ -687,7 +909,13 @@
         {
           "says": "Earth's orbit is 2 AU, about 300 million km, across [check]",
           "source": "S26",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives the Sun to Earth distance, about 150 million kilometers; across the orbit is twice that, a step the page does not state.",
+            "words": "the 93 million miles from the Sun to Earth (about 150 million kilometers)"
+          }
         },
         {
           "says": "an astronomical unit is 149,597,870,700 m",
@@ -703,7 +931,13 @@
         {
           "says": "sunlight takes 8 minutes 20 seconds to reach Earth [check]",
           "source": "S26",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page writes eight minutes in words, about eight minutes and 20 seconds.",
+            "words": "Sunlight takes about eight minutes and 20 seconds to travel the 93 million miles from the Sun to Earth"
+          }
         }
       ],
       "picture": "<g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><circle cx='160' cy='90' r='22'/><circle cx='160' cy='90' r='40'/><circle cx='160' cy='90' r='56'/><circle cx='160' cy='90' r='84'/></g><circle class='a' cx='160' cy='90' r='9'/><circle class='s' cx='182' cy='90' r='3'/><circle class='s' cx='132' cy='118' r='4'/><circle class='a' cx='206' cy='54' r='5'/><circle class='s' cx='86' cy='62' r='4'/>",
@@ -720,12 +954,18 @@
         {
           "says": "Neptune's orbit is about 9 billion km (9 × 10¹² m), 60 AU, across [check]",
           "source": "S27",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives the average distance, 4.5 billion kilometers and 30 astronomical units; across the orbit is twice that, a step the page does not state.",
+            "words": "From an average distance of 2.8 billion miles (4.5 billion kilometers), Neptune is 30 astronomical units"
+          }
         },
         {
-          "says": "sunlight takes about 4 hours to reach Neptune [check]",
-          "source": "S27",
-          "quote": "[check]"
+          "says": "sunlight takes about 4 hours to reach Neptune",
+          "quote": "From this distance, it takes sunlight 4 hours to travel from the Sun to Neptune.",
+          "source": "S27"
         }
       ],
       "picture": "<g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><ellipse cx='160' cy='90' rx='14' ry='8'/><ellipse cx='160' cy='90' rx='22' ry='12'/><ellipse cx='160' cy='90' rx='30' ry='16'/><ellipse cx='160' cy='90' rx='52' ry='29'/><ellipse cx='160' cy='90' rx='84' ry='46'/><ellipse cx='160' cy='90' rx='110' ry='61'/><ellipse cx='160' cy='90' rx='140' ry='77'/></g><circle class='a' cx='160' cy='90' r='5'/><circle class='s' cx='300' cy='90' r='6'/><circle class='s' cx='108' cy='54' r='7'/>"
@@ -741,7 +981,12 @@
         {
           "says": "the heliosphere is about 36 billion km, around 240 AU, across [check]",
           "source": "S28",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "not-found",
+            "opened": "2026-12-29",
+            "note": "The page gives no size for the heliosphere."
+          }
         },
         {
           "says": "an astronomical unit is 149,597,870,700 m",
@@ -755,9 +1000,19 @@
           "calc": "240 * 149597870700"
         },
         {
-          "says": "Voyager 1 launched in 1977, crossed the edge in 2012, and was one light-day from Earth on 18 November 2026 [check]",
-          "source": "S28",
-          "quote": "[check]"
+          "says": "Voyager 1 launched in 1977",
+          "quote": "Launched in 1977, Voyager 1 and its twin, Voyager 2, transformed our understanding of the solar system",
+          "source": "S28"
+        },
+        {
+          "says": "Voyager 1 crossed the edge in 2012",
+          "quote": "Voyager 1 in 2012 became the first spacecraft to leave the heliosphere, the bubble of particles and magnetic fields created by the Sun",
+          "source": "S28"
+        },
+        {
+          "says": "Voyager 1 was one light-day from Earth on 18 November 2026",
+          "quote": "On Nov. 18, 2026, Voyager 1 reached one light-day from Earth.",
+          "source": "S28"
         }
       ],
       "picture": "<path class='s' d='M70 90 C70 40 150 30 230 50 C290 64 316 82 316 90 C316 98 290 116 230 130 C150 150 70 140 70 90 Z'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M70 90 C70 40 150 30 230 50 C290 64 316 82 316 90 C316 98 290 116 230 130 C150 150 70 140 70 90 Z'/><path d='M150 90 L58 40' stroke-dasharray='4 6'/></g><circle class='a' cx='150' cy='90' r='6'/><circle class='a' cx='56' cy='38' r='4'/>",
@@ -774,7 +1029,13 @@
         {
           "says": "the Oort Cloud is roughly 3 light-years across [check]",
           "source": "S29",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives distances in astronomical units, 5,000 to 100,000; it does not say roughly 3 light-years across.",
+            "words": "occupies space at a distance between 5,000 and 100,000 astronomical units."
+          }
         },
         {
           "says": "a light-year is 9,460,730,472,580,800 m",
@@ -801,7 +1062,13 @@
         {
           "says": "Proxima Centauri is 4.24 light-years away [check]",
           "source": "S30",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives 4.25 light years, not 4.24.",
+            "words": "Proxima Centauri is slightly closer at 4.25 light years."
+          }
         },
         {
           "says": "a light-year is 9,460,730,472,580,800 m",
@@ -817,7 +1084,13 @@
         {
           "says": "Voyager 1 would need about 75,000 years to get there [check]",
           "source": "S30",
-          "quote": "[check]"
+          "quote": "[check]",
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives over 73,000 years, not about 75,000.",
+            "words": "If Voyager were to travel to Proxima Centauri, at this rate, it would take over 73,000 years to arrive."
+          }
         }
       ],
       "picture": "<circle class='a' cx='44' cy='90' r='6'/><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M56 90 H262' stroke-dasharray='3 8'/></g><circle class='a' cx='272' cy='82' r='7'/><circle class='s' cx='284' cy='94' r='6'/><circle class='s' cx='262' cy='108' r='3'/>"
@@ -831,9 +1104,14 @@
       "narration": "Every star inside this sphere could, in principle, have picked up our early radio broadcasts. Thousands of stars sit inside it.",
       "facts": [
         {
-          "says": "our radio bubble is about 200 light-years across; regular broadcasts began around 1920, just over 100 light-years ago [check]",
-          "source": "S31",
-          "quote": "[check]"
+          "says": "regular broadcasts began around 1920",
+          "quote": "the 100th anniversary of the first widely recognized commercial radio broadcast that took place on November 2, 1920.",
+          "source": "S31"
+        },
+        {
+          "says": "our radio bubble is about 200 light-years across; just over 100 light-years ago [check]",
+          "quote": "[check]",
+          "source": "S31"
         },
         {
           "says": "a light-year is 9,460,730,472,580,800 m",
@@ -886,9 +1164,20 @@
       "narration": "The Milky Way, somewhere between 100 and 400 billion stars. Every star you've ever seen at night lives in here.",
       "facts": [
         {
-          "says": "the Milky Way is about 100,000 light-years across, with between 100 and 400 billion stars [check]",
+          "says": "the Milky Way has between 100 and 400 billion stars",
+          "quote": "Number of stars: 100−400 billion",
+          "source": "S33"
+        },
+        {
+          "says": "the Milky Way is about 100,000 light-years across [check]",
+          "quote": "[check]",
           "source": "S33",
-          "quote": "[check]"
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives approximately 87,000 light years wide, not about 100,000.",
+            "words": "Size: Approximately 87,000 light years wide (isophotal diameter)"
+          }
         },
         {
           "says": "a light-year is 9,460,730,472,580,800 m",
@@ -902,9 +1191,9 @@
           "calc": "100000 * 9460730472580800"
         },
         {
-          "says": "the Sun takes about 230 million years to orbit the centre [check]",
-          "source": "S33",
-          "quote": "[check]"
+          "says": "the Sun takes about 230 million years to orbit the centre",
+          "quote": "in an orbit that takes us approximately 230 million years to complete.",
+          "source": "S33"
         }
       ],
       "picture": "<ellipse class='s' cx='160' cy='90' rx='130' ry='58'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M166.0,90.0 L166.1,90.4 L166.1,90.7 L166.1,91.1 L166.0,91.5 L165.8,91.8 L165.5,92.2 L165.2,92.6 L164.7,92.9 L164.3,93.2 L163.7,93.5 L163.1,93.8 L162.4,94.0 L161.6,94.2 L160.8,94.4 L160.0,94.5 L159.1,94.6 L158.2,94.6 L157.3,94.6 L156.4,94.5 L155.4,94.3 L154.5,94.1 L153.6,93.9 L152.8,93.6 L152.0,93.2 L151.2,92.8 L150.6,92.3 L150.0,91.8 L149.5,91.2 L149.0,90.6 L148.8,90.0 L148.6,89.3 L148.5,88.7 L148.6,88.0 L148.8,87.3 L149.2,86.6 L149.7,85.9 L150.3,85.2 L151.1,84.6 L152.0,84.0 L153.1,83.4 L154.2,82.9 L155.5,82.4 L156.9,82.1 L158.4,81.8 L160.0,81.5 L161.6,81.4 L163.3,81.4 L165.1,81.4 L166.8,81.6 L168.5,81.9 L170.3,82.2 L171.9,82.7 L173.5,83.3 L175.0,84.0 L176.4,84.8 L177.7,85.7 L178.8,86.6 L179.8,87.7 L180.5,88.8 L181.1,90.0 L181.4,91.2 L181.5,92.5 L181.3,93.8 L180.9,95.1 L180.3,96.4 L179.3,97.7 L178.1,99.0 L176.7,100.2 L175.0,101.3 L173.0,102.4 L170.8,103.3 L168.4,104.2 L165.8,104.9 L163.0,105.5 L160.0,105.9 L156.9,106.1 L153.7,106.2 L150.5,106.1 L147.2,105.8 L144.0,105.3 L140.8,104.6 L137.6,103.7 L134.6,102.6 L131.8,101.3 L129.2,99.8 L126.8,98.1 L124.7,96.3 L122.9,94.3 L121.5,92.2 L120.5,90.0 L119.9,87.7 L119.7,85.3 L120.0,82.8 L120.7,80.4 L122.0,77.9 L123.7,75.5'/><path d='M154.0,90.0 L153.9,89.6 L153.9,89.3 L153.9,88.9 L154.0,88.5 L154.2,88.2 L154.5,87.8 L154.8,87.4 L155.3,87.1 L155.7,86.8 L156.3,86.5 L156.9,86.2 L157.6,86.0 L158.4,85.8 L159.2,85.6 L160.0,85.5 L160.9,85.4 L161.8,85.4 L162.7,85.4 L163.6,85.5 L164.6,85.7 L165.5,85.9 L166.4,86.1 L167.2,86.4 L168.0,86.8 L168.8,87.2 L169.4,87.7 L170.0,88.2 L170.5,88.8 L171.0,89.4 L171.2,90.0 L171.4,90.7 L171.5,91.3 L171.4,92.0 L171.2,92.7 L170.8,93.4 L170.3,94.1 L169.7,94.8 L168.9,95.4 L168.0,96.0 L166.9,96.6 L165.8,97.1 L164.5,97.6 L163.1,97.9 L161.6,98.2 L160.0,98.5 L158.4,98.6 L156.7,98.6 L154.9,98.6 L153.2,98.4 L151.5,98.1 L149.7,97.8 L148.1,97.3 L146.5,96.7 L145.0,96.0 L143.6,95.2 L142.3,94.3 L141.2,93.4 L140.2,92.3 L139.5,91.2 L138.9,90.0 L138.6,88.8 L138.5,87.5 L138.7,86.2 L139.1,84.9 L139.7,83.6 L140.7,82.3 L141.9,81.0 L143.3,79.8 L145.0,78.7 L147.0,77.6 L149.2,76.7 L151.6,75.8 L154.2,75.1 L157.0,74.5 L160.0,74.1 L163.1,73.9 L166.3,73.8 L169.5,73.9 L172.8,74.2 L176.0,74.7 L179.2,75.4 L182.4,76.3 L185.4,77.4 L188.2,78.7 L190.8,80.2 L193.2,81.9 L195.3,83.7 L197.1,85.7 L198.5,87.8 L199.5,90.0 L200.1,92.3 L200.3,94.7 L200.0,97.2 L199.3,99.6 L198.0,102.1 L196.3,104.5'/></g><circle class='a' cx='160' cy='90' r='10'/>",
@@ -919,9 +1208,14 @@
       "narration": "The Local Group: the Milky Way, Andromeda and dozens of smaller galaxies held together by gravity.",
       "facts": [
         {
-          "says": "the Local Group is about 10 million light-years across; Andromeda is 2.5 million light-years away [check]",
-          "source": "S34",
-          "quote": "[check]"
+          "says": "the Local Group is about 10 million light-years across",
+          "quote": "This gravitationally bound collection spans about 10 million light-years and contains more than 54 members.",
+          "source": "S34"
+        },
+        {
+          "says": "Andromeda is 2.5 million light-years away",
+          "quote": "These two giants — cosmic neighbors 2.5 million light-years apart — anchor our Local Group of galaxies.",
+          "source": "S34"
         },
         {
           "says": "a light-year is 9,460,730,472,580,800 m",
@@ -946,9 +1240,20 @@
       "narration": "The Virgo Supercluster, at least 100 groups and clusters of galaxies. Our Local Group sits out near its edge.",
       "facts": [
         {
-          "says": "the Virgo Supercluster is about 110 million light-years across, with at least 100 groups and clusters [check]",
+          "says": "the Virgo Supercluster has at least 100 groups and clusters",
+          "quote": "At least 100 galaxy groups and clusters are located within the supercluster diameter",
+          "source": "S35"
+        },
+        {
+          "says": "the Virgo Supercluster is about 110 million light-years across [check]",
+          "quote": "[check]",
           "source": "S35",
-          "quote": "[check]"
+          "found": {
+            "result": "differs",
+            "opened": "2026-12-29",
+            "note": "The page gives a diameter of 45 megaparsecs, 147 million light-years, not about 110 million.",
+            "words": "of 45 megaparsecs (147 million light-years; 1.39×1021 kilometres)."
+          }
         },
         {
           "says": "a light-year is 9,460,730,472,580,800 m",
@@ -973,9 +1278,14 @@
       "narration": "Laniakea, Hawaiian for 'immense heaven'. Set aside the expansion of space, and its galaxies drift toward a shared centre.",
       "facts": [
         {
-          "says": "Laniakea is about 520 million light-years across, home to roughly 100,000 galaxies [check]",
-          "source": "S36",
-          "quote": "[check]"
+          "says": "Laniakea is home to roughly 100,000 galaxies",
+          "quote": "containing the mass of 1017 Suns and 100,000 large galaxies.",
+          "source": "S36"
+        },
+        {
+          "says": "Laniakea is about 520 million light-years across [check]",
+          "quote": "[check]",
+          "source": "S36"
         },
         {
           "says": "a light-year is 9,460,730,472,580,800 m",
@@ -1029,9 +1339,9 @@
       "narration": "The observable universe, the farthest light that has had time to reach us. Beyond it, the universe almost certainly continues. We just can't see it.",
       "facts": [
         {
-          "says": "the observable universe is about 93 billion light-years across [check]",
-          "source": "S38",
-          "quote": "[check]"
+          "says": "the observable universe is about 93 billion light-years across",
+          "quote": "(93 billion light-years or 8.8×1026 m)",
+          "source": "S38"
         },
         {
           "says": "a light-year is 9,460,730,472,580,800 m",
@@ -1045,12 +1355,114 @@
           "calc": "93000000000 * 9460730472580800"
         },
         {
-          "says": "its light set out 13.8 billion years ago [check]",
-          "source": "S38",
-          "quote": "[check]"
+          "says": "its light set out 13.8 billion years ago",
+          "quote": "estimated to have occurred about 380,000 years after the Big Bang, which occurred around 13.8 billion years ago.",
+          "source": "S38"
         }
       ],
       "picture": "<circle class='s' cx='160' cy='90' r='84'/><circle class='a' cx='115.7' cy='90.8' r='1.7'/><circle class='a' cx='156.8' cy='31.2' r='2.8'/><circle class='a' cx='193.5' cy='134.8' r='1.1'/><circle class='a' cx='233.7' cy='111.8' r='1.2'/><circle class='a' cx='147.8' cy='77.8' r='2.6'/><circle class='a' cx='144.1' cy='37.9' r='1.5'/><circle class='a' cx='152.6' cy='99.4' r='1.9'/><circle class='a' cx='107.8' cy='55.0' r='2.7'/><circle class='a' cx='143.0' cy='132.3' r='2.1'/><circle class='a' cx='144.7' cy='29.2' r='2.1'/><circle class='a' cx='125.0' cy='48.2' r='1.7'/><circle class='a' cx='148.0' cy='93.2' r='2.1'/><circle class='a' cx='89.2' cy='109.8' r='2.6'/><circle class='a' cx='174.7' cy='100.7' r='3.0'/><circle class='a' cx='137.9' cy='112.8' r='2.7'/><circle class='a' cx='83.6' cy='69.5' r='2.8'/><circle class='a' cx='150.6' cy='86.3' r='2.6'/><circle class='a' cx='138.8' cy='46.9' r='3.1'/><circle class='a' cx='171.4' cy='52.8' r='2.5'/><circle class='a' cx='137.8' cy='52.3' r='1.1'/><circle class='a' cx='177.9' cy='51.5' r='1.1'/><circle class='a' cx='190.2' cy='62.3' r='2.8'/><circle class='a' cx='162.4' cy='97.5' r='2.5'/><circle class='a' cx='160.2' cy='77.9' r='3.0'/><circle class='a' cx='145.1' cy='74.2' r='1.2'/><circle class='a' cx='201.6' cy='85.3' r='2.8'/><circle class='a' cx='158.3' cy='99.9' r='3.1'/><circle class='a' cx='139.9' cy='72.1' r='1.9'/><circle class='a' cx='99.2' cy='104.7' r='3.0'/><circle class='a' cx='147.9' cy='125.6' r='2.8'/><circle class='a' cx='204.9' cy='107.6' r='1.8'/><circle class='a' cx='176.9' cy='33.3' r='3.2'/><circle class='a' cx='182.6' cy='133.7' r='2.2'/><circle class='a' cx='109.2' cy='143.0' r='2.7'/><circle class='a' cx='187.6' cy='103.7' r='2.7'/><circle class='a' cx='133.0' cy='22.8' r='2.7'/><circle class='a' cx='214.0' cy='50.3' r='1.5'/><circle class='a' cx='141.1' cy='74.2' r='1.9'/><circle class='a' cx='214.3' cy='91.5' r='2.3'/><circle class='a' cx='161.0' cy='120.8' r='3.0'/><circle class='a' cx='132.2' cy='70.4' r='2.4'/><circle class='a' cx='107.9' cy='122.5' r='1.6'/><circle class='a' cx='161.3' cy='87.8' r='1.9'/><circle class='a' cx='128.3' cy='81.5' r='1.5'/><circle class='a' cx='92.9' cy='104.5' r='1.8'/><circle class='a' cx='89.4' cy='53.0' r='1.7'/><circle class='a' cx='178.4' cy='40.0' r='2.2'/><circle class='a' cx='167.8' cy='155.8' r='1.3'/><circle class='a' cx='158.9' cy='160.3' r='2.9'/><circle class='a' cx='211.2' cy='142.5' r='1.4'/><circle class='a' cx='174.4' cy='79.7' r='1.8'/><circle class='a' cx='118.9' cy='150.0' r='2.8'/><circle class='a' cx='150.4' cy='87.9' r='2.7'/><circle class='a' cx='151.6' cy='85.0' r='1.7'/><circle class='a' cx='169.5' cy='88.6' r='3.0'/><circle class='a' cx='159.7' cy='97.2' r='2.2'/><circle class='a' cx='142.3' cy='62.1' r='3.0'/><circle class='a' cx='169.8' cy='90.8' r='3.2'/><circle class='a' cx='169.1' cy='68.9' r='1.1'/><circle class='a' cx='167.8' cy='117.1' r='1.3'/><circle class='a' cx='177.5' cy='139.7' r='1.2'/><circle class='a' cx='174.8' cy='79.4' r='1.2'/><circle class='a' cx='160.7' cy='90.1' r='2.7'/><circle class='a' cx='158.7' cy='90.6' r='1.5'/><circle class='a' cx='178.1' cy='114.5' r='2.8'/><circle class='a' cx='132.7' cy='161.0' r='1.0'/><circle class='a' cx='87.8' cy='95.0' r='1.9'/><circle class='a' cx='176.2' cy='90.3' r='2.5'/><circle class='a' cx='168.9' cy='109.4' r='3.1'/><circle class='a' cx='100.5' cy='90.6' r='2.1'/><circle class='a' cx='174.8' cy='69.7' r='1.6'/><circle class='a' cx='169.8' cy='126.5' r='2.8'/><circle class='a' cx='162.2' cy='82.1' r='2.5'/><circle class='a' cx='166.9' cy='146.6' r='1.9'/><circle class='a' cx='115.5' cy='52.7' r='2.4'/><circle class='a' cx='199.2' cy='30.2' r='1.2'/><circle class='a' cx='191.1' cy='117.1' r='2.8'/><circle class='a' cx='167.7' cy='47.9' r='1.6'/><circle class='a' cx='212.9' cy='39.5' r='2.1'/><circle class='a' cx='169.7' cy='68.3' r='2.0'/><circle class='a' cx='119.5' cy='111.6' r='2.5'/><circle class='a' cx='156.5' cy='65.9' r='2.0'/><circle class='a' cx='122.2' cy='44.0' r='1.8'/><circle class='a' cx='120.8' cy='24.3' r='1.9'/><circle class='a' cx='149.2' cy='77.9' r='1.5'/><circle class='a' cx='163.4' cy='54.3' r='1.9'/><circle class='a' cx='164.1' cy='88.8' r='2.3'/><circle class='a' cx='159.7' cy='86.0' r='2.8'/><circle class='a' cx='144.5' cy='28.7' r='1.1'/><circle class='a' cx='161.5' cy='94.4' r='2.7'/><circle class='a' cx='185.0' cy='43.5' r='2.2'/><circle class='a' cx='147.8' cy='120.7' r='1.4'/><circle class='a' cx='163.2' cy='79.8' r='2.0'/><circle class='a' cx='126.4' cy='47.0' r='2.2'/><circle class='a' cx='200.2' cy='86.3' r='2.2'/><circle class='a' cx='129.4' cy='115.3' r='2.5'/><circle class='a' cx='187.9' cy='105.5' r='1.6'/><circle class='a' cx='158.8' cy='87.7' r='2.4'/><circle class='a' cx='188.5' cy='131.0' r='2.6'/><circle class='a' cx='185.7' cy='107.4' r='1.9'/><circle class='a' cx='154.3' cy='97.7' r='2.4'/><circle class='a' cx='149.0' cy='72.1' r='2.4'/><circle class='a' cx='170.3' cy='84.3' r='2.9'/><circle class='a' cx='155.6' cy='87.0' r='2.4'/><circle class='a' cx='209.0' cy='143.0' r='2.6'/><circle class='a' cx='133.5' cy='152.1' r='2.5'/><circle class='a' cx='166.6' cy='90.8' r='1.2'/><circle class='a' cx='195.6' cy='104.1' r='2.5'/><circle class='a' cx='140.7' cy='113.9' r='2.8'/><circle class='a' cx='157.3' cy='87.2' r='2.3'/><circle class='a' cx='132.3' cy='29.7' r='3.1'/><circle class='a' cx='160.7' cy='88.8' r='2.0'/><circle class='a' cx='158.8' cy='87.6' r='2.9'/><circle class='a' cx='183.3' cy='91.6' r='1.2'/><circle class='a' cx='230.0' cy='75.6' r='2.8'/><circle class='a' cx='169.5' cy='27.7' r='1.9'/><circle class='a' cx='197.6' cy='57.0' r='1.0'/><circle class='a' cx='184.6' cy='86.9' r='1.8'/><circle class='a' cx='157.4' cy='104.2' r='2.8'/><circle class='a' cx='95.1' cy='58.0' r='2.0'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><circle cx='160' cy='90' r='84'/></g><circle cx='160' cy='90' r='3' fill='currentColor'/>"
+    }
+  ],
+  "quiz": [
+    {
+      "stop": "e-coli-bacterium",
+      "ask": "How long is an E. coli bacterium?",
+      "choices": [
+        "About 2 micrometres long",
+        "About 7.5 micrometres long",
+        "About 70 micrometres long"
+      ],
+      "answer": 0
+    },
+    {
+      "stop": "eiffel-tower",
+      "ask": "How tall is the Eiffel Tower, antennas included?",
+      "choices": [
+        "About 30 metres tall",
+        "330 metres tall",
+        "About 3,300 metres tall"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "earth",
+      "ask": "How wide is Earth?",
+      "choices": [
+        "3,474 km wide",
+        "12,742 km wide",
+        "139,820 km wide"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "orbit-of-neptune",
+      "ask": "How long does sunlight take to reach Neptune?",
+      "choices": [
+        "About 4 minutes",
+        "About 4 hours",
+        "About 4 days"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "heliosphere",
+      "ask": "In which year did Voyager 1 leave the heliosphere?",
+      "choices": [
+        "2001",
+        "2012",
+        "2020"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "the-sun",
+      "ask": "How much of the Solar System's mass does the Sun hold?",
+      "choices": [
+        "About 50%",
+        "About 75%",
+        "99.8%"
+      ],
+      "answer": 2
+    },
+    {
+      "stop": "the-milky-way",
+      "ask": "How long does the Sun take to orbit the centre of the Milky Way?",
+      "choices": [
+        "About 230 thousand years",
+        "About 230 million years",
+        "About 230 billion years"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "the-local-group",
+      "ask": "How far across is the Local Group of galaxies?",
+      "choices": [
+        "About 1 million light-years",
+        "About 10 million light-years",
+        "About 100 million light-years"
+      ],
+      "answer": 1
+    },
+    {
+      "stop": "ant",
+      "ask": "About how many ants live on Earth?",
+      "choices": [
+        "Around 20 billion",
+        "Around 20 trillion",
+        "Around 20 quadrillion"
+      ],
+      "answer": 2
+    },
+    {
+      "stop": "observable-universe",
+      "ask": "How far across is the observable universe?",
+      "choices": [
+        "About 10 billion light-years",
+        "About 46 billion light-years",
+        "About 93 billion light-years"
+      ],
+      "answer": 2
     }
   ]
 }

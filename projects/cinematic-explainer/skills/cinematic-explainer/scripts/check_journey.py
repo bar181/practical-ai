@@ -221,8 +221,12 @@ def calculate(expression: str) -> float:
 
 
 def matches(result: float, shown: str) -> bool:
-    """True when result, rounded to the places shown, equals the number shown."""
+    """True when result, rounded to the places shown, equals the number shown, with its scale:
+    '20 million' is 20000000, so 10 * 2 does not make it."""
     value = value_of(shown)
+    full = full_value(shown)
+    if full is not None and full != value:  # a scale word: compare the whole value
+        return abs(result - full) <= 0.005 * abs(full)
     if value is None:
         return False
     digits = re.match(r"[\d.]+", shown).group(0)
@@ -427,7 +431,11 @@ def check(journey: dict, base: Path | None = None) -> dict:
                 spelled = [x for x in calc_steps(fact["calc"]) if any(close(x, v) for v in open_values if v)]
                 if spelled and not tainted:
                     tainted = [f"{spelled[0]:g}"]
-                missing = sorted(inputs - stop_quoted - UNIT_CONSTANTS - set(tainted))
+                # An input written plainly matches a quoted figure written with its scale, by exact value:
+                # 10000000 in a calc is the "10 million" a quote gives. Exact, so no rounding slips through.
+                quoted_values = {full_value(q) for q in stop_quoted if not q.endswith("%")} - {None}  # 10% is not 10
+                missing = sorted(m for m in inputs - stop_quoted - UNIT_CONSTANTS - set(tainted)
+                                 if full_value(m) not in quoted_values)
                 if not (inputs - UNIT_CONSTANTS):
                     err("J6", where, "a calculation needs at least one quoted figure, not only units such as 60 or 1000")
                 if missing:

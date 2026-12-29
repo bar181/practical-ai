@@ -5,7 +5,7 @@ share, made with the AI you already use.
 
 | Complexity | Research | Level 1 | Draft |
 | --- | --- | --- | --- |
-| Beginner to advanced | [Landscape review](LANDSCAPE.md), 23 December 2026 | Built in the project: [`base/INSTANT.md`](../../../projects/cinematic-explainer/base/INSTANT.md). [`STARTER.md`](STARTER.md) stays for the website's prompt | Milestones 1 to 3 of 5: [the project](../../../projects/cinematic-explainer/) |
+| Beginner to advanced | [Landscape review](LANDSCAPE.md), 23 December 2026 | Built in the project: [`base/INSTANT.md`](../../../projects/cinematic-explainer/base/INSTANT.md). [`STARTER.md`](STARTER.md) stays for the website's prompt | Milestones 1 to 4 of 5: [the project](../../../projects/cinematic-explainer/) |
 
 **Think of it as:** a planetarium show you can make in a chat. One journey, a narrator at every
 stop, a picture of what you are looking at, and a pause button.
@@ -163,6 +163,8 @@ own topic with checked facts.
       23 December 2026). It is its own project, [`projects/cinematic-explainer/`](../../../projects/cinematic-explainer/),
       because its core is a data format and a checker, not a look
 - [x] **Build or license:** built: the journey format, the checker, the builder and the stage
+- [x] **Opening the sources:** in a sandbox whose shell cannot reach the web, an agent could open a
+      page only after a web search returned its address. Search first, then open (29 December 2026)
 - [ ] **Dependencies and pricing:** level 1 needs a chatbot that can make an interactive page, such
       as a Claude artifact or a canvas; what each one's free plan allows is not yet checked
 - [ ] **Where it lives:** the starter guide stays at this plan's address, because the website's
@@ -187,8 +189,8 @@ Each leaves something a person can try. One is built per daily run, in the same 
 | --- | --- | --- | --- |
 | 1 | **The checked journey.** The journey format and schema, the checker (rules J1 to J9, with tests), the builder and the stage; Level 1's one-message guide with a check inside the page; Level 2's standing instructions and test scripts; a worked example | Send the Level 1 prompt; or run the checker and builder on the worked example | **Built, 23 December 2026, draft:** [project](../../../projects/cinematic-explainer/) |
 | 2 | **Pictures and a quiz worth remembering.** A picture kit for each kind of journey (a zoom for size, a timeline for time, a path for steps, a stack for layers), richer stage moments, and an optional check-yourself quiz drawn from the facts. Aimed at the blind reviewer's finding: the plain page was more striking | Rebuild the example; compare with the baseline again | **Built, 24 December 2026, draft:** moments (draw, reveal, count, fill), a scene per kind (path, timeline, stack, ruler), tips, a quiz traced by rule J11, `draft_quiz.py`. A second blind reviewer found the project's page the more striking one; still preferred only slightly |
-| 3 | **Cosmic Zoom as a checked journey.** Its 38 stops in the journey format, with the sources already listed in [`example/sources.md`](example/sources.md), built on the stage, with a yardstick | Play it, open the facts panel, run the checker | **Built, 28 December 2026, draft:** [the journey](../../../projects/cinematic-explainer/base/examples/cosmic-zoom/), 38 stops on a log axis with "You" as the yardstick. The run could not open the source pages, so all 87 figures on screen say "Not yet checked"; the light-year and astronomical unit are quoted. New rule: a figure worked out from an open figure stays open. Lost against the original: the continuous zoom, the voice and the music |
-| 4 | **Sources opened by an agent.** An optional step that opens each `url` source, finds the quote, and records the day, with a dated record. Its first job: Cosmic Zoom's 69 open facts, listed in the checker's `open_facts`. Needs a run with web access | Run it on milestone 3's journey; rebuild it without `--draft` and draft its quiz | Not started |
+| 3 | **Cosmic Zoom as a checked journey.** Its 38 stops in the journey format, with the sources already listed in [`example/sources.md`](example/sources.md), built on the stage, with a yardstick | Play it, open the facts panel, run the checker | **Built, 28 December 2026, draft:** [the journey](../../../projects/cinematic-explainer/base/examples/cosmic-zoom/), 38 stops on a log axis with "You" as the yardstick. Milestone 3's run could not open the source pages; milestone 4 opened them. New rule: a figure worked out from an open figure stays open. Lost against the original: the continuous zoom, the voice and the music |
+| 4 | **Sources opened by an agent.** An optional step that opens each `url` source, finds the quote, and records the day, with a dated record. Its first job: Cosmic Zoom's 69 open facts, listed in the checker's `open_facts`. Needs a run with web access | Run it on milestone 3's journey; rebuild it without `--draft` and draft its quiz | **Built, 29 December 2026, draft:** `open_sources.py` (worklist, fetch, apply; rules O1 to O8). Six AI agents opened 35 of 37 pages; 30 of 87 figures now quoted, 55 open, 24 open facts on a page that gives another figure, shown on the page with its words. A 10-question quiz from quoted facts. Still a draft: 55 facts need a person's decision, so it does not build without `--draft` |
 | 5 | **Video export and live platform tests.** Record the page as a video with Playwright; a person runs the Level 2 test scripts in Claude, ChatGPT and Gemini | Download a video; read the test record | Not started |
 
 ## Open questions
@@ -205,8 +207,8 @@ Each leaves something a person can try. One is built per daily run, in the same 
 
 ## Status
 
-**Milestone 3 built, 28 December 2026, milestone 2, 24 December 2026, and milestone 1, 23 December 2026, in one draft pull request:** built and reviewed by AI; not yet
+**Milestone 4 built, 29 December 2026, milestone 3, 28 December 2026, milestone 2, 24 December 2026, and milestone 1, 23 December 2026, in one draft pull request:** built and reviewed by AI; not yet
 tried by a person. **Plan, 30 November 2026, updated 23 December 2026.** The example was made as a Claude artifact and
 is the featured explainer on the website's Tools page. Its figures were checked against sources by
-AI, not by a person. This plan and the starter guide were written by AI; neither has been run in a
+AI, not by a person: on 29 December 2026 AI agents opened the cited pages and quoted 30 of 87 figures. This plan and the starter guide were written by AI; neither has been run in a
 fresh chat or tried by a person.

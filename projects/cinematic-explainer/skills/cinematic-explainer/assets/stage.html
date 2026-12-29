@@ -45,6 +45,7 @@ header .where{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut
 .factbtn:hover,.factbtn:focus-visible{border-color:var(--accent);color:var(--ink)}
 .pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .pill.ok{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent)}
+.src.found{color:var(--warn)}
 .pill.open{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
 .ruler{position:relative;height:38px;margin:18px 8px 0}
 .ruler .track{position:absolute;left:0;right:0;top:18px;height:2px;background:var(--line)}
@@ -277,11 +278,14 @@ const J = /*JOURNEY_DATA*/null;
       const where = (src.url && /^https?:\/\//i.test(src.url) ? `<a href="${esc(src.url)}" rel="noopener">${esc(src.title || src.url)}</a>` : esc(src.title || 'Not yet sourced')) + (src.said ? ` (${esc(src.said)})` : '');
       const calc = f.calc ? ` <span class="src">Worked out: ${esc(String(f.calc).replace(/\*/g, '×').replace(/\//g, '÷'))}.</span>` : '';
       const said = String(f.says || '').replace(/\s*\[check\]\s*/g, ' ').trim(), q = String(f.quote || '').replace(/\s*\[check\]\s*/g, ' ').trim();
-      return `<li>${esc(said)}${isOpen(f) ? '<span class="pill open">Not yet checked</span>' : ''}<br><span class="src">${q ? `<q>${esc(q)}</q> · ` : (f.quote ? 'No quote yet · ' : '')}${where}</span>${calc}</li>`;
+      const fd = f.found && typeof f.found === 'object' ? f.found : null;  // a page that was opened and did not give this figure
+      const found = fd ? `<br><span class="src found"><b>${fd.result === 'differs' ? 'The page states it differently' : 'Not found on the page'}</b>, opened ${esc(fd.opened || '')}${fd.words ? `: <q>${esc(fd.words)}</q>` : (fd.note ? `: ${esc(fd.note)}` : '')}</span>` : '';
+      return `<li>${esc(said)}${isOpen(f) ? '<span class="pill open">Not yet checked</span>' : ''}<br><span class="src">${q ? `<q>${esc(q)}</q> · ` : (f.quote && !fd ? 'No quote yet · ' : '')}${where}</span>${found}${calc}</li>`;
     }).join('');
     return `<div id="f-${esc(s.id)}"><h3>${k + 1}. ${esc(s.name)}</h3><ol>${items || '<li>No figures on this stop.</li>'}</ol></div>`;
   }).join('');
-  $('tally').textContent = `${n} stops · ${figures} figures on screen, ${figures - openFigs} backed by a quoted fact` + (openFigs ? ` · ${openFigs} not yet checked` : '') + (Array.isArray(J.quiz) && J.quiz.length ? ` · ${J.quiz.length} quiz questions, each answer traced` : '');
+  const differs = stops.reduce((a, s) => a + (s.facts || []).filter(f => f.found && f.found.result === 'differs').length, 0);
+  $('tally').textContent = `${n} stops · ${figures} figures on screen, ${figures - openFigs} backed by a quoted fact` + (openFigs ? ` · ${openFigs} not yet checked` : '') + (differs ? ` · ${differs} fact${differs === 1 ? '' : 's'} the source states differently` : '') + (Array.isArray(J.quiz) && J.quiz.length ? ` · ${J.quiz.length} quiz questions, each answer traced` : '');
 
   // The headline counts up to its figure, then shows exactly what the journey says.
   let countRaf = 0;

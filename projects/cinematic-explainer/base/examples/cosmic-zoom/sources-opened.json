@@ -1,0 +1,991 @@
+{
+  "journey": "journey.json",
+  "opened_by": "six web-reading agents (AI), in one unattended run on 29 December 2026; no person",
+  "method": "A web search returned each address; the agent then opened it once and copied each sentence from the page's text. Long sentences were cut to the part that holds the figure. No page was saved, so no script matched a quote against a page.",
+  "pages": [
+    {
+      "source": "S1",
+      "url": "https://www.fnal.gov/pub/today/archive/archive_2013/today13-11-01.html",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Planck length, minimal length? (Fermilab Today, 1 November 2013)",
+      "sentences": [
+        "This length is the Planck length, and it is 1.6 x 10-35 meters."
+      ],
+      "facts": [
+        {
+          "stop": "planck-length",
+          "fact": 0,
+          "result": "partly",
+          "replace": [
+            {
+              "says": "the Planck length is about 1.6 × 10⁻³⁵ m",
+              "quote": "This length is the Planck length, and it is 1.6 x 10-35 meters."
+            },
+            {
+              "says": "NIST gives 1.616255 × 10⁻³⁵ m [check]",
+              "quote": "[check]",
+              "source": "[check]"
+            }
+          ],
+          "note": "The page gives 1.6 x 10-35 meters. The NIST figure is not on this page, so it has no source yet."
+        }
+      ]
+    },
+    {
+      "source": "S2",
+      "url": "https://ar5iv.arxiv.org/html/1604.01280",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Limits on the effective quark radius from inclusive ep scattering at HERA",
+      "sentences": [
+        "The resulting 95% C.L. upper limit on the effective quark radius is 0.43⋅10^-16 cm."
+      ],
+      "facts": [
+        {
+          "stop": "quark",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives the limit in centimetres, 0.43⋅10^-16 cm. That is 4.3 × 10⁻¹⁹ m, but the page does not write it in metres.",
+          "words": "The resulting 95% C.L. upper limit on the effective quark radius is 0.43⋅10^-16 cm."
+        }
+      ],
+      "read": "first 39,903 of 84,208 characters word for word"
+    },
+    {
+      "source": "S3",
+      "url": "https://www.energy.gov/science/henp/articles/scientists-locate-missing-mass-inside-proton",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Scientists Locate the Missing Mass Inside the Proton | Department of Energy",
+      "sentences": [
+        "An important detail of the proton's structure is its size.",
+        "The most commonly used measure for the size of the proton is its charge radius"
+      ],
+      "facts": [
+        {
+          "stop": "quark",
+          "fact": 1,
+          "result": "not-found",
+          "note": "The page gives no size for the proton."
+        },
+        {
+          "stop": "proton",
+          "fact": 0,
+          "result": "not-found",
+          "note": "The page names the charge radius as the measure of size but gives no number."
+        },
+        {
+          "stop": "proton",
+          "fact": 1,
+          "result": "not-found",
+          "note": "The page has no scaling example."
+        }
+      ]
+    },
+    {
+      "source": "S4",
+      "url": "https://www.nndc.bnl.gov/ensnds/12/C/12c_e_eP.pdf",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "12C(e,e') evaluated data (ENSDF, evaluated January 2017)",
+      "sentences": [
+        "Rr.m.s.=2.471 fm 9 (=2.478 fm with dispersion corrections) (1991Of01)."
+      ],
+      "facts": [
+        {
+          "stop": "atomic-nucleus-carbon",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives a root-mean-square charge radius of 2.471 fm, not a width. Twice that is about 4.9 fm, not 5.5 fm.",
+          "words": "Rr.m.s.=2.471 fm 9 (=2.478 fm with dispersion corrections) (1991Of01)."
+        }
+      ]
+    },
+    {
+      "source": "S5",
+      "url": "https://bigthink.com/starts-with-a-bang/you-are-not-mostly-empty-space/",
+      "status": "failed",
+      "error": "the site refused the reading agent (client error); not retried"
+    },
+    {
+      "source": "S6",
+      "url": "https://water.lsbu.ac.uk/water/water_molecule.html",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Water molecule structure",
+      "sentences": [
+        "and molecular diameter of about 2.75 Å.",
+        "contains about 33 million million million million molecules."
+      ],
+      "facts": [
+        {
+          "stop": "water-molecule",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives a molecular diameter of about 2.75 Å (0.275 nm), not 0.28 nanometres.",
+          "words": "and molecular diameter of about 2.75 Å."
+        },
+        {
+          "stop": "water-molecule",
+          "fact": 1,
+          "result": "not-found",
+          "note": "The page gives about 33 million million million million molecules in one litre, not a count for a drop.",
+          "words": "contains about 33 million million million million molecules."
+        }
+      ]
+    },
+    {
+      "source": "S7",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK26834/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Chromosomal DNA and Its Packaging in the Chromatin Fiber - Molecular Biology of the Cell",
+      "sentences": [
+        "Each human cell contains approximately 2 meters of DNA if stretched end-to-end;",
+        "yet the nucleus of a human cell, which contains the DNA, is only about 6 μm in diameter."
+      ],
+      "facts": [
+        {
+          "stop": "dna-double-helix",
+          "fact": 0,
+          "result": "not-found",
+          "note": "No width of the double helix in the part of the page read (about the first 40,000 characters)."
+        },
+        {
+          "stop": "dna-double-helix",
+          "fact": 1,
+          "result": "quoted",
+          "replace": [
+            {
+              "says": "a cell holds about 2 m of DNA",
+              "quote": "Each human cell contains approximately 2 meters of DNA if stretched end-to-end;"
+            },
+            {
+              "says": "in a nucleus about 6 micrometres across",
+              "quote": "yet the nucleus of a human cell, which contains the DNA, is only about 6 μm in diameter."
+            }
+          ]
+        }
+      ],
+      "read": "first 39,910 of 49,037 characters word for word"
+    },
+    {
+      "source": "S8",
+      "url": "https://www.chemistryexplained.com/Ge-Hy/Hemoglobin.html",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Hemoglobin - Chemistry Encyclopedia",
+      "sentences": [
+        "of 55-angstrom (2.17 ×10 −7 -inch) diameter."
+      ],
+      "facts": [
+        {
+          "stop": "hemoglobin-protein",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives 55 angstrom, which is 5.5 nm, but it does not write nanometres.",
+          "words": "of 55-angstrom (2.17 ×10 −7 -inch) diameter."
+        },
+        {
+          "stop": "hemoglobin-protein",
+          "fact": 1,
+          "result": "not-found",
+          "note": "The page gives no count of hemoglobin molecules in a red blood cell."
+        }
+      ]
+    },
+    {
+      "source": "S9",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK8611/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Orthomyxoviruses - Medical Microbiology (4th edition)",
+      "sentences": [
+        "Influenza viruses are spherical and 80 to 120 nm in diameter, although filamentous forms may also occur."
+      ],
+      "facts": [
+        {
+          "stop": "flu-virus",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives a range, 80 to 120 nm, not about 100 nanometres.",
+          "words": "Influenza viruses are spherical and 80 to 120 nm in diameter, although filamentous forms may also occur."
+        },
+        {
+          "stop": "flu-virus",
+          "fact": 1,
+          "result": "not-found",
+          "note": "The page has no comparison with a hair."
+        }
+      ]
+    },
+    {
+      "source": "S10",
+      "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=102065&ver=7",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Length of cell - Bacteria Escherichia coli - BNID 102065",
+      "sentences": [
+        "Value 2 µm"
+      ],
+      "facts": [
+        {
+          "stop": "e-coli-bacterium",
+          "fact": 0,
+          "result": "quoted",
+          "replace": [
+            {
+              "says": "E. coli is about 2 micrometres long",
+              "quote": "Value 2 µm"
+            },
+            {
+              "says": "2 micrometres is 2 × 10⁻⁶ m",
+              "quote": "Value 2 µm",
+              "calc": "2 / 1000 / 1000"
+            }
+          ],
+          "note": "The page's value is a table cell: Value, 2 µm."
+        },
+        {
+          "stop": "e-coli-bacterium",
+          "fact": 1,
+          "result": "not-found",
+          "note": "The page gives only the length: no hair comparison and no division time."
+        }
+      ],
+      "copy": "stored copy of 24 November 2026"
+    },
+    {
+      "source": "S11",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Revised Estimates for the Number of Human and Bacteria Cells in the Body - PMC",
+      "sentences": [
+        "This led to a total of 2.5·1013 red blood cells (SEM 2%, CV 12%)."
+      ],
+      "facts": [
+        {
+          "stop": "red-blood-cell",
+          "fact": 0,
+          "result": "not-found",
+          "note": "No cell width in the part of the page read (about the first 40,000 characters)."
+        },
+        {
+          "stop": "red-blood-cell",
+          "fact": 1,
+          "result": "differs",
+          "note": "The page gives 2.5·10^13 red blood cells (25 trillion), written as a power of ten. No lifespan of 120 days in the part read.",
+          "words": "This led to a total of 2.5·1013 red blood cells (SEM 2%, CV 12%)."
+        }
+      ],
+      "read": "first 39,893 of 87,208 characters word for word"
+    },
+    {
+      "source": "S12",
+      "url": "https://www.sciencefocus.com/the-human-body/how-small-can-the-naked-eye-see",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "How small can the naked eye see? - BBC Science Focus Magazine",
+      "sentences": [
+        "In practice, objects 0.04mm wide (the width of a fine human hair) are just distinguishable by good eyes,"
+      ],
+      "facts": [
+        {
+          "stop": "human-hair-width",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives 0.04 mm for a fine hair, not about 70 micrometres.",
+          "words": "In practice, objects 0.04mm wide (the width of a fine human hair) are just distinguishable by good eyes,"
+        }
+      ]
+    },
+    {
+      "source": "S13",
+      "url": "https://opentextbc.ca/geology/chapter/6-1-clastic-sedimentary-rocks/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "6.1 Clastic Sedimentary Rocks - Physical Geology",
+      "sentences": [
+        "Sand ranges from 2 mm down to 0.063 mm"
+      ],
+      "facts": [
+        {
+          "stop": "grain-of-sand",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives sand as a range, 2 mm down to 0.063 mm; 0.5 mm appears only as a class boundary in a table.",
+          "words": "Sand ranges from 2 mm down to 0.063 mm"
+        }
+      ]
+    },
+    {
+      "source": "S14",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546634/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "The abundance, biomass, and distribution of ants on Earth - PMC",
+      "sentences": [
+        "we conservatively estimate 20 × 1015 (20 quadrillion) ants on Earth"
+      ],
+      "facts": [
+        {
+          "stop": "ant",
+          "fact": 0,
+          "result": "not-found",
+          "note": "No length of an ant in the part of the page read (about the first 40,000 characters)."
+        },
+        {
+          "stop": "ant",
+          "fact": 1,
+          "result": "quoted",
+          "replace": [
+            {
+              "says": "around 20 quadrillion ants live on Earth",
+              "quote": "we conservatively estimate 20 × 1015 (20 quadrillion) ants on Earth"
+            }
+          ]
+        }
+      ],
+      "read": "first 39,893 of 108,328 characters word for word"
+    },
+    {
+      "source": "S15",
+      "url": "https://www.ams.usda.gov/sites/default/files/2000003490%20-%20Specification%20B.pdf",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Conventional USDA Whole Apple Specification, revised 28 July 2015",
+      "sentences": [
+        "88 3.05” +- .06”",
+        "138 2.68” +- .04”"
+      ],
+      "facts": [
+        {
+          "stop": "apple",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives apple diameters in inches only, from about 2.68 to 3.05 inches (about 6.8 to 7.7 cm).",
+          "words": "88 3.05” +- .06”"
+        }
+      ]
+    },
+    {
+      "source": "S16",
+      "url": "https://ourworldindata.org/human-height",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Human Height | Our World in Data",
+      "sentences": [
+        "The global mean height of adult men born in 1996 is 171 centimeters (cm), or 5 feet and 7.5 inches.",
+        "Over the last two millennia, human height, based on skeletal remains, has stayed fairly steady, oscillating around 170cm."
+      ],
+      "facts": [
+        {
+          "stop": "human",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives heights in centimetres (171 cm for men born in 1996, around 170cm over two millennia), not 1.7 metres.",
+          "words": "The global mean height of adult men born in 1996 is 171 centimeters (cm), or 5 feet and 7.5 inches."
+        },
+        {
+          "stop": "human",
+          "fact": 1,
+          "result": "not-found",
+          "note": "The powers of ten are worked out from the journey's own sizes; the page does not state them."
+        }
+      ],
+      "read": "first 39,903 of 74,197 characters word for word"
+    },
+    {
+      "source": "S17",
+      "url": "https://www.nhm.ac.uk/bluewhale/ocean/record-breaker/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "The life of the blue whale | Natural History Museum",
+      "sentences": [
+        "The Antarctic blue whale is the largest subspecies, and measures up to about 29 metres.",
+        "Whalers once caught one that measured 33 metres."
+      ],
+      "facts": [
+        {
+          "stop": "blue-whale",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives up to about 29 metres for the largest subspecies, and 33 metres for one caught by whalers; not around 30 metres.",
+          "words": "The Antarctic blue whale is the largest subspecies, and measures up to about 29 metres."
+        }
+      ]
+    },
+    {
+      "source": "S18",
+      "url": "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Why does the Eiffel Tower change size? - The Eiffel Tower",
+      "sentences": [
+        "today measures 330 meters including the antennas that were successively added at the summit,",
+        "The world's tallest tower for 42 years"
+      ],
+      "facts": [
+        {
+          "stop": "eiffel-tower",
+          "fact": 0,
+          "result": "quoted",
+          "replace": [
+            {
+              "says": "the Eiffel Tower is 330 metres tall",
+              "quote": "today measures 330 meters including the antennas that were successively added at the summit,"
+            }
+          ],
+          "note": "330 meters includes the antennas."
+        },
+        {
+          "stop": "eiffel-tower",
+          "fact": 1,
+          "result": "differs",
+          "note": "The page says the world's tallest tower for 42 years, not about 40; it has no figure for people standing on each other's heads.",
+          "words": "The world's tallest tower for 42 years"
+        }
+      ]
+    },
+    {
+      "source": "S19",
+      "url": "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/river-pushing-mount-everests-peak",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "A river is pushing up Mount Everest's peak | Faculty of Mathematical & Physical Sciences",
+      "sentences": [
+        "At 8,849 metres high, Mount Everest"
+      ],
+      "facts": [
+        {
+          "stop": "mount-everest",
+          "fact": 0,
+          "result": "quoted",
+          "replace": [
+            {
+              "says": "Mount Everest is 8,849 metres high",
+              "quote": "At 8,849 metres high, Mount Everest"
+            }
+          ],
+          "note": "The page says 8,849 metres high; the words above sea level are the journey's, not the page's."
+        }
+      ]
+    },
+    {
+      "source": "S20",
+      "url": "https://en.wikipedia.org/wiki/Greater_London",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Greater London - Wikipedia",
+      "sentences": [
+        "Greater London has a land area of 1,572 km2 (607 sq mi)"
+      ],
+      "facts": [
+        {
+          "stop": "a-large-city",
+          "fact": 0,
+          "result": "not-found",
+          "note": "The page gives an area, 1,572 km2, not a width.",
+          "words": "Greater London has a land area of 1,572 km2 (607 sq mi)"
+        },
+        {
+          "stop": "a-large-city",
+          "fact": 1,
+          "result": "not-found",
+          "note": "The page gives no drive time."
+        }
+      ],
+      "read": "first 39,898 of 67,433 characters word for word"
+    },
+    {
+      "source": "S21",
+      "url": "https://www.snopes.com/fact-check/australia-wider-than-earths-moon/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Is Australia Wider than the Earth's Moon? - Snopes",
+      "sentences": [
+        "According to NASA, the moon's equatorial diameter is 3,476 km (2,159 miles)"
+      ],
+      "facts": [
+        {
+          "stop": "the-moon",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives the Moon's equatorial diameter as 3,476 km, not 3,474 km.",
+          "words": "According to NASA, the moon's equatorial diameter is 3,476 km (2,159 miles)"
+        }
+      ]
+    },
+    {
+      "source": "S22",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/ves.html",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Venus-Earth-Sun Fact Sheet",
+      "sentences": [
+        "Diameter (km) | 12,104 | 12,742 | 1,392,000"
+      ],
+      "facts": [
+        {
+          "stop": "earth",
+          "fact": 0,
+          "result": "quoted",
+          "replace": [
+            {
+              "says": "Earth is 12,742 km wide",
+              "quote": "Diameter (km) | 12,104 | 12,742 | 1,392,000"
+            },
+            {
+              "says": "12,742 km is 1.2742 × 10⁷ m",
+              "quote": "Diameter (km) | 12,104 | 12,742 | 1,392,000",
+              "calc": "12742 * 1000"
+            }
+          ],
+          "note": "A table row: Diameter (km), Venus 12,104, Earth 12,742, Sun 1,392,000. Mean values, not equatorial."
+        },
+        {
+          "stop": "earth",
+          "fact": 1,
+          "result": "not-found",
+          "note": "The drive time is worked out from Earth's size; the page does not state it."
+        }
+      ],
+      "copy": "stored copy of 25 December 2026"
+    },
+    {
+      "source": "S23",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Jupiter Facts - NASA Science",
+      "sentences": [
+        "With a radius of 43,440.7 miles (69,911 kilometers), Jupiter is 11 times wider than Earth."
+      ],
+      "facts": [
+        {
+          "stop": "jupiter",
+          "fact": 0,
+          "result": "partly",
+          "replace": [
+            {
+              "says": "Jupiter is about 11 Earths wide",
+              "quote": "With a radius of 43,440.7 miles (69,911 kilometers), Jupiter is 11 times wider than Earth."
+            },
+            {
+              "says": "Jupiter is 139,820 km (1.3982 × 10⁸ m) wide [check]",
+              "quote": "[check]"
+            }
+          ],
+          "note": "The page gives a radius, 69,911 kilometers, not the width 139,820 km.",
+          "words": "With a radius of 43,440.7 miles (69,911 kilometers), Jupiter is 11 times wider than Earth."
+        }
+      ]
+    },
+    {
+      "source": "S24",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Planetary Fact Sheet - Metric",
+      "sentences": [
+        "Distance from Sun (106 km) | 57.9 | 108.2 | 149.6 | 0.384*"
+      ],
+      "facts": [
+        {
+          "stop": "the-moons-orbit",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives the Moon's distance as 0.384 million km, not an orbit 768,800 km across.",
+          "words": "Distance from Sun (106 km) | 57.9 | 108.2 | 149.6 | 0.384*"
+        },
+        {
+          "stop": "the-moons-orbit",
+          "fact": 1,
+          "result": "not-found",
+          "note": "The page gives no light travel time."
+        }
+      ]
+    },
+    {
+      "source": "S25",
+      "url": "https://science.nasa.gov/sun/facts/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Sun: Facts - NASA Science",
+      "sentences": [
+        "Its diameter is about 865,000 miles (1.4 million kilometers).",
+        "The Sun is about 100 times wider than Earth and about 10 times wider than Jupiter, the biggest planet.",
+        "which accounts for 99.8% of our solar system’s mass"
+      ],
+      "facts": [
+        {
+          "stop": "the-sun",
+          "fact": 0,
+          "result": "partly",
+          "replace": [
+            {
+              "says": "the Sun holds 99.8% of the Solar System's mass",
+              "quote": "which accounts for 99.8% of our solar system’s mass"
+            },
+            {
+              "says": "the Sun is 1.39 million km (1.3927 × 10⁹ m) wide, about 109 Earths [check]",
+              "quote": "[check]"
+            }
+          ],
+          "note": "The page gives about 1.4 million kilometers and about 100 times wider than Earth, not 1.39 million km and 109 Earths.",
+          "words": "Its diameter is about 865,000 miles (1.4 million kilometers)."
+        }
+      ],
+      "read": "first 39,907 of 48,105 characters word for word"
+    },
+    {
+      "source": "S26",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Voyager 1: What Is a Light-Day - NASA Science",
+      "sentences": [
+        "the 93 million miles from the Sun to Earth (about 150 million kilometers)",
+        "Sunlight takes about eight minutes and 20 seconds to travel the 93 million miles from the Sun to Earth"
+      ],
+      "facts": [
+        {
+          "stop": "earths-orbit",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives the Sun to Earth distance, about 150 million kilometers; across the orbit is twice that, a step the page does not state.",
+          "words": "the 93 million miles from the Sun to Earth (about 150 million kilometers)"
+        },
+        {
+          "stop": "earths-orbit",
+          "fact": 3,
+          "result": "differs",
+          "note": "The page writes eight minutes in words, about eight minutes and 20 seconds.",
+          "words": "Sunlight takes about eight minutes and 20 seconds to travel the 93 million miles from the Sun to Earth"
+        }
+      ]
+    },
+    {
+      "source": "S27",
+      "url": "https://science.nasa.gov/neptune/neptune-facts/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Neptune: Facts - NASA Science",
+      "sentences": [
+        "From an average distance of 2.8 billion miles (4.5 billion kilometers), Neptune is 30 astronomical units",
+        "From this distance, it takes sunlight 4 hours to travel from the Sun to Neptune."
+      ],
+      "facts": [
+        {
+          "stop": "orbit-of-neptune",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives the average distance, 4.5 billion kilometers and 30 astronomical units; across the orbit is twice that, a step the page does not state.",
+          "words": "From an average distance of 2.8 billion miles (4.5 billion kilometers), Neptune is 30 astronomical units"
+        },
+        {
+          "stop": "orbit-of-neptune",
+          "fact": 1,
+          "result": "quoted",
+          "replace": [
+            {
+              "says": "sunlight takes about 4 hours to reach Neptune",
+              "quote": "From this distance, it takes sunlight 4 hours to travel from the Sun to Neptune."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "S28",
+      "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "NASA's Voyager 1 Makes History Reaching One Light-Day from Earth | NASA JPL",
+      "sentences": [
+        "Voyager 1 in 2012 became the first spacecraft to leave the heliosphere, the bubble of particles and magnetic fields created by the Sun",
+        "Launched in 1977, Voyager 1 and its twin, Voyager 2, transformed our understanding of the solar system",
+        "On Nov. 18, 2026, Voyager 1 reached one light-day from Earth."
+      ],
+      "facts": [
+        {
+          "stop": "heliosphere",
+          "fact": 0,
+          "result": "not-found",
+          "note": "The page gives no size for the heliosphere."
+        },
+        {
+          "stop": "heliosphere",
+          "fact": 3,
+          "result": "quoted",
+          "replace": [
+            {
+              "says": "Voyager 1 launched in 1977",
+              "quote": "Launched in 1977, Voyager 1 and its twin, Voyager 2, transformed our understanding of the solar system"
+            },
+            {
+              "says": "Voyager 1 crossed the edge in 2012",
+              "quote": "Voyager 1 in 2012 became the first spacecraft to leave the heliosphere, the bubble of particles and magnetic fields created by the Sun"
+            },
+            {
+              "says": "Voyager 1 was one light-day from Earth on 18 November 2026",
+              "quote": "On Nov. 18, 2026, Voyager 1 reached one light-day from Earth."
+            }
+          ]
+        }
+      ],
+      "copy": "stored copy of 27 December 2026"
+    },
+    {
+      "source": "S29",
+      "url": "https://science.nasa.gov/solar-system/oort-cloud/facts/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Oort Cloud: Facts - NASA Science",
+      "sentences": [
+        "occupies space at a distance between 5,000 and 100,000 astronomical units."
+      ],
+      "facts": [
+        {
+          "stop": "oort-cloud",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives distances in astronomical units, 5,000 to 100,000; it does not say roughly 3 light-years across.",
+          "words": "occupies space at a distance between 5,000 and 100,000 astronomical units."
+        }
+      ]
+    },
+    {
+      "source": "S30",
+      "url": "https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "The Nearest Neighbor Star - Imagine the Universe!",
+      "sentences": [
+        "Proxima Centauri is slightly closer at 4.25 light years.",
+        "If Voyager were to travel to Proxima Centauri, at this rate, it would take over 73,000 years to arrive."
+      ],
+      "facts": [
+        {
+          "stop": "nearest-star",
+          "fact": 0,
+          "result": "differs",
+          "note": "The page gives 4.25 light years, not 4.24.",
+          "words": "Proxima Centauri is slightly closer at 4.25 light years."
+        },
+        {
+          "stop": "nearest-star",
+          "fact": 3,
+          "result": "differs",
+          "note": "The page gives over 73,000 years, not about 75,000.",
+          "words": "If Voyager were to travel to Proxima Centauri, at this rate, it would take over 73,000 years to arrive."
+        }
+      ],
+      "copy": "stored copy of 23 December 2026"
+    },
+    {
+      "source": "S31",
+      "url": "https://www.fcc.gov/news-events/blog/2020/11/02/celebrating-100-years-commercial-radio",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Celebrating 100 Years of Commercial Radio | FCC",
+      "sentences": [
+        "the 100th anniversary of the first widely recognized commercial radio broadcast that took place on November 2, 1920."
+      ],
+      "facts": [
+        {
+          "stop": "our-radio-bubble",
+          "fact": 0,
+          "result": "partly",
+          "replace": [
+            {
+              "says": "regular broadcasts began around 1920",
+              "quote": "the 100th anniversary of the first widely recognized commercial radio broadcast that took place on November 2, 1920."
+            },
+            {
+              "says": "our radio bubble is about 200 light-years across; just over 100 light-years ago [check]",
+              "quote": "[check]"
+            }
+          ],
+          "note": "The page gives the 1920 date only. The bubble's size is worked out from it, not stated."
+        }
+      ]
+    },
+    {
+      "source": "S32",
+      "url": "https://www.si.edu/newsdesk/releases/1000-light-year-wide-bubble-surrounding-earth-source-all-young-stars-nearby",
+      "status": "failed",
+      "error": "the site returned a server error to the reading agent; not retried"
+    },
+    {
+      "source": "S33",
+      "url": "https://www.rmg.co.uk/stories/space-astronomy/guide-milky-way-our-home-galaxy",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "A guide to the Milky Way: our home galaxy | Royal Museums Greenwich",
+      "sentences": [
+        "Size: Approximately 87,000 light years wide (isophotal diameter)",
+        "Number of stars: 100−400 billion",
+        "in an orbit that takes us approximately 230 million years to complete."
+      ],
+      "facts": [
+        {
+          "stop": "the-milky-way",
+          "fact": 0,
+          "result": "partly",
+          "replace": [
+            {
+              "says": "the Milky Way has between 100 and 400 billion stars",
+              "quote": "Number of stars: 100−400 billion"
+            },
+            {
+              "says": "the Milky Way is about 100,000 light-years across [check]",
+              "quote": "[check]"
+            }
+          ],
+          "note": "The page gives approximately 87,000 light years wide, not about 100,000.",
+          "words": "Size: Approximately 87,000 light years wide (isophotal diameter)"
+        },
+        {
+          "stop": "the-milky-way",
+          "fact": 3,
+          "result": "quoted",
+          "replace": [
+            {
+              "says": "the Sun takes about 230 million years to orbit the centre",
+              "quote": "in an orbit that takes us approximately 230 million years to complete."
+            }
+          ],
+          "note": "The page says our Solar System's orbit, not the Sun's."
+        }
+      ]
+    },
+    {
+      "source": "S34",
+      "url": "https://www.astronomy.com/science/a-guide-to-our-galactic-neighborhood/",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "A guide to our galactic neighborhood - Astronomy",
+      "sentences": [
+        "This gravitationally bound collection spans about 10 million light-years and contains more than 54 members.",
+        "These two giants — cosmic neighbors 2.5 million light-years apart — anchor our Local Group of galaxies."
+      ],
+      "facts": [
+        {
+          "stop": "the-local-group",
+          "fact": 0,
+          "result": "quoted",
+          "replace": [
+            {
+              "says": "the Local Group is about 10 million light-years across",
+              "quote": "This gravitationally bound collection spans about 10 million light-years and contains more than 54 members."
+            },
+            {
+              "says": "Andromeda is 2.5 million light-years away",
+              "quote": "These two giants — cosmic neighbors 2.5 million light-years apart — anchor our Local Group of galaxies."
+            }
+          ],
+          "note": "The two giants are the Milky Way and Andromeda, 2.5 million light-years apart."
+        }
+      ]
+    },
+    {
+      "source": "S35",
+      "url": "https://en.wikipedia.org/wiki/Virgo_Supercluster",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Virgo Supercluster - Wikipedia",
+      "sentences": [
+        "At least 100 galaxy groups and clusters are located within the supercluster diameter",
+        "of 45 megaparsecs (147 million light-years; 1.39×1021 kilometres)."
+      ],
+      "facts": [
+        {
+          "stop": "virgo-supercluster",
+          "fact": 0,
+          "result": "partly",
+          "replace": [
+            {
+              "says": "the Virgo Supercluster has at least 100 groups and clusters",
+              "quote": "At least 100 galaxy groups and clusters are located within the supercluster diameter"
+            },
+            {
+              "says": "the Virgo Supercluster is about 110 million light-years across [check]",
+              "quote": "[check]"
+            }
+          ],
+          "note": "The page gives a diameter of 45 megaparsecs, 147 million light-years, not about 110 million.",
+          "words": "of 45 megaparsecs (147 million light-years; 1.39×1021 kilometres)."
+        }
+      ],
+      "copy": "stored copy of 14 December 2026"
+    },
+    {
+      "source": "S36",
+      "url": "https://www.nature.com/articles/nature13674",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "The Laniakea supercluster of galaxies (Nature 513, 71-73, 2014)",
+      "sentences": [
+        "containing the mass of 1017 Suns and 100,000 large galaxies."
+      ],
+      "facts": [
+        {
+          "stop": "laniakea-supercluster",
+          "fact": 0,
+          "result": "partly",
+          "replace": [
+            {
+              "says": "Laniakea is home to roughly 100,000 galaxies",
+              "quote": "containing the mass of 1017 Suns and 100,000 large galaxies."
+            },
+            {
+              "says": "Laniakea is about 520 million light-years across [check]",
+              "quote": "[check]"
+            }
+          ],
+          "note": "The page open to the agent is the abstract and figure captions; it gives no width in light-years."
+        }
+      ]
+    },
+    {
+      "source": "S38",
+      "url": "https://en.wikipedia.org/wiki/Observable_universe",
+      "opened": "2026-12-29",
+      "status": "opened",
+      "title": "Observable universe - Wikipedia",
+      "sentences": [
+        "(93 billion light-years or 8.8×1026 m)",
+        "estimated to have occurred about 380,000 years after the Big Bang, which occurred around 13.8 billion years ago."
+      ],
+      "facts": [
+        {
+          "stop": "observable-universe",
+          "fact": 0,
+          "result": "quoted",
+          "replace": [
+            {
+              "says": "the observable universe is about 93 billion light-years across",
+              "quote": "(93 billion light-years or 8.8×1026 m)"
+            }
+          ]
+        },
+        {
+          "stop": "observable-universe",
+          "fact": 3,
+          "result": "quoted",
+          "replace": [
+            {
+              "says": "its light set out 13.8 billion years ago",
+              "quote": "estimated to have occurred about 380,000 years after the Big Bang, which occurred around 13.8 billion years ago."
+            }
+          ],
+          "note": "The page dates the Big Bang to 13.8 billion years ago and the light's release to about 380,000 years after it."
+        }
+      ],
+      "copy": "stored copy of 28 December 2026"
+    }
+  ]
+}

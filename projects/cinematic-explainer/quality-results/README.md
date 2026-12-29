@@ -5,8 +5,26 @@ What has been checked for each level, who ran it, and where the raw evidence is.
 `_build/site.json` under `evidence`, which the README's status and the website show.
 
 **Milestone 1 was run by AI on 23 December 2026, milestone 2 on 24 December 2026, milestone 3 on
-28 December 2026. No person has tried any level yet.** Milestone 1's runs and reviews, and milestone
+28 December 2026, milestone 4 on 29 December 2026. No person has tried any level yet.** Milestone 1's runs and reviews, and milestone
 2's Level 3 run, are in the git history.
+
+## Milestone 4: sources opened by an agent
+
+[`open_sources.py`](../skills/cinematic-explainer/scripts/open_sources.py) gives the reading to an
+agent and the judging to a program: a worklist of pages, the agent's dated record of what each page
+says, and `apply`, which writes quotes back all or nothing under rules O1 to O8. Its first job was
+Cosmic Zoom. [The run](runs/sources-run.md).
+
+| What | Result |
+| --- | --- |
+| Pages | 37 searched, then opened once each by six web-reading AI agents; 35 opened, 2 refused the agents |
+| Facts | Of 58 open facts that cite a page: 12 quoted, 7 partly quoted, 20 where the page gives another figure, 16 not on the page, 3 on pages that would not open |
+| The checker | `38 stops, 87 figures on screen, 30 traced to a quoted source, 55 marked [check], 10 quiz question(s) traced.` It was 0 traced, 69 open |
+| On the page | The facts panel shows, under each open fact whose page was opened, the page's own words and the day; the tally adds "24 facts the source states differently". [A capture](runs/cosmic-zoom-sources.webp) |
+| Replays | The record applied to milestone 3's journey from git gives exactly the committed journey, apart from the quiz |
+| Re-check | Fresh agents re-read 10 quoted pages: 10 of 10 word for word. Same reading tool and mostly the same stored copies: faithful copying, not independent retrieval |
+| Attacked | An engineer agent: 9 holes in `apply` (two high: a quote credited to another source skipped the check; a quote could stop inside a figure). 6 closed with tests, 2 narrowed (a saved page's hash proves only that two files agree; a percent sign on a worked-out result is not checked), 1 documented. A second reviewer found findings written onto the wrong fact: fixed, with a test. 112 tests pass |
+| Not done | No page was saved, so no script matched a quote against a page (`fetch` and `--pages` ran only in tests). No person has read the record. No blind comparison: Level 1's guide did not change |
 
 ## Milestone 3: Cosmic Zoom as a journey file
 
@@ -50,7 +68,7 @@ depth ([the verdicts](runs/blind-review.md)). Not a clear choice, so the pull re
 | --- | --- | --- | --- | --- |
 | 1 | Pass | Three fresh AI sessions, two inputs, each reading the guide in place of the link: the baseline's coffee request with web access (twice: before and after the review fixes) and an invented clinic's notes. No errors, no outside requests, phone and reduced motion fine; 79 of 79, 71 of 71 and 67 of 67 figures backed, 6 quiz questions each. Path and timeline scenes chosen by kind | Blind reviewers: preferred, slightly, twice; the second found it more striking. Rubric below | [run 1](runs/level-1-run-1.md), [run 2](runs/level-1-run-2.md), [run 3](runs/level-1-run-3.md), [blind](runs/blind-review.md) |
 | 2 | Pass | Simulated: fresh sessions set up as a Claude Project. Round 1, T1 to T8: 7 pass, T3 failed strictly. After fixes, round 2, T3, T6 and T8: all pass; the checker on the T8 file: ok, 29 of 29, 7 quiz questions | Rubric below | [runs](runs/level-2-run.md) |
-| 3 | Pass | 87 tests pass. Milestone 3: a fresh agent checked the Cosmic Zoom page against the contract (met) and attacked the open-figure rules in two rounds: 13 holes closed with tests, 2 deliberate respellings left as documented limits. Milestone 2's agent (in the git history) built an 11-stop layers journey and closed 16 of 22 holes in J10 and J11 | Rubric below | [run](runs/level-3-run.md) |
+| 3 | Pass | 112 tests pass. Milestone 4: six agents opened Cosmic Zoom's 37 source pages; `apply` wrote 25 quotes back (30 of 87 figures traced) and replays exactly; an engineer agent's 9 holes in `apply`: 6 closed with tests, 2 narrowed, 1 documented. Milestone 3: a fresh agent checked the Cosmic Zoom page against the contract (met) and attacked the open-figure rules in two rounds: 13 holes closed with tests, 2 deliberate respellings left as documented limits. Milestone 2's agent (in the git history) built an 11-stop layers journey and closed 16 of 22 holes in J10 and J11 | Rubric below | [run](runs/level-3-run.md), [sources](runs/sources-run.md) |
 
 ## Level 2 on each platform
 
@@ -75,16 +93,24 @@ Scored by reviewers who did not build it, with evidence for each line
 [here](runs/review-2.md), milestone 3's [here](runs/review-3.md), unedited. Two AI rounds are the limit for a milestone; the rest needs a
 person.
 
-| Criterion | Target | Milestone 1, round 2 | Milestone 2, round 1 | Milestone 2, round 2 | Milestone 3 |
-| --- | --- | --- | --- | --- | --- |
-| Level 1: immediate value | 95 | 82 | 80 | 85 | 84 |
-| Level 1: zero configuration | 100 | 85 | 84 | 86 | 86 |
-| Level 2: practical business value | 90 | 74 | 75 | 76 | 75 |
-| Level 2: personal assistant usability | 90 | 68 | 70 | 74 | 73 |
-| Level 3: engineering utility | 90 | 80 | 82 | 86 | 87 |
-| Level 3: integration flexibility | 90 | 82 | 82 | 83 | 83 |
-| Differentiation between levels | 95 | 85 | 86 | 87 | 86 |
-| Consistency with the tool's purpose | 95 | 80 | 78 | 81 | 78 |
+| Criterion | Target | Milestone 1, round 2 | Milestone 2, round 1 | Milestone 2, round 2 | Milestone 3 | Milestone 4, round 1 | Milestone 4, round 2 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Level 1: immediate value | 95 | 82 | 80 | 85 | 84 | 84 | 84 |
+| Level 1: zero configuration | 100 | 85 | 84 | 86 | 86 | 86 | 86 |
+| Level 2: practical business value | 90 | 74 | 75 | 76 | 75 | 75 | 76 |
+| Level 2: personal assistant usability | 90 | 68 | 70 | 74 | 73 | 73 | 73 |
+| Level 3: engineering utility | 90 | 80 | 82 | 86 | 87 | 88 | 87 |
+| Level 3: integration flexibility | 90 | 82 | 82 | 83 | 83 | 84 | 85 |
+| Differentiation between levels | 95 | 85 | 86 | 87 | 86 | 86 | 86 |
+| Consistency with the tool's purpose | 95 | 80 | 78 | 81 | 78 | 79 | 82 |
+
+Milestone 4, round 1, by a reviewer that had not seen the work, before its fixes: the source-opener
+pattern is worth reusing; marked down for the cross-source hole, evidence pages that had not caught
+up, and a page that hid what the sources said. All three are fixed above. Round 2, by a fresh AI
+reviewer, confirmed the fixes, found findings written onto the wrong fact (fixed, with a test) and
+labels that overstated what a page said (reworded: "The page states it differently", "Not found on
+the page", with the part read in the note). Its scores were given before those last fixes. Two
+rounds are the limit; what is still short needs a person or a live platform. [Both rounds](runs/review-4.md).
 
 Milestone 3's scores were given before the fixes in its review record; its rounds were spent on the
 engineer agent's attacks on Level 3, so the quality review was not run a second time. Consistency
@@ -122,7 +148,8 @@ words are not counted. Each needs a person or a later milestone.
 - ChatGPT, Gemini, Grok, GrokBot and Muse; a live Claude Project.
 - The README's prompt sent word for word with its link: it can only be fetched from `main` after merge.
 - Python 3.9: written for it, run on 3.13.
-- Cosmic Zoom's 38 source pages: not opened in this run, so none of its figures is quoted yet.
+- Cosmic Zoom: 55 facts still open, 24 of them on a page that gives another figure. A person decides
+  each one. No saved page has been matched against a quote by a script.
 - At phone width the ruler starts below the first screen, under the controls; it shows on scroll.
-- Numbers written as words are not counted, and `url` and `said` sources are not opened by the
-  checker. A figure deliberately respelled as a sum of units can pass as backed. J10 and J11 match class names, figures and words, not meaning. All documented limits.
+- Numbers written as words are not counted; `url` sources are opened by an agent, not the checker,
+  and `said` sources are trusted. A figure deliberately respelled as a sum of units can pass as backed. J10 and J11 match class names, figures and words, not meaning. All documented limits.

@@ -11,11 +11,13 @@ sys.path.insert(0, str(HERE))
 from check_journey import calc_steps, calculate, check, numbers, report, sci_values  # noqa: E402
 from build_explainer import build  # noqa: E402
 from draft_quiz import draft  # noqa: E402
+from open_sources import apply as apply_record, fetch as fetch_pages, worklist  # noqa: E402
 
 EXAMPLE = HERE.parents[2] / "base" / "examples" / "harbour-lane-bikes" / "journey.json"
 BASE = EXAMPLE.parent
 GOOD = json.loads(EXAMPLE.read_text(encoding="utf-8"))
 ZOOM = HERE.parents[2] / "base" / "examples" / "cosmic-zoom" / "journey.json"
+ZOOM_RECORD = ZOOM.parent / "sources-opened.json"
 
 
 def rules(result, kind="errors"):
@@ -530,7 +532,9 @@ class CosmicZoom(unittest.TestCase):
         self.assertTrue(self.r["ok"], self.r["errors"])
         self.assertEqual(self.r["stops"], 38)
         self.assertGreater(self.r["open_checks"], 0)
-        self.assertEqual(self.r["sourced"], 0)  # no figure on screen is quoted yet: none may claim to be
+        # milestone 4: 30 of 87 figures quoted from pages an agent opened on 29 December 2026; the rest stay open
+        self.assertEqual((self.r["figures"], self.r["sourced"], self.r["open_checks"]), (87, 30, 55))
+        self.assertEqual(self.r["quiz"], 10)
 
     def test_values_run_from_planck_to_the_observable_universe(self):
         values = [s["value"] for s in self.j["stops"]]
@@ -621,6 +625,259 @@ class OpenFigureHoles(unittest.TestCase):
         self.assertEqual(r["open_value_stops"], [2])
         page, _ = build(j, BASE, draft=True)
         self.assertIn('"value_open":true', page)
+
+
+class OpenSources(unittest.TestCase):
+    """open_sources.py, milestone 4: a dated record of opened pages, written back all or nothing (O1 to O8)."""
+    TODAY = __import__("datetime").date(2026, 12, 29)
+
+    def journey(self):
+        return {"title": "T", "question": "Q?", "axis": {"kind": "steps", "scale": "order"},
+                "sources": {"P": {"title": "Page", "url": "https://example.org/p"},
+                            "Q": {"title": "Other", "url": "https://example.org/q"},
+                            "H": {"title": "Handbook", "said": "the owner, 29 December 2026"}},
+                "stops": [{"id": "a", "name": "A", "measure": "12 km wide", "narration": "N.",
+                           "facts": [{"says": "A is 12 km wide [check]", "source": "P", "quote": "[check]"}]},
+                          {"id": "b", "name": "B", "measure": "4 hours", "narration": "It is 20 minutes on foot.",
+                           "facts": [{"says": "B takes 4 hours [check]", "source": "P", "quote": "[check]"},
+                                     {"says": "20 minutes on foot [check]", "source": "Q", "quote": "[check]"}]},
+                          {"id": "c", "name": "C", "measure": "7 days", "narration": "N.",
+                           "facts": [{"says": "C takes 7 days", "source": "H", "quote": "C takes 7 days."}]}]}
+
+    def record(self, facts, sentences=("A is 12 km wide, from end to end.",), **page):
+        return {"pages": [{"source": "P", "url": "https://example.org/p", "opened": "2026-12-29", "status": "opened",
+                           "sentences": list(sentences), "facts": facts, **page}]}
+
+    def quoted_a(self, quote="A is 12 km wide, from end to end."):
+        return {"stop": "a", "fact": 0, "result": "quoted", "replace": [{"says": "A is 12 km wide", "quote": quote}]}
+
+    def run_apply(self, record, journey=None, **kw):
+        return apply_record(journey or self.journey(), record, today=self.TODAY, **kw)
+
+    def assertRefused(self, record, rule, **kw):
+        r = self.run_apply(record, **kw)
+        self.assertFalse(r["ok"])
+        self.assertIsNone(r["journey"], "a refused record must write nothing")
+        self.assertIn(rule, {e["rule"] for e in r["errors"]}, r["errors"])
+        return r
+
+    def test_worklist_groups_open_facts_by_page(self):
+        w = worklist(self.journey())
+        self.assertEqual([(p["source"], len(p["facts"])) for p in w["pages"]], [("P", 2), ("Q", 1)])
+        self.assertEqual(w["pages"][0]["facts"][0]["figures"], ["12"])
+        self.assertEqual(w["open_facts"], 3)  # the said fact is quoted, so not listed
+
+    def test_a_quoted_fact_is_written_back_with_the_day(self):
+        r = self.run_apply(self.record([self.quoted_a()]))
+        self.assertTrue(r["ok"], r["errors"])
+        self.assertEqual(r["journey"]["sources"]["P"]["opened"], "2026-12-29")
+        self.assertEqual(r["journey"]["stops"][0]["facts"][0]["quote"], "A is 12 km wide, from end to end.")
+        self.assertGreater(r["after"]["sourced"], r["before"]["sourced"])
+        self.assertEqual(r["summary"]["matched_in_record"], 1)
+
+    def test_o1_a_future_day_or_unknown_source_is_refused(self):
+        self.assertRefused(self.record([self.quoted_a()], opened="2027-01-01"), "O1")
+        self.assertRefused({"pages": [{"source": "X", "status": "opened", "opened": "2026-12-29", "url": "https://x"}]}, "O1")
+        self.assertRefused({"pages": [{"source": "P", "status": "failed", "facts": [self.quoted_a()]}]}, "O4")
+
+    def test_o2_a_moved_page_moves_the_source(self):
+        r = self.run_apply(self.record([self.quoted_a()], url="https://example.org/new-p/"))
+        self.assertTrue(r["ok"], r["errors"])
+        self.assertEqual(r["journey"]["sources"]["P"]["url"], "https://example.org/new-p/")
+        self.assertTrue(any("moved" in c for c in r["changes"]))
+        self.assertRefused(self.record([self.quoted_a()], url="ftp://example.org/p"), "O2")
+
+    def test_o3_only_an_open_fact_citing_this_page(self):
+        self.assertRefused(self.record([{**self.quoted_a(), "fact": 5}]), "O3")
+        self.assertRefused(self.record([{"stop": "b", "fact": 1, "result": "not-found", "note": "x"}]), "O3")  # cites Q
+        once = self.run_apply(self.record([self.quoted_a()]))["journey"]
+        self.assertRefused(self.record([self.quoted_a()]), "O3", journey=once)  # already quoted
+
+    def test_o4_results_and_their_replacements(self):
+        self.assertRefused(self.record([{**self.quoted_a(), "result": "differs"}]), "O4")  # differs replaces nothing, and needs a note
+        self.assertRefused(self.record([{"stop": "a", "fact": 0, "result": "partly",
+                                         "replace": [{"says": "A is 12 km wide", "quote": "A is 12 km wide, from end to end."}]}]), "O4")
+        r = self.run_apply(self.record([{"stop": "a", "fact": 0, "result": "differs", "note": "the page says 13 km"}]))
+        self.assertTrue(r["ok"], r["errors"])
+        self.assertEqual(r["after"]["open_checks"], r["before"]["open_checks"])  # it stays open, and the note is kept
+        self.assertEqual(r["findings"][0]["note"], "the page says 13 km")
+
+    def test_o5_a_quote_must_come_from_the_page_that_was_opened(self):
+        self.assertRefused(self.record([self.quoted_a("A is 12 km wide, as everyone knows.")]), "O5")
+
+    def fake_opener(self, html):
+        class Reply:
+            def __init__(self, body): self.body = body
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return self.body
+        return lambda request, timeout=30: Reply(html.encode("utf-8"))
+
+    def test_o5_with_saved_pages_the_quote_must_be_on_the_page_itself(self):
+        import tempfile
+        page = "<html><head><title>P</title></head><body><script>var x=1</script><p>A is 12 km wide,\n from <b>end</b> to end.</p></body></html>"
+        with tempfile.TemporaryDirectory() as d:
+            rec = self.record([self.quoted_a()])
+            fetch_pages(rec, Path(d), opener=self.fake_opener(page))
+            r = self.run_apply(rec, pages=Path(d))
+            self.assertTrue(r["ok"], r["errors"])
+            self.assertEqual(r["summary"]["matched_on_page"], 1)
+            Path(d, "P.html").write_text("<p>A is 13 km wide, from end to end.</p>")  # edited after fetch: its hash no longer matches
+            self.assertRefused(rec, "O5", pages=Path(d))
+            fetch_pages(rec, Path(d), opener=self.fake_opener("<p>A is 13 km wide, from end to end.</p>"))
+            self.assertRefused(rec, "O5", pages=Path(d))  # fetched honestly, but the page does not hold the quote
+            self.assertRefused(self.record([self.quoted_a()], url="https://example.org/elsewhere"), "O5", pages=Path(d))  # fetched from another address
+
+    def test_fetch_refuses_local_files_and_odd_source_ids(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            lines = fetch_pages(self.record([], url="file:///etc/hostname"), Path(d), opener=self.fake_opener("x"))
+            self.assertTrue(lines[0].startswith("REFUSED"), lines)
+            rec = {"pages": [{"source": "../escaped", "url": "https://example.org/p", "status": "opened"}]}
+            self.assertTrue(fetch_pages(rec, Path(d, "in"), opener=self.fake_opener("x"))[0].startswith("REFUSED"))
+            self.assertFalse(Path(d, "escaped.html").exists())
+
+    def test_o5_a_quote_credited_to_another_source_is_refused(self):
+        # found by a reviewer agent, 29 December 2026: a replacement citing another source skipped O5
+        facts = [{"stop": "a", "fact": 0, "result": "quoted", "replace": [{"says": "A is 12 km wide", "source": "Q", "quote": "A is 12 km wide."}]}]
+        self.assertRefused(self.record(facts, sentences=["This page says nothing about A."]), "O5")
+        facts[0]["replace"][0]["source"] = "H"  # a said source is trusted by the checker, so it cannot launder either
+        self.assertRefused(self.record(facts, sentences=["This page says nothing about A."]), "O5")
+
+    def test_o5_a_quote_cannot_start_or_end_inside_a_figure(self):
+        j = self.journey()
+        facts = [{"stop": "a", "fact": 0, "result": "quoted", "replace": [{"says": "A is 12 km wide", "quote": "A is 12"}]}]
+        self.assertRefused(self.record(facts, sentences=["A is 125 km wide."]), "O5", journey=j)
+        facts[0]["replace"][0]["quote"] = "2 km wide"
+        self.assertRefused(self.record(facts, sentences=["A is 12 km wide."]), "O5", journey=j)
+
+    def test_o1_one_page_per_source_and_no_day_before_the_web(self):
+        rec = self.record([self.quoted_a()])
+        rec["pages"].append({**rec["pages"][0], "facts": [], "url": "https://unrelated.example.net/blog"})
+        self.assertRefused(rec, "O1")
+        self.assertRefused(self.record([self.quoted_a()], opened="1900-01-01"), "O1")
+
+    def test_o2_a_source_already_quoted_does_not_move(self):
+        once = self.run_apply(self.record([self.quoted_a()]))["journey"]
+        once["stops"][1]["facts"][0]["source"] = "P"
+        facts = [{"stop": "b", "fact": 0, "result": "quoted", "replace": [{"says": "B takes 4 hours", "quote": "B takes 4 hours."}]}]
+        self.assertRefused(self.record(facts, sentences=["B takes 4 hours."], url="https://other.example.net/x"), "O2", journey=once)
+
+    def test_o7_a_figure_keeps_its_unit(self):
+        facts = [{"stop": "a", "fact": 0, "result": "quoted", "replace": [{"says": "A is 12 m wide", "quote": "A is 12 m wide."}]}]
+        self.assertRefused(self.record(facts, sentences=["A is 12 m wide."]), "O7")
+
+    def test_a_differing_page_is_kept_on_the_open_fact(self):
+        facts = [{"stop": "a", "fact": 0, "result": "differs", "note": "the page gives 13 km", "words": "A is 13 km wide."}]
+        r = self.run_apply(self.record(facts, sentences=["A is 13 km wide."]))
+        self.assertTrue(r["ok"], r["errors"])
+        self.assertEqual(r["journey"]["stops"][0]["facts"][0]["found"],
+                         {"result": "differs", "opened": "2026-12-29", "note": "the page gives 13 km", "words": "A is 13 km wide."})
+        facts[0]["words"] = "A is 14 km wide."
+        self.assertRefused(self.record(facts, sentences=["A is 13 km wide."]), "O5")  # the page's words must be the page's
+        page, _ = build(r["journey"], Path("."), draft=True)
+        self.assertIn("A is 13 km wide.", page)
+
+    def test_a_finding_stays_on_its_own_fact_when_an_earlier_fact_splits(self):
+        # found by the second reviewer, 29 December 2026: marks were written by index after a split
+        j = self.journey()
+        j["stops"][1]["facts"].insert(1, {"says": "a walk of 4 hours [check]", "source": "P", "quote": "[check]"})
+        j["stops"][1]["narration"] = "It is 20 minutes on foot, a walk of 4 hours."
+        facts = [{"stop": "b", "fact": 0, "result": "quoted", "replace": [{"says": "B takes 4 hours", "quote": "B takes 4 hours."},
+                                                                         {"says": "B is slow", "quote": "B is slow."}]},
+                 {"stop": "b", "fact": 1, "result": "not-found", "note": "no walk on the page"}]
+        r = self.run_apply(self.record(facts, sentences=["B takes 4 hours.", "B is slow."]), journey=j)
+        self.assertTrue(r["ok"], r["errors"])
+        marked = [f["says"] for f in r["journey"]["stops"][1]["facts"] if "found" in f]
+        self.assertEqual(marked, ["a walk of 4 hours [check]"])
+
+    def test_a_calculated_result_keeps_its_scale(self):
+        def j(says):
+            return {"title": "T", "question": "Q?", "axis": {"kind": "steps", "scale": "order"},
+                    "sources": {"S": {"title": "S", "file": "x.md"}},
+                    "stops": [{"id": f"s{i}", "name": "S", "narration": "N.", "facts": []} for i in (1, 2)]
+                    + [{"id": "c", "name": "C", "measure": says, "narration": "N.",
+                        "facts": [{"says": "10 lamps and 2 doors", "source": "S", "quote": "There are 10 lamps and 2 doors."},
+                                  {"says": says, "source": "S", "quote": "There are 10 lamps and 2 doors.", "calc": "10 * 2"}]}]}
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "x.md").write_text("There are 10 lamps and 2 doors.")
+            self.assertNotIn("J6", rules(check(j("20 visitors"), Path(d))))
+            self.assertIn("J6", rules(check(j("20 million visitors"), Path(d))))  # found by an engineer agent: the scale was ignored
+
+    def test_a_percentage_is_not_a_plain_calc_input(self):
+        def j(quote):
+            return {"title": "T", "question": "Q?", "axis": {"kind": "steps", "scale": "order"},
+                    "sources": {"S": {"title": "S", "file": "x.md"}},
+                    "stops": [{"id": f"s{i}", "name": "S", "narration": "N.", "facts": []} for i in (1, 2)]
+                    + [{"id": "c", "name": "C", "measure": "10,000 walkers", "narration": "N.",
+                        "facts": [{"says": "10,000 walkers", "source": "S", "quote": quote, "calc": "10 * 1000"}]}]}
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "x.md").write_text("About 10% of walkers turn back. About 10 walkers a day.")
+            self.assertIn("J6", rules(check(j("About 10% of walkers turn back."), Path(d))))
+            self.assertNotIn("J6", rules(check(j("About 10 walkers a day."), Path(d))))
+
+    def test_o6_the_quote_holds_every_figure(self):
+        facts = [{"stop": "a", "fact": 0, "result": "quoted", "replace": [{"says": "A is 12 km wide", "quote": "A is wide, from end to end."}]}]
+        self.assertRefused(self.record(facts, sentences=["A is wide, from end to end."]), "O6")
+
+    def test_o7_no_figure_is_dropped(self):
+        facts = [{"stop": "b", "fact": 0, "result": "quoted", "replace": [{"says": "B takes a while", "quote": "B takes a while."}]}]
+        self.assertRefused(self.record(facts, sentences=["B takes a while."]), "O7")
+
+    def test_partly_keeps_the_rest_open(self):
+        j = self.journey()
+        j["stops"][0]["facts"][0]["says"] = "A is 12 km wide, about 3 hours on foot [check]"
+        j["stops"][0]["plain"] = "About 3 hours on foot."
+        facts = [{"stop": "a", "fact": 0, "result": "partly",
+                  "replace": [{"says": "A is 12 km wide", "quote": "A is 12 km wide, from end to end."},
+                              {"says": "about 3 hours on foot [check]", "quote": "[check]"}]}]
+        r = self.run_apply(self.record(facts), journey=j)
+        self.assertTrue(r["ok"], r["errors"])
+        self.assertEqual(len(r["journey"]["stops"][0]["facts"]), 2)
+        self.assertEqual(r["after"]["open_checks"], r["before"]["open_checks"])
+
+    def test_o8_the_checker_has_the_last_word(self):
+        facts = [{"stop": "a", "fact": 0, "result": "quoted",
+                  "replace": [{"says": "A is 12 km wide", "quote": "A is 12 km wide, from end to end."},
+                              {"says": "12 km is 13,000 m", "quote": "A is 12 km wide, from end to end.", "calc": "12 * 1000"}]}]
+        self.assertRefused(self.record(facts), "O8")  # 12 * 1000 is not 13,000: J6
+
+    def test_fetch_saves_each_page_with_a_note_of_where_it_came_from(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            lines = fetch_pages(self.record([self.quoted_a()]), Path(d), opener=self.fake_opener("<p>hello</p>"))
+            self.assertTrue(lines[0].startswith("saved P"), lines)
+            note = json.loads(Path(d, "P.json").read_text())
+            self.assertEqual(note["url"], "https://example.org/p")
+            self.assertEqual(len(note["sha256"]), 64)
+
+    def test_a_calc_input_matches_a_quoted_figure_by_exact_value(self):
+        def j(expr):
+            return {"title": "T", "question": "Q?", "axis": {"kind": "size", "scale": "log"},
+                    "sources": {"S": {"title": "S", "file": "x.md"}},
+                    "stops": [{"id": f"s{i}", "name": "S", "narration": "N.", "value": v,
+                               "facts": [{"says": f"{v:g} m", "source": "S", "quote": f"{v:g} m"}]} for i, v in ((1, 1.0), (2, 10.0))]
+                    + [{"id": "far", "name": "Far", "measure": "10 million km", "narration": "N.", "value": 1e10,
+                        "facts": [{"says": "10 million km", "source": "S", "quote": "about 10 million km"},
+                                  {"says": "10 million km is 1 × 10¹⁰ m", "source": "S", "quote": "about 10 million km", "calc": expr}]}]}
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "x.md").write_text("1 m. 10 m. about 10 million km")
+            self.assertNotIn("J6", rules(check(j("10000000 * 1000"), Path(d))))
+            self.assertIn("J6", rules(check(j("10000001 * 1000"), Path(d))))  # exact value only: no rounding slips through
+
+    def test_the_cosmic_zoom_record_holds_every_quote_it_wrote(self):
+        record = json.loads(ZOOM_RECORD.read_text(encoding="utf-8"))
+        journey = json.loads(ZOOM.read_text(encoding="utf-8"))
+        from check_journey import normalise
+        said = {p["source"]: [normalise(s) for s in p.get("sentences", [])] for p in record["pages"]}
+        quoted = [f for s in journey["stops"] for f in s["facts"] if f.get("source") in said and "[check]" not in json.dumps(f)]
+        self.assertEqual(len(quoted), 25)  # the 25 quotes the apply matched against the record
+        for f in quoted:
+            self.assertTrue(any(normalise(f["quote"]) in s for s in said[f["source"]]), f)
+        self.assertEqual(sum(p["status"] == "failed" for p in record["pages"]), 2)
 
 
 if __name__ == "__main__":

@@ -24,6 +24,7 @@ Make an explainer of our returns process for new staff, from the handbook in thi
 | --- | --- |
 | "Make an explainer of our onboarding steps" | Chooses one journey, writes the stops with a quoted fact behind every number, and builds the page |
 | "Check the facts on it" | Lists every figure with its quote and source, every open item, and every calculation redone; changes nothing |
+| "Check the sources" | Where your assistant can open web pages: opens each source of a "Not yet checked" figure, copies the sentence that gives it, and lists where the page gives another figure, with its words and the day; changes nothing. Not yet run in a Level 2 test |
 | "Change step 4 to 15 minutes" | Changes that stop, its fact and any quiz question about it, reruns the check, and says what changed |
 | "Add a quiz" | Adds Check yourself questions from the stops' own facts, with the quote shown after each answer |
 | "Make step 3 come alive" | Gives the stop a moment (lines that draw, parts in order, a level that fills, a figure that counts) and redraws its picture; no fact changes |

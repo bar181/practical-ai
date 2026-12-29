@@ -4,7 +4,7 @@
 
 - **For:** agentic developers and coding agents.
 - **You need:** Python 3.9 or later (standard library only), and an agent that reads Agent Skills, or none.
-- **Tested:** 28 December 2026, by AI. The 87 tests pass and both examples check and build. A fresh agent loaded the skill, checked the 38-stop Cosmic Zoom page against the contract, and attacked the open-figure rules in two rounds: 13 holes closed with tests, two deliberate respellings left as documented limits. On 24 December another agent built a layers journey and closed 16 of 22 holes in the moment and quiz rules. Written for Python 3.9 or later; run on 3.13. Not yet used by a person. [The evidence](../quality-results/README.md).
+- **Tested:** 29 December 2026, by AI. The tests pass. Six web-reading agents opened Cosmic Zoom's sources and `open_sources.py` wrote back 25 quotes: 30 of its 87 figures are now traced, and 24 open facts carry a page that gives another figure. Fresh agents re-read 10 of those pages with the same reading tool: all 10 quotes were there word for word, which shows faithful copying, not independent retrieval. An engineer agent attacked `apply`: 9 holes, 6 closed with tests, 2 narrowed and 1 documented; a second reviewer's bug fixed with a test. 112 tests. On 28 December the 87 tests passed and both examples check and build. A fresh agent loaded the skill, checked the 38-stop Cosmic Zoom page against the contract, and attacked the open-figure rules in two rounds: 13 holes closed with tests, two deliberate respellings left as documented limits. On 24 December another agent built a layers journey and closed 16 of 22 holes in the moment and quiz rules. Written for Python 3.9 or later; run on 3.13. Not yet used by a person. [The evidence](../quality-results/README.md).
 
 ## What you get
 
@@ -15,9 +15,10 @@
 | Journey schema | [`journey.schema.json`](../skills/cinematic-explainer/journey.schema.json) | JSON Schema for the shape; the checker covers what a schema cannot |
 | Journey checker | [`check_journey.py`](../skills/cinematic-explainer/scripts/check_journey.py) | A report or `--json`; exit 1 on any error. Use it as a gate |
 | Explainer builder | [`build_explainer.py`](../skills/cinematic-explainer/scripts/build_explainer.py) | Refuses a failing journey, then writes one self-contained page |
+| Source opener | [`open_sources.py`](../skills/cinematic-explainer/scripts/open_sources.py) | `worklist`: the pages to open and the figures to find, as JSON or as an agent's instructions. `apply`: writes a dated record of quotes back, all or nothing, under rules O1 to O8, and keeps what a disagreeing page said on the open fact. `fetch`: saves each page with its address and a hash, so `apply --pages` matches every quote against the page itself |
 | Quiz drafter | [`draft_quiz.py`](../skills/cinematic-explainer/scripts/draft_quiz.py) | Drafts questions from the stops' own headlines, the same every time; keeps only those the checker passes; names every stop it skips |
 | Stage | [`stage.html`](../skills/cinematic-explainer/assets/stage.html) | The player the builder fills: camera, moments, a scene per kind of journey, tips, quiz, facts panel. Restyle it once for a brand |
-| Tests | [`test_journey.py`](../skills/cinematic-explainer/scripts/test_journey.py) | 87 tests: open figures carried through arithmetic, scientific notation, the Cosmic Zoom journey, numbers, arithmetic, quotes, ids, axis order, yardstick values, unsafe pictures and colours, moments, tips, the quiz and its drafter, spoken sources, bad shapes, the build |
+| Tests | [`test_journey.py`](../skills/cinematic-explainer/scripts/test_journey.py) | 112 tests: the source opener's rules O1 to O8 and the Cosmic Zoom record, open figures carried through arithmetic, scientific notation, the Cosmic Zoom journey, numbers, arithmetic, quotes, ids, axis order, yardstick values, unsafe pictures and colours, moments, tips, the quiz and its drafter, spoken sources, bad shapes, the build |
 
 ## Use it
 
@@ -26,6 +27,8 @@ cd skills/cinematic-explainer
 python3 scripts/check_journey.py ../../base/examples/harbour-lane-bikes/journey.json
 python3 scripts/check_journey.py my-journey.json --json        # for a program
 python3 scripts/draft_quiz.py my-journey.json --write             # a quiz draft; reword, then check
+python3 scripts/open_sources.py worklist my-journey.json --prompt  # what an agent must open and find
+python3 scripts/open_sources.py apply my-journey.json record.json  # write the record's quotes back, all or nothing
 python3 scripts/build_explainer.py my-journey.json -o explainer.html
 python3 scripts/test_journey.py
 ```
@@ -45,13 +48,51 @@ The checker's verdict for the worked example:
 PASS: every figure is traced to its source.
 ```
 
-And for [Cosmic Zoom](../base/examples/cosmic-zoom/), 38 stops on a log axis whose sources have not
-yet been quoted:
+And for [Cosmic Zoom](../base/examples/cosmic-zoom/), 38 stops on a log axis, after an agent opened
+its sources on 29 December 2026:
 
 ```
-38 stops, 87 figures on screen, 0 traced to a quoted source, 69 marked [check].
-PASS WITH OPEN CHECKS: no errors, but 69 fact(s) are marked [check]. ...
+38 stops, 87 figures on screen, 30 traced to a quoted source, 55 marked [check], 10 quiz question(s) traced.
+PASS WITH OPEN CHECKS: no errors, but 55 fact(s) are marked [check]. ...
 ```
+
+## Open the sources, with a dated record
+
+The checker does not fetch a `url` source. [`open_sources.py`](../skills/cinematic-explainer/scripts/open_sources.py)
+splits that step so an agent does the reading and a program does the judging:
+
+1. `worklist journey.json --prompt` lists every open fact by page, with the figures its quote must
+   hold, as instructions for a web-reading agent.
+2. The agent opens each page and copies sentences into a record: the page, the day, its title, the
+   sentences, and for each fact `quoted`, `partly`, `differs` or `not-found` with a note, and the
+   page's own `words` where it gives another figure.
+   [Cosmic Zoom's record](../base/examples/cosmic-zoom/sources-opened.json) is a real one.
+3. `apply journey.json record.json` writes it back only if every rule holds. **O1** a known page,
+   once, opened on a real day; **O2** a moved page moves the source and says so, unless the source
+   is already quoted; **O3** only an open fact that cites this page; **O4** `quoted` and `partly`
+   replace the fact, `differs` and `not-found` keep it open, with what the page said; **O5** every
+   quote cites this page, is one of its sentences, starts and ends on a word (never inside a
+   figure), and with `--pages` is found on the page `fetch` saved; **O6** the quote holds every
+   figure; **O7** no figure is dropped or changes its unit; **O8** the journey still passes the
+   checker, and the count of traced figures does not fall. One broken rule, and nothing is written.
+
+`differs` is the finding worth having: the agent found the page but it gives another figure. On
+Cosmic Zoom some are real disagreements (NASA gives the Sun as 1.4 million kilometers, not 1.39;
+Wikipedia gives the Virgo Supercluster as 147 million light-years, not 110), and some are units or
+wording the checker cannot match (55 angstrom for 5.5 nm, "eight minutes"). The tool keeps each
+open and writes the page's own words onto the fact as `found`; the facts panel shows them with the
+day, and a person decides whether the stop changes.
+
+Limits left open after an engineer agent's attack: a part of a sentence can drop its meaning ("not
+125 m" quoted as "125 m"); hidden text on a saved page counts; O8 counts figures, so one traced
+figure can be traded for another. A person reads the record.
+
+Without `--pages`, a quote is checked against the sentences the agent reported, not the page: the
+agent is trusted to copy, and the report counts those quotes apart. In a run whose shell can reach
+the web, `fetch record.json --pages DIR` saves the pages and `apply --pages DIR` narrows that gap: the quote must be on the saved page, and `fetch` notes its
+address and hash. Whoever can write that folder can still forge both files.
+In a sandbox whose shell cannot reach the web, an agent can often open a page only after a web
+search has returned its address: search first, then open.
 
 ## Open figures carry through arithmetic
 
@@ -70,14 +111,15 @@ stops mistakes, not a determined forger.
    each stop a moment; `draft_quiz.py` drafts the quiz for it to reword.
 2. `check_journey.py --json` is the gate: on `"ok": false`, hand the errors back to the drafting
    agent; they name the stop, the rule and the figure. Open `[check]` items (`open_facts`) go to a
-   person, or to an agent with web access that opens each source and copies the sentence.
+   person, or to an agent with web access: `open_sources.py worklist` says what to open, and
+   `apply` takes its record back.
 3. `build_explainer.py` writes the page. A browser check (Playwright) can play it at phone width and
    with reduced motion.
 4. A reviewer agent or the [Rubric reviewer](../../rubric-reviewer/) scores the page.
 
 J10 and J11 match class names, figures and words, not meaning: a person still watches each moment
 and reads the quiz (the limits are listed in the format). The checker opens local `file` sources and finds each quote word for word. It does not fetch `url`
-sources: give that step to an agent with web access, and record the day in `opened`.
+sources: `open_sources.py` gives that step to an agent and checks what comes back.
 
 ## Install the skill
 

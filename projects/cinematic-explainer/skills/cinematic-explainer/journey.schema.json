@@ -195,6 +195,16 @@
                 "calc": {
                   "type": "string",
                   "pattern": "^[0-9\\s+\\-*/().]+$"
+                },
+                "found": {
+                  "type": "object",
+                  "description": "Written by open_sources.py on a fact that stays open: what the opened page gave instead, and the day.",
+                  "properties": {
+                    "result": { "enum": ["differs", "not-found"] },
+                    "opened": { "type": "string" },
+                    "note": { "type": "string" },
+                    "words": { "type": "string" }
+                  }
                 }
               }
             }

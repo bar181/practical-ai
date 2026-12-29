@@ -10,31 +10,59 @@ This example is real science, not invented data. It names no company or person.
 | File | What it is |
 | --- | --- |
 | [`journey.json`](journey.json) | The 38 stops: name, size in metres, headline, comparison, narration, the facts behind every figure, and a picture drawn in SVG |
-| [`explainer.html`](explainer.html) | The page the builder made from it, as a draft. Open it, press **F** for the facts |
+| [`explainer.html`](explainer.html) | The page the builder made from it, as a draft. Open it, press **F** for the facts, **Q** for the quiz |
+| [`sources-opened.json`](sources-opened.json) | The dated record of 37 source pages opened by AI agents on 29 December 2026: what each page says, word for word, and what it does not |
 
-## Where it stands, 28 December 2026
+## Where it stands, 29 December 2026
 
 ```
-38 stops, 87 figures on screen, 0 traced to a quoted source, 69 marked [check].
-PASS WITH OPEN CHECKS: no errors, but 69 fact(s) are marked [check].
+38 stops, 87 figures on screen, 30 traced to a quoted source, 55 marked [check], 10 quiz question(s) traced.
+PASS WITH OPEN CHECKS: no errors, but 55 fact(s) are marked [check].
 ```
 
-**No figure on screen is backed by a quote yet, and the page says so on every stop.** The figures
-come from [`sources.md`](../../../../../workshop/plans/cinematic-explainer/example/sources.md): an AI
-session checked each one against a source on 23 December 2026, but it wrote down what each source
-says, not the source's own words. A journey needs the words. So each of those facts names its source
-and is marked `[check]` until someone opens the page and copies the sentence.
+**30 of the 87 figures on screen are now quoted from the page they cite. The other 57 say "Not yet
+checked".** On 29 December 2026 six web-reading AI agents opened the 37 source pages, one search
+and one visit per page, and copied each sentence that gives a figure. Two pages refused the agents
+(Big Think and the Smithsonian). `open_sources.py` wrote 25 quotes back; it refused the first
+attempt whole, which led to a fix in the checker ([the run](../../../quality-results/runs/sources-run.md)).
+Fresh agents then re-read 10 of those pages with the same reading tool: all 10 quotes were there
+word for word.
 
-This run tried to open the 38 pages on 28 December 2026. The pages were refused (a permission
-request that nobody was present to answer), so none was quoted. Two pages did come back, and they are
-quoted exactly:
+| Of 58 open facts that cite a page | Facts | What it means |
+| --- | --- | --- |
+| Quoted | 12 | Every figure is now in the page's own words |
+| Partly quoted | 7 | Some figures are; the rest stay open |
+| The page gives another figure | 20 | Kept open, with the page's words in the record |
+| Not on the page | 16 | Kept open |
+| Page would not open | 3 | Kept open |
 
-- A light-year is 9,460,730,472,580,800 m ([Light-year, Wikipedia](https://en.wikipedia.org/wiki/Light-year)).
-- An astronomical unit is 149,597,870,700 m ([NASA JPL glossary](https://ssd.jpl.nasa.gov/glossary/au.html)).
+**What the pages actually say.** 24 open facts cite a page that gives another figure:
+the 20 facts that differ, and the open part of 4 partly quoted ones. Press **F**: under each, the
+facts panel shows the page's own words and the day it was opened. Nothing on screen was changed to
+match; a person decides. The clearest:
 
-They turn light-years and astronomical units into metres for the size axis. The checker redoes each
-of those sums. A size worked out from a quoted constant and an unchecked distance stays unchecked:
-"4.24 light-years is about 4.011 × 10¹⁶ m" shows "Not yet checked" until 4.24 is quoted.
+| Stop | On screen | The cited page says |
+| --- | --- | --- |
+| The Sun | 1.39 million km wide, about 109 Earths | "about 865,000 miles (1.4 million kilometers)"; "about 100 times wider than Earth" (NASA) |
+| The Moon | 3,474 km wide | "the moon's equatorial diameter is 3,476 km" (Snopes, quoting NASA) |
+| Nearest star | 4.24 light-years; Voyager about 75,000 years | "4.25 light years"; "over 73,000 years" (NASA Imagine the Universe) |
+| The Milky Way | About 100,000 light-years across | "Approximately 87,000 light years wide (isophotal diameter)" (Royal Museums Greenwich) |
+| Virgo Supercluster | About 110 million light-years across | "45 megaparsecs (147 million light-years; 1.39×1021 kilometres)" (Wikipedia) |
+| Blue whale | Around 30 metres long | "measures up to about 29 metres" (Natural History Museum) |
+| Human hair | About 70 micrometres wide | "objects 0.04mm wide (the width of a fine human hair)" (BBC Science Focus) |
+| Carbon nucleus | About 5.5 femtometres | a root-mean-square charge radius of "2.471 fm" (NNDC) |
+| Eiffel Tower | The tallest structure for about 40 years | "The world's tallest tower for 42 years" (official site) |
+
+Many of the rest are units the checker cannot match on its own (55 angstrom for 5.5 nm, centimetres for
+metres, eight written as a word), a range given for a single figure (a flu virus, "80 to 120 nm"),
+or a distance where the stop shows twice it, across an orbit. [The full record](sources-opened.json)
+has every page's words and every note.
+
+**Limits.** AI agents opened the pages and copied the words; no person has. Several pages were
+served from a stored copy a few days old, and eight were read word for word only in their first
+40,000 characters, so a figure further down could be missed. Without saved pages, each quote is
+checked against the sentences the agent reported, not the page itself: the second agents' re-check
+of 10 pages is the evidence that they copied faithfully, and it used the same reading tool.
 
 One stop has no measured size: the cosmic web. Its frame width, 3 billion light-years, is a choice
 for the picture, recorded as said by the builder and flagged by the checker as trusted, not checked.
@@ -49,19 +77,17 @@ for the picture, recorded as said by the builder and flagged by the checker as t
 | The reader as a yardstick | "You", 1.7 m | The same: the page works out "times smaller" and "times larger" from each stop's value |
 | Sources | A table in `sources.md` | Named on every fact, linked in the facts panel |
 | Narration voice and music | Yes | No: the stage has neither |
-| Quiz | None | None yet: a quiz answer must come from a quoted fact, and none is quoted |
+| Quiz | None | 10 questions, each answer traced to a quoted fact (J11). Press **Q** |
 
 ## Close the open checks
 
-1. Open each source in `journey.json` and find the sentence that gives the figure.
-2. Copy that sentence into the fact's `quote`, take `[check]` out of `says`, and add
-   `"opened": "<the day>"` to the source.
-3. Run the checker. The count of open checks falls, and the page stops saying "Not yet checked" for
-   that figure.
-4. When none is left, build without `--draft`, and draft a quiz with `draft_quiz.py`.
-
-Milestone 4 of [the plan](../../../../../workshop/plans/cinematic-explainer/README.md#milestones)
-gives steps 1 and 2 to an agent with web access, with a dated record of every page it opened.
+1. `python3 scripts/open_sources.py worklist ../../base/examples/cosmic-zoom/journey.json --prompt`
+   lists the 55 open facts by page, as instructions for an agent or a person.
+2. Open each page, copy the sentence that gives the figure, and add it to the record.
+3. `python3 scripts/open_sources.py apply ../../base/examples/cosmic-zoom/journey.json record.json`
+   writes the quotes back, or refuses and writes nothing.
+4. For each `differs`, decide whether the stop should show the page's figure, or cite a page that
+   gives the one shown. Then run the checker. When nothing is open, build without `--draft`.
 
 ## Rebuild it
 

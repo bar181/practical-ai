@@ -64,6 +64,13 @@ If only the audience is missing, assume "a newcomer to the topic", say so, and s
    `python3 scripts/check_journey.py journey.json`. Fix every error (J1 to J11). Show the person the
    list of stops and the open `[check]` items, and ask them to confirm or supply the source.
    If you cannot run code, apply the same rules by reading, and say the check was by reading.
+   **To close open items from web pages:** `python3 scripts/open_sources.py worklist journey.json --prompt`
+   says what to open and find. Open each page (after a web search has returned its address, where
+   your tools need that), copy the sentences into a record ([an example](../../base/examples/cosmic-zoom/sources-opened.json)),
+   and mark each fact `quoted`, `partly`, `differs` (the page gives another figure: copy the page's
+   sentence into `words` and say what it gives in `note`) or `not-found`. Then `python3 scripts/open_sources.py apply journey.json record.json`.
+   It writes nothing unless rules O1 to O8 hold. Never change a figure on screen to match a page
+   yourself: list each `differs` for the person.
 5. **Draw one picture per stop, and give it a moment:** SVG shapes in a 320 by 180 box, line art
    in `currentColor`, one or two accent shapes with class `a` or `s`. Recognisable at a glance; no
    images, no scripts. Then choose what moves when the stop arrives (`moment`): `draw` for a route,
@@ -109,6 +116,7 @@ If only the audience is missing, assume "a newcomer to the topic", say so, and s
 | [`journey.schema.json`](journey.schema.json) | The same shape as JSON Schema, for editors and validators |
 | [`scripts/check_journey.py`](scripts/check_journey.py) | The checker: the same verdict every time, as a report or `--json` |
 | [`scripts/build_explainer.py`](scripts/build_explainer.py) | The builder: checks, then writes one self-contained page |
+| [`scripts/open_sources.py`](scripts/open_sources.py) | The source opener: a worklist of pages for an agent, then the agent's dated record written back, all or nothing (O1 to O8) |
 | [`scripts/draft_quiz.py`](scripts/draft_quiz.py) | Drafts a quiz from the stops' own facts; keeps only questions that pass J11 |
-| [`scripts/test_journey.py`](scripts/test_journey.py) | 87 tests for all three, including the Cosmic Zoom journey |
+| [`scripts/test_journey.py`](scripts/test_journey.py) | 112 tests for all four, including the Cosmic Zoom journey and its record |
 | [`assets/stage.html`](assets/stage.html) | The stage the builder fills: camera, moments, card, the scene for each kind of journey, controls, quiz, facts panel |

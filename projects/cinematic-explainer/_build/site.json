@@ -194,6 +194,11 @@
           "what": "Refuses a failing journey, then writes one self-contained page"
         },
         {
+          "name": "Source opener",
+          "path": "skills/cinematic-explainer/scripts/open_sources.py",
+          "what": "Lists the pages an agent must open and the figures to find, then writes the agent's dated record of quotes back into the journey, all or nothing, under rules O1 to O8. With saved pages, it matches every quote against the page itself"
+        },
+        {
           "name": "Quiz drafter",
           "path": "skills/cinematic-explainer/scripts/draft_quiz.py",
           "what": "Drafts Check yourself questions from the stops' own headlines, the same every time; keeps only questions the checker passes and names every stop it skips"
@@ -206,25 +211,26 @@
         {
           "name": "Tests",
           "path": "skills/cinematic-explainer/scripts/test_journey.py",
-          "what": "87 tests for the checker, the builder and the quiz drafter, including the Cosmic Zoom journey and each hole an engineer agent found"
+          "what": "112 tests for the checker, the builder, the quiz drafter and the source opener, including the Cosmic Zoom journey and its record, and each hole an engineer agent found"
         }
       ],
       "acceptance": [
         "Installs as a plugin or a skill folder in an agent that reads Agent Skills.",
-        "The checker gives the same verdict every time, as a report or JSON, and exits 1 on any error.",
-        "The builder refuses a failing journey, and an open [check] unless --draft.",
+        "The checker gives the same verdict every time, as a report or JSON, and exits 1 on any error; the builder refuses a failing journey, and an open [check] unless --draft.",
         "A figure worked out from an open figure stays open, and the page marks exactly the checker's open facts.",
+        "The source opener writes back only quotes the agent reports from the page it cites, holding every figure, and refuses the whole record if one rule fails.",
         "The quiz drafter's questions pass the checker, and no drafted wrong answer is one the stop's facts support.",
         "The built page is one file with no outside requests, and its tests pass."
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Run on 28 December 2026 by a fresh coding agent that loaded the skill, checked the 38-stop Cosmic Zoom page against the output contract and attacked the new open-figure rules in two rounds. Milestone 2's agent, on 24 December 2026, built an 11-stop layers journey and attacked J10 and J11. Not yet used by a person or in another agent.",
-        "function": "87 tests pass. The Cosmic Zoom page met the contract; the checker and the page agree: 87 figures, 0 quoted, all marked not yet checked. Round 1 found 13 holes in the new rules, all closed with tests; round 2 found two deliberate respellings that still pass (documented limits), a false open and a page-tally mismatch (both fixed).",
-        "quality": "An independent reviewer scored engineering utility 87 of 90 and integration flexibility 83 of 90: the checker stops unchecked numbers spreading through arithmetic, which neither a chatbot nor Level 2 gives; nothing opens url sources yet.",
+        "text": "Run on 29 December 2026: six web-reading agents opened Cosmic Zoom's 37 source pages and the source opener wrote their record back. Earlier, on 28 and 24 December 2026, fresh coding agents loaded the skill, checked pages against the output contract and attacked the rules. Not yet used by a person or in another agent.",
+        "function": "112 tests pass. 35 of 37 pages opened; 25 quotes written back, so 30 of Cosmic Zoom's 87 figures are traced and 55 facts stay open, 40 of them with what the opened page said; the record replays exactly on milestone 3's journey. Fresh agents re-read 10 pages with the same reading tool: all 10 quotes word for word (faithful copying, not independent retrieval). An engineer agent found 9 holes in apply: 6 closed with tests, 2 narrowed, 1 documented; a second AI reviewer's bug fixed with a test.",
+        "quality": "Milestone 4's AI reviewers: the source-opener pattern (an agent reads, a program judges, all or nothing, a dated record that replays, a disagreement recorded and never fixed) is one a senior engineer would reuse. Round 2: engineering utility 87 of 90, integration flexibility 85 of 90. No saved page has been matched by a script yet.",
         "runs": [
-          "quality-results/runs/level-3-run.md",
-          "quality-results/runs/review-3.md"
+          "quality-results/runs/sources-run.md",
+          "quality-results/runs/review-4.md",
+          "quality-results/runs/level-3-run.md"
         ]
       }
     }

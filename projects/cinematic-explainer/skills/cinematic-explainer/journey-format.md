@@ -57,6 +57,7 @@ A real one with open checks, 38 stops on a log axis with a yardstick, is
 | `stops[].id` | Lowercase words joined by hyphens, unique: it is the stop's link |
 | `stops[].facts` | Every number in `name`, `measure`, `plain`, `comparison` and `narration` must appear in one fact's `says` on the same stop |
 | `facts[].quote` | The source's own words, holding the fact's numbers. From a `file` source it must appear in the file word for word (case, spacing and quote marks are ignored) |
+| `facts[].found` | Written by `open_sources.py`, never by hand: on a fact that stays open after its page was opened, what the page gave instead (`differs`) or that it gave nothing (`not-found`), the day, and the page's own `words`. The facts panel shows it, and the tally counts the facts the source states differently |
 | `facts[].calc` | Numbers and `+ - * / **` only. Its inputs must be quoted on the same stop, or be a unit (60, 24, 7, 12, 365, 100, 1000). The result must match the number in `says`, written plainly or in scientific notation ("about 4.011 × 10¹⁶ m"). An input stated only by a fact marked `[check]` is allowed, and makes the result open too |
 | `[check]` | In `source`, `says` or `quote`: an open item. The check lists it; the build refuses it unless `--draft`, and the page shows "Not yet checked" |
 | `tip` | Optional: one practical line the viewer can use, such as words to say or a thing to do. Its figures are checked like any other (J4). `tip_label` names it on every card; default "Try it" |
@@ -109,6 +110,69 @@ on the stop states the value, not that it states it as the stop's size ("a 30 mi
 satisfy a value of 30); an open figure rewritten on purpose as a sum of units times a quoted constant
 (`(12*24+100+24+12) * LY / 100` for an open 4.24) passes as backed, so the rule stops mistakes, not a
 determined forger; a bare "10¹⁶ m" with no figure before it is not read as a value; and a `url` source is not opened by the checker: a person or an
-agent opens it, records the day, and is trusted for the quote.
+agent opens it, records the day, and is trusted for the quote, unless the pages are saved and
+`open_sources.py apply --pages` matches each quote against them (below).
+
+## Opening the sources: the record
+
+`scripts/open_sources.py worklist journey.json` lists every open fact that cites a `url` source,
+grouped by page, with the figures its quote must hold (`--prompt` prints it as instructions for a
+web-reading agent). The agent's answer is a record, one entry per page:
+
+```json
+{ "opened_by": "who opened the pages", "method": "how they were opened",
+  "pages": [
+    { "source": "S22", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/ves.html",
+      "opened": "2026-12-29", "status": "opened", "title": "Venus-Earth-Sun Fact Sheet",
+      "sentences": ["Diameter (km) | 12,104 | 12,742 | 1,392,000"],
+      "facts": [
+        { "stop": "earth", "fact": 0, "result": "quoted",
+          "replace": [ { "says": "Earth is 12,742 km wide", "quote": "Diameter (km) | 12,104 | 12,742 | 1,392,000" },
+                       { "says": "12,742 km is 1.2742 × 10⁷ m", "quote": "Diameter (km) | 12,104 | 12,742 | 1,392,000", "calc": "12742 * 1000" } ] },
+        { "stop": "earth", "fact": 1, "result": "not-found", "note": "the drive time is worked out, not stated" } ] },
+    { "source": "S5", "url": "https://...", "status": "failed", "error": "the site refused the agent" } ] }
+```
+
+| `result` | Means | `replace` |
+| --- | --- | --- |
+| `quoted` | Every figure of the open fact now has a quote from this page | Quoted facts that take its place, together stating all its figures |
+| `partly` | Some figures are on the page, the rest are not | At least one quoted fact and at least one still marked `[check]` |
+| `differs` | The page gives another figure. `note` says what, in the page's words | None: the fact stays open, and a person decides |
+| `not-found` | The page does not give the figure. `note` says so | None |
+
+`scripts/open_sources.py apply journey.json record.json` writes the record into the journey, and
+writes nothing at all unless every rule holds:
+
+| Rule | Checks |
+| --- | --- |
+| O1 | Every page names a `url` source of the journey, once; an opened page has a day, `YYYY-MM-DD`, from 1990 and not after today; a failed page closes nothing |
+| O2 | An opened page's address is http or https. If it is not the source's address (a page that moved), the source takes the new one and the report says so, unless facts already quote the source at its old address: then the new page needs its own source |
+| O3 | Every entry names a stop and a fact that exist, that is still open, and that cites this page |
+| O4 | `quoted`, `partly`, `differs` and `not-found` as in the table above; `differs` and `not-found` need a `note` |
+| O5 | Every quoted replacement cites this page, and its quote is one of this page's `sentences`, or a part of one that starts and ends on a word, never inside a figure ("stands 12" is not in "stands 125 m"). With `--pages DIR`, it must also be found the same way in the page `fetch` saved from this address (`DIR/<source>.html`, with `<source>.json` holding the address and a hash) |
+| O6 | A quoted fact's quote holds every figure in its `says` (or its `calc` is redone by J6) |
+| O7 | Every figure the open fact stated is stated again by a replacement, with the same word after it or at the end of its sentence: nothing quietly disappears, and 30 km does not become 30 m |
+| O8 | The journey still passes J1 to J11, and no figure that was traced becomes untraced |
+
+A `differs`, `not-found` or `partly` entry may also carry `words`: the page's own sentence, one of
+its `sentences`. The fact that stays open keeps it as `found`, so the page shows the reader what the
+source said instead of only "Not yet checked".
+
+When the shell can reach the web, `open_sources.py fetch record.json --pages DIR` saves each opened
+page (http and https only) with a note of its address, the time and a hash, and `apply --pages DIR`
+matches every quote against the page itself, refusing a page edited after it was fetched. Without saved pages, the
+report counts the quotes matched only against the sentences in the record: the agent is trusted to
+copy them. A source keeps its `opened` day only when a quote was taken from it.
+
+Limits, found by an engineer agent on 29 December 2026 and left open: a part of a sentence can drop
+its meaning ("not 125 m" quoted as "125 m"); text a page hides counts as on the page; O8 counts
+traced figures, so one traced figure can be traded for another; an exponent written `1e12` in a
+calculation reads as 1 and 12; a worked-out result with a percent sign is not checked against a
+scale; and `fetch` writes a saved page's hash itself, so whoever can write that folder can forge it. A person reads the record before the explainer is shared.
+
+A calculation's input may be written plainly where its quote uses a scale word: `10000000` in a
+`calc` is the "10 million" a quote on the stop gives. The match is by exact value, so `10000001`
+is not, and a percentage ("10%") never matches a plain 10. A calculated result keeps its scale word:
+`10 * 2` does not make "20 million".
 
 The same shape as JSON Schema: [`journey.schema.json`](journey.schema.json).
