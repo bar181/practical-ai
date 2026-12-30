@@ -93,11 +93,22 @@ If only the audience is missing, assume "a newcomer to the topic", say so, and s
    reads, the camera moves, each moment plays and ends complete, the quiz shows its quote after
    each answer, nothing overflows.
 
+9. **Record it as a film, when the person wants a video.** If you can run code with a browser:
+   `python3 scripts/record_video.py journey.json -o film/` (add `--draft` for the same reason as the
+   build). It plays the real page in Chromium and writes the film (MP4), captions and chapters
+   (WebVTT), a poster and a record of when each stop was on screen. Rules V1 to V8 check the record:
+   every stop, in order, none rushed; the "not yet checked" marks and the DRAFT stamp exactly where the
+   checker has them; credits that list every cited source. If any fails, the command exits 1: fix
+   it, do not share the film. Never re-draw the page as a film by hand: a re-drawn film loses the
+   marks. Without a browser, tell the person to record the page with a screen recorder and that the
+   film is then not checked.
+
 ## The output
 
 1. The page, as one HTML file.
 2. The journey file (`journey.json`), when the person will edit or rebuild it.
-3. A short note: the journey and why; the check's verdict (stops, figures on screen, figures traced
+3. When asked, the film with its captions, chapters and record, and the rules' verdict.
+4. A short note: the journey and why; the check's verdict (stops, figures on screen, figures traced
    to a quoted source, open items by stop, quiz questions traced); which sources were opened; what to check before sharing.
 
 ## Rules
@@ -118,5 +129,6 @@ If only the audience is missing, assume "a newcomer to the topic", say so, and s
 | [`scripts/build_explainer.py`](scripts/build_explainer.py) | The builder: checks, then writes one self-contained page |
 | [`scripts/open_sources.py`](scripts/open_sources.py) | The source opener: a worklist of pages for an agent, then the agent's dated record written back, all or nothing (O1 to O8) |
 | [`scripts/draft_quiz.py`](scripts/draft_quiz.py) | Drafts a quiz from the stops' own facts; keeps only questions that pass J11 |
-| [`scripts/test_journey.py`](scripts/test_journey.py) | 112 tests for all four, including the Cosmic Zoom journey and its record |
+| [`scripts/record_video.py`](scripts/record_video.py) | The recorder: plays the real page, writes the film, captions, chapters, poster and a record, and checks the record (V1 to V8); `verify` re-checks a record later |
+| [`scripts/test_journey.py`](scripts/test_journey.py) | 122 tests for all five, including the Cosmic Zoom journey and its record |
 | [`assets/stage.html`](assets/stage.html) | The stage the builder fills: camera, moments, card, the scene for each kind of journey, controls, quiz, facts panel |

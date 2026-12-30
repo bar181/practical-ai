@@ -20,7 +20,7 @@ The levels are about who is using it. Their words, acceptance lines and evidence
 
 | You can | Do this |
 | --- | --- |
-| Load skills and run code | Load [`skills/cinematic-explainer/SKILL.md`](skills/cinematic-explainer/SKILL.md); write `journey.json`; run `scripts/check_journey.py` until it passes; run `scripts/build_explainer.py` |
+| Load skills and run code | Load [`skills/cinematic-explainer/SKILL.md`](skills/cinematic-explainer/SKILL.md); write `journey.json`; run `scripts/check_journey.py` until it passes; run `scripts/build_explainer.py`; for a film, `scripts/record_video.py` |
 | Load skills, no code | Follow the skill and build the stage from [`base/INSTANT.md`](base/INSTANT.md), with its in-page check; say the check was by reading |
 | Neither | Read [`base/INSTANT.md`](base/INSTANT.md) as plain instructions |
 
@@ -34,18 +34,22 @@ Every run returns, in this order:
    a "Check yourself" quiz when there is one.
 2. **The journey file**, `journey.json`, in [the journey format](skills/cinematic-explainer/journey-format.md),
    when the person will edit or rebuild it.
-3. **The verdict:** stops, figures on screen, figures traced to a quoted source, open `[check]`
+3. **The film, when one is asked for**, from `record_video.py`: the MP4 with captions burnt in, the
+   captions and chapters as WebVTT, a poster, and `<name>.record.json`, whose `rules.ok` is true only
+   when rules V1 to V8 pass. Never a film re-drawn by hand: it loses the "Not yet checked" marks.
+4. **The verdict:** stops, figures on screen, figures traced to a quoted source, open `[check]`
    items by stop. From `check_journey.py --json` when code can run:
 
 ```json
 { "ok": true, "stops": 12, "figures": 38, "sourced": 38, "open_checks": 0, "quiz": 6,
-  "open_facts": [], "open_value_stops": [], "errors": [], "warnings": [] }
+  "open_facts": [], "open_value_stops": [], "open_figure_stops": [], "errors": [], "warnings": [] }
 ```
 
 A program checks a run by: `ok` is true; `figures == sourced` or every gap is in `open_checks`
 (a figure worked out from an open figure is open too, and `open_facts` names each open fact); the
 page contains each stop id, `prefers-reduced-motion` and `aria-live`, and no `<script src`; with a
-quiz, `quiz` counts its questions, each traced by J11.
+quiz, `quiz` counts its questions, each traced by J11. A film passes when
+`record_video.py verify <record> journey.json` exits 0.
 
 ## Rules that never bend
 

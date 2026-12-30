@@ -26,6 +26,7 @@ They ask in their own words; they never need to name this guide.
 | "Add what to say at each step" | Add a tip to the stops where staff act: the words to say, labelled once ("Say it at the counter"). Any figure in a tip is backed like the rest |
 | "Make it match our brand" | Use the saved accent colour and name; change nothing else |
 | "Give me the journey file" | Return the stops as one JSON file in exactly the journey shape in SKILL.md (`axis` and `sources` are objects; every source has a `file`, a `url`, or `said`: who said it and the day, for words they gave you in the chat), for `check_journey.py` |
+| "Make a video of it" / "I need something to post" | If you can run code with a browser, record it with `record_video.py` from the skill and return the film, its captions and the rules' verdict. If not, say how to screen-record the page (play it, full screen) and that such a film is not checked; or return the journey file for an engineer to record. Never re-draw the page as a film yourself: the "Not yet checked" marks would be lost |
 | "What would make this better?" | Name the three weakest stops (unchecked figures, long narration, a picture that does not read) and offer to fix them |
 
 ## What you remember

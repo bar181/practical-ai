@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
+<title id="t">The real page, filmed, and a program that checks the film</title>
+<desc id="d">An animated diagram, played once, from Cosmic Zoom's draft film recorded on 30 December 2026. Left: the real page plays in a browser, with a stamp reading DRAFT: 55 facts not yet checked, and a pill on the stop reading 2 figures not yet checked. Middle: while it plays, a log notes each stop as it arrives, and rules V1 to V8 check that log: every stop once and in order, none rushed, the not yet checked marks and the draft stamp exactly where the checker has them, every cited source in the credits, and hashes of the journey, the page, the video and the captions. Right: what comes out: the film with captions burnt in, the captions and chapters as WebVTT files, a poster, and the record. Below, a contrast: a film re-drawn by hand loses the facts panel and every not yet checked mark; the recorded film keeps them. Bottom: the tally for Cosmic Zoom's film: 38 stops, the stamp on 38, the pill on 32, 40 sources on 2 credit pages, rules V1 to V8 pass.</desc>
+<!-- Made from projects/agentic-process/templates/gist-visual.svg. Plays once and ends on a frame that
+     reads on its own; with reduced motion it shows that frame at once. No script: GitHub runs none. -->
+<style>
+  .bg { fill: #111520 }
+  .card { fill: #1a2030; stroke: #2c3448; stroke-width: 2 }
+  .frame { fill: #0b0f14; stroke: #2c3448; stroke-width: 2 }
+  .k { font: 700 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .12em; fill: #9aa6b8 }
+  .h { font: 700 24px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f3f5f9 }
+  .s { font: 500 16px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #c3ccd9 }
+  .m { font: 600 14px/1 ui-monospace, "SF Mono", Menlo, monospace; fill: #c3ccd9 }
+  .stamp { font: 700 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1a1300 }
+  .po { font: 700 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f3a64a }
+  .pk { font: 700 15px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #3fd0b6 }
+  .bad { font: 700 15px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f07a7a }
+  .title { font: 800 32px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f3f5f9 }
+  .tally { font: 600 17px/1 ui-monospace, "SF Mono", Menlo, monospace; fill: #c3ccd9 }
+  .arrow { stroke: #9aa6b8; stroke-width: 3; fill: none }
+  @media (prefers-reduced-motion: no-preference) {
+    .in { opacity: 0; animation: in .7s cubic-bezier(.22,1,.36,1) forwards }
+    .c1 { animation-delay: .3s } .c2 { animation-delay: 1.0s } .c3 { animation-delay: 1.7s } .c4 { animation-delay: 2.5s } .c5 { animation-delay: 3.3s } .c6 { animation-delay: 4.0s }
+    .tick { opacity: 0; animation: in .4s ease-out forwards }
+    .t1 { animation-delay: 1.3s } .t2 { animation-delay: 1.45s } .t3 { animation-delay: 1.6s } .t4 { animation-delay: 1.75s } .t5 { animation-delay: 1.9s } .t6 { animation-delay: 2.05s }
+  }
+  @keyframes in { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+</style>
+<rect class="bg" width="1200" height="560" rx="18"/>
+<text class="title" x="48" y="62">The real page, filmed. A program checks the film.</text>
+<text class="s" x="48" y="92">Cosmic Zoom's draft film, recorded on 30 December 2026, with rules V1 to V8</text>
+
+<g class="in c1">
+  <rect class="card" x="48" y="118" width="330" height="262" rx="14"/>
+  <text class="k" x="70" y="148">THE PAGE PLAYS</text>
+  <rect class="frame" x="70" y="162" width="286" height="196" rx="10"/>
+  <rect x="124" y="172" width="222" height="24" rx="12" fill="#ffcc4d"/>
+  <text class="stamp" x="235" y="189" text-anchor="middle">DRAFT: 55 facts not yet checked</text>
+  <circle cx="140" cy="266" r="40" fill="none" stroke="#e8eef5" stroke-width="3"/>
+  <circle cx="128" cy="256" r="10" fill="#3fd0b6"/><circle cx="154" cy="256" r="10" fill="#3fd0b6"/>
+  <text class="h" x="200" y="252">Proton</text>
+  <text class="s" x="200" y="276">1.7 femtometres</text>
+  <rect x="88" y="318" width="250" height="26" rx="13" fill="none" stroke="#f3a64a" stroke-width="1.5"/>
+  <text class="po" x="213" y="336" text-anchor="middle">2 figures not yet checked</text>
+</g>
+
+<path class="arrow in c2" d="M386 250 H420 m-10 -8 l10 8 l-10 8"/>
+
+<g class="in c2">
+  <rect class="card" x="430" y="118" width="380" height="262" rx="14"/>
+  <text class="k" x="452" y="148">A LOG, THEN EIGHT RULES</text>
+  <text class="m" x="452" y="178">t=15.5 s proton · pill · stamp in view</text>
+  <g class="s">
+    <text class="tick t1" x="452" y="212"><tspan class="pk">✓</tspan>  Every stop, once, in order (V1, V2)</text>
+    <text class="tick t2" x="452" y="240"><tspan class="pk">✓</tspan>  None rushed (V3)</text>
+    <text class="tick t3" x="452" y="268"><tspan class="pk">✓</tspan>  Marks where the checker has them (V4)</text>
+    <text class="tick t4" x="452" y="296"><tspan class="pk">✓</tspan>  The stamp's exact words (V5)</text>
+    <text class="tick t5" x="452" y="324"><tspan class="pk">✓</tspan>  Every cited source credited (V6)</text>
+    <text class="tick t6" x="452" y="352"><tspan class="pk">✓</tspan>  Counts and hashes match (V7, V8)</text>
+  </g>
+</g>
+
+<path class="arrow in c3" d="M818 250 H852 m-10 -8 l10 8 l-10 8"/>
+
+<g class="in c3">
+  <rect class="card" x="862" y="118" width="290" height="262" rx="14"/>
+  <text class="k" x="884" y="148">WHAT COMES OUT</text>
+  <g class="s">
+    <text x="884" y="190">Film, captions burnt in</text>
+    <text x="884" y="222">Captions (WebVTT)</text>
+    <text x="884" y="254">Chapters, one per stop</text>
+    <text x="884" y="286">Poster</text>
+    <text x="884" y="318">Record, with its verdict</text>
+  </g>
+  <text class="m" x="884" y="352">cosmic-zoom.record.json</text>
+</g>
+
+<g class="in c4">
+  <rect class="card" x="48" y="400" width="539" height="70" rx="14"/>
+  <text class="bad" x="70" y="430">✗  Re-drawn by hand</text>
+  <text class="s" x="70" y="456">The facts panel goes, and every "not yet checked" with it</text>
+</g>
+<g class="in c5">
+  <rect class="card" x="613" y="400" width="539" height="70" rx="14"/>
+  <text class="pk" x="635" y="430">✓  Recorded from the page</text>
+  <text class="s" x="635" y="456">Every mark the page shows stays on screen, and is checked</text>
+</g>
+
+<text class="tally in c6" x="48" y="516">38 stops · stamp on 38 · pill on 32 · 40 sources on 2 credit pages · V1 to V8 pass</text>
+</svg>

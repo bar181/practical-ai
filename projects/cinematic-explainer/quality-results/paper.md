@@ -22,15 +22,14 @@ exact words it came from, and no figure without such words reaches the page unma
   minutes, give me the journey file.
 - **Level 3, engineering toolkit:** a journey file format with a JSON Schema, a checker with rules
   J1 to J11 that gives the same verdict every time, a builder that refuses a failing journey, a quiz
-  drafter, a source opener for agents with web access, the stage the builder fills, and 111 tests.
-  Python standard library only.
+  drafter, a source opener for agents with web access, a film recorder, the stage the builder fills,
+  and 125 tests. Python standard library only, apart from the recorder (Playwright and ffmpeg).
 
 ## Value for business people
 
 People explain processes every week: a shop's service steps, a new hire's first 90 days, a lesson.
-A chatbot asked in one sentence can already make a striking page. In the baseline test for this
-project, a plain chatbot's page about coffee for new café staff carried about 48 sentences with
-figures and named no source for any of them, and its quiz could not be reset.
+A chatbot asked in one sentence can make a striking page. In the baseline test, a plain chatbot's
+page about coffee for new café staff carried about 48 sentences with figures and named no source.
 
 Here each figure sits beside the words it came from: a line of your handbook, or a sentence on a page
 an assistant opened. Anything without such words shows as "Not yet checked", and where a source says
@@ -51,16 +50,23 @@ checked" until 4.24 itself is quoted. The builder marks exactly the checker's op
 
 ![An unchecked figure stays unchecked through arithmetic: 4.24 light-years, not yet checked, times a quoted light-year, gives 4.011 times ten to the sixteenth metres, which the checker redoes and marks not yet checked too](../_build/img/open-figures.svg)
 
-Milestone 4 splits source checking between an agent and a program. `open_sources.py worklist`
-lists every open fact by page, with the figures its quote must hold. An agent opens each page and
-returns a dated record: the sentences it copied and, for each fact, `quoted`, `partly`, `differs`
-or `not-found`. `apply` writes the record back only if eight rules hold, O1 to O8. A quote must cite
-the page it came from, be one of that page's sentences, start and end on a word, never inside a
-figure, and hold every figure. No figure may be dropped or change its unit, and the journey must
-still pass the checker. One broken rule, and nothing is written. A page that gives another figure
-is never "fixed": the fact stays open, and the page shows the source's own words and the day.
+Milestone 4 splits source checking between an agent and a program. An agent opens each page that
+`open_sources.py worklist` lists and returns a dated record of the sentences it copied. `apply`
+writes it back only if rules O1 to O8 hold: each quote cites its page, is one of its sentences and
+holds every figure. One broken rule, and nothing is written. A page that gives another figure is
+never "fixed": the fact stays open, with the source's own words.
 
 ![A dated record of opened pages: 37 sources searched and opened by agents, 58 open facts sorted into quoted, partly quoted, the page gives another figure, and not on the page, and the tally moving from 0 to 30 of 87 figures traced](../_build/img/sources-opened.svg)
+
+Milestone 5 makes a film without losing the marks. Asked for a video, a capable agent re-draws the
+page as its own film; the facts panel goes, and every "Not yet checked" with it. `record_video.py`
+films the real page with its own player instead, burns the captions in from a WebVTT file, and logs
+each stop as it arrives. Rules V1 to V8 check that log: every stop once, in order, none rushed; the
+marks and the draft stamp exactly where the checker has them; every cited source in the credits; and
+SHA-256 hashes of the journey, the page, the video and the captions, so a stale film or a swapped file
+fails.
+
+![The real page, filmed, and a program that checks the film: the page plays with its draft stamp and its not yet checked pill, a log goes through rules V1 to V8, and the film, captions, chapters, poster and record come out](../_build/img/film-record.svg)
 
 The checker's JSON verdict and exit code make it a gate; `draft_quiz.py` keeps only questions that
 pass J11.
@@ -72,14 +78,14 @@ pass J11.
 2. **Close open facts** with `open_sources.py`, where an agent can open web pages.
 3. **Check, build and look:** `check_journey.py`, then `build_explainer.py`, then the page on a
    phone, with the keyboard and with reduced motion.
+4. **Film it, if wanted:** `record_video.py`, which exits 1 unless V1 to V8 pass.
 
 The one mistake it is designed to catch: a figure, or a quiz answer, that looks sourced but is not.
-Level 1 cannot run Python, so its guide puts a short version of the same rules in the page's own
-script, for the stops and for the quiz.
+Level 1 cannot run Python, so its guide puts a short version of the rules in the page's own script.
 
 ## Evidence
 
-All runs were made by AI sessions from 23 to 29 December 2026, in Claude only, on invented
+All runs were made by AI sessions from 23 to 30 December 2026, in Claude only, on invented
 inputs or public web pages. No person has tried any level.
 
 **Structure.** The repository's project and link checks pass.
@@ -91,24 +97,26 @@ inputs or public web pages. No person has tried any level.
   6-question quiz.
 - **Level 2:** simulated in a fresh session set up as a Claude Project: 7 of 8 scripts passed, then
   all three rerun after fixes.
-- **Level 3:** a fresh coding agent built an 11-stop layers journey with every moment and a
-  10-question quiz, and made 34 attempts to break J10 and J11. It found 22 holes; 16 are closed with
-  tests and six remain as documented limits. Milestone 3 made Cosmic Zoom's 38 stops a journey file;
-  an agent's attacks on its rules closed 13 holes. Milestone 4: six web-reading agents opened 35 of
-  its 37 source pages. `apply` wrote 25 quotes back, so 30 of 87 figures on screen are traced and 55
-  facts stay open; 24 open facts cite a page that gives another figure. NASA's Sun page, for one,
-  says "about 865,000 miles (1.4 million kilometers)", where the stop shows 1.39 million km. The
-  record replays exactly on the earlier journey. Fresh agents re-read 10 of the pages: all 10 quotes
-  were word for word, though with the same reading tool. An engineer agent found 9 holes in `apply`,
-  two of them serious: six are closed with tests, two narrowed, one documented.
+- **Level 3:** engineer agents attacked each set of rules: 16 of 22 holes in the quiz and moment
+  rules closed, 13 in the open-figure rules, 6 of 9 in `apply`. Six web-reading agents opened 35 of
+  Cosmic Zoom's 37 source pages; 30 of its 87 figures are now traced and 55 facts stay open. NASA's
+  Sun page, for one, says "about 865,000 miles (1.4 million kilometers)", where the stop shows 1.39
+  million km.
+- **The film:** both examples recorded and passed V1 to V8. Cosmic Zoom's draft film carries its
+  stamp on all 38 stops and the pill on 32, with 40 sources on 2 credit pages. The rules' first runs
+  found a checker gap: "2 nanometres" counted as backed by "2 meters" on the same stop. An engineer
+  agent's first round got 11 of 18 attacks past the rules, one a credits card that clipped 34 of 61
+  sources; after the fixes, a second round got through only by rewriting the record's hashes.
 
 **Quality.** Two blind AI reviewers, each comparing a plain chatbot's page with the project's for the
-same request, preferred the project's slightly; the second also found it more striking. The rubric
-rounds scored 73 to 88 against targets of 90 to 100.
+same request, preferred the project's slightly; the second also found it more striking. For the film,
+two blind reviewers clearly preferred a capable agent's re-drawn film, for its look: 1080p, quotes
+on screen, a stronger caption box. On that example every fact was quoted, so the marks the recorder
+keeps did not show. Rubric scores ran 73 to 88 against targets of 90 to 100.
 
-No criterion reaches its target. Milestone 4's reviewer scored engineering utility 88 of 90 before
-its fixes, and judged the pattern one a senior engineer would reuse: an agent reads, a program
-judges, all or nothing, and a disagreement is recorded, never fixed.
+No criterion reaches its target. Milestone 5's reviewer scored engineering utility 88 of 90 and
+called the film "the only film whose coverage, timing, marks, credits and file hashes a program can
+re-check".
 
 ## Limits and later steps
 
@@ -122,8 +130,9 @@ judges, all or nothing, and a disagreement is recorded, never fixed.
 - An open figure deliberately rewritten as a sum of unit numbers can pass as backed. The rule stops
   mistakes, not a determined forger.
 - 55 of Cosmic Zoom's facts are still open, and each needs a person's decision.
-
-One milestone remains: video export, with tests by a person on live platforms.
+- The film rules read the recorder's own report, not the pixels: they stop honest mistakes and stale
+  files, not a record rewritten with fresh hashes. The film is less polished than an agent's re-draw.
+- The live platform tests need a person. Next: quotes on screen in the film, unit-aware figures.
 
 ## Try it
 

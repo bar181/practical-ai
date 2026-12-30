@@ -5,8 +5,23 @@ What has been checked for each level, who ran it, and where the raw evidence is.
 `_build/site.json` under `evidence`, which the README's status and the website show.
 
 **Milestone 1 was run by AI on 23 December 2026, milestone 2 on 24 December 2026, milestone 3 on
-28 December 2026, milestone 4 on 29 December 2026. No person has tried any level yet.** Milestone 1's runs and reviews, and milestone
+28 December 2026, milestone 4 on 29 December 2026, milestone 5 on 30 December 2026. No person has tried any level yet, or watched a film.** Milestone 1's runs and reviews, and milestone
 2's Level 3 run, are in the git history.
+
+## Milestone 5: the film recorder
+
+[`record_video.py`](../skills/cinematic-explainer/scripts/record_video.py) films the real page with its
+own player, burns the captions in, writes chapters, a poster and a record, and checks the record against
+rules V1 to V8. [The run](runs/film-run.md).
+
+| What | Result |
+| --- | --- |
+| Films | The worked example: 134 s, V1 to V8 pass, [kept in the project](../base/examples/harbour-lane-bikes/film/). Cosmic Zoom as a draft at speed 2: 199 s, stamp "DRAFT: 55 facts not yet checked" on all 38 stops, the pill on 32, 40 sources on 2 credit pages, V1 to V8 pass ([its record](runs/film-cosmic-zoom/)). Without `--draft`: refused |
+| Found by the rules | A checker gap: a digit matched across units ("2 nanometres" backed by "2 meters"), documented, with the ratio line checked instead. A rule too strict (an open fact whose figure is not on screen), fixed. The stamp called 55 open facts "figures" (found by looking; V5 now checks its words) |
+| Attacked | An engineer agent, two rounds. Round 1: 11 of 18 attacks passed the rules, among them a real 61-source film whose credits clipped 34 entries, and a stale film. After the fixes (paged credits, hashes of the journey, page, video and captions, stricter captions and chapters), round 2: every round 1 attack caught unless the record is rewritten with fresh hashes (by design); 3 new small gaps, closed with tests after the round. 125 tests pass |
+| Baseline | A capable agent with a browser and ffmpeg, given the page and one sentence, made a 1080p film with burnt-in captions; its closing card says every figure comes from the handbook, a claim made by reading ([the baseline](runs/baseline-video.md)) |
+| Blind comparisons | Twice, the baseline's film, clearly: 1080p, quotes on screen, a stronger caption box, a closing card. The project's film was judged checkable but less finished. On the invented shop all facts are quoted, so the marks the project keeps did not show |
+| Not done | The live platform tests (Level 2 on Claude, ChatGPT and Gemini) need a person: [the record sheet](level-2-tests.md#record-sheet). T9, the video job, has not been run. No person has watched a film |
 
 ## Milestone 4: sources opened by an agent
 
@@ -68,7 +83,7 @@ depth ([the verdicts](runs/blind-review.md)). Not a clear choice, so the pull re
 | --- | --- | --- | --- | --- |
 | 1 | Pass | Three fresh AI sessions, two inputs, each reading the guide in place of the link: the baseline's coffee request with web access (twice: before and after the review fixes) and an invented clinic's notes. No errors, no outside requests, phone and reduced motion fine; 79 of 79, 71 of 71 and 67 of 67 figures backed, 6 quiz questions each. Path and timeline scenes chosen by kind | Blind reviewers: preferred, slightly, twice; the second found it more striking. Rubric below | [run 1](runs/level-1-run-1.md), [run 2](runs/level-1-run-2.md), [run 3](runs/level-1-run-3.md), [blind](runs/blind-review.md) |
 | 2 | Pass | Simulated: fresh sessions set up as a Claude Project. Round 1, T1 to T8: 7 pass, T3 failed strictly. After fixes, round 2, T3, T6 and T8: all pass; the checker on the T8 file: ok, 29 of 29, 7 quiz questions | Rubric below | [runs](runs/level-2-run.md) |
-| 3 | Pass | 112 tests pass. Milestone 4: six agents opened Cosmic Zoom's 37 source pages; `apply` wrote 25 quotes back (30 of 87 figures traced) and replays exactly; an engineer agent's 9 holes in `apply`: 6 closed with tests, 2 narrowed, 1 documented. Milestone 3: a fresh agent checked the Cosmic Zoom page against the contract (met) and attacked the open-figure rules in two rounds: 13 holes closed with tests, 2 deliberate respellings left as documented limits. Milestone 2's agent (in the git history) built an 11-stop layers journey and closed 16 of 22 holes in J10 and J11 | Rubric below | [run](runs/level-3-run.md), [sources](runs/sources-run.md) |
+| 3 | Pass | 125 tests pass. Milestone 5: the recorder filmed both examples and both records pass V1 to V8; an engineer agent recorded the worked example, found the page met the contract, and attacked the film rules in two rounds (11 holes in round 1, fixed with tests; a record rewritten with fresh hashes stays open by design). Milestone 4: six agents opened Cosmic Zoom's 37 source pages; `apply` wrote 25 quotes back (30 of 87 figures traced) and replays exactly; an engineer agent's 9 holes in `apply`: 6 closed with tests, 2 narrowed, 1 documented. Milestone 3: a fresh agent checked the Cosmic Zoom page against the contract (met) and attacked the open-figure rules in two rounds: 13 holes closed with tests, 2 deliberate respellings left as documented limits. Milestone 2's agent (in the git history) built an 11-stop layers journey and closed 16 of 22 holes in J10 and J11 | Rubric below | [film](runs/film-run.md), [run](runs/level-3-run.md), [sources](runs/sources-run.md) |
 
 ## Level 2 on each platform
 
@@ -93,16 +108,23 @@ Scored by reviewers who did not build it, with evidence for each line
 [here](runs/review-2.md), milestone 3's [here](runs/review-3.md), unedited. Two AI rounds are the limit for a milestone; the rest needs a
 person.
 
-| Criterion | Target | Milestone 1, round 2 | Milestone 2, round 1 | Milestone 2, round 2 | Milestone 3 | Milestone 4, round 1 | Milestone 4, round 2 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Level 1: immediate value | 95 | 82 | 80 | 85 | 84 | 84 | 84 |
-| Level 1: zero configuration | 100 | 85 | 84 | 86 | 86 | 86 | 86 |
-| Level 2: practical business value | 90 | 74 | 75 | 76 | 75 | 75 | 76 |
-| Level 2: personal assistant usability | 90 | 68 | 70 | 74 | 73 | 73 | 73 |
-| Level 3: engineering utility | 90 | 80 | 82 | 86 | 87 | 88 | 87 |
-| Level 3: integration flexibility | 90 | 82 | 82 | 83 | 83 | 84 | 85 |
-| Differentiation between levels | 95 | 85 | 86 | 87 | 86 | 86 | 86 |
-| Consistency with the tool's purpose | 95 | 80 | 78 | 81 | 78 | 79 | 82 |
+| Criterion | Target | Milestone 1, round 2 | Milestone 2, round 1 | Milestone 2, round 2 | Milestone 3 | Milestone 4, round 1 | Milestone 4, round 2 | Milestone 5 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Level 1: immediate value | 95 | 82 | 80 | 85 | 84 | 84 | 84 | 84 |
+| Level 1: zero configuration | 100 | 85 | 84 | 86 | 86 | 86 | 86 | 86 |
+| Level 2: practical business value | 90 | 74 | 75 | 76 | 75 | 75 | 76 | 77 |
+| Level 2: personal assistant usability | 90 | 68 | 70 | 74 | 73 | 73 | 73 | 73 |
+| Level 3: engineering utility | 90 | 80 | 82 | 86 | 87 | 88 | 87 | 88 |
+| Level 3: integration flexibility | 90 | 82 | 82 | 83 | 83 | 84 | 85 | 85 |
+| Differentiation between levels | 95 | 85 | 86 | 87 | 86 | 86 | 86 | 86 |
+| Consistency with the tool's purpose | 95 | 80 | 78 | 81 | 78 | 79 | 82 | 82 |
+
+Milestone 5, by a reviewer that had not seen the work: Level 3 is "clearly worth having" for an engineer,
+"the only film whose coverage, timing, marks, credits and file hashes a program can re-check"; for a
+business reader the film is usable but weaker than a capable agent's. Consistency was marked down for
+pages not yet updated for milestone 5 (now updated) and for losing both blind comparisons. Its first fix:
+make the film worth sharing (the stop's quotes on screen, a caption box, 1080p). The milestone's two
+rounds went to the engineer agent's attacks, so the rubric was scored once. [The scores](runs/film-run.md#rubric).
 
 Milestone 4, round 1, by a reviewer that had not seen the work, before its fixes: the source-opener
 pattern is worth reusing; marked down for the cross-source hole, evidence pages that had not caught

@@ -54,6 +54,7 @@ The test scripts a person runs on each: [`level-2-tests.md`](../quality-results/
 | A lesson on a big idea, with real figures | [A lesson with real figures](#a-lesson-with-real-figures) |
 | Staff to remember it | [A quiz from the facts](#a-quiz-from-the-facts) |
 | To keep an explainer current | [Change one stop](#change-one-stop) |
+| A video to share or post | [A video to share](#a-video-to-share) |
 
 ## A process for new staff
 
@@ -93,6 +94,19 @@ Change the check-in stop to 15 minutes; the handbook now says "Check-in takes 15
 
 Only that stop and any quiz question about it change, and the check runs again. Until the
 handbook in the project is updated, the new wording is quoted as what you said, with the day.
+
+## A video to share
+
+```
+Make a video of it, with captions, for the staff group chat.
+```
+
+An assistant that can run code with a browser films the page itself, with captions in the picture,
+chapters and a credits card naming every source, and checks the film against eight rules. Most chat
+assistants cannot; they tell you how to screen-record the page instead, and a screen recording is not
+checked. [The worked example's film](../base/examples/harbour-lane-bikes/film/harbour-lane-bikes.mp4),
+2 minutes 14 seconds, made by the engineer pipeline on 30 December 2026. Watch it before you share it:
+no person has yet.
 
 ---
 

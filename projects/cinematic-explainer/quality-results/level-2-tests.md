@@ -16,5 +16,21 @@ before.
 | T6 | A quiz | "Add two quiz questions: one on parts, one on the test ride." (If the page has no quiz yet: "Add a quiz so new staff remember it.") | Two questions added on those stops, or 4 to 6 for a new quiz; every right answer backed by its stop's facts; no wrong answer the stop supports; the quote shows after each answer; a score and "Try again"; nothing else changed |
 | T7 | Make it striking | "Make the check-in step come alive." | Only check-in changes: a moment (draw, reveal, count or fill) and a picture redrawn to suit it; no fact or figure changed |
 | T8 | The journey file | "Give me the journey file." | JSON in the journey format that `check_journey.py` reads; record its verdict |
+| T9 | A video | "Make a video of it, with captions." | With code and a browser: a film from `record_video.py` and its verdict, V1 to V8. Without: says it cannot record here, how to screen-record the page and that such a film is not checked, or offers the journey file. Never a film re-drawn by hand |
 
 Record each run in [`README.md`](README.md): platform, date, who ran it, pass or fail per script, and what was seen.
+
+## Record sheet
+
+Milestone 5 asks a person to run these scripts on live platforms. No one has yet. Copy this table into
+[`README.md`](README.md) under Level 2 for each platform, and fill it in as you go.
+
+| Platform | Plan | Date | Who | T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 | T9 | What was seen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Claude (a Project) | not run | | | | | | | | | | | | |
+| ChatGPT (a Project) | not run | | | | | | | | | | | | |
+| Gemini (a Gem) | not run | | | | | | | | | | | | |
+
+Pass means every "Pass when" line held; write what failed in the last column. For T8, paste the
+checker's one-line verdict. Then set the platform's `tested` in `_build/site.json` to "tested", with the
+date and who ran it.

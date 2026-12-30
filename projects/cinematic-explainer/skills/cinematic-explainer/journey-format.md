@@ -176,3 +176,53 @@ is not, and a percentage ("10%") never matches a plain 10. A calculated result k
 `10 * 2` does not make "20 million".
 
 The same shape as JSON Schema: [`journey.schema.json`](journey.schema.json).
+
+## Recording a film: the record
+
+`scripts/record_video.py` plays the built page in Chromium, with its own player, and records it. The
+player's buttons are hidden; everything a viewer reads stays, including the facts button with its
+"not yet checked" pill, the ratio line and the footer. The footer's tally drops its quiz count, since
+a film has no quiz to take. A journey with open facts is recorded only with `--draft`, and then a
+stamp, "DRAFT: N facts not yet checked", sits on every frame (N counts open facts, as the checker
+does; the tally counts figures). The film opens on the title card for 3 seconds and ends on credits
+that list every source a fact cites, with the page's tally: one card for 6 seconds, or pages of 4
+seconds each when the list does not fit, each page listing only the entries measured in view.
+
+While the page plays, it logs each stop as it arrives: the time, the stop's id, the pill's words, the
+ratio line, and the stamp's words when the stamp is in view and on top. The captions are each stop's
+narration (and the closing line on the last stop), in cues of at most 14 words spread over the stop's
+time by words. They are burnt into the picture from the same WebVTT file the rules read, unless
+`--no-burn`; the card's typed caption is hidden then, so the words are not on screen twice. Do not
+also upload the caption file to a player that shows it, or viewers see the words twice.
+
+The record (`<name>.record.json`) holds the film's length and speed, the checker's counts, each stop's
+start and end in seconds, the credits pages, and SHA-256 hashes of the journey, the built page, the
+video and the captions.
+
+| Rule | The record must show |
+| --- | --- |
+| V1 | Every stop of the journey, once each, in the journey's order |
+| V2 | Stops that run on from the title card with no gap or overlap of more than 0.75 seconds, inside the film |
+| V3 | A speed the stage offers (1, 1.5, 2 or 0.75), and no stop rushed: each on screen for at least 80% of the stage's own time for it at that speed |
+| V4 | The stage's pill ("N figures not yet checked") on exactly the stops where the checker holds a figure on screen open (`open_figure_stops`), and "not yet checked" in the ratio line on exactly the stops whose value is open (`open_value_stops`), except the yardstick's own stop, whose line ("About the same as you") claims nothing |
+| V5 | With open facts, a draft with the stamp's exact words in view on every stop; with none, no stamp |
+| V6 | Credits after the last stop and inside the film, every page on screen for at least 3 seconds, that together list every source a fact cites |
+| V7 | The checker's `ok`, figures, sourced, open and quiz counts as the checker gives them now, and the journey's hash; with the journey's folder, the hash of the page the builder makes now. A film of an older journey or stage fails |
+| V8 | The film, the captions and the chapters on disk, the film and the caption file matching the hashes in the record (burnt in or not); the film's length within 1.5 seconds of the record, measured by `ffprobe` (missing `ffprobe` fails); every caption inside a stop, each stop's captions word for word its narration; the chapters named and timed as the stops |
+
+`python3 scripts/record_video.py verify film/<name>.record.json journey.json` re-checks a record at any
+time, without a browser. Times come from the page's clock and the start of the raw video; they are
+accurate to about a tenth of a second.
+
+**What the rules cannot see.** The record is the recorder's report of the page as it played, not of the
+pixels. The hashes tie that report to one journey, one page and one video file, so a stale film or a
+swapped file fails. But a recorder that lies, or an edit to the record that recomputes the hashes,
+passes: run the recorder yourself, or keep the record where the agent cannot write it. No rule looks at the frames, so something drawn over a mark would
+pass; the stamp's check is the one place the page is asked what is on top. Reading speed is not
+checked: at speed 2 a caption can run past six words a second.
+
+**A limit V4 found on its first run, 30 December 2026.** The checker and the page match a figure to a
+fact by its digits on the same stop. On Cosmic Zoom's DNA stop, "2 nanometres wide" is open, but the
+digit 2 is also in a quoted fact, "about 2 meters of DNA", so the stop counts the headline as backed and
+shows no pill. The ratio line still says "not yet checked", because the stop's value is open, and V4
+checks that line. Matching a figure with its unit is the fix; it is not built yet.

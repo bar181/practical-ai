@@ -12,6 +12,7 @@ from check_journey import calc_steps, calculate, check, numbers, report, sci_val
 from build_explainer import build  # noqa: E402
 from draft_quiz import draft  # noqa: E402
 from open_sources import apply as apply_record, fetch as fetch_pages, worklist  # noqa: E402
+from record_video import captions, chapters as chapters_vtt, chunks, cited_sources, dwell_seconds, journey_hash, parse_vtt, sha, stamp_text, verify as verify_film  # noqa: E402
 
 EXAMPLE = HERE.parents[2] / "base" / "examples" / "harbour-lane-bikes" / "journey.json"
 BASE = EXAMPLE.parent
@@ -878,6 +879,166 @@ class OpenSources(unittest.TestCase):
         for f in quoted:
             self.assertTrue(any(normalise(f["quote"]) in s for s in said[f["source"]]), f)
         self.assertEqual(sum(p["status"] == "failed" for p in record["pages"]), 2)
+
+
+class Film(unittest.TestCase):
+    """record_video.py: rules V1 to V8 on a film's record, without a browser (milestone 5)."""
+
+    def fake(self, journey, result, speed=1.0, draft=False, title=3.0):
+        t, rows = title, []
+        figs, vals = set(result["open_figure_stops"]), set(result["open_value_stops"])
+        y = journey.get("yardstick")
+        vals -= {k for k, s in enumerate(journey["stops"]) if y and s.get("value") == y["value"]}
+        for k, s in enumerate(journey["stops"]):
+            d = dwell_seconds(s, speed)
+            rows.append({"id": s["id"], "name": s["name"], "start": round(t, 3), "end": round(t + d, 3),
+                         "mark": "1 figure not yet checked" if k in figs else "",
+                         "compare": "10 times larger than you (not yet checked)" if k in vals else "",
+                         "stamp": stamp_text(result["open_checks"]) if draft else ""})
+            t += d
+        return {"video": "film.mp4", "captions": "film.en.vtt", "speed": speed, "draft": draft, "title_end": title,
+                "seconds": round(t + 6, 3), "stops": rows,
+                "checker": {k: result[k] for k in ("ok", "figures", "sourced", "open_checks", "quiz")},
+                "credits": {"start": round(t, 3), "end": round(t + 6, 3),
+                            "pages": [{"start": round(t, 3), "end": round(t + 6, 3), "sources": cited_sources(journey)}]},
+                "hashes": {"journey": journey_hash(journey)}}
+
+    def setUp(self):
+        self.r = check(GOOD, BASE)
+        self.rec = self.fake(GOOD, self.r)
+
+    def rules_of(self, record, journey=GOOD, result=None, out=None):
+        return {e["rule"] for e in verify_film(record, journey, result or self.r, out)}
+
+    def test_a_faithful_record_passes(self):
+        self.assertEqual(verify_film(self.rec, GOOD, self.r), [])
+
+    def test_a_missing_or_repeated_stop_fails_v1(self):
+        rec = copy.deepcopy(self.rec); del rec["stops"][4]
+        self.assertIn("V1", self.rules_of(rec))
+        rec = copy.deepcopy(self.rec); rec["stops"][2], rec["stops"][3] = rec["stops"][3], rec["stops"][2]
+        self.assertIn("V1", self.rules_of(rec))
+
+    def test_a_gap_or_a_film_too_short_fails_v2(self):
+        rec = copy.deepcopy(self.rec); rec["stops"][5]["start"] += 2
+        self.assertIn("V2", self.rules_of(rec))
+        rec = copy.deepcopy(self.rec); rec["seconds"] = rec["stops"][-1]["end"] - 5
+        self.assertIn("V2", self.rules_of(rec))
+
+    def test_a_speed_the_stage_does_not_offer_fails_v3(self):
+        rec = copy.deepcopy(self.rec); rec["speed"] = 100  # an attack: claim a fast speed to excuse a rushed stop
+        self.assertIn("V3", self.rules_of(rec))
+
+    def test_a_rushed_stop_fails_v3_and_speed_is_counted(self):
+        rec = copy.deepcopy(self.rec); rec["stops"][0]["end"] = rec["stops"][0]["start"] + 1.0
+        rec["stops"][1]["start"] = rec["stops"][0]["end"]
+        self.assertIn("V3", self.rules_of(rec))
+        self.assertEqual(verify_film(self.fake(GOOD, self.r, speed=2.0), GOOD, self.r), [])
+        self.assertAlmostEqual(dwell_seconds({"narration": ""}, 2.0), 2.5)
+        self.assertAlmostEqual(dwell_seconds({"narration": "w " * 200}, 1.0), 16.0)
+
+    def test_a_hidden_open_mark_fails_v4_and_a_false_one_too(self):
+        j = json.loads(ZOOM.read_text(encoding="utf-8")); r = check(j, ZOOM.parent)
+        rec = self.fake(j, r, draft=True)
+        self.assertEqual(verify_film(rec, j, r), [])
+        k = r["open_figure_stops"][0]
+        rec["stops"][k]["mark"] = ""  # a re-drawn film that dropped the "not yet checked" pill
+        self.assertIn("V4", {e["rule"] for e in verify_film(rec, j, r)})
+        human = [s["id"] for s in j["stops"]].index("human")
+        self.assertIn(human, r["open_value_stops"])  # the yardstick's own stop: "About the same as you" needs no mark
+        self.assertEqual(self.fake(j, r, draft=True)["stops"][human]["compare"], "")
+        rec = self.fake(j, r, draft=True); v = r["open_value_stops"][0]
+        rec["stops"][v]["compare"] = "10 times larger than you"  # the ratio line lost its mark
+        self.assertIn("V4", {e["rule"] for e in verify_film(rec, j, r)})
+        rec = copy.deepcopy(self.rec); rec["stops"][0]["mark"] = "1 figure not yet checked"
+        self.assertIn("V4", self.rules_of(rec))
+        rec = self.fake(j, r, draft=True); rec["stops"][k]["mark"] = "x"  # any text is not the stage's mark
+        self.assertIn("V4", {e["rule"] for e in verify_film(rec, j, r)})
+
+    def test_open_facts_need_the_draft_stamp_on_every_stop_v5(self):
+        j = json.loads(ZOOM.read_text(encoding="utf-8")); r = check(j, ZOOM.parent)
+        self.assertIn("V5", {e["rule"] for e in verify_film(self.fake(j, r, draft=False), j, r)})
+        rec = self.fake(j, r, draft=True); rec["stops"][-1]["stamp"] = ""
+        self.assertIn("V5", {e["rule"] for e in verify_film(rec, j, r)})
+        rec = self.fake(j, r, draft=True); rec["stops"][3]["stamp"] = "DRAFT: 55 figures not yet checked"  # facts, not figures
+        self.assertIn("V5", {e["rule"] for e in verify_film(rec, j, r)})
+        self.assertEqual(stamp_text(55), "DRAFT: 55 facts not yet checked")
+        self.assertIn("V5", self.rules_of(self.fake(GOOD, self.r, draft=True)))  # a checked film is not a draft
+
+    def test_credits_must_list_every_cited_source_v6(self):
+        rec = copy.deepcopy(self.rec); rec["credits"]["pages"][0]["sources"] = []
+        self.assertIn("V6", self.rules_of(rec))
+        rec = copy.deepcopy(self.rec); rec["credits"]["pages"][0]["end"] = rec["credits"]["pages"][0]["start"] + 1
+        self.assertIn("V6", self.rules_of(rec))
+
+    def test_credits_must_follow_the_stops_inside_the_film_and_may_be_paged_v6(self):
+        rec = copy.deepcopy(self.rec); rec["credits"].update(start=0, end=3); rec["credits"]["pages"][0].update(start=0, end=3)
+        self.assertIn("V6", self.rules_of(rec))  # credits over the title card
+        rec = copy.deepcopy(self.rec); rec["seconds"] = rec["credits"]["start"]  # film cut before the credits
+        self.assertIn("V6", self.rules_of(rec))
+        j = json.loads(ZOOM.read_text(encoding="utf-8")); r = check(j, ZOOM.parent)
+        rec = self.fake(j, r, draft=True); keys = cited_sources(j); c = rec["credits"]
+        c["pages"] = [{"start": c["start"], "end": c["start"] + 4, "sources": keys[:20]},
+                      {"start": c["start"] + 4, "end": c["start"] + 8, "sources": keys[20:]}]
+        c["end"] = c["start"] + 8; rec["seconds"] = c["end"]
+        self.assertEqual(verify_film(rec, j, r), [])
+        c["pages"][1]["sources"] = keys[20:-1]  # an entry clipped off the card
+        self.assertIn("V6", {e["rule"] for e in verify_film(rec, j, r)})
+
+    def test_the_record_must_agree_with_the_checker_v7(self):
+        rec = copy.deepcopy(self.rec); rec["checker"]["sourced"] += 1
+        self.assertIn("V7", self.rules_of(rec))
+        rec = copy.deepcopy(self.rec); rec["checker"]["quiz"] += 1
+        self.assertIn("V7", self.rules_of(rec))
+
+    def test_a_film_of_an_older_journey_or_page_fails_v7(self):
+        j = copy.deepcopy(GOOD); j["stops"][0]["plain"] += " Today."  # the journey changed after the film was made
+        self.assertIn("V7", {e["rule"] for e in verify_film(self.rec, j, check(j, BASE))})
+        page, _ = build(GOOD, BASE)
+        rec = copy.deepcopy(self.rec); rec["hashes"]["page"] = sha(page)
+        self.assertEqual(verify_film(rec, GOOD, self.r, None, BASE), [])
+        rec["hashes"]["page"] = sha(page + " ")
+        self.assertIn("V7", self.rules_of(rec, out=None) | {e["rule"] for e in verify_film(rec, GOOD, self.r, None, BASE)})
+
+    def test_files_and_captions_must_match_the_record_v8(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            self.assertIn("V8", self.rules_of(self.rec, out=out))  # no video, no captions
+            rec = copy.deepcopy(self.rec); rec["chapters"] = "film.chapters.vtt"
+            (out / "film.mp4").write_bytes(b"x"); rec["hashes"]["video"] = sha(b"x")
+            good = captions(GOOD, rec["stops"]); rec["hashes"]["captions"] = sha(good)
+            (out / "film.en.vtt").write_text(good, encoding="utf-8")
+            (out / "film.chapters.vtt").write_text(chapters_vtt(rec["stops"]), encoding="utf-8")
+            v8 = lambda: [e["message"] for e in verify_film(rec, GOOD, self.r, out) if e["rule"] == "V8" and "length" not in e["message"] and " runs " not in e["message"]]  # noqa: E731
+            self.assertEqual(v8(), [])
+            (out / "film.mp4").write_bytes(b"black frames")  # another video under the same name
+            self.assertTrue(v8()); (out / "film.mp4").write_bytes(b"x")
+            (out / "film.en.vtt").write_text(good.replace("24 hours", "48 hours"), encoding="utf-8")
+            self.assertTrue(v8())
+            (out / "film.en.vtt").write_text(good + "\n00:21.000 --> 00:23.500\nInspection is free.\n", encoding="utf-8")
+            self.assertTrue(v8())  # a cue with no hours, inside a stop: read, and caught
+            (out / "film.en.vtt").write_text(good + "\n00:00:00.500 --> 00:00:02.000\nAll repairs cost $5.\n", encoding="utf-8")
+            self.assertTrue(v8())  # a cue over the title card
+            (out / "film.en.vtt").write_text(good, encoding="utf-8")
+            (out / "film.chapters.vtt").write_text(chapters_vtt(rec["stops"]).replace("2. Check-in", "2. Free lunch"), encoding="utf-8")
+            self.assertTrue(v8())
+            (out / "film.chapters.vtt").write_text(chapters_vtt(rec["stops"]), encoding="utf-8")
+            rec["burned"] = False  # round 2: a film without burnt captions still pins its caption file
+            (out / "film.en.vtt").write_text(good.replace("00:00:03.000 -->", "00:00:03.000-->") + "\n00:00:27.000-->00:00:29.000\nInspection is free.\n", encoding="utf-8")
+            self.assertTrue(v8())
+            (out / "film.en.vtt").write_text(good, encoding="utf-8"); self.assertEqual(v8(), [])
+            self.assertEqual(parse_vtt("00:01.000-->00:02.500\nHi")[0][:2], (1.0, 2.5))
+            rec["chapters"] = None  # round 2: a record that names no chapters
+            self.assertTrue(v8())
+
+    def test_captions_keep_every_word_in_short_cues(self):
+        cues = parse_vtt(captions(GOOD, self.rec["stops"]))
+        self.assertEqual(" ".join(c[2] for c in cues).split(),
+                         " ".join(s["narration"] for s in GOOD["stops"]).split() + GOOD.get("closing", "").split())
+        self.assertTrue(all(len(c[2].split()) <= 14 for c in cues))
+        self.assertTrue(all(a < b for a, b, _ in cues))
+        self.assertEqual(chunks("One two. Three four five."), ["One two.", "Three four five."])
 
 
 if __name__ == "__main__":

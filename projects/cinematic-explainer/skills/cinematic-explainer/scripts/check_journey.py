@@ -243,6 +243,7 @@ def check(journey: dict, base: Path | None = None) -> dict:
     open_checks: list[dict] = []
     open_facts: list[list[int]] = []  # [stop, fact], counted from 0: the builder marks these on the page
     open_value_stops: list[int] = []  # stops whose value only an open fact states: the page marks the ratio
+    open_figure_stops: list[int] = []  # stops that show a figure only an open fact gives: the page marks the stop
 
     def err(rule, stop, message):
         errors.append({"rule": rule, "stop": stop, "message": message})
@@ -252,7 +253,7 @@ def check(journey: dict, base: Path | None = None) -> dict:
 
     # J1: the frame of the journey
     if not isinstance(journey, dict):
-        return {"ok": False, "stops": 0, "figures": 0, "sourced": 0, "open_checks": 0, "quiz": 0, "open_facts": [], "open_value_stops": [],
+        return {"ok": False, "stops": 0, "figures": 0, "sourced": 0, "open_checks": 0, "quiz": 0, "open_facts": [], "open_value_stops": [], "open_figure_stops": [],
                 "errors": [{"rule": "J1", "stop": None, "message": "a journey is one JSON object"}], "warnings": []}
     for field in ("title", "question"):
         if not str(journey.get(field, "")).strip():
@@ -494,7 +495,8 @@ def check(journey: dict, base: Path | None = None) -> dict:
                 if n in backed:
                     sourced += 1
                 elif n in pending or CHECK_MARK in text:
-                    pass  # shown as "Not yet checked"; listed under J7
+                    if index - 1 not in open_figure_stops:
+                        open_figure_stops.append(index - 1)  # shown as "Not yet checked"; listed under J7
                 else:
                     err("J4", label, f"{field} shows {n}, which none of this stop's facts gives")
 
@@ -602,6 +604,7 @@ def check(journey: dict, base: Path | None = None) -> dict:
         "quiz": questions,
         "open_facts": open_facts,
         "open_value_stops": open_value_stops,
+        "open_figure_stops": open_figure_stops,
         "errors": errors,
         "warnings": warnings,
     }

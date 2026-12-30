@@ -97,6 +97,10 @@
           "do": "Returns the stops as one JSON file for the Level 3 checker and builder"
         },
         {
+          "say": "Make a video of it",
+          "do": "Where it can run code with a browser, films the page with the recorder and returns the film, captions and the rules' verdict; otherwise says how to screen-record it, and that such a film is not checked"
+        },
+        {
           "say": "What would make this better?",
           "do": "Names the three weakest stops (unchecked figures, long narration, a picture that does not read) and offers to fix them"
         }
@@ -141,13 +145,13 @@
       ],
       "acceptance": [
         "Set up once where the person already works; after that a one-line request is enough.",
-        "Covers the recurring jobs: a new explainer, a fact check, a one-stop change, the brand look, a quiz, a livelier stop and the journey file, each with a test script.",
+        "Covers the recurring jobs: a new explainer, a fact check, a one-stop change, the brand look, a quiz, a livelier stop, the journey file and a video, each with a test script (T1 to T9).",
         "A change touches only the stop asked for and its quiz question, and the check is rerun.",
         "Never sends, posts or publishes; open figures stay marked until the person supplies a source."
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Simulated on 24 December 2026: fresh AI sessions set up as a Claude Project ran the eight test scripts, then T3, T6 and T8 again after fixes, each round in one conversation, so memory across separate chats is not yet shown. No live platform has run them, and no person has.",
+        "text": "Simulated on 24 December 2026: fresh AI sessions set up as a Claude Project ran the eight test scripts, then T3, T6 and T8 again after fixes, each round in one conversation, so memory across separate chats is not yet shown. No live platform has run them, and no person has. T9, the video job, was added on 30 December 2026 and has not been run.",
         "function": "Round 1: 7 of 8 pass; T3 failed strictly, because the quiz question on the changed stop had to change too and a source said in chat had no place. After fixes, round 2: T3, T6 and T8 pass. The checker on the T8 file: ok, 12 stops, 29 of 29 figures sourced, 7 quiz questions.",
         "quality": "An independent reviewer scored practical business value 76 of 90 and assistant usability 74 of 90 (round 2): the jobs work in simulation, but nothing has run on a live platform, across chats or by a person.",
         "runs": [
@@ -204,6 +208,11 @@
           "what": "Drafts Check yourself questions from the stops' own headlines, the same every time; keeps only questions the checker passes and names every stop it skips"
         },
         {
+          "name": "Film recorder",
+          "path": "skills/cinematic-explainer/scripts/record_video.py",
+          "what": "Films the real page in Chromium with captions burnt in, chapters, a poster and a record; checks the record against rules V1 to V8, with hashes of the journey, page, video and captions, and exits 1 on any failure. Needs Playwright and ffmpeg"
+        },
+        {
           "name": "Stage",
           "path": "skills/cinematic-explainer/assets/stage.html",
           "what": "The player: camera, moments, card with tips, a scene for each kind of journey (path, timeline, stack, ruler), controls, keys, links, quiz, facts panel, reduced motion, screen-reader line"
@@ -211,7 +220,7 @@
         {
           "name": "Tests",
           "path": "skills/cinematic-explainer/scripts/test_journey.py",
-          "what": "112 tests for the checker, the builder, the quiz drafter and the source opener, including the Cosmic Zoom journey and its record, and each hole an engineer agent found"
+          "what": "125 tests for the checker, the builder, the quiz drafter, the source opener and the film rules, including the Cosmic Zoom journey and its record, and each hole an engineer agent found"
         }
       ],
       "acceptance": [
@@ -219,15 +228,17 @@
         "The checker gives the same verdict every time, as a report or JSON, and exits 1 on any error; the builder refuses a failing journey, and an open [check] unless --draft.",
         "A figure worked out from an open figure stays open, and the page marks exactly the checker's open facts.",
         "The source opener writes back only quotes the agent reports from the page it cites, holding every figure, and refuses the whole record if one rule fails.",
-        "The quiz drafter's questions pass the checker, and no drafted wrong answer is one the stop's facts support.",
-        "The built page is one file with no outside requests, and its tests pass."
+        "The quiz drafter's questions pass the checker, and no drafted wrong answer is one the stop's facts support; the built page is one file with no outside requests, and its tests pass.",
+        "The recorder films the real page, keeps every \"not yet checked\" mark and the draft stamp, and its record passes V1 to V8 only when every stop is shown in order, none rushed, every cited source is credited and the files match their hashes."
       ],
       "evidence": {
         "status": "partly tested",
-        "text": "Run on 29 December 2026: six web-reading agents opened Cosmic Zoom's 37 source pages and the source opener wrote their record back. Earlier, on 28 and 24 December 2026, fresh coding agents loaded the skill, checked pages against the output contract and attacked the rules. Not yet used by a person or in another agent.",
-        "function": "112 tests pass. 35 of 37 pages opened; 25 quotes written back, so 30 of Cosmic Zoom's 87 figures are traced and 55 facts stay open, 40 of them with what the opened page said; the record replays exactly on milestone 3's journey. Fresh agents re-read 10 pages with the same reading tool: all 10 quotes word for word (faithful copying, not independent retrieval). An engineer agent found 9 holes in apply: 6 closed with tests, 2 narrowed, 1 documented; a second AI reviewer's bug fixed with a test.",
-        "quality": "Milestone 4's AI reviewers: the source-opener pattern (an agent reads, a program judges, all or nothing, a dated record that replays, a disagreement recorded and never fixed) is one a senior engineer would reuse. Round 2: engineering utility 87 of 90, integration flexibility 85 of 90. No saved page has been matched by a script yet.",
+        "text": "Run on 30 December 2026: the recorder filmed both examples, and an engineer agent recorded the worked example, checked the page against the contract and attacked the film rules in two rounds. On 29 December six web-reading agents opened Cosmic Zoom's 37 source pages. Earlier, fresh coding agents loaded the skill and attacked the rules. Not yet used by a person or in another agent.",
+        "function": "125 tests pass. Both films pass V1 to V8: the worked example, 134 s; Cosmic Zoom as a draft, 199 s at speed 2, with its stamp on all 38 stops, the pill on 32 and 40 sources on 2 credit pages; without --draft it is refused. The film rules' first runs found a checker gap (a digit matched across units) and a wrong stamp (facts called figures), both now handled. Round 1: 11 attacks got through; round 2: all caught except a record rewritten with fresh hashes, by design, and three small gaps, since closed with tests. Milestone 4: 30 of Cosmic Zoom's 87 figures traced; 55 facts open.",
+        "quality": "The engineer agent, round 2: a gate for honest mistakes and for stale or swapped files, not against an agent that writes its own record. A blind reviewer twice preferred a capable agent's re-drawn film for its look (1080p, quotes on screen, a stronger caption box); the project's film is the one whose claims a program can check. Milestone 4's reviewers: engineering utility 87 of 90, integration flexibility 85 of 90.",
         "runs": [
+          "quality-results/runs/film-run.md",
+          "quality-results/runs/baseline-video.md",
           "quality-results/runs/sources-run.md",
           "quality-results/runs/review-4.md",
           "quality-results/runs/level-3-run.md"

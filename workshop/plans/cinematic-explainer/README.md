@@ -5,7 +5,7 @@ share, made with the AI you already use.
 
 | Complexity | Research | Level 1 | Draft |
 | --- | --- | --- | --- |
-| Beginner to advanced | [Landscape review](LANDSCAPE.md), 23 December 2026 | Built in the project: [`base/INSTANT.md`](../../../projects/cinematic-explainer/base/INSTANT.md). [`STARTER.md`](STARTER.md) stays for the website's prompt | Milestones 1 to 4 of 5: [the project](../../../projects/cinematic-explainer/) |
+| Beginner to advanced | [Landscape review](LANDSCAPE.md), 23 December 2026 | Built in the project: [`base/INSTANT.md`](../../../projects/cinematic-explainer/base/INSTANT.md). [`STARTER.md`](STARTER.md) stays for the website's prompt | Milestones 1 to 5 of 5: [the project](../../../projects/cinematic-explainer/) |
 
 **Think of it as:** a planetarium show you can make in a chat. One journey, a narrator at every
 stop, a picture of what you are looking at, and a pause button.
@@ -191,7 +191,16 @@ Each leaves something a person can try. One is built per daily run, in the same 
 | 2 | **Pictures and a quiz worth remembering.** A picture kit for each kind of journey (a zoom for size, a timeline for time, a path for steps, a stack for layers), richer stage moments, and an optional check-yourself quiz drawn from the facts. Aimed at the blind reviewer's finding: the plain page was more striking | Rebuild the example; compare with the baseline again | **Built, 24 December 2026, draft:** moments (draw, reveal, count, fill), a scene per kind (path, timeline, stack, ruler), tips, a quiz traced by rule J11, `draft_quiz.py`. A second blind reviewer found the project's page the more striking one; still preferred only slightly |
 | 3 | **Cosmic Zoom as a checked journey.** Its 38 stops in the journey format, with the sources already listed in [`example/sources.md`](example/sources.md), built on the stage, with a yardstick | Play it, open the facts panel, run the checker | **Built, 28 December 2026, draft:** [the journey](../../../projects/cinematic-explainer/base/examples/cosmic-zoom/), 38 stops on a log axis with "You" as the yardstick. Milestone 3's run could not open the source pages; milestone 4 opened them. New rule: a figure worked out from an open figure stays open. Lost against the original: the continuous zoom, the voice and the music |
 | 4 | **Sources opened by an agent.** An optional step that opens each `url` source, finds the quote, and records the day, with a dated record. Its first job: Cosmic Zoom's 69 open facts, listed in the checker's `open_facts`. Needs a run with web access | Run it on milestone 3's journey; rebuild it without `--draft` and draft its quiz | **Built, 29 December 2026, draft:** `open_sources.py` (worklist, fetch, apply; rules O1 to O8). Six AI agents opened 35 of 37 pages; 30 of 87 figures now quoted, 55 open, 24 open facts on a page that gives another figure, shown on the page with its words. A 10-question quiz from quoted facts. Still a draft: 55 facts need a person's decision, so it does not build without `--draft` |
-| 5 | **Video export and live platform tests.** Record the page as a video with Playwright; a person runs the Level 2 test scripts in Claude, ChatGPT and Gemini | Download a video; read the test record | Not started |
+| 5 | **Video export and live platform tests.** Record the page as a video with Playwright; a person runs the Level 2 test scripts in Claude, ChatGPT and Gemini | Download a video; read the test record | **Video built, 30 December 2026, draft:** `record_video.py` films the real page (captions burnt in, chapters, poster) and checks a record of the film against rules V1 to V8, with hashes of the journey, page, video and captions. [The worked example's film](../../../projects/cinematic-explainer/base/examples/harbour-lane-bikes/film/); Cosmic Zoom's draft film keeps its stamp and every "not yet checked" mark. A blind reviewer twice preferred a capable agent's re-drawn film, for its look. **Live platform tests: not done**, they need a person; [the record sheet](../../../projects/cinematic-explainer/quality-results/level-2-tests.md#record-sheet) is ready |
+
+## After milestone 5
+
+Found by milestone 5's reviewers, not yet in any milestone:
+
+- **The film for staff:** show each stop's quotes on screen in the film, as the baseline's film did (the facts panel cannot be opened in a video); a stronger caption box; 1080p without leaving the 5 MB folder limit.
+- **The checker:** match a figure with its unit, so "2 nanometres" is not backed by "2 meters" (found by V4 on Cosmic Zoom's DNA stop).
+- **Claims in words:** the checker counts figures; a sentence such as "no work starts without the customer's yes" has no quote behind it and passes.
+- **The record:** sign it, or keep it where the agent cannot write it; the hashes stop stale and swapped files, not a forged record.
 
 ## Open questions
 
@@ -207,7 +216,7 @@ Each leaves something a person can try. One is built per daily run, in the same 
 
 ## Status
 
-**Milestone 4 built, 29 December 2026, milestone 3, 28 December 2026, milestone 2, 24 December 2026, and milestone 1, 23 December 2026, in one draft pull request:** built and reviewed by AI; not yet
+**Milestone 5 built, 30 December 2026 (the video; the live platform tests need a person), milestone 4, 29 December 2026, milestone 3, 28 December 2026, milestone 2, 24 December 2026, and milestone 1, 23 December 2026, in one draft pull request:** built and reviewed by AI; not yet
 tried by a person. **Plan, 30 November 2026, updated 23 December 2026.** The example was made as a Claude artifact and
 is the featured explainer on the website's Tools page. Its figures were checked against sources by
 AI, not by a person: on 29 December 2026 AI agents opened the cited pages and quoted 30 of 87 figures. This plan and the starter guide were written by AI; neither has been run in a
