@@ -2408,6 +2408,89 @@ const gistPublisher: Tool = {
   tabs: [],
 };
 
+const cinematicExplainer: Tool = {
+  slug: "cinematic-explainer",
+  name: "Cinematic Explainer",
+  promise: "A big idea, played like a film, with a source behind every figure.",
+  sub: "For anyone who explains a process or a big idea: trainers, teachers, managers onboarding staff, and engineers who generate explainers.",
+  cardLine: "Notes or a topic in, a playable explainer out, every figure traced to its source.",
+  who: "Anyone who explains something big: a trainer onboarding new staff, a teacher, a manager walking a team through a process, an engineer generating explainers in a pipeline.",
+  analogy: "Think of it as a planetarium show you can make in a chat, where every number on the screen comes with a card showing the words it came from.",
+  title: "Cinematic Explainer: playable explainers, every figure sourced",
+  description: "Turn your notes or a topic into one playable explainer page. Every figure shows the words it came from, checked by a fixed rule. Free. Copy one prompt.",
+  stage: {
+    kind: "compare",
+    caption: "Ten lines of an invented café's notes, and the page one message made from them.",
+    before: {
+      name: "The notes",
+      src: "cinematic-explainer/demo-notes-before.webp",
+      alt: "Ten lines of opening-shift notes for an invented café, pasted into a chat: arrive 6:15, doors at 7:00, grinder warms for 20 minutes, 18 g in and 36 g out in 27 to 32 seconds, and more.",
+    },
+    after: [
+      {
+        name: "The explainer",
+        src: "cinematic-explainer/demo-notes-after.webp",
+        alt: "A dark player on stop 3 of 11, Dial-in: a drawn cup on a scale beside a stopwatch, the headline 18 g in, 36 g out, a card with the shot time, a button for the facts behind the stop, a ruler and the player controls.",
+      },
+    ],
+  },
+  how: {
+    src: "cinematic-explainer/gist-visual.svg",
+    alt: "How it works, played once. 1: your material. 2: stops as data, each figure with the words it came from. 3: a fixed rule checks every figure; 31 of 31 traced. 4: one playable page. A figure with no quote behind it is stopped and shown as not yet checked.",
+  },
+  gets: [
+    { gain: "Better quality", title: "A journey people remember", text: "A picture, a headline figure and a caption for every stop, played like a film or stepped through." },
+    { gain: "Fewer mistakes", title: "Every figure shows its words", text: "A figure with no quoted fact behind it is shown as not yet checked, never passed off as sourced." },
+    { gain: "Saves time", title: "One message for a first version", text: "Then one line to change a stop. Not yet timed." },
+  ],
+  pairs: [
+    { slug: "tone-studio", text: "Get the narration in the right tone first." },
+    { slug: "research-brief", text: "Compare and check the sources behind the figures." },
+    { slug: "rubric-reviewer", text: "Score the finished explainer." },
+  ],
+  tryIt: {
+    check: "Before you share it, open the facts panel and check every figure marked not yet checked.",
+    tested: "Built and reviewed by AI. Not yet tried by a person, or in ChatGPT or Gemini.",
+  },
+  notDo: [
+    "Not a judge of sources. It checks that each figure is in its quote; you decide whether the source is good.",
+    "Not a reader of numbers written as words, and it does not open web pages by itself.",
+    "Not a publisher. It makes the page; you share it.",
+  ],
+  status: {
+    date: "23 December 2026",
+    label: "Draft",
+    text: "Milestone 1 of 5, built and reviewed by AI on 23 December 2026. Level 1 ran in fresh AI sessions on two inputs, Level 2 was simulated, and Level 3's tests pass. A blind reviewer preferred its page to a plain chatbot's, slightly. Not yet tried by a person.",
+  },
+  readme: "https://github.com/bar181/practical-ai/tree/main/projects/cinematic-explainer",
+  skill: "skills/cinematic-explainer/SKILL.md",
+  tabs: [
+    {
+      id: "example",
+      label: "Worked example",
+      intro: "A bike's day at an invented shop: 12 stops built by the engineer pipeline from an invented service handbook. Every figure is traced to a line of the handbook.",
+      blocks: [
+        {
+          kind: "links",
+          heading: "Open it",
+          items: [
+            {
+              href: "https://github.com/bar181/practical-ai/tree/main/projects/cinematic-explainer/base/examples/harbour-lane-bikes",
+              label: "The worked example on GitHub",
+              note: "the handbook, the journey file and the built page",
+            },
+            {
+              href: "https://github.com/bar181/practical-ai/tree/main/projects/cinematic-explainer/quality-results",
+              label: "How it was tested",
+              note: "the baseline, each level's runs, a blind comparison and two reviews",
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 const all: Record<ToolSlug, Tool> = {
   "website-audit": websiteAudit,
   "practical-ai-guide": guide,
@@ -2415,6 +2498,7 @@ const all: Record<ToolSlug, Tool> = {
   "web-sections": webSections,
   "tone-studio": toneStudio,
   "artifact-studio": artifactStudio,
+  "cinematic-explainer": cinematicExplainer,
   "meeting-notes-to-actions": meetingNotes,
   "write-in-my-voice": myVoice,
   "research-brief": researchBrief,

@@ -1,0 +1,439 @@
+{
+  "journey": "Cosmic Zoom",
+  "made": "2026-12-30",
+  "tool": "record_video.py",
+  "video": "cosmic-zoom.mp4",
+  "captions": "cosmic-zoom.en.vtt",
+  "chapters": "cosmic-zoom.chapters.vtt",
+  "poster": "cosmic-zoom-poster.jpg",
+  "size": [
+    1280,
+    720
+  ],
+  "speed": 2.0,
+  "burned": true,
+  "draft": true,
+  "title_end": 3.027,
+  "seconds": 199.454,
+  "checker": {
+    "ok": true,
+    "stops": 38,
+    "figures": 87,
+    "sourced": 30,
+    "open_checks": 55,
+    "quiz": 10
+  },
+  "stops": [
+    {
+      "id": "planck-length",
+      "name": "Planck length",
+      "start": 3.027,
+      "end": 9.292,
+      "mark": "",
+      "compare": "Blow an atom up to the size of the observable universe and a Planck length would be about as tall as a skyscraper. · 1.1 × 10³⁵ times smaller than you",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "quark",
+      "name": "Quark",
+      "start": 9.292,
+      "end": 15.545,
+      "mark": "2 figures not yet checked",
+      "compare": "At least 1,000 times smaller than the proton it lives in. · 1.7 × 10¹⁸ times smaller than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "proton",
+      "name": "Proton",
+      "start": 15.545,
+      "end": 21.42,
+      "mark": "2 figures not yet checked",
+      "compare": "If a proton were a grain of sand, a hydrogen atom around it would be about 30 m wide, the length of a blue whale. · 1.0 × 10¹⁵ times smaller than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "atomic-nucleus-carbon",
+      "name": "Atomic nucleus (carbon)",
+      "start": 21.42,
+      "end": 26.529,
+      "mark": "1 figure not yet checked",
+      "compare": "If the atom were a football stadium, its nucleus would be a pea on the centre spot. · 3.1 × 10¹⁴ times smaller than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "hydrogen-atom",
+      "name": "Hydrogen atom",
+      "start": 26.529,
+      "end": 33.746,
+      "mark": "2 figures not yet checked",
+      "compare": "A million atoms side by side would span the thickness of a sheet of paper. · 1.6 × 10¹⁰ times smaller than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "water-molecule",
+      "name": "Water molecule",
+      "start": 33.746,
+      "end": 38.655,
+      "mark": "2 figures not yet checked",
+      "compare": "One drop of water holds about 1.7 sextillion of these. · 6.1 × 10⁹ times smaller than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "dna-double-helix",
+      "name": "DNA double helix",
+      "start": 38.655,
+      "end": 42.997,
+      "mark": "",
+      "compare": "Unwound, the DNA in one of your cells is about 2 m long, packed into a nucleus 6 micrometres across. · 8.5 × 10⁸ times smaller than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "hemoglobin-protein",
+      "name": "Hemoglobin protein",
+      "start": 42.997,
+      "end": 47.924,
+      "mark": "2 figures not yet checked",
+      "compare": "Each red blood cell carries about 270 million of them. · 3.1 × 10⁸ times smaller than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "flu-virus",
+      "name": "Flu virus",
+      "start": 47.924,
+      "end": 52.885,
+      "mark": "2 figures not yet checked",
+      "compare": "About 700 would fit across the width of a human hair. · 1.7 × 10⁷ times smaller than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "e-coli-bacterium",
+      "name": "E. coli bacterium",
+      "start": 52.885,
+      "end": 57.41,
+      "mark": "2 figures not yet checked",
+      "compare": "About 35 laid end to end match the width of a human hair. · 850,000 times smaller than you",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "red-blood-cell",
+      "name": "Red blood cell",
+      "start": 57.41,
+      "end": 62.332,
+      "mark": "3 figures not yet checked",
+      "compare": "Your body holds about 25 trillion of them. · 226,667 times smaller than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "human-hair-width",
+      "name": "Human hair (width)",
+      "start": 62.332,
+      "end": 66.853,
+      "mark": "1 figure not yet checked",
+      "compare": "Close to the thinnest thing your eye can see without help. · 24,286 times smaller than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "grain-of-sand",
+      "name": "Grain of sand",
+      "start": 66.853,
+      "end": 70.415,
+      "mark": "1 figure not yet checked",
+      "compare": "About the size of the full stop at the end of this sentence. · 3,400 times smaller than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "ant",
+      "name": "Ant",
+      "start": 70.415,
+      "end": 75.329,
+      "mark": "1 figure not yet checked",
+      "compare": "Researchers estimate around 20 quadrillion ants live on Earth. · 340 times smaller than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "start": 75.329,
+      "end": 79.083,
+      "mark": "1 figure not yet checked",
+      "compare": "About the width of your palm. · 21 times smaller than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "human",
+      "name": "Human",
+      "start": 79.083,
+      "end": 85.357,
+      "mark": "3 figures not yet checked",
+      "compare": "The yardstick for every 'times smaller' and 'times larger' line in this tour. · About the same as you",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "blue-whale",
+      "name": "Blue whale",
+      "start": 85.357,
+      "end": 91.032,
+      "mark": "1 figure not yet checked",
+      "compare": "About two and a half school buses, end to end. · 18 times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "eiffel-tower",
+      "name": "Eiffel Tower",
+      "start": 91.032,
+      "end": 95.378,
+      "mark": "2 figures not yet checked",
+      "compare": "About 190 people standing on each other's heads. · 194 times larger than you",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "mount-everest",
+      "name": "Mount Everest",
+      "start": 95.378,
+      "end": 99.528,
+      "mark": "",
+      "compare": "Airliners cruise only a little higher than its summit. · 5,205 times larger than you",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "a-large-city",
+      "name": "A large city",
+      "start": 99.528,
+      "end": 103.3,
+      "mark": "2 figures not yet checked",
+      "compare": "About a 30 minute drive across on an empty highway. · 23,529 times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "the-moon",
+      "name": "The Moon",
+      "start": 103.3,
+      "end": 107.828,
+      "mark": "1 figure not yet checked",
+      "compare": "A little narrower than Australia. · 2.0 × 10⁶ times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "earth",
+      "name": "Earth",
+      "start": 107.828,
+      "end": 111.784,
+      "mark": "2 figures not yet checked",
+      "compare": "Driving nonstop at 100 km/h, you'd circle it in about 17 days. · 7.5 × 10⁶ times larger than you",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "jupiter",
+      "name": "Jupiter",
+      "start": 111.784,
+      "end": 115.74,
+      "mark": "1 figure not yet checked",
+      "compare": "About 11 Earths side by side. · 8.2 × 10⁷ times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "the-moons-orbit",
+      "name": "The Moon's orbit",
+      "start": 115.74,
+      "end": 121.816,
+      "mark": "2 figures not yet checked",
+      "compare": "Light takes about 1.3 seconds to reach the Moon. · 4.5 × 10⁸ times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "the-sun",
+      "name": "The Sun",
+      "start": 121.816,
+      "end": 126.92,
+      "mark": "2 figures not yet checked",
+      "compare": "About 109 Earths across. · 8.2 × 10⁸ times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "earths-orbit",
+      "name": "Earth's orbit",
+      "start": 126.92,
+      "end": 130.504,
+      "mark": "4 figures not yet checked",
+      "compare": "Sunlight takes 8 minutes 20 seconds to reach us. · 1.8 × 10¹¹ times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "orbit-of-neptune",
+      "name": "Orbit of Neptune",
+      "start": 130.504,
+      "end": 134.835,
+      "mark": "2 figures not yet checked",
+      "compare": "Light takes about 4 hours to travel from the Sun to Neptune. · 5.3 × 10¹² times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "heliosphere",
+      "name": "Heliosphere",
+      "start": 134.835,
+      "end": 140.335,
+      "mark": "2 figures not yet checked",
+      "compare": "Voyager 1, launched in 1977, is out here. On 18 November 2026 it became the first spacecraft one light-day from Earth. · 2.1 × 10¹³ times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "oort-cloud",
+      "name": "Oort Cloud",
+      "start": 140.335,
+      "end": 145.822,
+      "mark": "1 figure not yet checked",
+      "compare": "A comet out here can take millions of years to finish one orbit. · 1.7 × 10¹⁶ times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "nearest-star",
+      "name": "Nearest star",
+      "start": 145.822,
+      "end": 150.928,
+      "mark": "3 figures not yet checked",
+      "compare": "Voyager 1 would need about 75,000 years to get there. · 2.4 × 10¹⁶ times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "our-radio-bubble",
+      "name": "Our radio bubble",
+      "start": 150.928,
+      "end": 156.228,
+      "mark": "2 figures not yet checked",
+      "compare": "Regular radio broadcasts began around 1920, so they have travelled just over 100 light-years in every direction. · 1.1 × 10¹⁸ times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "the-local-bubble",
+      "name": "The Local Bubble",
+      "start": 156.228,
+      "end": 161.138,
+      "mark": "2 figures not yet checked",
+      "compare": "Light crossing it set off around the year 1000. · 5.6 × 10¹⁸ times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "the-milky-way",
+      "name": "The Milky Way",
+      "start": 161.138,
+      "end": 166.238,
+      "mark": "1 figure not yet checked",
+      "compare": "The Sun takes about 230 million years to orbit the centre once. · 5.6 × 10²⁰ times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "the-local-group",
+      "name": "The Local Group",
+      "start": 166.238,
+      "end": 170.581,
+      "mark": "",
+      "compare": "Andromeda, 2.5 million light-years away, is the most distant thing most people can see with the naked eye. · 5.6 × 10²² times larger than you",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "virgo-supercluster",
+      "name": "Virgo Supercluster",
+      "start": 170.581,
+      "end": 175.491,
+      "mark": "1 figure not yet checked",
+      "compare": "Light from its far side set off while dinosaurs were alive. · 6.1 × 10²³ times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "laniakea-supercluster",
+      "name": "Laniakea Supercluster",
+      "start": 175.491,
+      "end": 180.407,
+      "mark": "1 figure not yet checked",
+      "compare": "Home to roughly 100,000 galaxies. · 2.9 × 10²⁴ times larger than you (not yet checked)",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "the-cosmic-web",
+      "name": "The cosmic web",
+      "start": 180.407,
+      "end": 185.314,
+      "mark": "",
+      "compare": "Most of this volume is empty void; galaxies line the filaments. · 1.7 × 10²⁵ times larger than you",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    },
+    {
+      "id": "observable-universe",
+      "name": "Observable universe",
+      "start": 185.314,
+      "end": 191.394,
+      "mark": "",
+      "compare": "Light from the edge set out 13.8 billion years ago; space has stretched since. · 5.2 × 10²⁶ times larger than you",
+      "stamp": "DRAFT: 55 facts not yet checked"
+    }
+  ],
+  "credits": {
+    "start": 191.425,
+    "end": 199.454,
+    "pages": [
+      {
+        "start": 191.425,
+        "end": 195.437,
+        "sources": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10",
+          "S11",
+          "S12",
+          "S13",
+          "S14",
+          "S15",
+          "S16",
+          "S17",
+          "S18",
+          "S19",
+          "S20",
+          "S21",
+          "S22",
+          "S23",
+          "S24"
+        ]
+      },
+      {
+        "start": 195.451,
+        "end": 199.454,
+        "sources": [
+          "S25",
+          "S26",
+          "AU",
+          "S27",
+          "S28",
+          "S29",
+          "LY",
+          "S30",
+          "S31",
+          "S32",
+          "S33",
+          "S34",
+          "S35",
+          "S36",
+          "E",
+          "S38"
+        ]
+      }
+    ]
+  },
+  "hashes": {
+    "journey": "2103edbd54663359f23a1f803978881a7136adcdba8316dfb55ab44e937715ef",
+    "page": "2374c5a6683deddb81eb9f44b8b2919827f8af4209080fe1945cd8f6dc6f19da",
+    "video": "52639a0a81893b281c0b542d684b45429df454fefbffeacca40f05d1431d4113",
+    "captions": "83a351e4ee12bcbd0a2c4b883a9cdf2724bca58e3a62131ad35a4ca05576797e"
+  },
+  "rules": {
+    "ok": true,
+    "checked": "V1 to V8",
+    "errors": []
+  }
+}

@@ -16,6 +16,7 @@ W, H, MAT = 640, 480, (36, 18, 26)          # the mat is the site's second velve
 SOURCES = {
     "agentic-process": ["pilot-brief.webp"],
     "artifact-studio": ["before-plain-poster.webp", "scroll-lesson-poster.webp"],
+    "cinematic-explainer": ["demo-notes-after.webp"],
     "decision-support": ["result.webp"],
     "document-to-action-brief": ["example-brief.webp"],
     "gist-publisher": ["result.webp"],

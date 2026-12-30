@@ -1,0 +1,207 @@
+{
+  "title": "A bike's day at Harbour Lane",
+  "question": "What happens to a customer's bike between the booking and the follow-up text?",
+  "audience": "New staff",
+  "invented": "Invented example: Harbour Lane Bikes is not a real shop, and nothing here is advice about real bikes.",
+  "axis": { "kind": "steps", "scale": "order", "label": "Step", "scene": "path" },
+  "theme": { "accent": "#3fd0b6" },
+  "tip_label": "On the job",
+  "sources": {
+    "H": { "title": "Harbour Lane Bikes service handbook", "file": "handbook.md" },
+    "S": { "title": "What you said in this chat on 24 December 2026 (the handbook copy in this project still says 10 minutes)", "said": "You, for Harbour Lane Bikes, in this chat", "date": "2026-12-24" }
+  },
+  "stops": [
+    {
+      "id": "booking",
+      "name": "Booking",
+      "measure": "Up to 12 a day",
+      "plain": "Customers book online or by phone.",
+      "comparison": "Every booking gets a text reminder 24 hours before drop-off.",
+      "narration": "Notice the cap: the day holds a fixed number of bikes, and each slot is booked before the doors open. Then every booking gets its reminder text.",
+      "tip": "“We'll text you a reminder 24 hours before drop-off.”",
+      "moment": ["reveal", "count"],
+      "facts": [
+        { "says": "customers book online or by phone", "source": "H", "quote": "Customers book online or by phone." },
+        { "says": "up to 12 bookings a day", "source": "H", "quote": "We take up to 12 bookings a day." },
+        { "says": "a text reminder 24 hours before drop-off", "source": "H", "quote": "Every booking gets a text reminder 24 hours before drop-off." }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='34' y='30' width='176' height='130' rx='10'/><line x1='34' y1='54' x2='210' y2='54'/><line x1='70' y1='20' x2='70' y2='38'/><line x1='174' y1='20' x2='174' y2='38'/><rect x='236' y='52' width='52' height='96' rx='9'/><line x1='254' y1='138' x2='270' y2='138'/></g><g class='r1'><rect class='s' x='46' y='64' width='34' height='24' rx='4'/><rect class='s' x='86' y='64' width='34' height='24' rx='4'/><rect class='s' x='126' y='64' width='34' height='24' rx='4'/><rect class='s' x='166' y='64' width='34' height='24' rx='4'/></g><g class='r2'><rect class='s' x='46' y='96' width='34' height='24' rx='4'/><rect class='s' x='86' y='96' width='34' height='24' rx='4'/><rect class='s' x='126' y='96' width='34' height='24' rx='4'/><rect class='s' x='166' y='96' width='34' height='24' rx='4'/></g><g class='r3'><rect class='s' x='46' y='128' width='34' height='24' rx='4'/><rect class='s' x='86' y='128' width='34' height='24' rx='4'/><rect class='s' x='126' y='128' width='34' height='24' rx='4'/><rect class='s' x='166' y='128' width='34' height='24' rx='4'/></g><g class='r4'><path class='a' d='M226 18 h62 a8 8 0 0 1 8 8 v12 a8 8 0 0 1 -8 8 h-40 l-10 9 v-9 h-12 a8 8 0 0 1 -8 -8 v-12 a8 8 0 0 1 8 -8 z'/></g>"
+    },
+    {
+      "id": "check-in",
+      "name": "Check-in",
+      "measure": "15 minutes",
+      "plain": "Walk round the bike with the customer and note every scratch on the ticket.",
+      "comparison": "Short beside the 45 minutes a standard service spends on the stand.",
+      "narration": "Side by side with the customer: every scratch goes on the ticket, then the bike is photographed from both sides.",
+      "tip": "“It takes 15 minutes. Let's walk round your bike together.”",
+      "moment": "count",
+      "facts": [
+        { "says": "check-in takes 15 minutes", "source": "S", "quote": "Check-in takes 15 minutes." },
+        { "says": "walk round with the customer, note every scratch, photograph both sides", "source": "H", "quote": "Walk round the bike with the customer, note every scratch on the ticket, and photograph the bike from both sides." },
+        { "says": "a standard service takes 45 minutes on the stand", "source": "H", "quote": "A standard service takes 45 minutes on the stand." }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><circle cx='160' cy='100' r='60'/><rect x='148' y='22' width='24' height='14' rx='3'/><line x1='160' y1='36' x2='160' y2='40'/><line x1='206' y1='50' x2='214' y2='42'/><line x1='160' y1='100' x2='160' y2='56'/><line x1='160' y1='100' x2='190' y2='118'/></g><path class='a' d='M160 100 L160 46 A54 54 0 0 1 206.8 73 Z' opacity='.9'/><circle class='a' cx='160' cy='100' r='6'/>"
+    },
+    {
+      "id": "the-tag",
+      "name": "The tag",
+      "measure": "One number, everywhere",
+      "plain": "Every bike gets a numbered tag on the handlebar.",
+      "comparison": "The tag number goes on the ticket, the photos and the invoice.",
+      "narration": "Follow the number. One tag ties the bike to its ticket, its photos and its invoice.",
+      "tip": "Tag the handlebar, then copy the number onto the ticket.",
+      "moment": "reveal",
+      "facts": [
+        { "says": "a numbered tag on the handlebar", "source": "H", "quote": "Every bike gets a numbered tag on the handlebar." },
+        { "says": "the tag number goes on the ticket, the photos and the invoice", "source": "H", "quote": "The tag number goes on the ticket, the photos and the invoice." }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M28 56 C46 36 76 40 96 48 L224 48 C244 40 274 36 292 56'/><line x1='160' y1='48' x2='160' y2='78'/></g><g class='r1'><line x1='104' y1='48' x2='104' y2='62' stroke='currentColor' stroke-width='2'/><rect class='a' x='86' y='62' width='36' height='28' rx='5'/><text x='104' y='83' text-anchor='middle' font-size='18' font-weight='700' fill='#04201b'>#</text></g><g class='r2' fill='none' stroke='currentColor' stroke-width='3' stroke-linejoin='round'><rect x='22' y='116' width='76' height='50' rx='5'/><line x1='32' y1='132' x2='74' y2='132'/><line x1='32' y1='146' x2='64' y2='146'/><rect class='s' x='80' y='122' width='12' height='10' rx='2' stroke='none'/></g><g class='r3' fill='none' stroke='currentColor' stroke-width='3' stroke-linejoin='round'><rect x='122' y='116' width='76' height='50' rx='5'/><path d='M130 158 L150 136 L164 150 L174 140 L190 158'/><circle cx='180' cy='128' r='5'/><rect class='s' x='180' y='150' width='12' height='10' rx='2' stroke='none'/></g><g class='r4' fill='none' stroke='currentColor' stroke-width='3' stroke-linejoin='round'><rect x='222' y='116' width='76' height='50' rx='5'/><line x1='232' y1='130' x2='286' y2='130'/><line x1='232' y1='142' x2='286' y2='142'/><line x1='232' y1='154' x2='262' y2='154'/><rect class='s' x='278' y='150' width='12' height='10' rx='2' stroke='none'/></g>"
+    },
+    {
+      "id": "inspection",
+      "name": "Inspection",
+      "measure": "21-point checklist",
+      "plain": "A mechanic inspects the bike within 2 hours of check-in.",
+      "comparison": "That is 21 points, checked inside 2 hours of check-in.",
+      "narration": "The checklist goes point by point. Watch each line get its tick.",
+      "moment": ["reveal", "count"],
+      "facts": [
+        { "says": "within 2 hours of check-in, using the 21-point checklist", "source": "H", "quote": "A mechanic inspects the bike within 2 hours of check-in, using the 21-point checklist." }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='96' y='18' width='128' height='156' rx='10'/><rect x='134' y='10' width='52' height='18' rx='5'/></g><g class='r1' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect class='s' x='108' y='38' width='16' height='16' rx='3' stroke='none'/><path d='M111 46 l4 5 l8 -10'/><line x1='134' y1='46' x2='206' y2='46'/></g><g class='r2' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect class='s' x='108' y='60' width='16' height='16' rx='3' stroke='none'/><path d='M111 68 l4 5 l8 -10'/><line x1='134' y1='68' x2='192' y2='68'/></g><g class='r3' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect class='s' x='108' y='82' width='16' height='16' rx='3' stroke='none'/><path d='M111 90 l4 5 l8 -10'/><line x1='134' y1='90' x2='178' y2='90'/></g><g class='r4' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect class='s' x='108' y='104' width='16' height='16' rx='3' stroke='none'/><path d='M111 112 l4 5 l8 -10'/><line x1='134' y1='112' x2='206' y2='112'/></g><g class='r5' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect class='s' x='108' y='126' width='16' height='16' rx='3' stroke='none'/><path d='M111 134 l4 5 l8 -10'/><line x1='134' y1='134' x2='192' y2='134'/></g><g class='r6' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect class='s' x='108' y='148' width='16' height='16' rx='3' stroke='none'/><path d='M111 156 l4 5 l8 -10'/><line x1='134' y1='156' x2='178' y2='156'/></g>"
+    },
+    {
+      "id": "the-quote",
+      "name": "The quote",
+      "measure": "$85 for a standard service",
+      "plain": "The customer gets a written quote by text before any work starts.",
+      "comparison": "Any other work is quoted the same way: in writing, by text, first.",
+      "narration": "The price is on the customer's phone, in writing, before anyone picks up a tool.",
+      "tip": "“You'll get a written quote by text before we start.”",
+      "moment": ["draw", "count"],
+      "facts": [
+        { "says": "a standard service is $85", "source": "H", "quote": "A standard service is $85." },
+        { "says": "a written quote by text before any work starts", "source": "H", "quote": "The customer gets a written quote by text before any work starts." }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='118' y='12' width='84' height='156' rx='14'/><line x1='150' y1='24' x2='170' y2='24'/><path d='M132 50 h56 a6 6 0 0 1 6 6 v58 a6 6 0 0 1 -6 6 h-38 l-10 10 v-10 h-8 a6 6 0 0 1 -6 -6 v-58 a6 6 0 0 1 6 -6 z'/><line x1='140' y1='138' x2='180' y2='138'/><line x1='140' y1='150' x2='168' y2='150'/></g><text class='a' x='160' y='102' text-anchor='middle' font-size='46' font-weight='800'>$</text>"
+    },
+    {
+      "id": "approval",
+      "name": "Approval",
+      "measure": "More than $40? Ask again",
+      "plain": "No work starts without the customer's yes.",
+      "comparison": "On a standard service, that means asking again before the bill passes $125.",
+      "narration": "Two promises. Nothing starts without a yes, and extra work found mid-repair has a ceiling before you must ask again.",
+      "tip": "“We found more work. It adds more than $40, so we need your yes before we go on.”",
+      "moment": "fill",
+      "facts": [
+        { "says": "no work starts without the customer's yes", "source": "H", "quote": "No work starts without the customer's yes." },
+        { "says": "more than $40, we stop and ask again", "source": "H", "quote": "If we find more work during the repair and it adds more than $40, we stop and ask again." },
+        { "says": "a standard service is $85", "source": "H", "quote": "A standard service is $85." },
+        { "says": "$125", "source": "H", "quote": "A standard service is $85.", "calc": "85 + 40" }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='118' y='22' width='64' height='146' rx='10'/><line x1='100' y1='58' x2='200' y2='58'/><path d='M44 118 l14 14 l26 -30'/></g><rect class='f s' x='122' y='60' width='56' height='104' rx='7'/><rect class='f a' x='122' y='120' width='56' height='44' rx='7'/><path class='a' d='M222 40 h20 l14 14 v20 l-14 14 h-20 l-14 -14 v-20 z'/><line x1='226' y1='64' x2='238' y2='64' stroke='#04201b' stroke-width='5' stroke-linecap='round'/>"
+    },
+    {
+      "id": "parts",
+      "name": "Parts",
+      "measure": "30 parts in stock",
+      "plain": "We keep the 30 most-used parts in stock.",
+      "comparison": "Anything else comes from the supplier, usually in 2 working days.",
+      "narration": "Check the shelf first. When a part has to be ordered, the bike waits for the supplier.",
+      "tip": "“That part is on order. It usually takes 2 working days.”",
+      "moment": "reveal",
+      "facts": [
+        { "says": "the 30 most-used parts in stock", "source": "H", "quote": "We keep the 30 most-used parts in stock." },
+        { "says": "ordered from the supplier, usually 2 working days", "source": "H", "quote": "Anything else is ordered from the supplier, which usually takes 2 working days." }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='22' y='16' width='176' height='150' rx='6'/><line x1='22' y1='66' x2='198' y2='66'/><line x1='22' y1='116' x2='198' y2='116'/></g><g class='r1' fill='none' stroke='currentColor' stroke-width='3'><circle cx='50' cy='46' r='14'/><circle cx='50' cy='46' r='5'/><rect x='80' y='32' width='30' height='30' rx='3'/><circle cx='150' cy='46' r='14'/><path d='M174 60 v-26 h14 v26'/></g><g class='r2' fill='none' stroke='currentColor' stroke-width='3'><path d='M36 110 q10 -24 20 0 q10 -24 20 0'/><rect x='96' y='82' width='30' height='30' rx='3'/><circle cx='162' cy='96' r='14'/><circle cx='162' cy='96' r='5'/></g><g class='r3' fill='none' stroke='currentColor' stroke-width='3'><rect x='40' y='130' width='30' height='32' rx='3'/><rect x='84' y='130' width='30' height='32' rx='3'/><path d='M136 160 l14 -26 l14 26 z'/><rect class='s' x='170' y='130' width='20' height='32' rx='3' stroke='none'/></g><g class='r4' fill='none' stroke='currentColor' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'><path d='M216 140 v-40 h50 v40 M266 112 h18 l12 14 v14 h-30'/><circle cx='232' cy='146' r='8'/><circle cx='280' cy='146' r='8'/><rect class='a' x='226' y='58' width='22' height='22' rx='4' stroke='none'/><rect class='a' x='256' y='58' width='22' height='22' rx='4' stroke='none'/></g>"
+    },
+    {
+      "id": "the-repair",
+      "name": "The repair",
+      "measure": "45 minutes",
+      "plain": "A standard service takes 45 minutes on the stand.",
+      "comparison": "A full day of 12 standard services would be 9 hours on the stand.",
+      "narration": "The work itself. One rule holds on the stand: every bolt is torqued to the figure printed on the part.",
+      "tip": "Read the torque figure printed on the part before you tighten the bolt.",
+      "moment": ["fill", "count"],
+      "facts": [
+        { "says": "a standard service takes 45 minutes on the stand", "source": "H", "quote": "A standard service takes 45 minutes on the stand." },
+        { "says": "up to 12 bookings a day", "source": "H", "quote": "We take up to 12 bookings a day." },
+        { "says": "9 hours on the stand", "source": "H", "quote": "A standard service takes 45 minutes on the stand.", "calc": "12 * 45 / 60" },
+        { "says": "torque every bolt to the figure printed on the part", "source": "H", "quote": "Torque every bolt to the figure printed on the part." }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='60' y='14' width='200' height='16' rx='8'/><circle cx='104' cy='106' r='34'/><circle cx='216' cy='106' r='34'/><path d='M104 106 L142 66 L196 66 L216 106 M142 66 L160 106 L104 106 M160 106 L196 66 M134 56 L152 56 M196 66 L190 50 L206 50'/><path d='M160 106 L160 146 M136 172 L160 146 L184 172'/></g><rect class='f a' x='62' y='16' width='148' height='12' rx='6'/><circle class='a' cx='160' cy='106' r='6'/>"
+    },
+    {
+      "id": "test-ride",
+      "name": "Test ride",
+      "measure": "At least 5 minutes",
+      "plain": "Every bike gets a test ride round the block before it is marked ready.",
+      "comparison": "No bike is marked ready without one.",
+      "narration": "The last check happens on the road, not on the stand. Follow the loop round the block.",
+      "tip": "Ride it round the block before you mark it ready.",
+      "moment": "draw",
+      "facts": [
+        { "says": "a test ride of at least 5 minutes, round the block, before it is marked ready", "source": "H", "quote": "Every bike gets a test ride of at least 5 minutes, round the block, before it is marked ready." }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='116' y='54' width='88' height='72' rx='4'/><line x1='140' y1='54' x2='140' y2='126'/><line x1='170' y1='54' x2='170' y2='126'/><path d='M84 46 Q84 26 104 26 H216 Q236 26 236 46 V134 Q236 154 216 154 H104 Q84 154 84 134 Z'/><path d='M84 90 V70'/><line x1='256' y1='150' x2='256' y2='112'/><path d='M256 112 h22 l-6 8 l6 8 h-22'/></g><circle class='a' cx='84' cy='92' r='9'/>"
+    },
+    {
+      "id": "ready",
+      "name": "Ready",
+      "measure": "By 5 pm",
+      "plain": "Bikes checked in by 10 am are ready by 5 pm the same day.",
+      "comparison": "The one exception: a part on order.",
+      "narration": "Same day is the promise. The text to the customer is how they know it was kept.",
+      "tip": "Text the customer as soon as the bike is ready.",
+      "moment": ["draw", "reveal"],
+      "facts": [
+        { "says": "checked in by 10 am, ready by 5 pm the same day, unless a part is on order", "source": "H", "quote": "Bikes checked in by 10 am are ready by 5 pm the same day, unless a part is on order." },
+        { "says": "we text the customer when it is ready", "source": "H", "quote": "We text the customer when it is ready." }
+      ],
+      "picture": "<g class='r1' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round'><circle cx='96' cy='92' r='58'/><line x1='96' y1='40' x2='96' y2='48'/><line x1='148' y1='92' x2='140' y2='92'/><line x1='96' y1='144' x2='96' y2='136'/><line x1='44' y1='92' x2='52' y2='92'/><line x1='96' y1='92' x2='96' y2='52'/><line x1='96' y1='92' x2='114' y2='124'/></g><g class='r2' fill='none' stroke='currentColor' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'><path d='M186 48 h96 a10 10 0 0 1 10 10 v48 a10 10 0 0 1 -10 10 h-70 l-16 14 v-14 h-10 a10 10 0 0 1 -10 -10 v-48 a10 10 0 0 1 10 -10 z'/><circle class='a' cx='234' cy='82' r='20' stroke='none'/><path d='M224 82 l7 8 l14 -16' stroke='#04201b' stroke-width='4'/></g>"
+    },
+    {
+      "id": "collection",
+      "name": "Collection",
+      "measure": "14 days free",
+      "plain": "We hold a finished bike for 14 days free.",
+      "comparison": "At collection, walk the customer through every change on the invoice.",
+      "narration": "The handover is part of the job. Every change on the invoice gets explained, line by line.",
+      "tip": "“Let me walk you through every change on the invoice.”",
+      "moment": ["fill", "count"],
+      "facts": [
+        { "says": "we hold a finished bike for 14 days free", "source": "H", "quote": "We hold a finished bike for 14 days free." },
+        { "says": "walk the customer through every change on the invoice", "source": "H", "quote": "At collection, walk the customer through every change on the invoice." }
+      ],
+      "picture": "<rect class='f s' x='24' y='52' width='196' height='92' rx='6'/><g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='24' y='30' width='196' height='114' rx='8'/><line x1='24' y1='52' x2='220' y2='52'/><rect x='32' y='62' width='20' height='30' rx='3'/><rect x='58.5' y='62' width='20' height='30' rx='3'/><rect x='85' y='62' width='20' height='30' rx='3'/><rect x='111.5' y='62' width='20' height='30' rx='3'/><rect x='138' y='62' width='20' height='30' rx='3'/><rect x='164.5' y='62' width='20' height='30' rx='3'/><rect x='191' y='62' width='20' height='30' rx='3'/><rect x='32' y='104' width='20' height='30' rx='3'/><rect x='58.5' y='104' width='20' height='30' rx='3'/><rect x='85' y='104' width='20' height='30' rx='3'/><rect x='111.5' y='104' width='20' height='30' rx='3'/><rect x='138' y='104' width='20' height='30' rx='3'/><rect x='164.5' y='104' width='20' height='30' rx='3'/><rect x='191' y='104' width='20' height='30' rx='3'/><rect x='240' y='30' width='60' height='114' rx='6'/><line x1='250' y1='52' x2='290' y2='52'/><line x1='250' y1='68' x2='290' y2='68'/><line x1='250' y1='84' x2='280' y2='84'/><line x1='250' y1='100' x2='290' y2='100'/></g><rect class='a' x='250' y='118' width='40' height='14' rx='4'/>"
+    },
+    {
+      "id": "follow-up",
+      "name": "Follow-up",
+      "measure": "Three days later",
+      "plain": "We text to ask how the bike is riding.",
+      "comparison": "Any fault caused by our work is fixed free within 30 days.",
+      "narration": "The job ends with a question, not the invoice. Ask how it rides, and stand behind the work.",
+      "tip": "“How is the bike riding?”",
+      "moment": "draw",
+      "facts": [
+        { "says": "three days after collection, we text to ask how the bike is riding", "source": "H", "quote": "Three days after collection, we text to ask how the bike is riding." },
+        { "says": "any fault caused by our work is fixed free within 30 days", "source": "H", "quote": "Any fault caused by our work is fixed free within 30 days." }
+      ],
+      "picture": "<g fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><rect x='56' y='14' width='84' height='156' rx='14'/><line x1='88' y1='26' x2='108' y2='26'/><path d='M150 40 h110 a10 10 0 0 1 10 10 v40 a10 10 0 0 1 -10 10 h-84 l-16 14 v-14 h-10 a10 10 0 0 1 -10 -10 v-40 a10 10 0 0 1 10 -10 z'/><path d='M206 120 l34 12 v18 c0 14 -16 22 -34 28 c-18 -6 -34 -14 -34 -28 v-18 z'/><path d='M192 150 l10 10 l18 -20'/></g><text class='a' x='210' y='84' text-anchor='middle' font-size='34' font-weight='800'>?</text><circle class='a' cx='98' cy='92' r='14'/>"
+    }
+  ],
+  "quiz": [
+    { "stop": "check-in", "ask": "How long does check-in take?", "choices": ["7.5 minutes", "15 minutes", "30 minutes"], "answer": 1 },
+    { "stop": "inspection", "ask": "How many points are on the inspection checklist?", "choices": ["42 points", "10 points", "21 points"], "answer": 2 },
+    { "stop": "approval", "ask": "Extra work turns up during a repair. Above what amount do you stop and ask the customer again?", "choices": ["$40", "$20", "$80"], "answer": 0 },
+    { "stop": "the-tag", "ask": "Where does the numbered tag go?", "choices": ["On the saddle", "On the handlebar", "On the frame"], "answer": 1 },
+    { "stop": "collection", "ask": "How long do we hold a finished bike for free?", "choices": ["7 days", "28 days", "14 days"], "answer": 2 },
+    { "stop": "parts", "ask": "A part is not on the shelf, so it is ordered from the supplier. How long does that usually take?", "choices": ["2 working days", "1 working day", "4 working days"], "answer": 0 },
+    { "stop": "test-ride", "ask": "What is the shortest test ride a bike can get before it is marked ready?", "choices": ["10 minutes", "2.5 minutes", "5 minutes"], "answer": 2 }
+  ]
+}

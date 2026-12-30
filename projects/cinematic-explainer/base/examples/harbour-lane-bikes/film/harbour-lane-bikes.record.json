@@ -1,0 +1,160 @@
+{
+  "journey": "A bike's day at Harbour Lane",
+  "made": "2026-12-30",
+  "tool": "record_video.py",
+  "video": "harbour-lane-bikes.mp4",
+  "captions": "harbour-lane-bikes.en.vtt",
+  "chapters": "harbour-lane-bikes.chapters.vtt",
+  "poster": "harbour-lane-bikes-poster.jpg",
+  "size": [
+    1280,
+    720
+  ],
+  "speed": 1,
+  "burned": true,
+  "draft": false,
+  "title_end": 3.018,
+  "seconds": 134.367,
+  "checker": {
+    "ok": true,
+    "stops": 12,
+    "figures": 38,
+    "sourced": 38,
+    "open_checks": 0,
+    "quiz": 6
+  },
+  "stops": [
+    {
+      "id": "booking",
+      "name": "Booking",
+      "start": 3.018,
+      "end": 13.251,
+      "mark": "",
+      "compare": "Twelve bikes is a full day for the workshop.",
+      "stamp": false
+    },
+    {
+      "id": "check-in",
+      "name": "Check-in",
+      "start": 13.251,
+      "end": 24.259,
+      "mark": "",
+      "compare": "About as long as it takes to drink a coffee.",
+      "stamp": false
+    },
+    {
+      "id": "the-tag",
+      "name": "The tag",
+      "start": 24.259,
+      "end": 35.999,
+      "mark": "",
+      "compare": "Like a luggage tag at an airport: it follows the bike everywhere.",
+      "stamp": false
+    },
+    {
+      "id": "inspection",
+      "name": "Inspection",
+      "start": 35.999,
+      "end": 44.656,
+      "mark": "",
+      "compare": "Every bike gets the same 21 questions, in the same order.",
+      "stamp": false
+    },
+    {
+      "id": "the-quote",
+      "name": "The quote",
+      "start": 44.656,
+      "end": 53.318,
+      "mark": "",
+      "compare": "The customer knows the price before a single bolt is turned.",
+      "stamp": false
+    },
+    {
+      "id": "approval",
+      "name": "Approval",
+      "start": 53.318,
+      "end": 64.669,
+      "mark": "",
+      "compare": "A standard service plus that margin is $125: past that, we ask.",
+      "stamp": false
+    },
+    {
+      "id": "parts",
+      "name": "Parts",
+      "start": 64.669,
+      "end": 75.632,
+      "mark": "",
+      "compare": "The shelf covers the jobs we see most; the rest waits for the van.",
+      "stamp": false
+    },
+    {
+      "id": "the-repair",
+      "name": "The repair",
+      "start": 75.632,
+      "end": 85.865,
+      "mark": "",
+      "compare": "Twelve bookings at 45 minutes each is 9 hours of stand time a day.",
+      "stamp": false
+    },
+    {
+      "id": "test-ride",
+      "name": "Test ride",
+      "start": 85.865,
+      "end": 94.919,
+      "mark": "",
+      "compare": "Long enough to hear a click that the stand would hide.",
+      "stamp": false
+    },
+    {
+      "id": "ready",
+      "name": "Ready",
+      "start": 94.919,
+      "end": 105.127,
+      "mark": "",
+      "compare": "One working day, door to door.",
+      "stamp": false
+    },
+    {
+      "id": "collection",
+      "name": "Collection",
+      "start": 105.127,
+      "end": 117.246,
+      "mark": "",
+      "compare": "Two weeks of grace for a busy customer.",
+      "stamp": false
+    },
+    {
+      "id": "follow-up",
+      "name": "Follow-up",
+      "start": 117.246,
+      "end": 128.282,
+      "mark": "",
+      "compare": "Our work is covered for 30 days.",
+      "stamp": false
+    }
+  ],
+  "credits": {
+    "start": 128.351,
+    "end": 134.367,
+    "pages": [
+      {
+        "start": 128.351,
+        "end": 134.367,
+        "sources": [
+          "H"
+        ]
+      }
+    ]
+  },
+  "hashes": {
+    "journey": "c360efd4202dcf924dc1ef4598fb24f4b6b45a1b852fbcc5788c787a5930d32e",
+    "page": "33b0323a764c7b2fbd90353644b393648fb76d615f926310e754b1f1428f2050",
+    "video": "f65574faec90d67158fe4083e5cc36fa6cbef40a0a12f22cd6a897bf6b6f8dcc",
+    "captions": "d094dc4d0c9eb44d7ec4509efa1b78696565e0b439ae249a4a44aec8fa336c0f"
+  },
+  "rules": {
+    "ok": true,
+    "checked": "V1 to V8",
+    "errors": []
+  }
+}

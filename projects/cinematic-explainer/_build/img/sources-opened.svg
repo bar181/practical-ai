@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
+<title id="t">Sources opened by an agent, judged by a program</title>
+<desc id="d">An animated diagram, played once, from the Cosmic Zoom journey on 29 December 2026. Left: 37 source pages, searched and then opened once each by six web-reading AI agents; 35 opened and 2 refused. Middle: a dated record of what each page says, word for word, goes through apply, which writes nothing unless all eight rules, O1 to O8, hold. Right: the 58 open facts sorted into four bars: 12 quoted, 7 partly quoted, 20 where the page gives another figure, and 16 not on the page, plus 3 on pages that would not open. A sample under the bars: the stop shows the Sun as 1.39 million km; NASA's page says about 865,000 miles (1.4 million kilometers); the fact stays not yet checked, with the page's words beside it. Bottom: the tally for the journey moves from 0 of 87 figures traced to 30 of 87, with 55 facts still open.</desc>
+<!-- Made from projects/agentic-process/templates/gist-visual.svg. Plays once and ends on a frame that
+     reads on its own; with reduced motion it shows that frame at once. No script: GitHub runs none. -->
+<style>
+  .bg { fill: #111520 }
+  .card { fill: #1a2030; stroke: #2c3448; stroke-width: 2 }
+  .k { font: 700 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .12em; fill: #9aa6b8 }
+  .h { font: 700 26px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f3f5f9 }
+  .s { font: 500 16px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #c3ccd9 }
+  .m { font: 600 14px/1 ui-monospace, "SF Mono", Menlo, monospace; fill: #c3ccd9 }
+  .po { font: 700 15px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f3a64a }
+  .pk { font: 700 15px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #3fd0b6 }
+  .title { font: 800 32px/1 system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f3f5f9 }
+  .tally { font: 600 17px/1 ui-monospace, "SF Mono", Menlo, monospace; fill: #c3ccd9 }
+  .arrow { stroke: #9aa6b8; stroke-width: 3; fill: none }
+  @media (prefers-reduced-motion: no-preference) {
+    .in { opacity: 0; animation: in .7s cubic-bezier(.22,1,.36,1) forwards }
+    .c1 { animation-delay: .3s } .c2 { animation-delay: 1.0s } .c3 { animation-delay: 1.7s } .c4 { animation-delay: 2.6s } .c5 { animation-delay: 3.4s }
+    .bar { transform-box: fill-box; transform-origin: left center; animation: grow .8s cubic-bezier(.22,1,.36,1) both }
+    .b1 { animation-delay: 1.9s } .b2 { animation-delay: 2.0s } .b3 { animation-delay: 2.1s } .b4 { animation-delay: 2.2s } .b5 { animation-delay: 2.3s }
+  }
+  @keyframes in { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+  @keyframes grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+</style>
+<rect class="bg" width="1200" height="560" rx="18"/>
+<text class="title" x="48" y="64">An agent reads. A program judges.</text>
+<text class="s" x="48" y="96">Cosmic Zoom's sources, opened on 29 December 2026 by AI agents. Nothing on screen was changed to match.</text>
+
+<g class="in c1">
+  <rect class="card" x="48" y="128" width="300" height="250" rx="14"/>
+  <text class="k" x="72" y="162">1 · OPEN</text>
+  <text class="h" x="72" y="204">37 pages</text>
+  <text class="s" x="72" y="236">searched, then opened once</text>
+  <text class="s" x="72" y="262">by six reading agents</text>
+  <text class="pk" x="72" y="306">35 opened</text>
+  <text class="po" x="72" y="334">2 refused the agents</text>
+</g>
+<path class="arrow in c2" d="M356 252 h40 m-12 -10 l12 10 l-12 10"/>
+<g class="in c2">
+  <rect class="card" x="404" y="128" width="300" height="250" rx="14"/>
+  <text class="k" x="428" y="162">2 · JUDGE</text>
+  <text class="h" x="428" y="204">apply, O1 to O8</text>
+  <text class="s" x="428" y="236">a quote cites its own page,</text>
+  <text class="s" x="428" y="262">is one of its sentences,</text>
+  <text class="s" x="428" y="288">never cut inside a figure,</text>
+  <text class="s" x="428" y="314">and holds every figure.</text>
+  <text class="pk" x="428" y="350">One rule broken: nothing written</text>
+</g>
+<path class="arrow in c3" d="M712 252 h40 m-12 -10 l12 10 l-12 10"/>
+<g class="in c3">
+  <rect class="card" x="760" y="128" width="392" height="250" rx="14"/>
+  <text class="k" x="784" y="162">3 · 58 OPEN FACTS</text>
+  <rect class="bar b1" x="784" y="180" width="96" height="22" rx="4" fill="#3fd0b6"/>
+  <text class="s" x="890" y="197">12 quoted</text>
+  <rect class="bar b2" x="784" y="212" width="56" height="22" rx="4" fill="#3fd0b6" opacity=".55"/>
+  <text class="s" x="850" y="229">7 partly quoted</text>
+  <rect class="bar b3" x="784" y="244" width="160" height="22" rx="4" fill="#f3a64a"/>
+  <text class="s" x="954" y="261">20 page gives another</text>
+  <rect class="bar b4" x="784" y="276" width="128" height="22" rx="4" fill="#f3a64a" opacity=".55"/>
+  <text class="s" x="922" y="293">16 not on the page</text>
+  <rect class="bar b5" x="784" y="308" width="24" height="22" rx="4" fill="#9aa6b8"/>
+  <text class="s" x="818" y="325">3 page would not open</text>
+  <text class="m" x="784" y="360">differs: kept open, never fixed</text>
+</g>
+
+<g class="in c4">
+  <rect class="card" x="48" y="402" width="1104" height="74" rx="14"/>
+  <text class="k" x="72" y="430">THE SUN</text>
+  <text class="s" x="170" y="430">On screen: 1.39 million km wide</text>
+  <text class="po" x="470" y="430">Not yet checked</text>
+  <text class="s" x="72" y="458">NASA's page, opened 29 Dec 2026: "Its diameter is about 865,000 miles (1.4 million kilometers)."</text>
+</g>
+<g class="in c5">
+  <text class="tally" x="48" y="520">Figures traced to a quoted source: 0 of 87  →  30 of 87 · 55 facts still open, for a person</text>
+</g>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "name": "cinematic-explainer",
+  "description": "Turns a big idea, a process or your own notes into one playable explainer page, with every figure traced to a quoted source and checked by a script before the page is built.",
+  "version": "0.1.0",
+  "author": { "name": "Bradley Ross", "url": "https://www.linkedin.com/in/bradaross/" },
+  "homepage": "https://github.com/bar181/practical-ai/tree/main/projects/cinematic-explainer",
+  "repository": "https://github.com/bar181/practical-ai",
+  "license": "Apache-2.0",
+  "keywords": ["explainer", "interactive", "training", "fact-check", "html"]
+}

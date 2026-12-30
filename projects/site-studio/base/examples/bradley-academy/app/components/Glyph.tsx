@@ -5,6 +5,7 @@ const paths: Record<string, string> = {
   // A page built from stacked blocks: the sections, in order
   "web-sections": "M12 6h24v36H12zM16 11h16M16 16h16v8H16zM16 28h4v5h-4zM22 28h4v5h-4zM28 28h4v5h-4zM16 37h16",
   // A speech bubble with lines of different lengths: the same facts, in another order
+  "cinematic-explainer": "M6 9h36v24H6zM20 15v12l10-6zM6 40h36M10 37v6M24 37v6M38 37v6",
   "tone-studio": "M10 9h28a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H22l-8 7v-7h-4a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3zM14 16h14M14 21h18M14 26h8",
   // A page with a spark: notes become a designed page
   "artifact-studio": "M13 8h16l8 8v24H13zM29 8v8h8M18 22h14M18 28h10M18 34h12M38 6l1.6 3.4L43 11l-3.4 1.6L38 16l-1.6-3.4L33 11l3.4-1.6z",
